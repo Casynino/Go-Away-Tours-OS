@@ -9,3 +9,4 @@ out
 next-env.d.ts
 .vercel
 brand-src
+public/__frame.html

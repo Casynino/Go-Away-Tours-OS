@@ -147,3 +147,103 @@ in your final summary instead of editing the shared file.
   both night and paper, `alt` on every image, keyboard-usable carousels/accordions/map.
 - TypeScript strict, no `any`. Run `npx tsc --noEmit` and `npx eslint <your files>` before finishing.
 - Do **not** start a dev server, run `next build`, run migrations, commit, or push. A dev server is already running on port 3000 for the lead to check pages.
+
+---
+
+# REVISION 2 (owner feedback, 28 Nov 2026). This section overrides anything above that conflicts with it.
+
+The owner reviewed the first build. He likes the videos. He is **not yet satisfied** with the overall design and asked for
+much more. His points, and what they mean for the build:
+
+1. **"We still don't have a good background that is moving", like Ecosphere and Target Express.**
+   In his other sites one living picture sits behind the whole site and moves (Ecosphere: a drawn landscape that rises
+   into place and sinks at different speeds as you scroll; Target Express: an ambient sky that drifts behind every
+   section). Our flat night/paper bands with a faint contour pattern do not count. → **One living landscape behind the
+   entire public site** (`LivingBackdrop`), with the content laid over it. See "Living backdrop" below.
+2. **The phone version must be very clean and nice**, like the app designs he sent (bright travel apps: ivory/white
+   surfaces, large rounded photo cards, a floating pill tab bar, quick category chips, clear type, generous spacing,
+   itinerary timelines and maps as first-class screens). The current phone view is dark, heavy and long. → "Phone = app" below.
+3. **Well arranged, well designed, on phone, PC, iPad, everywhere**: nicer pictures, video, animation, well-set text.
+4. **The sign-in page must be as good as Target Express and JADEL**: those are a looping film of a small low-poly world
+   that tells the company's story. → A rendered Go Away world film (separate task).
+
+## The look now: "daylight journal"
+
+Keep the brand (teal `#01595a`, the one warm accent `sun`, serif display, script notes) but turn the lights on.
+The closest references he sent are the ivory, serif, map-and-itinerary journal apps (calm, editorial, warm) and the
+bright card-based booking apps (clear, friendly, obviously tappable). Blend them:
+
+- **Base is light.** `paper`/`sand` ivory surfaces carry almost all content. Night (`night`/`deep`) is now the accent:
+  the hero overlay, one immersive band per page at most, and the footer.
+- **Cards are soft and tactile.** Radius `rounded-[22px]` (phones `rounded-[20px]`), a hairline `border-ink/8`, and one
+  soft layered shadow (add a `shadow-card` utility: e.g. `0 1px 2px rgb(13 31 31 / .06), 0 12px 32px -12px rgb(13 31 31 / .18)`).
+  Photo cards have the photo edge to edge at the top (or full-bleed with text on a gradient), a small pill label on the
+  photo, a clear title, one line of facts, and one obvious action.
+- **Pills and chips.** Filters, categories, tabs and small labels are rounded-full chips (active chip = `bg-teal text-paper`
+  or `bg-sun text-night`). Use them for quick navigation rows under heroes.
+- **Buttons.** Primary `bg-sun text-night` (unchanged) or `bg-teal text-paper` on light surfaces; rounded-full on phones
+  and in hero areas; full-width inside phone sheets.
+- **Type on light.** Headlines `text-ink` in the display serif; body `text-ink/75`; eyebrows `text-teal`. Still no
+  gradient text, no glows, no emoji, no sparkle icons, no purple.
+- New radius and shadow tokens are added to `globals.css` by the shell owner; everyone else uses them.
+
+## Living backdrop (site-wide, the signature)
+
+`src/components/site/LivingBackdrop.tsx`, mounted once in the public site layout, `position: fixed; inset: 0; z-index: -1`.
+A drawn, layered Tanzanian landscape in SVG (no photo, no video, a few kilobytes), in **daylight**:
+- From the back: sky, sun, drifting clouds, Kilimanjaro with its snow cap, three or four ranges of hills, a ribbon of
+  river or lake, acacia trees, grass, and life: birds crossing, a hot air balloon drifting, a far line of animals walking,
+  a safari vehicle crossing a ridge now and then.
+- **It moves on its own** (clouds, birds, balloon, animals, heat shimmer, tree sway: slow, seamless loops) **and it moves
+  with the page**: each range is its own layer and sinks/shifts at a different speed as you scroll (parallax), driven by
+  one small client script that writes a `--scroll` CSS variable (rAF-throttled, passive listener).
+- **The day passes as you scroll**: top of the page is early morning light, the middle is bright day, the bottom (above
+  the footer) is golden hour and the footer itself is dusk. Drive sky, sun position and tint from the same variable.
+- Fully still under `prefers-reduced-motion`; never blocks interaction; never causes layout shift; cheap on phones
+  (transform/opacity only, `will-change` used sparingly, animation paused when the tab is hidden).
+
+Content sits over it in two ways, and pages must use both so the backdrop is actually seen:
+- **Sheets**: the default section surface. An ivory panel with large top radius (`rounded-t-[28px]`, on desktop inset
+  from the viewport edges with a max width and rounded all round), soft shadow, slightly translucent
+  (`bg-paper/95` + backdrop blur) so the landscape glows at its edges.
+- **Windows**: gaps between sheets (about 38–55dvh on desktop, 28–40dvh on phones) where the living landscape shows
+  through, carrying only a short floating line (a serif pull line, a script note, or a marquee). Every page has at
+  least one window. The home page has two or three.
+`Section` gets tones for this: `sheet` (default), `sheet-sand`, `window`, plus the existing `night` for the one immersive
+band and the footer. The old `paper`/`sand`/`deep` tones map onto the new ones so nothing breaks.
+Heroes: the home hero keeps its full-screen video (he likes it) but **lighten the overlay** so the footage is clearly
+visible: darken only where text sits (a bottom/left gradient), never a flat dark wash. Inner-page heroes are a large
+photo or video inside a rounded frame with margins (like a big app card) sitting on the living backdrop, so the
+landscape is visible around it; title and facts sit on the photo's lower gradient or on a sheet that overlaps it.
+
+## Phone = app
+
+Below `md` the site should feel like a well-made travel app:
+- **Floating pill tab bar**: inset from the edges, rounded-full, `bg-night/90` with blur, the active tab a filled pill
+  with icon and label, others icon only (or icon + tiny label). Safe-area aware. Content gets matching bottom padding.
+- **Compact top bar**: logo left, language and menu right; becomes a slim solid bar on scroll.
+- **Under the hero: quick category chips** in one swipeable row (Safaris, Kilimanjaro, Zanzibar, Day trips, Culture, Plan a trip).
+- **Everything is a card in a rail or a tidy single column.** Section header row = title left, "See all" right. No
+  two-line eyebrow + giant headline + paragraph stacks before every rail: one clear title, optional one-line note.
+- **Short pages.** Home on a phone should be around 5–6 screens, not 10: hero, chips, featured rail, map (compact, with
+  the detail card as a bottom sheet), destinations rail, a 3-point "how we work" strip, call to action. Secondary content
+  collapses or moves behind "See all".
+- **Detail screens** follow the app pattern: big rounded photo, title and facts, chips for the sections, a clean
+  itinerary timeline (dot-and-line, day label, title, one line, chevron to expand), a location map card, a fixed bottom
+  action bar with the price/"Price on request" on the left and the main button on the right.
+- Tap targets ≥ 44px, body text 16px, comfortable line length, nothing cramped at 360px.
+
+## iPad and desktop
+
+Not a stretched phone. iPad portrait (768–834): two-column cards, tab bar replaced by the full header; iPad landscape
+(1024) and laptop: editorial grids with real asymmetry. Wide screens (1536+): content max width holds, the living
+backdrop fills the sides. Check 390, 820, 1024, 1440.
+
+## Looking at your work
+
+`scripts/shot.sh <path> <out.png> [width] [height] [scrollY]` takes a real screenshot with headless Chrome (the dev
+server is running on port 3000). Examples: `scripts/shot.sh / /tmp/x/home-phone.png 390 844`, then
+`scripts/shot.sh / /tmp/x/home-phone-2.png 390 844 1700` for further down. Read the PNG to see it. **You must look at
+your pages at 390x844, 820x1180 and 1440x900 (top and scrolled) and fix what looks wrong before you finish.** With a
+scroll offset, fixed bars are drawn where they sit on the tall capture, so judge them on the unscrolled shot.
+Scroll-reveal content below the fold may be captured in its hidden "pending" state: that is a capture artifact, not a bug.
