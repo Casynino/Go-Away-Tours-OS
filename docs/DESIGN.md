@@ -62,11 +62,11 @@ Use the shared kit in `src/components/motion/` (built in stage 1):
 ## 4. Phone and iPad rules (taken from ZELab)
 
 - `viewport-fit=cover` is on. Use `px-safe`, `pt-safe`, `pb-safe`, `pb-tabbar`. Use `dvh`, never `vh`, for full-height blocks.
-- A fixed bottom tab bar is shown below `md` (Home, Safaris, Destinations, Plan, Menu). Page content gets `pb-tabbar` from the site layout.
+- (Superseded by REVISION 2: the public site has NO bottom tab bar; it uses a burger menu.)
 - Inputs are 16px on touch devices (already global). Touch targets at least 44px.
 - No horizontal page scroll at 360px. Card collections become `<Rail>` on phones.
 - Keep pages short on phones: collapse long content into tabs/accordions (`<details>`), and show 3 to 6 items then "View all".
-- Detail pages have a sticky bottom action bar on phones ("Request a quote") above the tab bar.
+- Detail pages have a sticky bottom action bar on phones ("Request a quote").
 - Check at 360/390 (phone), 768/820 (iPad portrait), 1024 (iPad landscape), 1280+, 1536+.
 
 ## 5. Honesty rules (business rules, not negotiable)
@@ -161,7 +161,7 @@ much more. His points, and what they mean for the build:
    section). Our flat night/paper bands with a faint contour pattern do not count. → **One living landscape behind the
    entire public site** (`LivingBackdrop`), with the content laid over it. See "Living backdrop" below.
 2. **The phone version must be very clean and nice**, like the app designs he sent (bright travel apps: ivory/white
-   surfaces, large rounded photo cards, a floating pill tab bar, quick category chips, clear type, generous spacing,
+   surfaces, large rounded photo cards, quick category chips, clear type, generous spacing,
    itinerary timelines and maps as first-class screens). The current phone view is dark, heavy and long. → "Phone = app" below.
 3. **Well arranged, well designed, on phone, PC, iPad, everywhere**: nicer pictures, video, animation, well-set text.
 4. **The sign-in page must be as good as Target Express and JADEL**: those are a looping film of a small low-poly world
@@ -219,9 +219,20 @@ landscape is visible around it; title and facts sit on the photo's lower gradien
 ## Phone = app
 
 Below `md` the site should feel like a well-made travel app:
-- **Floating pill tab bar**: inset from the edges, rounded-full, `bg-night/90` with blur, the active tab a filled pill
-  with icon and label, others icon only (or icon + tiny label). Safe-area aware. Content gets matching bottom padding.
-- **Compact top bar**: logo left, language and menu right; becomes a slim solid bar on scroll.
+- **No bottom tab bar on the public site.** The owner was explicit (28 Nov 2026): the bottom icon bar is for the staff
+  dashboard only. Remove `TabBar` from the public layout, and remove the `pb-tabbar` padding that made room for it.
+- **Burger menu, like JADEL.** Top bar: logo left; on the right the language switcher and a burger button (lucide `Menu`,
+  44px target). It opens a **full-screen menu** modelled on JADEL's (`JADELFootball/src/components/SiteHeader.tsx`, read
+  it): a sticky top row with the logo and a close button; then grouped sections with a small label each ("Trips",
+  "Explore", "Company"); every item is a big row with a small rounded photo thumbnail, the page name, one line of
+  description and a chevron; a primary "Plan your trip" button; then contact actions (call, WhatsApp, email, only those
+  set in settings) and the language switcher. Night surface, slides/fades in, body scroll locked, focus trapped, Escape and
+  route change close it. The same burger is used up to the desktop breakpoint where the full navigation fits.
+- **Desktop navigation, like JADEL's mega menu**: hovering or clicking "Safaris & trips" / "Destinations" opens a wide
+  panel with photo rows (thumbnail + name + one line) and one large feature card with a photo; other links are plain.
+- **Compact top bar** that is transparent over the hero and becomes a slim solid bar on scroll.
+- Detail pages still have their own fixed bottom **action bar** on phones (price on the left, main button on the right):
+  that is an action, not navigation, and it stays. It now sits at the very bottom (safe-area aware) since there is no tab bar.
 - **Under the hero: quick category chips** in one swipeable row (Safaris, Kilimanjaro, Zanzibar, Day trips, Culture, Plan a trip).
 - **Everything is a card in a rail or a tidy single column.** Section header row = title left, "See all" right. No
   two-line eyebrow + giant headline + paragraph stacks before every rail: one clear title, optional one-line note.
@@ -235,7 +246,7 @@ Below `md` the site should feel like a well-made travel app:
 
 ## iPad and desktop
 
-Not a stretched phone. iPad portrait (768–834): two-column cards, tab bar replaced by the full header; iPad landscape
+Not a stretched phone. iPad portrait (768–834): two-column cards, burger menu still used; iPad landscape
 (1024) and laptop: editorial grids with real asymmetry. Wide screens (1536+): content max width holds, the living
 backdrop fills the sides. Check 390, 820, 1024, 1440.
 

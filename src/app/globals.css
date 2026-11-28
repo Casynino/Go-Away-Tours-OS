@@ -649,3 +649,13 @@
   .scene-sky-late { opacity: 0.3; }
 }
 /* ═══ end of dusk scene block ═══ */
+
+/* ── Revision 2 tokens: soft cards for the daylight look (docs/DESIGN.md, "REVISION 2") ── */
+@utility shadow-card {
+  box-shadow: 0 1px 2px rgb(13 31 31 / 0.06), 0 12px 32px -12px rgb(13 31 31 / 0.18);
+}
+@utility shadow-card-lg {
+  box-shadow: 0 2px 4px rgb(13 31 31 / 0.06), 0 28px 60px -24px rgb(13 31 31 / 0.28);
+}
+@utility rounded-card { border-radius: 22px; }
+@utility rounded-sheet { border-radius: 28px; }
