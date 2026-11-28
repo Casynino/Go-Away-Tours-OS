@@ -1,1 +1,205 @@
-{}
+{
+  "list": {
+    "eyebrow": "Der ganze Katalog",
+    "note": "einfach anfangen",
+    "titles": {
+      "ALL": "Alle unsere Reisen",
+      "SAFARI": "Safaris",
+      "KILIMANJARO": "Kilimandscharo-Besteigungen",
+      "ZANZIBAR": "Urlaub auf Sansibar",
+      "CULTURAL_ADVENTURE": "Kultur und Abenteuer",
+      "DAY_TRIP": "Tagesausflüge"
+    },
+    "intros": {
+      "ALL": "Safaris, Kilimandscharo-Besteigungen, Tage auf Sansibar und kurze Ausflüge ab Moshi. Jede Reise ist ein Ausgangspunkt: Termine, Tempo und Unterkunft legen wir gemeinsam mit Ihnen fest.",
+      "SAFARI": "Pirschfahrten in den Parks des Nordens und darüber hinaus, vom langen Wochenende bis zur ganzen Woche in der Savanne. Jede Route lässt sich privat zu Ihrem Wunschtermin durchführen.",
+      "KILIMANJARO": "Die Routen auf den Berg und wie viele Tage jede braucht. Mehr Tage bedeuten mehr Zeit, sich an die Höhe zu gewöhnen.",
+      "ZANZIBAR": "Strandtage, Stone Town und das Riff, für sich allein oder im Anschluss an eine Safari.",
+      "CULTURAL_ADVENTURE": "Wanderungen durch Dörfer, Zeit mit den Menschen, die am Rand der Parks leben, und ein paar Arten, das Land ohne Fahrzeug zu erleben.",
+      "DAY_TRIP": "Morgens los, abends zurück. Gut für einen freien Tag vor der Besteigung oder nach der Safari."
+    },
+    "metaTitles": {
+      "ALL": "Tansania-Reisen und Safaris",
+      "SAFARI": "Safaris in Tansania",
+      "KILIMANJARO": "Kilimandscharo-Touren nach Route",
+      "ZANZIBAR": "Sansibar-Urlaub",
+      "CULTURAL_ADVENTURE": "Kultur- und Abenteuerreisen",
+      "DAY_TRIP": "Tagesausflüge in Tansania"
+    },
+    "metaDescriptions": {
+      "ALL": "Alle Safaris, Kilimandscharo-Besteigungen, Sansibar-Reisen und Tagesausflüge von Go Away Tours & Travel. Filtern nach Art, Ort und Schwierigkeit.",
+      "SAFARI": "Safaris in Tansania mit ausführlichem Reiseverlauf für jeden Tag, ab Moshi zu Ihrem Wunschtermin geplant. Fragen Sie für jede Reise ein Angebot an.",
+      "KILIMANJARO": "Kilimandscharo-Besteigungen nach Route und Dauer, jede mit Reiseverlauf Tag für Tag, geplant von einem Team in Moshi.",
+      "ZANZIBAR": "Strandurlaub auf Sansibar, Inseltouren und Kombinationen aus Safari und Strand, jede mit einem Tagesplan, den Sie anpassen können.",
+      "CULTURAL_ADVENTURE": "Dorfwanderungen, Begegnungen und andere Arten, Tansania kennenzulernen, mit klarem Reiseverlauf und Angebot auf Anfrage.",
+      "DAY_TRIP": "Tagesausflüge mit Go Away Tours & Travel: morgens los, abends zurück, mit einem klaren Plan für den Tag."
+    },
+    "pageSuffix": "Seite {page}",
+    "typesLabel": "Reiseart",
+    "allTypes": "Alle Reisen",
+    "filters": {
+      "title": "Eingrenzen",
+      "toggle": "Filter",
+      "activeCount": "{count} aktiv",
+      "search": "Suche",
+      "searchPlaceholder": "Serengeti, Lemosho, Flitterwochen",
+      "destination": "Reiseziel",
+      "anyDestination": "Überall",
+      "category": "Art der Reise",
+      "anyCategory": "Alle Arten",
+      "difficulty": "Schwierigkeit",
+      "anyDifficulty": "Jedes Niveau",
+      "style": "Reiseform",
+      "anyStyle": "Privat oder Gruppe",
+      "apply": "Reisen anzeigen",
+      "activeLabel": "Aktive Filter",
+      "remove": "Filter entfernen: {label}",
+      "clearAll": "Alle löschen"
+    },
+    "count": "{count, plural, =0 {Keine Reisen} one {# Reise} other {# Reisen}}",
+    "range": "{from} bis {to} von {total}",
+    "resultsLabel": "Reisen",
+    "pagination": {
+      "label": "Seiten mit Reisen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page}",
+      "current": "Seite {page}, aktuelle Seite"
+    },
+    "empty": {
+      "title": "Zu dieser Kombination passt nichts",
+      "body": "Keine Reise im Katalog erfüllt alle Filter zugleich. Lockern Sie einen davon, oder schreiben Sie uns, was Sie gesucht haben, und wir planen es für Sie.",
+      "clear": "Filter löschen",
+      "plan": "Reise mit uns planen"
+    },
+    "tailor": {
+      "note": "nicht dabei?",
+      "title": "Eine Reise muss nicht auf dieser Seite stehen",
+      "body": "Länger, kürzer, ein anderer Park, ein Ruhetag in der Mitte. Sagen Sie es uns, und wir planen sie nach Ihren Wünschen.",
+      "cta": "Reise planen"
+    }
+  },
+  "detail": {
+    "nav": {
+      "label": "Auf dieser Seite",
+      "overview": "Überblick",
+      "itinerary": "Reiseverlauf",
+      "included": "Leistungen",
+      "prices": "Termine & Preise",
+      "gallery": "Bilder"
+    },
+    "facts": {
+      "label": "Auf einen Blick",
+      "duration": "Dauer",
+      "type": "Reiseart",
+      "difficulty": "Schwierigkeit",
+      "route": "Route",
+      "groupSize": "Gruppengröße",
+      "travelStyle": "Reiseform",
+      "start": "Start",
+      "end": "Ende",
+      "startEnd": "Start und Ende",
+      "groupFrom": "{min, plural, one {Ab # Person} other {Ab # Personen}}",
+      "groupRange": "{min} bis {max} Personen",
+      "groupExact": "{max, plural, one {# Person} other {# Personen}}"
+    },
+    "price": {
+      "label": "Preis",
+      "onRequest": "Preis auf Anfrage",
+      "seePrices": "Termine und Preise"
+    },
+    "cta": {
+      "contact": "Kontakt aufnehmen",
+      "notBookable": "Derzeit nicht buchbar",
+      "notBookableHint": "Schreiben Sie uns, wir schlagen Ihnen gern etwas Ähnliches vor.",
+      "whatsapp": "Hallo, ich interessiere mich für diese Reise: {title}."
+    },
+    "overview": {
+      "eyebrow": "Überblick",
+      "title": "Über diese Reise",
+      "highlightsTitle": "Was sie ausmacht",
+      "note": "kurz gesagt",
+      "placesTitle": "Orte dieser Reise"
+    },
+    "route": {
+      "eyebrow": "Auf der Karte",
+      "title": "Wohin diese Reise führt",
+      "intro": "Wählen Sie einen Ort auf der Karte, um mehr darüber zu lesen."
+    },
+    "itinerary": {
+      "eyebrow": "Tag für Tag",
+      "title": "Der Reiseverlauf",
+      "intro": "Ein Plan als Ausgangspunkt. Tage lassen sich vor der Reise tauschen, entschleunigen oder ergänzen.",
+      "note": "pole pole",
+      "expandAll": "Alle Tage öffnen",
+      "collapseAll": "Alle Tage schließen",
+      "day": "Tag {day}",
+      "activities": "Was Sie unternehmen",
+      "locations": "Unterwegs",
+      "accommodation": "Wo Sie schlafen",
+      "meals": "Mahlzeiten",
+      "travelTime": "Fahrzeit",
+      "emptyTitle": "Den Tagesplan schreiben wir mit Ihnen",
+      "emptyBody": "Für diese Reise ist noch kein fester Reiseverlauf veröffentlicht. Fragen Sie uns, und wir schicken Ihnen den vollständigen Plan für Ihre Termine."
+    },
+    "included": {
+      "eyebrow": "Was abgedeckt ist",
+      "title": "Inklusive und nicht inklusive",
+      "included": "Inklusive",
+      "excluded": "Nicht inklusive",
+      "onRequest": "In Ihrem Angebot steht genau, was enthalten ist.",
+      "optionalTitle": "Optionale Extras",
+      "optionalIntro": "Nennen Sie Ihre Wünsche, wenn Sie Ihr Angebot anfragen.",
+      "optionalOnRequest": "Preis auf Anfrage",
+      "waysTitle": "So lässt sich diese Reise machen",
+      "tiersTitle": "Komfortstufe",
+      "tiersBody": "Sagen Sie uns, wie viel Komfort Sie möchten, und wir wählen Ihre Unterkünfte passend dazu.",
+      "stylesTitle": "Privat oder geteilt",
+      "stylePrivate": "Ihr eigener Guide und Ihr eigenes Fahrzeug, zu den Terminen, die Sie wählen.",
+      "styleGroup": "Sie teilen die Reise mit anderen Reisenden an einem festen Termin."
+    },
+    "prices": {
+      "eyebrow": "Termine und Preise",
+      "title": "Wann sie stattfindet und was sie kostet",
+      "datesTitle": "Offene Termine",
+      "spotsLeft": "{count, plural, one {Noch # Platz frei} other {Noch # Plätze frei}}",
+      "spotsOpen": "Plätze verfügbar",
+      "askDate": "Zu diesem Termin anfragen",
+      "ownDatesTitle": "Ihr Wunschtermin",
+      "ownDatesBody": "Für diese Reise sind derzeit keine festen Termine ausgeschrieben. Sagen Sie uns, wann Sie reisen möchten.",
+      "rulesTitle": "Preise",
+      "anyStyle": "Alle Reiseformen",
+      "option": "Option",
+      "travellers": "Reisende",
+      "adult": "Erwachsene",
+      "child": "Kinder",
+      "perPerson": "pro Person",
+      "perGroup": "pro Gruppe",
+      "paxRange": "{min} bis {max}",
+      "paxFrom": "ab {min}",
+      "paxUpTo": "bis {max}",
+      "anyPax": "Jede Gruppengröße",
+      "noChildPrice": "auf Anfrage",
+      "onRequestTitle": "Preise auf Anfrage",
+      "onRequestBody": "Der Preis hängt von Ihren Terminen, der Zahl der Reisenden und der gewählten Unterkunft ab, deshalb erstellen wir für jede Reise ein eigenes Angebot. Nennen Sie uns diese drei Dinge, und wir antworten mit einem vollständigen Preis und allem, was er abdeckt.",
+      "noteLabel": "Gut zu wissen"
+    },
+    "gallery": {
+      "eyebrow": "Galerie",
+      "title": "Fotografien",
+      "open": "Foto {n} von {total} öffnen",
+      "more": "+{count} weitere",
+      "dialogLabel": "Fotoansicht",
+      "close": "Schließen",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "counter": "{n} von {total}"
+    },
+    "related": {
+      "eyebrow": "Weiterschauen",
+      "title": "Reisen, die dieser ähneln",
+      "viewAll": "Alle Reisen",
+      "railLabel": "Ähnliche Reisen"
+    }
+  }
+}

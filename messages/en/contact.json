@@ -1,1 +1,63 @@
-{}
+{
+  "meta": {
+    "title": "Contact us in Moshi",
+    "description": "Write, call or message Go Away Tours & Travel in Moshi, Tanzania. Ask about safaris, Kilimanjaro or Zanzibar and one of our team will reply."
+  },
+  "hero": {
+    "crumb": "Contact",
+    "eyebrow": "Contact",
+    "title": "Ask us anything about Tanzania",
+    "intro": "A question about seasons, a route you are weighing up, a date you are stuck on. Write to us and someone who works on these trips will answer.",
+    "note": "karibu sana"
+  },
+  "form": {
+    "eyebrow": "Write to us",
+    "title": "Send a message",
+    "intro": "Say as much or as little as you like. If you already know which trip you want, the quote form gets you a price faster.",
+    "subject": "Subject",
+    "message": "Your message",
+    "messageHint": "Dates, group size and what you most want to see all help us give a useful answer.",
+    "send": "Send message"
+  },
+  "panel": {
+    "eyebrow": "Direct",
+    "title": "Reach the office",
+    "address": "Office",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "whatsappAction": "Start a chat",
+    "email": "Email",
+    "hours": "Opening hours",
+    "empty": "Our phone and email details are being added here. For now the form is the way to reach us, and we answer by email.",
+    "timeNote": "Calling from abroad? Tanzania runs on East Africa Time, three hours ahead of UTC all year.",
+    "photoNote": "see you on the road",
+    "photoCaption": "Safaris to the northern parks set out by road from Moshi or Arusha."
+  },
+  "where": {
+    "eyebrow": "Where we are",
+    "title": "Moshi, at the foot of Kilimanjaro",
+    "body": "Moshi is the town on the southern slopes of Kilimanjaro, where climbs begin and end. The northern safari parks lie to the west by road, and Zanzibar is a short flight from the nearby airport.",
+    "sketchLabel": "Sketch map: Moshi lies south of Mount Kilimanjaro, with Kilimanjaro International Airport and Arusha to the west",
+    "mountain": "Kilimanjaro",
+    "town": "Moshi",
+    "airport": "JRO airport",
+    "arushaName": "Arusha",
+    "meru": "Mt Meru",
+    "note": "we are here",
+    "openMaps": "Open the address in a maps app",
+    "nearby": {
+      "airport": {
+        "name": "Kilimanjaro International Airport (JRO)",
+        "distance": "about 40 km"
+      },
+      "arusha": {
+        "name": "Arusha",
+        "distance": "about 80 km"
+      },
+      "gates": {
+        "name": "Machame and Marangu park gates",
+        "distance": "under an hour by road"
+      }
+    }
+  }
+}

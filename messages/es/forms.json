@@ -1,1 +1,90 @@
-{}
+{
+  "trap": "Deje este campo vacío",
+  "sending": "Enviando…",
+  "privacy": "Usamos estos datos para responder a su solicitud.",
+  "status": {
+    "sent": "Enviado. Gracias.",
+    "invalid": "Hay algunos datos que revisar. Están señalados en el formulario.",
+    "blocked": "No hemos podido enviarlo. Recargue la página e inténtelo de nuevo.",
+    "rateLimited": "Hemos recibido varias solicitudes suyas en poco tiempo. Espere un momento y vuelva a intentarlo.",
+    "packageUnavailable": "Este viaje no admite solicitudes por ahora. Elija otro o escríbanos desde la página de contacto.",
+    "departureUnavailable": "Esa salida ya no está disponible para su grupo. Elija otra o indíquenos sus propias fechas.",
+    "error": "Ha habido un problema por nuestra parte y su solicitud no se ha guardado. Inténtelo de nuevo en un momento."
+  },
+  "errors": {
+    "required": "Rellene este campo, por favor.",
+    "tooLong": "Es demasiado largo. Acórtelo, por favor.",
+    "email": "Indique un correo electrónico al que podamos responder.",
+    "phone": "Indique un número con su prefijo internacional, o deje el campo vacío.",
+    "date": "Indique una fecha válida.",
+    "datePast": "Esta fecha ya ha pasado.",
+    "dateFar": "Organizamos viajes con hasta tres años de antelación.",
+    "dateOrder": "La fecha de fin es anterior a la de inicio.",
+    "datesOrFlexible": "Indique una fecha de inicio o marque que sus fechas son flexibles.",
+    "adults": "Indique entre 1 y 50 adultos.",
+    "children": "Indique entre 0 y 30 niños.",
+    "budget": "Indique el importe solo con cifras.",
+    "budgetOrder": "El importe máximo es menor que el primero.",
+    "choice": "Elija una de las opciones disponibles, por favor.",
+    "name": "Escriba su nombre solo con letras.",
+    "messageShort": "Cuéntenos un poco más para que podamos darle una respuesta útil.",
+    "packageUnavailable": "Este viaje no admite solicitudes por ahora.",
+    "departureUnavailable": "Esta salida no está disponible para su grupo."
+  },
+  "fields": {
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono o WhatsApp",
+    "phoneHint": "Con el prefijo internacional, por ejemplo +34 o +52.",
+    "country": "País de residencia",
+    "optional": "Opcional",
+    "adults": "Adultos",
+    "children": "Niños",
+    "childrenHint": "Indíquenos sus edades en las observaciones.",
+    "travelStart": "Fecha de inicio",
+    "travelEnd": "Fecha de fin",
+    "datesFlexible": "Mis fechas son flexibles",
+    "datesFlexibleHint": "Márquelo también si todavía no tiene fechas.",
+    "fewer": "uno menos",
+    "more": "uno más"
+  },
+  "confirm": {
+    "stamp": "recibido",
+    "eyebrow": "Gracias",
+    "title": {
+      "contact": "Ya tenemos su mensaje",
+      "planner": "Ya tenemos su plan de viaje",
+      "quote": "Ya tenemos su solicitud"
+    },
+    "lead": {
+      "contact": "Ha llegado a nuestra oficina en Moshi. Guarde la referencia de abajo por si quiere hacer un seguimiento.",
+      "planner": "Todo lo que nos ha contado ha llegado a nuestra oficina en Moshi. Guarde la referencia de abajo por si quiere añadir o cambiar algo.",
+      "quote": "Ha llegado a nuestra oficina en Moshi. Guarde la referencia de abajo: la necesitará si nos llama o nos escribe sobre esta solicitud."
+    },
+    "referenceLabel": "Su referencia",
+    "referenceHint": "Indíquela si nos llama o nos escribe.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "nextTitle": "Qué ocurre ahora",
+    "steps": {
+      "read": {
+        "title": "La leemos",
+        "body": "Una persona de nuestro equipo revisa lo que nos ha enviado."
+      },
+      "reply": {
+        "title": "Le respondemos",
+        "body": "Recibirá una respuesta en el correo que nos ha indicado: con aclaraciones, alguna pregunta por nuestra parte o una primera propuesta."
+      },
+      "confirm": {
+        "title": "Usted decide",
+        "body": "Solo confirmamos un viaje cuando los detalles le convencen, y lo hacemos por escrito."
+      }
+    },
+    "notConfirmed": "Esto es una solicitud, no una reserva. No hay nada reservado ni ningún pago pendiente hasta que confirmemos los detalles con usted por escrito.",
+    "links": {
+      "tours": "Ver todos los viajes",
+      "guide": "Leer la guía de viaje",
+      "home": "Volver al inicio"
+    }
+  }
+}

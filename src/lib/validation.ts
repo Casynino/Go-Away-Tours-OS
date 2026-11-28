@@ -7,6 +7,12 @@ export const passwordField = z
   .min(10, 'Use at least 10 characters')
   .max(200, 'That password is too long');
 
+/**
+ * A person's name: letters in any script, then letters, spaces, apostrophes, full stops, commas and hyphens.
+ * No digits, "/", ":" or "@", so a name can never carry a web address into an email we send.
+ */
+export const PERSON_NAME = /^[\p{L}\p{M}][\p{L}\p{M}'’ .,\-]*$/u;
+
 /** Turns a failed zod parse into the shape forms display. */
 export function formErrors(error: z.ZodError, message = 'Please check the highlighted fields.'): FormState {
   const errors: Record<string, string> = {};

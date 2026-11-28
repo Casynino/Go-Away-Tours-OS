@@ -1,1 +1,177 @@
-{}
+{
+  "meta": {
+    "title": "About our tour company in Moshi",
+    "description": "A tour operator in Moshi, at the foot of Kilimanjaro. How we plan safaris, climbs and Zanzibar holidays, and what we believe about travel here."
+  },
+  "hero": {
+    "eyebrow": "About us",
+    "title": "Tanzania, planned from Moshi",
+    "intro": "Go Away Tours & Travel is a tour operator in Moshi, the town at the foot of Kilimanjaro. We arrange safaris, climbs, island stays and day trips, each one put together for the people taking it.",
+    "note": "karibu sana"
+  },
+  "story": {
+    "eyebrow": "Who we are",
+    "title": "We plan trips in the country we live in",
+    "p1": "Our office is in Moshi. On a clear morning Kilimanjaro stands right above the rooftops, and the road west runs to Arusha and on to the safari parks of the north.",
+    "p2": "Every trip starts the same way for us: a message from someone who wants to see lions, or stand on the highest point in Africa, or do nothing at all on a beach for a week. We read it properly, ask what matters to you, and build the route from there. The trips on this site are starting points. Most can be changed, and that is how it should be.",
+    "p3": "We would rather tell you plainly what a trip involves, the long drives, the cold nights high on the mountain, the months when it rains, than sell you a picture. Tanzania is good enough without exaggeration.",
+    "teamLink": "Meet the team"
+  },
+  "places": {
+    "label": "Places we take people"
+  },
+  "beliefs": {
+    "eyebrow": "What we believe",
+    "title": "A few things we hold to",
+    "intro": "None of this is complicated. It is simply what makes a trip here go well.",
+    "note": "slowly, slowly",
+    "items": {
+      "pace": {
+        "title": "Fewer places, more time",
+        "body": "The parks are far apart and the roads between them are slow. We would rather you spent the afternoon watching elephants than passing them in a moving car, so we plan fewer stops and longer stays."
+      },
+      "season": {
+        "title": "The season decides",
+        "body": "The herds follow the rain and the grass, so where they are changes through the year. The mountain has clearer months and wetter ones. We plan around when you can travel and tell you honestly what that time of year is like."
+      },
+      "polepole": {
+        "title": "Pole pole",
+        "body": "It means slowly, and on Kilimanjaro you hear it all day. Walking slowly and giving your body time to get used to the height matters more than being fit. We would sooner add a day than hurry you up the mountain."
+      },
+      "plain": {
+        "title": "Say what is included",
+        "body": "A quote from us lists what the price covers and what it does not. Where we have not confirmed a price, we say so and ask you to request one. We do not print numbers we cannot stand behind."
+      }
+    }
+  },
+  "journey": {
+    "eyebrow": "How we plan a trip",
+    "title": "From your first message to the road",
+    "intro": "Four steps. You can stop at any of them, and nothing is booked until the third.",
+    "notice": "an inquiry is never a booking",
+    "position": "{current} of {total}",
+    "cta": "Start with the trip planner",
+    "steps": {
+      "inquiry": {
+        "status": "Inquiry",
+        "title": "You tell us",
+        "body": "Send the trip planner, a quote request or a WhatsApp message. Rough dates, who is travelling and what you most want to see are enough. This is a question, not a booking: nothing is reserved and you are not committed to anything."
+      },
+      "design": {
+        "status": "Proposal",
+        "title": "We draw the route",
+        "body": "Someone here reads what you sent and writes back with a day-by-day route, where you would sleep, and a price with what it covers. Change anything you like. We go back and forth until it is right."
+      },
+      "confirm": {
+        "status": "Confirmed",
+        "title": "We confirm it",
+        "body": "When you say go ahead, we check that everything is available for your dates. Your trip is booked only once we have confirmed it to you ourselves. No form on this site confirms a trip on its own."
+      },
+      "travel": {
+        "status": "On the road",
+        "title": "You travel",
+        "body": "You arrive and the plan is ready. The people who planned the trip stay within reach while you are on it, so if something needs to change you know who to ask."
+      }
+    }
+  },
+  "arrange": {
+    "eyebrow": "What we arrange",
+    "title": "From the plains to the reef",
+    "intro": "They combine well. A safari can end on a beach, and a climb can begin with a day in the parks.",
+    "label": "What we arrange",
+    "items": {
+      "safaris": {
+        "title": "Wildlife safaris",
+        "body": "The northern parks and the quieter south, by road or by light aircraft."
+      },
+      "kilimanjaro": {
+        "title": "Kilimanjaro climbs",
+        "body": "A route chosen for your pace, with time to get used to the height."
+      },
+      "zanzibar": {
+        "title": "Zanzibar holidays",
+        "body": "Beach days, Stone Town and the reef, on their own or after a safari."
+      },
+      "dayTrips": {
+        "title": "Day trips",
+        "body": "Out from Moshi in the morning and back by evening."
+      },
+      "culture": {
+        "title": "Culture and adventure",
+        "body": "Walking, village visits, balloon flights and time with the people who live here."
+      },
+      "tailor": {
+        "title": "Tailor-made trips",
+        "body": "Start from a blank page and we build it with you."
+      }
+    }
+  },
+  "where": {
+    "eyebrow": "Where we are",
+    "title": "Find us in Moshi",
+    "body": "Moshi is the town Kilimanjaro climbers set out from, a short drive from Kilimanjaro International Airport. If you are already here, tell us and come by.",
+    "note": "we are here",
+    "mapLabel": "Outline map of Tanzania with Moshi marked in the north-east",
+    "moshi": "Moshi",
+    "address": "Address",
+    "hours": "Opening hours",
+    "phone": "Phone",
+    "email": "Email",
+    "contactCta": "Contact us",
+    "teamCta": "Meet the team"
+  },
+  "team": {
+    "meta": {
+      "title": "Our team in Moshi",
+      "description": "The people at Go Away Tours & Travel in Moshi: who plans your trip, who guides it, and who answers when you call."
+    },
+    "hero": {
+      "eyebrow": "Our team",
+      "title": "The people behind your trip",
+      "intro": "A trip is planned by a person, guided by a person and looked after by a person. This is who you deal with when you travel with us.",
+      "note": "karibu"
+    },
+    "grid": {
+      "eyebrow": "In the office and in the field",
+      "title": "Who we are",
+      "label": "Team members",
+      "photoAlt": "Portrait of {name}"
+    },
+    "empty": {
+      "eyebrow": "Portraits to come",
+      "title": "We have not put our faces here yet",
+      "body": "We would rather leave this page honest than fill it with stock photos of strangers. Names and portraits will appear here once the team has added them. Until then, this is who does what, and how to reach us today.",
+      "note": "real people only"
+    },
+    "roles": {
+      "eyebrow": "Who does what",
+      "title": "Who you will deal with",
+      "intro": "Whatever the trip, these are the people involved in it.",
+      "items": {
+        "planner": {
+          "title": "Your trip planner",
+          "body": "Reads your inquiry, writes the route and the quote, and stays your contact from the first message onwards."
+        },
+        "guide": {
+          "title": "Your safari guide",
+          "body": "Drives, finds the animals and knows the parks. On safari, the guide is the person you spend your days with."
+        },
+        "crew": {
+          "title": "Your mountain crew",
+          "body": "On Kilimanjaro you climb with a guide who sets the pace, and with porters and a cook who carry and run the camp."
+        },
+        "office": {
+          "title": "The office in Moshi",
+          "body": "Looks after bookings, transfers and changes while you are travelling, and is who you call if plans shift."
+        }
+      }
+    },
+    "reach": {
+      "eyebrow": "Reach the team",
+      "title": "Talk to us directly",
+      "body": "Ask a question, check a date, or just say hello. A person reads it and a person answers.",
+      "contactCta": "Contact us",
+      "aboutCta": "How we work"
+    }
+  }
+}

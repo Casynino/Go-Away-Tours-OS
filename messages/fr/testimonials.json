@@ -1,1 +1,27 @@
-{}
+{
+  "metaTitle": "Avis de voyageurs",
+  "metaDescription": "Ce que les personnes parties en Tanzanie avec Go Away Tours & Travel nous ont raconté de leurs safaris, ascensions et séjours à la plage.",
+  "eyebrow": "Avis",
+  "title": "Ce que nous disent les voyageurs",
+  "intro": "Quelques mots de personnes qui ont voyagé avec nous, publiés tels que nous les avons reçus.",
+  "note": "asante sana",
+  "listLabel": "Avis de voyageurs",
+  "rating": "Note : {rating} sur 5",
+  "travelled": "Voyage en {date}",
+  "viewTrip": "Voir ce voyage",
+  "disclosure": "Ces avis nous ont été envoyés par des voyageurs et n’ont pas fait l’objet d’une vérification indépendante.",
+  "pagination": {
+    "label": "Pages d’avis",
+    "previous": "Avis plus récents",
+    "next": "Avis plus anciens"
+  },
+  "empty": {
+    "note": "karibuni",
+    "title": "Nous commençons tout juste à recueillir des récits",
+    "text": "Il n’y a pas encore d’avis ici, et nous ne remplirons pas la page avec des avis inventés. Quand des voyageurs nous écriront, c’est ici que vous les lirez.",
+    "contact": "Nous contacter",
+    "shareTitle": "Vous avez voyagé avec nous ?",
+    "shareText": "Racontez-nous comment cela s’est passé. Avec votre accord, nous le publierons ici, tel que vous l’avez écrit.",
+    "shareCta": "Envoyer votre récit"
+  }
+}

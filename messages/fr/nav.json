@@ -1,1 +1,46 @@
-{}
+{
+  "primaryLabel": "Principal",
+  "homeLink": "Go Away Tours & Travel, accueil",
+  "home": "Accueil",
+  "safaris": "Safaris",
+  "kilimanjaro": "Kilimandjaro",
+  "zanzibar": "Zanzibar",
+  "destinations": "Destinations",
+  "dayTrips": "Excursions",
+  "tours": "Tous les voyages",
+  "travelGuide": "Guide de voyage",
+  "about": "À propos",
+  "team": "Notre équipe",
+  "faq": "Questions",
+  "reviews": "Avis",
+  "contact": "Contact",
+  "plan": "Préparer mon voyage",
+  "planShort": "Projet",
+  "requestQuote": "Demander un devis",
+  "more": "Plus",
+  "menu": "Menu",
+  "close": "Fermer le menu",
+  "tabsLabel": "Navigation rapide",
+  "sheetLabel": "Toutes les pages",
+  "contactLabel": "Nous joindre",
+  "call": "Appeler",
+  "whatsapp": "WhatsApp",
+  "email": "E-mail",
+  "moreNote": "Karibu. Prenez votre temps.",
+  "groups": {
+    "trips": "D'autres façons de voyager",
+    "know": "Avant de partir",
+    "company": "L'agence"
+  },
+  "hints": {
+    "dayTrips": "Aller et retour dans la journée",
+    "tours": "Tous nos voyages, avec filtres",
+    "destinations": "Parcs, montagnes et îles sur la carte",
+    "travelGuide": "Saisons, bagages, visas et argent",
+    "faq": "Des réponses claires avant de réserver",
+    "reviews": "Ce que les voyageurs nous ont dit au retour",
+    "about": "Qui nous sommes, comment nous travaillons",
+    "team": "Celles et ceux qui organisent et guident",
+    "contact": "Joindre directement le bureau"
+  }
+}

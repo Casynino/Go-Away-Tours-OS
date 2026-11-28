@@ -1,1 +1,20 @@
-{}
+{
+  "linksLabel": "Pied de page",
+  "blurb": "Une agence de voyages à Moshi, au pied du Kilimandjaro. Chaque voyage est conçu sur mesure, et vous parlez aux personnes qui l'organisent.",
+  "groups": {
+    "trips": "Voyages",
+    "planning": "Préparation",
+    "company": "L'agence"
+  },
+  "postcardNote": "Écrivez-nous",
+  "postcardText": "Dites-nous quand vous aimeriez venir et qui voyage. La suite, nous la construisons ensemble.",
+  "postcardAction": "Contacter le bureau",
+  "address": "Adresse",
+  "phone": "Téléphone",
+  "whatsapp": "WhatsApp",
+  "email": "E-mail",
+  "hours": "Horaires d'ouverture",
+  "follow": "Suivez-nous",
+  "newTab": "s'ouvre dans un nouvel onglet",
+  "rights": "© {year} {name}. Tous droits réservés."
+}

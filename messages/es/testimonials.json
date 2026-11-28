@@ -1,1 +1,27 @@
-{}
+{
+  "metaTitle": "Opiniones de viajeros",
+  "metaDescription": "Lo que nos han contado quienes han viajado por Tanzania con Go Away Tours & Travel sobre sus safaris, ascensiones y días de playa.",
+  "eyebrow": "Opiniones",
+  "title": "Lo que nos cuentan los viajeros",
+  "intro": "Palabras de personas que han viajado con nosotros, publicadas tal como nos llegaron.",
+  "note": "asante sana",
+  "listLabel": "Opiniones de viajeros",
+  "rating": "Valoración: {rating} de 5",
+  "travelled": "Viajó en {date}",
+  "viewTrip": "Ver este viaje",
+  "disclosure": "Estas opiniones nos las enviaron los viajeros y no han sido verificadas de forma independiente.",
+  "pagination": {
+    "label": "Páginas de opiniones",
+    "previous": "Opiniones más recientes",
+    "next": "Opiniones anteriores"
+  },
+  "empty": {
+    "note": "karibuni",
+    "title": "Estamos empezando a reunir historias",
+    "text": "Aquí todavía no hay opiniones, y no vamos a llenar la página con opiniones inventadas. Cuando los viajeros nos escriban, aquí es donde las leerás.",
+    "contact": "Escríbenos",
+    "shareTitle": "¿Has viajado con nosotros?",
+    "shareText": "Cuéntanos cómo fue. Con tu permiso lo publicaremos aquí, tal como lo escribiste.",
+    "shareCta": "Envíanos tu historia"
+  }
+}

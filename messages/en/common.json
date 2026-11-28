@@ -1,5 +1,40 @@
 {
   "language": "Language",
   "skipToContent": "Skip to content",
-  "staffSignIn": "Staff sign in"
+  "staffSignIn": "Staff sign in",
+  "breadcrumbs": "Breadcrumb",
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "greeting": "Hello {name}, I would like to plan a trip to Tanzania."
+  },
+  "quoteBand": {
+    "eyebrow": "Start here",
+    "title": "Tell us what you have in mind",
+    "intro": "Your dates, who is travelling, what you most want to see. We come back with a route that fits and a price for it.",
+    "note": "a rough idea is enough",
+    "planTitle": "Plan your trip",
+    "planHint": "A few questions, then we shape the route with you.",
+    "quoteTitle": "Request a quote",
+    "quoteHint": "Already chosen a trip? Ask for dates and a price."
+  },
+  "carousel": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "video": {
+    "pause": "Pause video",
+    "play": "Play video"
+  },
+  "map": {
+    "label": "Map of Tanzania",
+    "list": "Destinations",
+    "explore": "Explore",
+    "victoria": "Lake Victoria",
+    "tanganyika": "Lake Tanganyika",
+    "nyasa": "Lake Nyasa",
+    "ocean": "Indian Ocean",
+    "zanzibar": "Zanzibar",
+    "pemba": "Pemba",
+    "mafia": "Mafia"
+  }
 }

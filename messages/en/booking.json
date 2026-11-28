@@ -1,1 +1,92 @@
-{}
+{
+  "meta": {
+    "title": "Request a quote or a booking",
+    "description": "Ask for a price or request a booking for any Go Away Tours & Travel trip. Tell us your dates and group size and our team in Moshi replies by email."
+  },
+  "hero": {
+    "crumb": "Request a quote",
+    "eyebrow": "Booking and quotation request",
+    "title": "Ask for a price, or ask to book",
+    "intro": "Choose the trip, tell us who is travelling and when. We check what is possible for your dates and reply with a price and the next steps.",
+    "note": "nothing to pay now"
+  },
+  "unavailable": {
+    "body": "The trip in your link is not open for requests right now. Choose another below, or ask us about it directly.",
+    "link": "Go to the contact page"
+  },
+  "intent": {
+    "legend": "What would you like to do?",
+    "book": {
+      "title": "I want to book this trip",
+      "body": "We check availability for your dates and send a booking proposal for you to confirm."
+    },
+    "price": {
+      "title": "I just want a price",
+      "body": "We send you a quotation. There is no obligation to book."
+    }
+  },
+  "trip": {
+    "legend": "The trip",
+    "label": "Choose a trip",
+    "placeholder": "Search by name or place",
+    "undecided": "Not sure yet",
+    "undecidedHint": "Tell us what you are looking for in the notes and we will suggest a trip.",
+    "noMatch": "No trip matches that. Try a place name, or choose “Not sure yet”.",
+    "change": "Choose a different trip",
+    "selected": "Selected trip",
+    "view": "See the full itinerary",
+    "results": "{count, plural, one {# trip} other {# trips}}",
+    "empty": "Our trips are being updated. Send the request anyway and tell us what you are looking for."
+  },
+  "departure": {
+    "legend": "Departure",
+    "own": "My own dates",
+    "spots": "{count, plural, one {# place left} other {# places left}}"
+  },
+  "dates": {
+    "legend": "Travel dates"
+  },
+  "party": {
+    "legend": "Travellers"
+  },
+  "style": {
+    "legend": "How you travel",
+    "travelStyle": "Travel style",
+    "accommodation": "Accommodation",
+    "any": "No preference"
+  },
+  "requirements": {
+    "label": "Anything we should know?",
+    "hint": "Diets, mobility, children's ages, a special occasion, or questions about this trip."
+  },
+  "person": {
+    "legend": "Your details"
+  },
+  "send": {
+    "book": "Send booking request",
+    "price": "Ask for the price"
+  },
+  "note": "This is a request, not a confirmed booking. No place is held and no payment is due until we confirm the details with you in writing.",
+  "how": {
+    "title": "How a request works",
+    "steps": {
+      "send": {
+        "title": "You send the request",
+        "body": "It takes a couple of minutes and commits you to nothing."
+      },
+      "check": {
+        "title": "We check and reply",
+        "body": "We look at your dates, the season and your group, then write back with a price or a proposal."
+      },
+      "decide": {
+        "title": "You decide",
+        "body": "If it suits you, we confirm the booking in writing and explain how to pay."
+      }
+    }
+  },
+  "help": {
+    "title": "Nothing here quite fits?",
+    "body": "Plan your own route with us, step by step.",
+    "link": "Open the trip planner"
+  }
+}

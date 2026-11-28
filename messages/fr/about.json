@@ -1,1 +1,177 @@
-{}
+{
+  "meta": {
+    "title": "Notre agence de voyages à Moshi",
+    "description": "Une agence de voyages à Moshi, au pied du Kilimandjaro. Comment nous préparons safaris, ascensions et séjours à Zanzibar, et notre idée du voyage."
+  },
+  "hero": {
+    "eyebrow": "À propos",
+    "title": "La Tanzanie, préparée depuis Moshi",
+    "intro": "Go Away Tours & Travel est une agence de voyages de Moshi, la ville au pied du Kilimandjaro. Nous organisons safaris, ascensions, séjours sur les îles et excursions à la journée, chacun conçu pour les personnes qui partent.",
+    "note": "karibu sana"
+  },
+  "story": {
+    "eyebrow": "Qui nous sommes",
+    "title": "Nous préparons des voyages dans le pays où nous vivons",
+    "p1": "Notre bureau se trouve à Moshi. Par matin clair, le Kilimandjaro se dresse juste au-dessus des toits, et la route de l'ouest mène à Arusha, puis aux parcs de safari du nord.",
+    "p2": "Chaque voyage commence de la même manière : un message de quelqu'un qui veut voir des lions, se tenir au point le plus haut d'Afrique, ou ne rien faire du tout sur une plage pendant une semaine. Nous le lisons vraiment, nous vous demandons ce qui compte pour vous, puis nous construisons l'itinéraire à partir de là. Les voyages présentés sur ce site sont des points de départ. La plupart peuvent être modifiés, et c'est très bien ainsi.",
+    "p3": "Nous préférons vous dire simplement ce qu'un voyage implique, les longues routes, les nuits froides en altitude, les mois de pluie, plutôt que de vous vendre une image. La Tanzanie se passe très bien d'exagération.",
+    "teamLink": "Rencontrer l'équipe"
+  },
+  "places": {
+    "label": "Les lieux où nous emmenons nos voyageurs"
+  },
+  "beliefs": {
+    "eyebrow": "Nos convictions",
+    "title": "Quelques principes auxquels nous tenons",
+    "intro": "Rien de compliqué. C'est simplement ce qui fait qu'un voyage ici se passe bien.",
+    "note": "doucement, doucement",
+    "items": {
+      "pace": {
+        "title": "Moins de lieux, plus de temps",
+        "body": "Les parcs sont éloignés les uns des autres et les routes sont lentes. Nous préférons que vous passiez l'après-midi à observer des éléphants plutôt qu'à les croiser depuis une voiture qui roule. Nous prévoyons donc moins d'étapes et des séjours plus longs."
+      },
+      "season": {
+        "title": "La saison décide",
+        "body": "Les troupeaux suivent la pluie et l'herbe, et leur position change au fil de l'année. La montagne a ses mois dégagés et ses mois humides. Nous partons de vos dates possibles et vous disons franchement à quoi ressemble cette période."
+      },
+      "polepole": {
+        "title": "Pole pole",
+        "body": "Cela veut dire doucement, et sur le Kilimandjaro vous l'entendrez toute la journée. Marcher lentement et laisser au corps le temps de s'habituer à l'altitude compte davantage que la forme physique. Nous préférons ajouter un jour plutôt que vous presser."
+      },
+      "plain": {
+        "title": "Dire ce qui est compris",
+        "body": "Nos devis indiquent ce que le prix comprend et ce qu'il ne comprend pas. Quand un prix n'est pas confirmé, nous le disons et vous invitons à demander un devis. Nous n'affichons pas de chiffres que nous ne pouvons pas tenir."
+      }
+    }
+  },
+  "journey": {
+    "eyebrow": "Comment nous préparons un voyage",
+    "title": "De votre premier message à la piste",
+    "intro": "Quatre étapes. Vous pouvez vous arrêter à chacune, et rien n'est réservé avant la troisième.",
+    "notice": "une demande n'est jamais une réservation",
+    "position": "{current} sur {total}",
+    "cta": "Commencer avec le planificateur",
+    "steps": {
+      "inquiry": {
+        "status": "Demande",
+        "title": "Vous nous écrivez",
+        "body": "Envoyez le planificateur de voyage, une demande de devis ou un message WhatsApp. Des dates approximatives, qui voyage et ce que vous tenez le plus à voir suffisent. C'est une question, pas une réservation : rien n'est retenu et vous ne vous engagez à rien."
+      },
+      "design": {
+        "status": "Proposition",
+        "title": "Nous traçons l'itinéraire",
+        "body": "Quelqu'un ici lit votre message et vous répond avec un itinéraire jour par jour, les hébergements prévus et un prix accompagné de ce qu'il comprend. Changez ce que vous voulez. Nous échangeons jusqu'à ce que tout soit juste."
+      },
+      "confirm": {
+        "status": "Confirmé",
+        "title": "Nous confirmons",
+        "body": "Quand vous donnez votre accord, nous vérifions que tout est disponible à vos dates. Votre voyage n'est réservé qu'une fois que nous vous l'avons confirmé nous-mêmes. Aucun formulaire de ce site ne confirme un voyage à lui seul."
+      },
+      "travel": {
+        "status": "En route",
+        "title": "Vous voyagez",
+        "body": "Vous arrivez et tout est prêt. Les personnes qui ont préparé le voyage restent joignables pendant votre séjour : si quelque chose doit changer, vous savez à qui le demander."
+      }
+    }
+  },
+  "arrange": {
+    "eyebrow": "Ce que nous organisons",
+    "title": "Des plaines au récif",
+    "intro": "Tout cela se combine bien. Un safari peut se terminer sur une plage, une ascension peut commencer par une journée dans les parcs.",
+    "label": "Ce que nous organisons",
+    "items": {
+      "safaris": {
+        "title": "Safaris animaliers",
+        "body": "Les parcs du nord et le sud, plus tranquille, par la route ou en petit avion."
+      },
+      "kilimanjaro": {
+        "title": "Ascensions du Kilimandjaro",
+        "body": "Une voie choisie selon votre rythme, avec le temps de s'habituer à l'altitude."
+      },
+      "zanzibar": {
+        "title": "Séjours à Zanzibar",
+        "body": "Plage, Stone Town et récif, seuls ou après un safari."
+      },
+      "dayTrips": {
+        "title": "Excursions à la journée",
+        "body": "Départ de Moshi le matin, retour avant le soir."
+      },
+      "culture": {
+        "title": "Culture et aventure",
+        "body": "Marche, visites de villages, vols en montgolfière et temps passé avec les gens d'ici."
+      },
+      "tailor": {
+        "title": "Voyages sur mesure",
+        "body": "Partez d'une page blanche, nous le construisons avec vous."
+      }
+    }
+  },
+  "where": {
+    "eyebrow": "Où nous sommes",
+    "title": "Retrouvez-nous à Moshi",
+    "body": "Moshi est la ville d'où partent ceux qui gravissent le Kilimandjaro, à courte distance en voiture de l'aéroport international du Kilimandjaro. Si vous êtes déjà sur place, prévenez-nous et passez nous voir.",
+    "note": "nous sommes ici",
+    "mapLabel": "Carte simplifiée de la Tanzanie, Moshi indiqué au nord-est",
+    "moshi": "Moshi",
+    "address": "Adresse",
+    "hours": "Horaires d'ouverture",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "contactCta": "Nous contacter",
+    "teamCta": "Rencontrer l'équipe"
+  },
+  "team": {
+    "meta": {
+      "title": "Notre équipe à Moshi",
+      "description": "L'équipe de Go Away Tours & Travel à Moshi : qui prépare votre voyage, qui vous guide et qui répond quand vous appelez."
+    },
+    "hero": {
+      "eyebrow": "Notre équipe",
+      "title": "Les personnes derrière votre voyage",
+      "intro": "Un voyage est préparé par une personne, guidé par une personne et suivi par une personne. Voici à qui vous avez affaire quand vous voyagez avec nous.",
+      "note": "karibu"
+    },
+    "grid": {
+      "eyebrow": "Au bureau et sur le terrain",
+      "title": "Qui nous sommes",
+      "label": "Membres de l'équipe",
+      "photoAlt": "Portrait de {name}"
+    },
+    "empty": {
+      "eyebrow": "Portraits à venir",
+      "title": "Nos visages ne sont pas encore ici",
+      "body": "Nous préférons laisser cette page honnête plutôt que la remplir de photos d'inconnus. Les noms et les portraits apparaîtront ici dès que l'équipe les aura ajoutés. En attendant, voici qui fait quoi et comment nous joindre dès aujourd'hui.",
+      "note": "de vraies personnes"
+    },
+    "roles": {
+      "eyebrow": "Qui fait quoi",
+      "title": "Vos interlocuteurs",
+      "intro": "Quel que soit le voyage, voici les personnes qui y participent.",
+      "items": {
+        "planner": {
+          "title": "La personne qui prépare votre voyage",
+          "body": "Elle lit votre demande, rédige l'itinéraire et le devis, et reste votre contact dès le premier message."
+        },
+        "guide": {
+          "title": "Votre guide de safari",
+          "body": "Il conduit, repère les animaux et connaît les parcs. En safari, c'est avec votre guide que vous passez vos journées."
+        },
+        "crew": {
+          "title": "Votre équipe de montagne",
+          "body": "Sur le Kilimandjaro, vous montez avec un guide qui donne le rythme, ainsi qu'avec des porteurs et un cuisinier qui portent et font vivre le camp."
+        },
+        "office": {
+          "title": "Le bureau de Moshi",
+          "body": "Il suit les réservations, les transferts et les changements pendant votre voyage, et c'est lui que vous appelez si le programme évolue."
+        }
+      }
+    },
+    "reach": {
+      "eyebrow": "Joindre l'équipe",
+      "title": "Parlez-nous directement",
+      "body": "Posez une question, vérifiez une date, ou dites simplement bonjour. Une personne vous lit et une personne vous répond.",
+      "contactCta": "Nous contacter",
+      "aboutCta": "Notre façon de travailler"
+    }
+  }
+}

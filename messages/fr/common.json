@@ -1,5 +1,40 @@
 {
   "language": "Langue",
   "skipToContent": "Aller au contenu",
-  "staffSignIn": "Connexion du personnel"
+  "staffSignIn": "Connexion du personnel",
+  "breadcrumbs": "Fil d'Ariane",
+  "whatsapp": {
+    "label": "Discuter sur WhatsApp",
+    "greeting": "Bonjour {name}, j'aimerais préparer un voyage en Tanzanie."
+  },
+  "quoteBand": {
+    "eyebrow": "Par ici",
+    "title": "Racontez-nous votre idée",
+    "intro": "Vos dates, qui voyage, ce que vous tenez le plus à voir. Nous revenons vers vous avec un itinéraire adapté et son prix.",
+    "note": "une idée vague suffit",
+    "planTitle": "Préparer mon voyage",
+    "planHint": "Quelques questions, puis nous dessinons l'itinéraire avec vous.",
+    "quoteTitle": "Demander un devis",
+    "quoteHint": "Vous avez déjà choisi un voyage ? Demandez des dates et un prix."
+  },
+  "carousel": {
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "video": {
+    "pause": "Mettre la vidéo en pause",
+    "play": "Lire la vidéo"
+  },
+  "map": {
+    "label": "Carte de la Tanzanie",
+    "list": "Destinations",
+    "explore": "Découvrir",
+    "victoria": "Lac Victoria",
+    "tanganyika": "Lac Tanganyika",
+    "nyasa": "Lac Nyasa",
+    "ocean": "Océan Indien",
+    "zanzibar": "Zanzibar",
+    "pemba": "Pemba",
+    "mafia": "Mafia"
+  }
 }

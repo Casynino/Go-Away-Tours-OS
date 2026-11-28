@@ -1,1 +1,66 @@
-{}
+{
+  "metaTitle": "Reiseführer Tansania",
+  "metaDescription": "Praktische Hinweise zur besten Reisezeit, zur Wahl der Kilimandscharo-Route und zur Verbindung von Safari und Sansibar, geschrieben in Moshi.",
+  "eyebrow": "Reiseführer",
+  "title": "Notizen für unterwegs",
+  "intro": "Wann man kommt, welche Route man nimmt, wie man aus dem Busch an den Strand gelangt. Was wir am häufigsten gefragt werden, einmal gründlich aufgeschrieben.",
+  "note": "safari njema",
+  "journal": {
+    "label": "Das Reisejournal",
+    "guideHint": "Reisezeit, Routen und Planung",
+    "faqHint": "Visum, Gesundheit, Gepäck, Trinkgeld",
+    "reviewsHint": "Was Reisende uns erzählen"
+  },
+  "lead": {
+    "label": "Neuester Beitrag",
+    "note": "von unserem Schreibtisch in Moshi",
+    "read": "Beitrag lesen"
+  },
+  "list": {
+    "eyebrow": "Mehr aus dem Journal",
+    "title": "Weiterlesen",
+    "earlier": "Frühere Beiträge",
+    "read": "Lesen"
+  },
+  "readingTime": "{minutes} Min. Lesezeit",
+  "published": "Veröffentlicht am {date}",
+  "updated": "Zuletzt aktualisiert am {date}",
+  "pagination": {
+    "label": "Seiten des Reiseführers",
+    "previous": "Neuere Beiträge",
+    "next": "Ältere Beiträge"
+  },
+  "words": {
+    "eyebrow": "Swahili",
+    "title": "Ein paar Wörter fürs Gepäck",
+    "intro": "Swahili wird überall gesprochen, wohin Sie reisen, und ein Gruß in dieser Sprache kommt immer an.",
+    "label": "Swahili-Wörter und ihre Bedeutung",
+    "items": {
+      "karibu": "willkommen",
+      "asante": "danke",
+      "polePole": "langsam, ohne Eile",
+      "safariNjema": "gute Reise",
+      "habari": "wie geht’s?",
+      "hakunaShida": "kein Problem",
+      "twende": "los geht’s",
+      "lalaSalama": "schlaf gut"
+    }
+  },
+  "article": {
+    "back": "Alle Beiträge",
+    "askTitle": "Blieb eine Frage offen?",
+    "askText": "Schreiben Sie uns nach Moshi, wir antworten Ihnen ausführlich.",
+    "askCta": "Frage stellen",
+    "signoff": "Safari njema.",
+    "keepEyebrow": "Mehr aus dem Journal",
+    "keepTitle": "Weiterlesen",
+    "railLabel": "Weitere Reiseführer-Beiträge"
+  },
+  "empty": {
+    "note": "bald",
+    "title": "Die ersten Beiträge werden noch geschrieben",
+    "text": "Wir veröffentlichen lieber wenige nützliche Seiten als viele dünne. Bis dahin beantwortet die Fragenseite das Wichtigste, und Sie können uns jederzeit direkt schreiben.",
+    "faq": "Zu den Fragen",
+    "contact": "Uns etwas fragen"
+  }
+}

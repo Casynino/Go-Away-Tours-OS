@@ -15,6 +15,12 @@
   --color-sun: #e8a23c;
   --color-ember: #d2622c;
   --color-ink: #0d1f1f;
+  /* States of the tokens above (not new colours): sun on hover/press, and form feedback on night. */
+  --color-sun-hover: #f2b556;
+  --color-sun-active: #dc9530;
+  --color-danger: #f08a6b;
+  --color-danger-soft: #f6a58c;
+  --color-success: #9fe0c0;
 
   --font-display: var(--font-display), 'Iowan Old Style', Georgia, serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -133,3 +139,513 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   MOTION KIT, MEDIA, CATALOG CARDS AND MAP  (appended block)
+   Used by src/components/motion, media and catalog. Only transform,
+   opacity and clip-path are animated (plus the one-off map outline).
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Textures ── */
+/* Fine grain so paper sections are never flat. Add to a section that already has bg-paper or bg-sand. */
+@utility paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .12 0 0 0 0 .12 .6 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+/* Faint map contour lines. `contour-lines` is teal ink for paper, `contour-lines-light` is pale ink for night. */
+@utility contour-lines {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='300' fill='none' stroke='%2301595a' stroke-opacity='.11' stroke-width='1.1'%3E%3Cpath d='M0 30C80 4 160 4 240 30S400 56 480 30M0 62C80 30 160 34 240 62S400 92 480 62M0 104C80 132 160 126 240 104S400 78 480 104M0 142C80 176 160 168 240 142S400 112 480 142M0 190C80 170 160 172 240 190S400 210 480 190M0 232C80 204 160 210 240 232S400 258 480 232M0 272C80 290 160 288 240 272S400 256 480 272'/%3E%3Cellipse cx='356' cy='148' rx='44' ry='15' transform='rotate(-8 356 148)'/%3E%3Cellipse cx='358' cy='147' rx='22' ry='6.5' transform='rotate(-8 358 147)'/%3E%3C/svg%3E");
+  background-size: 480px 300px;
+}
+@utility contour-lines-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='300' fill='none' stroke='%23a9cfc9' stroke-opacity='.1' stroke-width='1.1'%3E%3Cpath d='M0 30C80 4 160 4 240 30S400 56 480 30M0 62C80 30 160 34 240 62S400 92 480 62M0 104C80 132 160 126 240 104S400 78 480 104M0 142C80 176 160 168 240 142S400 112 480 142M0 190C80 170 160 172 240 190S400 210 480 190M0 232C80 204 160 210 240 232S400 258 480 232M0 272C80 290 160 288 240 272S400 256 480 272'/%3E%3Cellipse cx='356' cy='148' rx='44' ry='15' transform='rotate(-8 356 148)'/%3E%3Cellipse cx='358' cy='147' rx='22' ry='6.5' transform='rotate(-8 358 147)'/%3E%3C/svg%3E");
+  background-size: 480px 300px;
+}
+
+/* ── Scrims ── */
+/* Over a hero photo or video. The lower half, where the text sits, is dark enough for white text at AA. */
+@utility hero-scrim {
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in oklab, var(--color-night) 94%, transparent) 0%,
+      color-mix(in oklab, var(--color-night) 82%, transparent) 26%,
+      color-mix(in oklab, var(--color-night) 60%, transparent) 52%,
+      color-mix(in oklab, var(--color-night) 30%, transparent) 76%,
+      color-mix(in oklab, var(--color-night) 55%, transparent) 100%
+    ),
+    linear-gradient(to right, color-mix(in oklab, var(--color-night) 45%, transparent), transparent 62%);
+}
+/* Over a card photo: dark at the foot for the title, a little at the head for the small line. */
+@utility card-scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 95%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 78%, transparent) 30%,
+    color-mix(in oklab, var(--color-night) 18%, transparent) 60%,
+    color-mix(in oklab, var(--color-night) 10%, transparent) 78%,
+    color-mix(in oklab, var(--color-night) 58%, transparent) 100%
+  );
+}
+
+@property --rail-fade-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --rail-fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+@layer components {
+  /* ── Reveal: hidden only after the script has marked the element as waiting below the fold ── */
+  [data-reveal='pending'] { opacity: 0; transform: translateY(var(--reveal-y, 18px)); }
+  [data-reveal='in'] {
+    transition: opacity 0.8s var(--ease-out-soft) var(--reveal-delay, 0ms), transform 0.9s var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+
+  /* ── RevealImage: mask wipes open, picture settles from 1.08 ── */
+  .reveal-image[data-reveal-image='pending'] .reveal-image-mask { clip-path: inset(100% 0 0 0); }
+  .reveal-image[data-reveal-image='pending'][data-from='left'] .reveal-image-mask { clip-path: inset(0 100% 0 0); }
+  .reveal-image[data-reveal-image='pending'][data-from='right'] .reveal-image-mask { clip-path: inset(0 0 0 100%); }
+  .reveal-image[data-reveal-image='pending'] .reveal-image-inner { transform: scale(1.08); }
+  .reveal-image[data-reveal-image='in'] .reveal-image-mask {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.15s var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+  .reveal-image[data-reveal-image='in'] .reveal-image-inner {
+    transition: transform 1.7s var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+
+  /* ── KenBurns ── */
+  .ken-burns { animation: ken-burns var(--kb-duration, 26s) ease-in-out infinite alternate; will-change: transform; }
+
+  /* ── Marquee ── */
+  .marquee { overflow: hidden; }
+  .marquee-fade { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: drift var(--marquee-duration, 48s) linear infinite; }
+  .marquee[data-reverse] .marquee-track { animation-direction: reverse; }
+  .marquee-group { display: flex; flex-shrink: 0; align-items: center; }
+  @media (hover: hover) {
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+  }
+  /* Pausable without a mouse: tap toggles data-paused, and keyboard focus holds it still. */
+  .marquee:focus-within .marquee-track,
+  .marquee[data-paused] .marquee-track { animation-play-state: paused; }
+  .marquee:focus-visible { outline-offset: -2px; }
+
+  /* ── Rail ── */
+  .rail-track { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .rail-track::-webkit-scrollbar { display: none; }
+  .rail .rail-track {
+    --rail-fade-start: 0px;
+    --rail-fade-end: 0px;
+    mask-image: linear-gradient(to right, transparent, #000 var(--rail-fade-start), #000 calc(100% - var(--rail-fade-end)), transparent);
+    transition: --rail-fade-start 0.3s, --rail-fade-end 0.3s;
+  }
+  .rail .rail-track[data-start='false'] { --rail-fade-start: 2.5rem; }
+  .rail .rail-track[data-end='false'] { --rail-fade-end: 2.5rem; }
+  /* Runs past the page padding to the screen edge, and keeps the first slide lined up with the text. */
+  .rail-bleed {
+    --rail-pad: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    margin-inline: calc(var(--rail-pad) * -1);
+    padding-inline: var(--rail-pad);
+    scroll-padding-inline: var(--rail-pad);
+  }
+  @media (min-width: 64rem) {
+    .rail-bleed { --rail-pad: 2.5rem; }
+  }
+  .rail-progress { position: relative; overflow: hidden; }
+  .rail-progress-thumb {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform-origin: left;
+    /* --rail-thumb is the visible share of the track, --rail-pos how far along it is (both 0 to 1). */
+    transform: translateX(calc(var(--rail-pos, 0) * (1 - var(--rail-thumb, 1)) * 100%)) scaleX(var(--rail-thumb, 1));
+  }
+
+  /* ── VideoReel ticks ── */
+  .reel-tick { display: block; width: 1.75rem; height: 2px; overflow: hidden; background: color-mix(in oklab, var(--color-paper) 30%, transparent); }
+  .reel-tick > span { display: block; height: 100%; background: var(--color-paper); transform: scaleX(0); transform-origin: left; }
+  .reel-tick[data-state='hold'] > span { transform: scaleX(0.04); }
+  .reel-tick[data-state='run'] > span { animation: reel-tick var(--reel-hold, 8s) linear forwards; }
+
+  /* ── Tanzania map ── */
+  .tz-map .tz-land { fill: color-mix(in oklab, var(--color-forest) 62%, var(--color-night)); }
+  .tz-map .tz-island { stroke: color-mix(in oklab, var(--color-mist) 70%, transparent); stroke-width: 1.1; }
+  .tz-map .tz-water { fill: color-mix(in oklab, var(--color-lagoon) 30%, var(--color-night)); }
+  .tz-map .tz-shore { stroke: color-mix(in oklab, var(--color-lagoon) 55%, transparent); stroke-width: 1; }
+  .tz-map .tz-water-stop { stop-color: color-mix(in oklab, var(--color-lagoon) 30%, var(--color-night)); }
+  .tz-map .tz-pool { fill: color-mix(in oklab, var(--color-lagoon) 38%, var(--color-night)); stroke: color-mix(in oklab, var(--color-lagoon) 60%, transparent); stroke-width: 0.8; }
+  .tz-map .tz-contour { stroke: none; }
+  .tz-map #tz-contour path { fill: none; stroke: color-mix(in oklab, var(--color-mist) 9%, transparent); stroke-width: 1; }
+  .tz-map .tz-rings ellipse { fill: none; stroke: color-mix(in oklab, var(--color-mist) 20%, transparent); stroke-width: 0.9; }
+  .tz-map .tz-outline {
+    fill: none;
+    stroke: color-mix(in oklab, var(--color-mist) 85%, transparent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .tz-map .tz-border { stroke: color-mix(in oklab, var(--color-mist) 45%, transparent); stroke-width: 1; stroke-dasharray: 3 5; }
+  .tz-map .tz-grid line { stroke: color-mix(in oklab, var(--color-mist) 9%, transparent); stroke-width: 1; stroke-dasharray: 2 6; }
+  .tz-map .tz-grid text,
+  .tz-map .tz-furniture text { fill: color-mix(in oklab, var(--color-mist) 55%, transparent); font-family: var(--font-sans); font-size: 9.5px; letter-spacing: 0.04em; }
+  .tz-map .tz-furniture circle,
+  .tz-map .tz-furniture path { fill: none; stroke: color-mix(in oklab, var(--color-mist) 50%, transparent); stroke-width: 1; }
+  .tz-map .tz-furniture .tz-north { fill: var(--color-sun); stroke: none; }
+  .tz-map .tz-names text { fill: color-mix(in oklab, var(--color-mist) 78%, transparent); font-family: var(--font-script); font-size: 16px; }
+  .tz-map .tz-names .tz-ocean { font-size: 21px; fill: color-mix(in oklab, var(--color-mist) 55%, transparent); letter-spacing: 0.08em; }
+
+  .tz-pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -1.375rem 0 0 -1.375rem;
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tz-pin:focus-visible { border-radius: 999px; outline-offset: -4px; }
+  .tz-pin[data-active='true'] { z-index: 2; }
+  .tz-pin > span { grid-area: 1 / 1; }
+  .tz-pin-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+    box-shadow: 0 0 0 2px var(--color-night);
+    transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+  }
+  .tz-pin:hover .tz-pin-dot { transform: scale(1.25); }
+  .tz-pin[data-active='true'] .tz-pin-dot { transform: scale(1.5); box-shadow: 0 0 0 2px var(--color-night), 0 0 0 3.5px var(--color-paper); }
+  .tz-pin-pulse {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-sun);
+    opacity: 0;
+    animation: tz-pulse 3.6s var(--ease-out-soft) infinite;
+    animation-delay: calc(var(--pin-i, 0) * 420ms);
+  }
+  .tz-pin-tag {
+    position: absolute;
+    bottom: calc(50% + 0.85rem);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.35s var(--ease-out-soft);
+  }
+  .tz-pin[data-side='left'] .tz-pin-tag { left: auto; right: 50%; transform: translate(0.6rem, 4px); }
+  .tz-pin[data-side='right'] .tz-pin-tag { transform: translate(-0.6rem, 4px); }
+  .tz-pin[data-active='true'] .tz-pin-tag { opacity: 1; transform: translate(-50%, 0); }
+  .tz-pin[data-active='true'][data-side='left'] .tz-pin-tag { transform: translate(0.6rem, 0); }
+  .tz-pin[data-active='true'][data-side='right'] .tz-pin-tag { transform: translate(-0.6rem, 0); }
+
+  /* First time on screen: the pen draws the border, the land washes in, then the pins arrive. */
+  .tz-map[data-map='pending'] .tz-outline { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .tz-map[data-map='pending'] :is(.tz-body, .tz-names, .tz-border, .tz-pin) { opacity: 0; }
+  .tz-map[data-map='in'] .tz-outline { stroke-dasharray: 1; animation: tz-draw 2.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .tz-map[data-map='in'] .tz-body { animation: tz-fade 1.4s ease-out 0.9s both; }
+  .tz-map[data-map='in'] :is(.tz-names, .tz-border) { animation: tz-fade 1s ease-out 1.9s both; }
+  .tz-map[data-map='in'] .tz-pin { animation: tz-fade 0.6s ease-out both; animation-delay: calc(2s + var(--pin-i, 0) * 90ms); }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    .reveal-image .reveal-image-mask,
+    .reveal-image .reveal-image-inner,
+    .tz-map :is(.tz-body, .tz-names, .tz-border, .tz-pin) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    .tz-map .tz-outline { stroke-dasharray: none !important; }
+    /* Endless loops are switched off outright (a 0.01ms loop would flicker). */
+    .ken-burns,
+    .marquee-track,
+    .tz-pin-pulse,
+    .reel-tick > span,
+    .tz-map :is(.tz-outline, .tz-body, .tz-names, .tz-border, .tz-pin) { animation: none !important; }
+    .marquee { overflow-x: auto; }
+    .marquee-group[aria-hidden='true'] { display: none; }
+  }
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(var(--kb-x, -2.5%), var(--kb-y, -1%), 0); }
+}
+/* Slow drift for the full-bleed photographs in the footer and QuoteBand (used under motion-safe only). */
+@keyframes site-slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.09) translate3d(-1.2%, -1%, 0); }
+}
+@keyframes reel-tick {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes tz-pulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  55%, 100% { opacity: 0; transform: scale(3.6); }
+}
+@keyframes tz-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tz-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* ═══ end of motion kit block ═══ */
+
+/* ════════════════════════════════════════════════════════════════════
+   DUSK SCENE AND STAFF SIGN-IN DOOR  (appended block)
+   Used by src/components/brand/Scene.tsx, src/components/brand/scene/*
+   and src/app/admin/login. Only transform and opacity are animated.
+   --u is one unit of the 1440 x 900 stage, scaled so the stage always
+   covers the screen from the bottom up.
+   ════════════════════════════════════════════════════════════════════ */
+.scene {
+  --u: calc(max(100vw, 160vh) / 1440);
+  --sh: calc(var(--u) * 900);
+}
+@supports (height: 1dvh) {
+  .scene { --u: calc(max(100vw, 160dvh) / 1440); }
+}
+
+/* Sky: amber on the horizon, through sage, up into night. Measured from the bottom so it meets the land. */
+.scene-sky {
+  background: linear-gradient(
+    to top,
+    #d9a35a 0,
+    #d9a35a calc(var(--sh) * 0.2),
+    #a8ab7b calc(var(--sh) * 0.245),
+    #5f927c calc(var(--sh) * 0.3),
+    #2c7068 calc(var(--sh) * 0.38),
+    #0d5553 calc(var(--sh) * 0.5),
+    #053130 calc(var(--sh) * 0.68),
+    #021413 var(--sh)
+  );
+}
+/* A later, redder dusk that fades in and out over the first one. */
+.scene-sky-late {
+  background: linear-gradient(
+    to top,
+    rgb(210 98 44 / 0.7) 0,
+    rgb(210 98 44 / 0.62) calc(var(--sh) * 0.2),
+    rgb(232 162 60 / 0.3) calc(var(--sh) * 0.28),
+    rgb(3 26 26 / 0) calc(var(--sh) * 0.42),
+    rgb(3 26 26 / 0.45) var(--sh)
+  );
+  opacity: 0.15;
+  animation: scene-dusk 54s ease-in-out infinite alternate;
+}
+.scene-world { transition: transform 0.8s var(--ease-out-soft); }
+.scene-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--u) * 1440);
+  height: var(--sh);
+  margin-left: calc(var(--u) * -720);
+}
+
+.scene-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  animation: scene-twinkle 4s ease-in-out infinite alternate;
+}
+.scene-shooting {
+  position: absolute;
+  left: 70vw;
+  top: 13vh;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(to right, rgb(243 234 219 / 0.9), rgb(243 234 219 / 0));
+  opacity: 0;
+  animation: scene-shoot 23s linear 7s infinite;
+}
+
+.scene-glow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(248 211 138 / 0.7), rgb(232 162 60 / 0.3) 36%, rgb(232 162 60 / 0.08) 70%, rgb(232 162 60 / 0));
+}
+.scene-breathe { animation: scene-breathe 8s ease-in-out infinite alternate; }
+.scene-sun { border-radius: 50%; background: radial-gradient(circle at 42% 36%, #fde6b4, #f6c36a 72%); }
+.scene-haze { background: linear-gradient(to bottom, rgb(232 162 60 / 0), rgb(240 190 110 / 0.3) 62%, rgb(232 162 60 / 0)); }
+.scene-haze-breathe { animation: scene-haze 15s ease-in-out infinite alternate; }
+
+/* Anything that crosses the stage: offsets (stage units) come from --x0/--x1/--y0/--y1 on the element. */
+.scene-travel { animation: scene-travel var(--dur, 120s) linear var(--delay, 0s) infinite; }
+.scene-drift { animation: scene-drift var(--dur, 50s) ease-in-out infinite alternate; }
+.scene-sway { transform-origin: 50% 100%; animation: scene-sway 10s ease-in-out infinite alternate; }
+.scene-flap { transform-origin: 50% 75%; animation: scene-flap 0.46s ease-in-out infinite alternate; }
+.scene-bob { transform-origin: 50% 20%; animation: scene-bob 9s ease-in-out infinite alternate; }
+.scene-burner { animation: scene-twinkle 0.9s ease-in-out infinite alternate; }
+
+/* Walking: the body lifts a little each step and the legs swing from the hip. */
+.scene-step { animation: scene-step calc(var(--stride, 1.4s) / 2) ease-in-out infinite alternate; }
+.scene-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+  animation: scene-leg var(--stride, 1.4s) ease-in-out infinite alternate;
+}
+.scene-leg-b { animation-direction: alternate-reverse; }
+.scene-leg-long { --swing: 5.5deg; }
+
+/* Safari vehicle: follows the ridge, shakes on the track, leaves dust behind. */
+.scene-drive { animation: scene-drive 96s linear -22s infinite; }
+.scene-rattle { position: relative; animation: scene-rattle 0.32s ease-in-out infinite alternate; }
+.scene-beam {
+  position: absolute;
+  left: 94%;
+  top: 62%;
+  width: calc(var(--u) * 58);
+  height: calc(var(--u) * 14);
+  margin-top: calc(var(--u) * -7);
+  background: linear-gradient(to right, rgb(248 211 138 / 0.45), rgb(248 211 138 / 0));
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+}
+.scene-dust {
+  position: absolute;
+  left: calc(var(--u) * -4);
+  bottom: 0;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(243 234 219 / 0.55), rgb(243 234 219 / 0));
+  opacity: 0;
+  animation: scene-dust 2.6s linear infinite;
+}
+
+@keyframes scene-dusk { from { opacity: 0; } to { opacity: 0.95; } }
+@keyframes scene-twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes scene-shoot {
+  0%, 93% { opacity: 0; transform: rotate(-18deg) translateX(0); }
+  94% { opacity: 0.9; transform: rotate(-18deg) translateX(0); }
+  100% { opacity: 0; transform: rotate(-18deg) translateX(-320px); }
+}
+@keyframes scene-breathe {
+  from { opacity: 0.72; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1.07); }
+}
+@keyframes scene-haze { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes scene-travel {
+  from { transform: translate3d(calc(var(--u) * var(--x0, 0)), calc(var(--u) * var(--y0, 0)), 0); }
+  to { transform: translate3d(calc(var(--u) * var(--x1, 0)), calc(var(--u) * var(--y1, 0)), 0); }
+}
+@keyframes scene-drift {
+  from { transform: translate3d(calc(var(--u) * var(--amp, 4) * -1), 0, 0); }
+  to { transform: translate3d(calc(var(--u) * var(--amp, 4)), 0, 0); }
+}
+@keyframes scene-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.7deg); } }
+@keyframes scene-flap { from { transform: scaleY(1); } to { transform: scaleY(0.25); } }
+@keyframes scene-bob {
+  from { transform: translate3d(0, calc(var(--u) * -5), 0) rotate(-1.4deg); }
+  to { transform: translate3d(0, calc(var(--u) * 5), 0) rotate(1.4deg); }
+}
+@keyframes scene-step { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(var(--u) * -0.7), 0); } }
+@keyframes scene-leg {
+  from { transform: rotate(calc(var(--swing, 8deg) * -1)); }
+  to { transform: rotate(var(--swing, 8deg)); }
+}
+@keyframes scene-rattle { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(var(--u) * -0.6), 0); } }
+@keyframes scene-dust {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+  18% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate3d(calc(var(--u) * -36), calc(var(--u) * -9), 0) scale(2.3); }
+}
+/* Sampled along the ridge line in Scene.tsx; the last third of the loop is spent out of sight. */
+@keyframes scene-drive {
+  0% { transform: translate3d(calc(var(--u) * -870), calc(var(--u) * 14.7), 0); }
+  5.17% { transform: translate3d(calc(var(--u) * -728), calc(var(--u) * 10.6), 0); }
+  10.33% { transform: translate3d(calc(var(--u) * -585), calc(var(--u) * 8.8), 0); }
+  15.5% { transform: translate3d(calc(var(--u) * -443), calc(var(--u) * 8.3), 0); }
+  20.67% { transform: translate3d(calc(var(--u) * -300), calc(var(--u) * 7.2), 0); }
+  25.83% { transform: translate3d(calc(var(--u) * -158), calc(var(--u) * 4), 0); }
+  31% { transform: translate3d(calc(var(--u) * -15), calc(var(--u) * 0.3), 0); }
+  36.17% { transform: translate3d(calc(var(--u) * 128), calc(var(--u) * -2), 0); }
+  41.33% { transform: translate3d(calc(var(--u) * 270), calc(var(--u) * -1.1), 0); }
+  46.5% { transform: translate3d(calc(var(--u) * 413), calc(var(--u) * 2.1), 0); }
+  51.67% { transform: translate3d(calc(var(--u) * 555), calc(var(--u) * 5.2), 0); }
+  56.83% { transform: translate3d(calc(var(--u) * 698), calc(var(--u) * 6.6), 0); }
+  62%, 100% { transform: translate3d(calc(var(--u) * 840), calc(var(--u) * 6.3), 0); }
+}
+
+/* ── Sign-in door: the welcome and the form share one place and swap ── */
+.door-stack { display: grid; }
+.door-stack > * { grid-area: 1 / 1; }
+.door-intro,
+.door-panel {
+  transition: opacity 0.45s var(--ease-out-soft), transform 0.6s var(--ease-out-soft), visibility 0s linear 0s;
+}
+.door[data-open='false'] .door-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition-delay: 0s, 0s, 0.6s;
+}
+.door[data-open='true'] .door-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-14px);
+  transition-delay: 0s, 0s, 0.45s;
+}
+/* Before the script has loaded (or without it) the "Sign in" link opens the form through its #sign-in target. */
+.door:not([data-js])[data-open='false'] .door-panel:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+.door:not([data-js]):has(.door-panel:target) .door-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.door-grip { display: none; }
+
+/* Phones: the form is a sheet that rises from the bottom, and the land lifts so the mountain stays in view above it. */
+@media (max-width: 639.98px) {
+  .door-panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    max-height: 86dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: 1px 0 0;
+    border-radius: 22px 22px 0 0;
+    padding: 0.5rem max(1.25rem, env(safe-area-inset-left)) calc(1.5rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-right));
+    background: var(--color-deep);
+  }
+  .door[data-open='false'] .door-panel { opacity: 1; transform: translateY(104%); }
+  .door:not([data-js])[data-open='false'] .door-panel:target { transform: none; }
+  .door-grip {
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    margin: 0 auto 0.75rem;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--color-mist) 35%, transparent);
+  }
+  body:has(.door[data-open='true']) .scene-world,
+  body:has(.door:not([data-js]) .door-panel:target) .scene-world { transform: translate3d(0, -24dvh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Endless loops are switched off outright; every piece rests where it is drawn. */
+  .scene,
+  .scene * { animation: none !important; }
+  .scene-sky-late { opacity: 0.3; }
+}
+/* ═══ end of dusk scene block ═══ */

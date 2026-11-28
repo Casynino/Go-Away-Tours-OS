@@ -1,1 +1,33 @@
-{}
+{
+  "metaTitle": "Fragen zu einer Reise nach Tansania",
+  "metaDescription": "Klare Antworten zu Visum, Gesundheit, Gepäck, Trinkgeld, bester Reisezeit und Kilimandscharo-Besteigung, von einem Reiseveranstalter in Moshi.",
+  "eyebrow": "Fragen",
+  "title": "Klare Antworten vor der Buchung",
+  "intro": "Visum, Impfungen, was in den Koffer gehört, wann man am besten kommt. Fehlt Ihre Frage, schreiben Sie uns, dann nehmen wir sie auf.",
+  "note": "uliza tu",
+  "topics": "Themen",
+  "general": "Allgemeines",
+  "search": {
+    "label": "Fragen durchsuchen",
+    "placeholder": "Visum, Malaria, Trinkgeld…",
+    "clear": "Suche löschen",
+    "count": "{count, plural, =0 {Keine passende Frage} one {# Frage} other {# Fragen}}",
+    "none": "Zu „{query}“ haben wir hier nichts gefunden.",
+    "noneHint": "Versuchen Sie ein kürzeres Wort, oder schicken Sie uns die Frage direkt.",
+    "ask": "Frage stellen"
+  },
+  "disclaimer": "Einreisebestimmungen, Gebühren und Gesundheitshinweise ändern sich. Bitte prüfen Sie vor der Buchung die offiziellen Quellen für Ihre Staatsangehörigkeit.",
+  "still": {
+    "eyebrow": "Nicht dabei",
+    "title": "Noch eine Frage offen?",
+    "text": "Schicken Sie sie uns. Es antworten die Menschen, die die Reisen planen, und eine gute Frage landet meist auf dieser Seite.",
+    "contact": "Kontakt aufnehmen"
+  },
+  "empty": {
+    "note": "uliza tu",
+    "title": "Noch keine Fragen veröffentlicht",
+    "text": "Diese Seite füllt sich mit dem, was Reisende uns fragen. Bis dahin bekommen Sie am schnellsten eine Antwort, wenn Sie uns schreiben.",
+    "contact": "Frage stellen",
+    "guide": "Zum Reiseführer"
+  }
+}

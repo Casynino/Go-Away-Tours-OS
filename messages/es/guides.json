@@ -1,1 +1,66 @@
-{}
+{
+  "metaTitle": "Guía de viaje de Tanzania",
+  "metaDescription": "Consejos prácticos sobre cuándo viajar a Tanzania, cómo elegir ruta en el Kilimanjaro y cómo combinar safari y Zanzíbar, escritos desde Moshi.",
+  "eyebrow": "Guía de viaje",
+  "title": "Apuntes para el camino",
+  "intro": "Cuándo venir, qué ruta elegir, cómo pasar de la sabana a la playa. Lo que más nos preguntan, explicado con calma.",
+  "note": "safari njema",
+  "journal": {
+    "label": "El cuaderno",
+    "guideHint": "Temporadas, rutas y preparación",
+    "faqHint": "Visados, salud, equipaje, propinas",
+    "reviewsHint": "Lo que nos cuentan los viajeros"
+  },
+  "lead": {
+    "label": "Última guía",
+    "note": "desde nuestra mesa en Moshi",
+    "read": "Leer la guía"
+  },
+  "list": {
+    "eyebrow": "Más del cuaderno",
+    "title": "Sigue leyendo",
+    "earlier": "Guías anteriores",
+    "read": "Leer"
+  },
+  "readingTime": "{minutes} min de lectura",
+  "published": "Publicado el {date}",
+  "updated": "Actualizado el {date}",
+  "pagination": {
+    "label": "Páginas de la guía",
+    "previous": "Guías más recientes",
+    "next": "Guías anteriores"
+  },
+  "words": {
+    "eyebrow": "Suajili",
+    "title": "Unas palabras para la maleta",
+    "intro": "El suajili se habla en todos los lugares que vas a visitar, y un saludo en este idioma siempre se agradece.",
+    "label": "Palabras en suajili y su significado",
+    "items": {
+      "karibu": "bienvenido",
+      "asante": "gracias",
+      "polePole": "despacio, sin prisa",
+      "safariNjema": "buen viaje",
+      "habari": "¿qué tal?",
+      "hakunaShida": "no hay problema",
+      "twende": "vamos",
+      "lalaSalama": "que descanses"
+    }
+  },
+  "article": {
+    "back": "Todas las guías",
+    "askTitle": "¿Te quedó alguna duda?",
+    "askText": "Escríbenos a Moshi y te responderemos con detalle.",
+    "askCta": "Pregúntanos",
+    "signoff": "Safari njema.",
+    "keepEyebrow": "Más del cuaderno",
+    "keepTitle": "Sigue leyendo",
+    "railLabel": "Más guías de viaje"
+  },
+  "empty": {
+    "note": "pronto",
+    "title": "Las primeras guías aún se están escribiendo",
+    "text": "Preferimos publicar pocas páginas útiles antes que muchas vacías. Mientras tanto, la página de preguntas cubre lo básico, y siempre puedes escribirnos.",
+    "faq": "Ver las preguntas",
+    "contact": "Pregúntanos algo"
+  }
+}

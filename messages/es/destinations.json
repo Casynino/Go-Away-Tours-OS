@@ -1,1 +1,75 @@
-{}
+{
+  "index": {
+    "metaTitle": "Destinos en Tanzania",
+    "metaDescription": "Recorre Tanzania en el mapa. Cada parque nacional, montaña e isla tiene su página: cómo es el lugar, cuándo ir y los viajes que pasan por allí.",
+    "eyebrow": "Destinos",
+    "title": "Tanzania, lugar por lugar",
+    "intro": "Elige un punto del mapa. Cada lugar se abre con cómo es, cuándo conviene ir y los viajes que pasan por él.",
+    "note": "empieza por donde quieras",
+    "reel": {
+      "title": "Casi todos los viajes unen dos o tres",
+      "body": "Los parques del norte están a menos de un día de carretera entre sí, así que se enlazan en coche. A la costa y al sur se suele llegar con un vuelo corto. Dinos de cuánto tiempo dispones y vemos qué encaja."
+    },
+    "grid": {
+      "eyebrow": "Todos los destinos",
+      "title": "Todos los lugares, uno junto a otro",
+      "intro": "Abre cualquiera para verlo completo: el paisaje, lo que es probable que veas y los mejores meses para ir.",
+      "railLabel": "Todos los destinos"
+    },
+    "empty": {
+      "body": "Todavía estamos escribiendo las páginas de los lugares a los que viajamos. Mientras tanto, dinos adónde te gustaría ir y planificamos a partir de ahí."
+    }
+  },
+  "detail": {
+    "metaTitle": "{name}, Tanzania: cuándo ir",
+    "metaDescription": "{name} en Tanzania: cómo es el lugar, qué buscar, la mejor época para visitarlo y los viajes que llegan hasta allí.",
+    "seeTours": "Viajes que pasan por aquí",
+    "position": "Posición",
+    "visitedBy": "Incluido en",
+    "about": {
+      "eyebrow": "El lugar",
+      "title": "Cómo es",
+      "empty": "Todavía estamos escribiendo nuestras notas sobre {name}. Pregúntanos y te contamos lo que sabemos."
+    },
+    "locator": {
+      "eyebrow": "En el mapa",
+      "label": "Mapa de Tanzania con {name} señalado",
+      "all": "Ver el mapa completo"
+    },
+    "sights": {
+      "eyebrow": "En qué fijarse",
+      "title": "Lo que merece la pena aquí",
+      "more": "{count, plural, one {Ver # más} other {Ver # más}}"
+    },
+    "when": {
+      "title": "Mejor época para ir",
+      "note": "cuándo ir"
+    },
+    "gallery": {
+      "eyebrow": "En imágenes",
+      "title": "Unas cuantas imágenes",
+      "note": "luz de primera y última hora",
+      "label": "Fotografías: {name}"
+    },
+    "tours": {
+      "eyebrow": "Viajes",
+      "title": "Viajes que pasan por {name}",
+      "intro": "Cualquiera de ellos se puede mover, acortar o alargar según tus fechas.",
+      "label": "Viajes que pasan por {name}",
+      "emptyTitle": "Aún no hay un itinerario cerrado aquí",
+      "emptyBody": "No hemos publicado un viaje ya montado que pase por {name}, pero todos nuestros viajes se planifican a medida. Dinos que lo quieres en tu ruta y la construimos alrededor."
+    },
+    "nearby": {
+      "eyebrow": "Cerca",
+      "title": "Los lugares más cercanos en el mapa",
+      "intro": "Distancias en línea recta desde {name}. Por carretera se tarda más, así que pregúntanos qué combina bien.",
+      "all": "Todos los destinos",
+      "label": "Lugares cerca de {name}",
+      "distance": "A unos {km} km"
+    },
+    "sticky": {
+      "label": "¿Te apetece ir?",
+      "action": "Planificar un viaje"
+    }
+  }
+}

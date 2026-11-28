@@ -1,5 +1,40 @@
 {
   "language": "Sprache",
   "skipToContent": "Zum Inhalt springen",
-  "staffSignIn": "Mitarbeiter-Login"
+  "staffSignIn": "Mitarbeiter-Login",
+  "breadcrumbs": "Brotkrumen-Navigation",
+  "whatsapp": {
+    "label": "Per WhatsApp schreiben",
+    "greeting": "Hallo {name}, ich möchte eine Reise nach Tansania planen."
+  },
+  "quoteBand": {
+    "eyebrow": "Hier geht es los",
+    "title": "Erzählen Sie uns, was Sie vorhaben",
+    "intro": "Ihre Reisedaten, wer mitkommt, was Sie unbedingt sehen möchten. Wir melden uns mit einer passenden Route und einem Preis dafür.",
+    "note": "eine grobe Idee genügt",
+    "planTitle": "Reise planen",
+    "planHint": "Ein paar Fragen, dann entwerfen wir die Route mit Ihnen.",
+    "quoteTitle": "Angebot anfragen",
+    "quoteHint": "Schon eine Reise ausgesucht? Fragen Sie nach Terminen und Preis."
+  },
+  "carousel": {
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "video": {
+    "pause": "Video anhalten",
+    "play": "Video abspielen"
+  },
+  "map": {
+    "label": "Karte von Tansania",
+    "list": "Reiseziele",
+    "explore": "Entdecken",
+    "victoria": "Victoriasee",
+    "tanganyika": "Tanganjikasee",
+    "nyasa": "Njassasee",
+    "ocean": "Indischer Ozean",
+    "zanzibar": "Sansibar",
+    "pemba": "Pemba",
+    "mafia": "Mafia"
+  }
 }

@@ -1,1 +1,268 @@
-{}
+{
+  "shared": {
+    "toOrder": "Individuell geplant",
+    "travelGuide": "Zum Reiseführer",
+    "faq": "Häufige Fragen",
+    "emptyAction": "Reise mit uns planen"
+  },
+  "safaris": {
+    "metaTitle": "Safaris in Tansania ab Moshi",
+    "metaDescription": "Safaris in Tansania, geplant in Moshi. Vergleichen Sie Safari-Stile, folgen Sie der Großen Migration Monat für Monat und lernen Sie die Parks kennen.",
+    "hero": {
+      "eyebrow": "Safaris in Tansania",
+      "title": "Tage, die vor der Sonne beginnen",
+      "intro": "Kaffee im Dunkeln, das Dach offen, und die Ebene wird golden, während Sie hinausfahren. Eine Safari hier bedeutet frühe Morgen und weite Blicke über die Serengeti, den Ngorongoro-Krater, Tarangire und das Land dazwischen. Wir planen sie in Moshi, passend zu Ihren Reisedaten.",
+      "note": "twende, los geht’s",
+      "browse": "Safari-Reisen ansehen"
+    },
+    "styles": {
+      "eyebrow": "Wie Sie reisen",
+      "title": "Dieselben Parks, auf Ihre Art",
+      "intro": "Die Tiere sind für alle dieselben. Was sich ändert: wo Sie schlafen, mit wem Sie das Fahrzeug teilen und wie Sie anreisen. Wählen Sie einen Stil und sehen Sie, was er bedeutet.",
+      "group": "Safari-Stile",
+      "rail": "Safari-Reisen",
+      "allName": "Alle Stile",
+      "allDescription": "Alle Safari-Routen, die wir veröffentlichen. Jede ist ein Ausgangspunkt: Route, Dauer und Unterkünfte lassen sich an Sie anpassen.",
+      "seeAll": "In der Reiseübersicht öffnen",
+      "toOrderTitle": "Für diesen Stil gibt es noch keine feste Route",
+      "toOrderBody": "Wir planen sie individuell. Nennen Sie uns Ihre Reisedaten und wer mitkommt, dann stellen wir eine Route für Sie zusammen.",
+      "toOrderAction": "Diese Safari planen",
+      "emptyTitle": "Unsere Safari-Routen werden gerade ausgearbeitet",
+      "emptyBody": "Bis dahin planen wir jede Safari individuell. Sagen Sie uns, was Sie sehen möchten und wie viel Zeit Sie haben."
+    },
+    "migration": {
+      "eyebrow": "Die Große Migration",
+      "title": "Wo die Herden sind, Monat für Monat",
+      "intro": "Mehr als eine Million Gnus, begleitet von Zebras und Gazellen, folgen dem Regen in einem Kreis um die Serengeti, der ein Jahr dauert. So verläuft es üblicherweise. Den Zeitplan bestimmt der Regen, jeder Monat kann also früher oder später dran sein.",
+      "note": "der Regen entscheidet",
+      "group": "Monate des Jahres",
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "map": "Skizze der Serengeti",
+      "sketch": "eine Skizze, keine Vermessung",
+      "north": "Norden",
+      "northHint": "Mara-Fluss",
+      "west": "Westen",
+      "westHint": "Grumeti-Fluss",
+      "centre": "Zentrum",
+      "centreHint": "Seronera",
+      "south": "Süden",
+      "southHint": "Ndutu-Ebenen",
+      "border": "Kenia",
+      "seasons": {
+        "warm": "Warm, meist trocken",
+        "longRains": "Große Regenzeit",
+        "dry": "Trockenzeit",
+        "shortRains": "Kleine Regenzeit"
+      },
+      "months": [
+        { "where": "Südliche Ebenen, rund um Ndutu", "what": "Die Herden verteilen sich über die Kurzgrasebenen der südlichen Serengeti und des Ngorongoro-Schutzgebiets. Das Gras ist grün, und gegen Ende des Monats kommen die ersten Kälber zur Welt." },
+        { "where": "Südliche Ebenen, Kalbungszeit", "what": "Die meisten Kälber werden innerhalb weniger Wochen geboren, meist um diese Zeit. Bei so vielen Jungtieren auf offenem Gelände sind Löwen, Geparde und Hyänen nie weit." },
+        { "where": "Noch im Süden, die Herden sammeln sich", "what": "Die Ebenen beginnen auszutrocknen, die Herden rücken zusammen und ziehen langsam nach Westen und Norden. Meist setzt in diesem Monat die große Regenzeit ein: Rechnen Sie mit Schauern und deutlich weniger Fahrzeugen." },
+        { "where": "Unterwegs durch die zentrale Serengeti", "what": "Lange Kolonnen ziehen nach Nordwesten, an den Moru Kopjes vorbei Richtung Seronera. Es ist der nasseste Monat: Manche Pisten sind schlammig und einige Camps schließen, dafür ist der Park grün und ruhig." },
+        { "where": "Von der zentralen Serengeti zum Westkorridor", "what": "Der Regen lässt nach und die Herden ziehen weiter, viele biegen nach Westen ab. Die Brunft beginnt, und die Ebene ist erfüllt vom Rufen und Jagen der Bullen." },
+        { "where": "Westkorridor, am Grumeti-Fluss", "what": "Die Trockenzeit beginnt. Im Westen ballen sich die Herden, und manche müssen den Grumeti durchqueren, in dem sehr große Krokodile leben. Andere sind schon auf dem Weg nach Norden." },
+        { "where": "Auf dem Weg nach Norden, die ersten Herden am Mara-Fluss", "what": "Die Spitze der Migration erreicht die nördliche Serengeti. In vielen Jahren finden die ersten Überquerungen des Mara in diesem Monat statt, in anderen erst im August." },
+        { "where": "Nördliche Serengeti und Mara-Fluss", "what": "Die Herden grasen auf beiden Seiten des Flusses, viele sind jenseits der Grenze in Kenias Maasai Mara. Überquert wird, wenn die Tiere es entscheiden, und das kann stundenlanges Warten am Ufer bedeuten." },
+        { "where": "Nördliche Serengeti, Überquerungen hin und zurück", "what": "Ganz ähnlich wie im August. Gruppen überqueren den Mara in beide Richtungen, je nachdem, wo das Gras besser ist. Der Norden bleibt also der richtige Ort." },
+        { "where": "Noch im Norden, gegen Monatsende Richtung Süden", "what": "Die Herden bleiben im Norden, bis sich im Süden die ersten Gewitter aufbauen. Sobald die kleine Regenzeit einsetzt, machen sie sich auf den Rückweg." },
+        { "where": "Nach Süden durch den Osten und das Zentrum", "what": "Die kleine Regenzeit bringt frisches Gras, und die Herden ziehen zügig über Lobo und die zentrale Serengeti nach Süden. Sie sind verstreut und in Bewegung, die Sichtungen ändern sich daher von Tag zu Tag." },
+        { "where": "Ankunft auf den südlichen Ebenen", "what": "Zum Jahresende sind die meisten Herden zurück auf dem kurzen Gras um Ndutu und in der südlichen Serengeti, dort, wo der Kreis begann." }
+      ],
+      "guideLink": "Die beste Reisezeit für Tansania"
+    },
+    "parks": {
+      "eyebrow": "Die Parks",
+      "title": "Wo die Pirschfahrten stattfinden",
+      "intro": "Jeder Park hat seinen eigenen Charakter: offene Ebenen, ein Kraterboden, Baobab-Land, ein Sodasee. Die meisten Safaris verbinden zwei oder drei davon.",
+      "rail": "Safari-Parks",
+      "all": "Alle Reiseziele"
+    },
+    "notes": {
+      "eyebrow": "Gut zu wissen",
+      "title": "Wie ein Safaritag wirklich aussieht",
+      "note": "etwas Warmes einpacken",
+      "items": [
+        { "title": "Der Tag beginnt früh", "body": "Die Tiere sind in der Morgendämmerung und am späten Nachmittag am aktivsten. Die meisten Tage beginnen deshalb mit Kaffee im Dunkeln und einer Fahrt im ersten Licht. Die Mittagszeit ist ruhiger und wird oft im Camp verbracht." },
+        { "title": "Es wird wirklich gefahren", "body": "Die Parks im Norden liegen Stunden voneinander entfernt, und ein Teil der Strecke ist holprig. Eine längere Reise oder ein Flug auf einer Strecke bringt Ihnen mehr Zeit bei den Tieren und weniger unterwegs." },
+        { "title": "Trockenzeit oder grüne Saison", "body": "Von Juni bis Oktober ist es trocken: Das Gras ist kurz, die Tiere sammeln sich am Wasser und sind leichter zu finden, und in den Parks ist am meisten los. Von November bis Mai ist es grüner und ruhiger, der stärkste Regen fällt meist zwischen März und Mai." },
+        { "title": "Nichts läuft nach Plan", "body": "Es sind wilde Tiere in sehr großen Parks. Ein guter Guide verbessert Ihre Chancen erheblich, aber niemand kann für einen bestimmten Tag einen Leoparden oder eine Flussüberquerung versprechen." },
+        { "title": "Was Sie mitbringen sollten", "body": "Kleidung in gedeckten Farben, etwas Warmes für den frühen Morgen (am Kraterrand ist es kalt), einen Hut, Sonnencreme und ein Fernglas, falls Sie eines haben. Weiche Taschen reisen besser als Hartschalenkoffer, und in Kleinflugzeugen gelten strenge Gewichtsgrenzen." }
+      ]
+    },
+    "band": {
+      "title": "Sagen Sie uns, wann Sie reisen können",
+      "intro": "Der Monat bestimmt, wo die Tiere sind, und damit die Route. Nennen Sie uns Ihre Reisedaten, und wir schlagen die Parks vor, die dazu passen."
+    }
+  },
+  "kilimanjaro": {
+    "metaTitle": "Kilimandscharo: Routen im Vergleich",
+    "metaDescription": "Kilimandscharo-Routen nach Dauer, Schwierigkeit und Höhenprofil vergleichen. Lemosho, Machame, Umbwe und Rongai, geplant in Moshi am Fuß des Berges.",
+    "hero": {
+      "eyebrow": "Kilimandscharo-Besteigung",
+      "title": "Afrikas höchster Berg, Schritt für langsamen Schritt",
+      "intro": "Der Uhuru Peak liegt 5.895 m über dem Meer, und man kann zu Fuß hinaufgehen. Kein Seil, keine Klettertechnik. Der Berg verlangt Zeit, Geduld und eine Route, die zu Ihnen passt. Wir planen Besteigungen in Moshi, der Stadt an seinem Fuß.",
+      "note": "pole pole",
+      "compare": "Routen vergleichen"
+    },
+    "explorer": {
+      "eyebrow": "Routen-Explorer",
+      "title": "Route wählen, dann die Tage zählen",
+      "intro": "Jede Linie ist aus den Camps und Höhen der jeweiligen Tour gezeichnet. Wählen Sie einen Tag und sehen Sie, wo er beginnt, wo er endet und wie viele Höhenmeter Sie gewinnen oder verlieren.",
+      "routes": "Routen",
+      "lengths": "Dauer",
+      "days": "Tage der Besteigung",
+      "profile": "Höhenprofil",
+      "day": "Tag {n}",
+      "leg": "{from} nach {to}",
+      "up": "{n} m Aufstieg",
+      "down": "{n} m Abstieg",
+      "highPoint": "Höchster Punkt",
+      "walking": "Gehzeit",
+      "difficulty": "Schwierigkeit",
+      "highestNight": "Höchste Übernachtung",
+      "summitDay": "Gipfel",
+      "forest": "Regenwald",
+      "moorland": "Heide und Moorland",
+      "desert": "Alpine Wüste",
+      "arctic": "Gipfelzone",
+      "approx": "Die Höhenangaben sind ungefähre Werte aus dem Tourenverlauf. Ihr Guide kann den Plan am Berg ändern, wegen des Wetters oder je nachdem, wie es der Gruppe geht.",
+      "noProfile": "Für diese Tour sind noch keine Camp-Höhen hinterlegt, deshalb lässt sich kein Profil zeichnen. Die Tage finden Sie unten.",
+      "itinerary": "Den ganzen Tourenverlauf ansehen",
+      "quote": "Termine und Preis anfragen",
+      "scroll": "Wischen Sie seitwärts, um der Route zu folgen.",
+      "emptyTitle": "Unsere Besteigungen werden gerade ausgearbeitet",
+      "emptyBody": "Bis dahin sagen Sie uns, wann Sie gehen möchten und wie viele Tage Sie haben. Wir schlagen eine Route vor und schicken Ihnen den Plan Tag für Tag."
+    },
+    "others": {
+      "title": "Auf Anfrage auch möglich",
+      "action": "Zu dieser Route anfragen"
+    },
+    "climbs": {
+      "eyebrow": "Alle Besteigungen",
+      "title": "Alle Besteigungen, die wir veröffentlichen",
+      "intro": "Dieselben Touren als Karten. Öffnen Sie eine für den vollständigen Tagesplan und die enthaltenen Leistungen.",
+      "rail": "Kilimandscharo-Besteigungen",
+      "all": "Alle Kilimandscharo-Besteigungen"
+    },
+    "prep": {
+      "eyebrow": "Vor der Reise",
+      "title": "Was der Berg von Ihnen verlangt",
+      "note": "langsam, langsam",
+      "items": [
+        { "title": "Fitness", "body": "Auf diesen Routen wird nicht geklettert, aber die Tage sind lang: an den meisten Tagen mehrere Stunden zu Fuß, in der Gipfelnacht, die gegen Mitternacht beginnt, deutlich länger. Regelmäßiges Bergwandern in den Monaten davor, mit den Schuhen und dem Rucksack, die Sie mitnehmen, ist die sinnvollste Vorbereitung." },
+        { "title": "Höhe", "body": "Die eigentliche Schwierigkeit ist die Höhe, und Fitness schützt nicht davor. Menschen reagieren unterschiedlich, und niemand weiß vorher, wie es ihm gehen wird. Mehr Tage am Berg geben dem Körper mehr Zeit, sich anzupassen. Gehen Sie langsam, trinken Sie viel und sagen Sie Ihrem Guide ehrlich, wie es Ihnen geht. Wenn der Guide sagt, es ist Zeit abzusteigen, dann steigen Sie ab." },
+        { "title": "Beste Monate", "body": "Am trockensten ist es meist von Januar bis Anfang März und von Juni bis Oktober. April und Mai bringen die große Regenzeit, der November die kleine, mit Schlamm im Wald und Wolken an den oberen Hängen. Der Berg lässt sich das ganze Jahr besteigen, und in Gipfelnähe kann das Wetter in jedem Monat binnen einer Stunde umschlagen." }
+      ],
+      "disclaimer": "Dies sind allgemeine Hinweise und kein medizinischer Rat. Sprechen Sie vor einer Tour in großer Höhe mit Ihrer Ärztin oder Ihrem Arzt, besonders bei Herz- oder Lungenerkrankungen.",
+      "caption": "Wanderer im Aufstieg"
+    },
+    "band": {
+      "title": "Sie denken über die Besteigung nach?",
+      "intro": "Sagen Sie uns, wann, zu wievielt und ob Sie schon einmal in großer Höhe waren. Wir schlagen eine Route und eine Anzahl Tage vor und sagen offen, warum."
+    }
+  },
+  "zanzibar": {
+    "metaTitle": "Sansibar-Urlaub und Stone Town",
+    "metaDescription": "Strandurlaub auf Sansibar, Inseltouren, Schnorcheln, Flitterwochen und Safari mit Strand. Sehen Sie, was ein Tag auf der Insel bereithält.",
+    "hero": {
+      "eyebrow": "Sansibar-Urlaub",
+      "title": "Nach dem Staub das Meer",
+      "intro": "Warmes Wasser, weißer Sand, Dhaus, die in der Abenddämmerung auslaufen, und eine alte Steinstadt, die noch nach Nelken riecht. Kommen Sie für ein paar Tage am Ende einer Safari, oder machen Sie die Insel zur ganzen Reise.",
+      "note": "karibu Zanzibar",
+      "browse": "Sansibar-Reisen ansehen"
+    },
+    "ways": {
+      "eyebrow": "Wie Sie die Zeit verbringen",
+      "title": "Wählen Sie Ihre Art von Inselzeit",
+      "intro": "Manche wollen einen Strand und ein Buch. Andere möchten jeden Tag im Wasser oder in der Altstadt sein. Die meisten Reisen werden am Ende eine Mischung.",
+      "list": "Arten von Sansibar-Urlaub"
+    },
+    "days": {
+      "eyebrow": "Ihre Tage auf der Insel",
+      "title": "Ein Tag, Stunde für Stunde",
+      "intro": "Gehen Sie durch den Tag. Nichts davon ist festgelegt. Es ist ein Bild davon, was ein Tag hier enthalten kann.",
+      "group": "Tageszeit",
+      "also": "Zur selben Stunde",
+      "moments": [
+        { "label": "Morgengrauen", "time": "6:30 Uhr", "title": "Stone Town vor der Hitze", "body": "Die Gassen sind kühl und noch halb im Schlaf. Geschnitzte Türen, der Fischmarkt wird aufgebaut, Kaffeeverkäufer mit ihren Messingkannen. Ein geführter Rundgang um diese Zeit ist vorbei, bevor die Sonne ernst macht.", "also": ["Die Gewürzfarmen im Inselinneren, solange es kühl ist", "Der Jozani-Wald und seine Roten Stummelaffen"] },
+        { "label": "Vormittag", "time": "10:00 Uhr", "title": "Hinaus zum Riff", "body": "Ein Holzboot, Maske und Flossen, klares Wasser über Korallen. Überall Rifffische, mit etwas Glück Schildkröten und hin und wieder Delfine, die das Boot begleiten. Am Vormittag ist das Meer meist am ruhigsten.", "also": ["Ein Picknick auf der Sandbank, bis die Flut sie zurückholt", "Prison Island und seine Riesenschildkröten"] },
+        { "label": "Nachmittag", "time": "14:00 Uhr", "title": "Sehr wenig tun", "body": "An der Ostküste zieht sich das Wasser bei Ebbe weit zurück, und die Lagune wird zu einem breiten, flachen Weg hinaus zum Riff. Lesen, schlafen, schwimmen, wenn das Wasser zurückkommt. Dafür sind die meisten hergekommen.", "also": ["Ein Spaziergang durch die Lagune bei Ebbe", "Ein spätes Mittagessen mit gegrilltem Fisch, die Füße im Sand"] },
+        { "label": "Sonnenuntergang", "time": "18:30 Uhr", "title": "Mit der Dhau in den Sonnenuntergang", "body": "So nah am Äquator sinkt die Sonne schnell. Vom Deck einer Dhau sehen Sie, wie sich der Himmel färbt und in der Stadt die Lichter angehen. Danach die abendlichen Essensstände in den Forodhani-Gärten.", "also": ["Abendessen am Strand", "Die Dachterrassen von Stone Town nach Einbruch der Dunkelheit"] }
+      ]
+    },
+    "trips": {
+      "eyebrow": "Sansibar-Reisen",
+      "title": "Routen als Ausgangspunkt",
+      "intro": "Jede davon lässt sich verlängern, verkürzen oder mit einer Safari verbinden.",
+      "rail": "Sansibar-Reisen",
+      "all": "Alle Sansibar-Reisen",
+      "emptyTitle": "Unsere Sansibar-Reisen werden gerade ausgearbeitet",
+      "emptyBody": "Bis dahin sagen Sie uns, wie viele Tage Sie haben und welche Art Strand Sie mögen. Wir planen die Insel danach."
+    },
+    "combo": {
+      "eyebrow": "Safari und Strand",
+      "title": "Erst der Busch, dann das Meer",
+      "body": "Die übliche Reihenfolge ist erst Safari, dann Küste: frühes Aufstehen und staubige Pisten, danach ein kurzer Flug von Arusha oder aus der Serengeti nach Sansibar und nichts mehr zu tun, außer sich zu erholen. Wir planen beide Hälften als eine Reise, damit Flüge und Transfers zusammenpassen.",
+      "note": "Schuhe aus",
+      "safaris": "Zu den Safaris"
+    },
+    "island": {
+      "eyebrow": "Die Insel",
+      "read": "Mehr über {name}"
+    },
+    "band": {
+      "title": "Wie viele Tage am Meer?",
+      "intro": "Sagen Sie uns, wann Sie kommen und wie der Rest Ihrer Reise aussieht. Wir schlagen eine Küste, eine Unterkunft und die Anreise vor."
+    }
+  },
+  "dayTrips": {
+    "metaTitle": "Tagesausflüge ab Moshi",
+    "metaDescription": "Tagesausflüge ab Moshi: Wasserfälle und Kaffeefarmen, warme Quellen, ein Nationalpark nahe der Stadt, Dorfspaziergänge und Ballonfahrten.",
+    "hero": {
+      "eyebrow": "Tagesausflüge und Exkursionen",
+      "title": "Morgens los, abends zurück",
+      "intro": "Ein Wasserfall und eine Kaffeefarm an den Hängen des Kilimandscharo, warme Quellen im trockenen Land, ein Nationalpark eine Stunde die Straße hinunter. Kurze Ausflüge für den Tag vor einer Besteigung, den Tag nach einer Safari oder einen freien Tag in Moshi. Auch Kultur- und Abenteuererlebnisse sind hier zu Hause.",
+      "note": "Badesachen mitnehmen",
+      "browse": "Ausflüge ansehen"
+    },
+    "filter": {
+      "eyebrow": "Einen Ausflug wählen",
+      "title": "Kurze Ausflüge, nach Dauer geordnet",
+      "intro": "Filtern Sie nach der Art von Tag, die Sie sich wünschen. Die große Zahl zeigt, wie viele Tage es dauert.",
+      "group": "Ausflüge filtern",
+      "all": "Alles",
+      "oneTitle": "Ein Tag",
+      "oneHint": "Hin und zurück am selben Tag.",
+      "moreTitle": "Zwei Tage oder mehr",
+      "moreHint": "Eine Nacht auswärts oder ein Erlebnis, das in eine längere Reise passt.",
+      "noneTitle": "Hierzu ist noch nichts veröffentlicht",
+      "noneBody": "Planen können wir es trotzdem. Sagen Sie uns, was Ihnen vorschwebt und wie viel Zeit Sie haben.",
+      "noneAction": "Mit uns planen",
+      "allDay": "Alle Tagesausflüge",
+      "allCulture": "Alle Kultur- und Abenteuerreisen",
+      "emptyTitle": "Unsere Tagesausflüge werden gerade ausgearbeitet",
+      "emptyBody": "Bis dahin sagen Sie uns, wo Sie wohnen und worauf Sie Lust haben. Wir schlagen einen Ausflug vor."
+    },
+    "toOrder": {
+      "eyebrow": "Individuell geplant",
+      "title": "Ideen, für die es noch keine feste Route gibt",
+      "intro": "Diese Erlebnisse stellen wir auf Anfrage zusammen. Sagen Sie uns, was Sie interessiert, und wir bauen den Tag darum herum.",
+      "action": "Dazu anfragen"
+    },
+    "practical": {
+      "eyebrow": "So läuft ein Tagesausflug ab",
+      "title": "Einfache Tage, ein paar nützliche Hinweise",
+      "note": "karibu",
+      "items": [
+        { "title": "Wo es losgeht", "body": "Die meisten Tagesausflüge beginnen und enden in Moshi. Auf der Seite jedes Ausflugs steht der Plan für den Tag, von der Hinfahrt bis zur Rückkehr." },
+        { "title": "Was Sie mitbringen sollten", "body": "Schuhe mit gutem Profil, einen Hut, Sonnencreme, eine leichte Regenjacke und etwas Bargeld. Für die Quellen und den Wasserfall Badesachen und ein Handtuch." },
+        { "title": "Gute Tage dafür", "body": "Der Tag vor einer Besteigung, um die Beine zu lockern. Der Tag danach, um sie auszuruhen. Oder jeder freie Tag zwischen Safari und Abflug." }
+      ]
+    },
+    "band": {
+      "title": "Ein freier Tag in Moshi?",
+      "intro": "Sagen Sie uns, wo Sie wohnen und worauf Sie Lust haben: eine Wanderung, ein Bad, ein Markt, eine Aussicht. Wir schlagen einen Tag vor, der passt."
+    }
+  }
+}

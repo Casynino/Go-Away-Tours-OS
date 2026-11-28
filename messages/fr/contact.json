@@ -1,1 +1,63 @@
-{}
+{
+  "meta": {
+    "title": "Nous contacter à Moshi",
+    "description": "Écrivez ou appelez Go Away Tours & Travel à Moshi, en Tanzanie. Safaris, Kilimandjaro ou Zanzibar : un membre de notre équipe vous répond."
+  },
+  "hero": {
+    "crumb": "Contact",
+    "eyebrow": "Contact",
+    "title": "Posez-nous vos questions sur la Tanzanie",
+    "intro": "Une question sur les saisons, un itinéraire entre lequel vous hésitez, une date qui vous bloque. Écrivez-nous : une personne qui travaille sur ces voyages vous répondra.",
+    "note": "karibu sana"
+  },
+  "form": {
+    "eyebrow": "Écrivez-nous",
+    "title": "Envoyer un message",
+    "intro": "Dites-en autant ou aussi peu que vous voulez. Si vous savez déjà quel voyage vous intéresse, le formulaire de devis vous donnera un prix plus vite.",
+    "subject": "Objet",
+    "message": "Votre message",
+    "messageHint": "Vos dates, la taille du groupe et ce que vous tenez le plus à voir nous aident à vous répondre utilement.",
+    "send": "Envoyer le message"
+  },
+  "panel": {
+    "eyebrow": "En direct",
+    "title": "Joindre le bureau",
+    "address": "Bureau",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "whatsappAction": "Démarrer une conversation",
+    "email": "E-mail",
+    "hours": "Horaires d’ouverture",
+    "empty": "Notre téléphone et notre e-mail seront bientôt indiqués ici. En attendant, le formulaire est le moyen de nous joindre, et nous répondons par e-mail.",
+    "timeNote": "Vous appelez de l’étranger ? La Tanzanie est à l’heure d’Afrique de l’Est, soit UTC+3 toute l’année.",
+    "photoNote": "à bientôt sur la piste",
+    "photoCaption": "Les safaris vers les parcs du nord partent par la route de Moshi ou d’Arusha."
+  },
+  "where": {
+    "eyebrow": "Où nous sommes",
+    "title": "Moshi, au pied du Kilimandjaro",
+    "body": "Moshi est la ville du versant sud du Kilimandjaro, là où les ascensions commencent et se terminent. Les parcs de safari du nord se rejoignent par la route vers l’ouest, et Zanzibar est à un court vol de l’aéroport voisin.",
+    "sketchLabel": "Croquis : Moshi se trouve au sud du Kilimandjaro, avec l’aéroport international du Kilimandjaro et Arusha à l’ouest",
+    "mountain": "Kilimandjaro",
+    "town": "Moshi",
+    "airport": "Aéroport JRO",
+    "arushaName": "Arusha",
+    "meru": "Mont Méru",
+    "note": "nous sommes ici",
+    "openMaps": "Ouvrir l’adresse dans une appli de cartes",
+    "nearby": {
+      "airport": {
+        "name": "Aéroport international du Kilimandjaro (JRO)",
+        "distance": "environ 40 km"
+      },
+      "arusha": {
+        "name": "Arusha",
+        "distance": "environ 80 km"
+      },
+      "gates": {
+        "name": "Portes du parc de Machame et de Marangu",
+        "distance": "moins d’une heure de route"
+      }
+    }
+  }
+}

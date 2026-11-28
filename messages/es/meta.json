@@ -1,4 +1,36 @@
 {
-  "title": "Go Away Tours & Travel | Safaris en Tanzania, Kilimanjaro y Zanzíbar",
-  "description": "Un operador turístico de Tanzania para safaris, ascensos al Kilimanjaro y vacaciones en Zanzíbar, planificados a tu medida."
+  "title": "Go Away Tours & Travel | Safaris en Tanzania y Kilimanjaro",
+  "description": "Un operador turístico de Tanzania para safaris, ascensos al Kilimanjaro y vacaciones en Zanzíbar, planificados a tu medida.",
+  "siteName": "Go Away Tours & Travel",
+  "defaultImageAlt": "Una acacia solitaria en la sabana al atardecer",
+  "breadcrumbHome": "Inicio",
+  "requestQuote": "Pedir presupuesto",
+  "pageOf": "Página {page} de {pageCount}",
+  "from": "desde",
+  "tripCount": "{count, plural, one {# viaje} other {# viajes}}",
+  "enums": {
+    "serviceLine": {
+      "SAFARI": "Safari",
+      "KILIMANJARO": "Ascenso al Kilimanjaro",
+      "ZANZIBAR": "Zanzíbar",
+      "CULTURAL_ADVENTURE": "Cultura y aventura",
+      "DAY_TRIP": "Excursión de un día"
+    },
+    "difficulty": {
+      "EASY": "Fácil",
+      "MODERATE": "Moderado",
+      "CHALLENGING": "Exigente",
+      "STRENUOUS": "Muy exigente"
+    },
+    "travelStyle": {
+      "PRIVATE": "Viaje privado",
+      "GROUP": "Salida en grupo"
+    },
+    "accommodationTier": {
+      "BUDGET": "Económico",
+      "STANDARD": "Estándar",
+      "MID_RANGE": "Gama media",
+      "LUXURY": "Lujo"
+    }
+  }
 }

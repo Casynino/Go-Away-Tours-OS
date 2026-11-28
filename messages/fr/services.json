@@ -1,1 +1,268 @@
-{}
+{
+  "shared": {
+    "toOrder": "Organisé sur mesure",
+    "travelGuide": "Lire le guide de voyage",
+    "faq": "Questions fréquentes",
+    "emptyAction": "Préparer un voyage avec nous"
+  },
+  "safaris": {
+    "metaTitle": "Safaris en Tanzanie depuis Moshi",
+    "metaDescription": "Des safaris en Tanzanie préparés depuis Moshi. Comparez les styles de safari, suivez la Grande Migration mois par mois et découvrez les parcs.",
+    "hero": {
+      "eyebrow": "Safaris en Tanzanie",
+      "title": "Des journées qui commencent avant le soleil",
+      "intro": "Un café dans le noir, le toit ouvert, et la plaine qui vire à l’or quand on prend la piste. Ici, un safari, ce sont des réveils matinaux et de longues vues sur le Serengeti, le cratère du Ngorongoro, Tarangire et tout le pays entre les deux. Nous les préparons depuis Moshi, selon vos dates.",
+      "note": "twende, on y va",
+      "browse": "Voir les safaris"
+    },
+    "styles": {
+      "eyebrow": "Votre façon de voyager",
+      "title": "Les mêmes parcs, à votre manière",
+      "intro": "Les animaux sont les mêmes pour tout le monde. Ce qui change, c’est où vous dormez, avec qui vous partagez le véhicule et comment vous arrivez. Choisissez un style pour voir ce qu’il recouvre.",
+      "group": "Styles de safari",
+      "rail": "Circuits safari",
+      "allName": "Tous les styles",
+      "allDescription": "Tous les itinéraires de safari que nous publions. Chacun est un point de départ : le parcours, la durée et les hébergements s’adaptent à vous.",
+      "seeAll": "Les ouvrir sur la page des circuits",
+      "toOrderTitle": "Pas encore d’itinéraire fixe pour ce style",
+      "toOrderBody": "Nous le préparons sur mesure. Donnez-nous vos dates et dites-nous qui voyage, nous composerons un parcours pour vous.",
+      "toOrderAction": "Préparer ce safari",
+      "emptyTitle": "Nos itinéraires de safari sont en cours de rédaction",
+      "emptyBody": "En attendant, chaque safari est préparé sur mesure. Dites-nous ce que vous aimeriez voir et de combien de temps vous disposez."
+    },
+    "migration": {
+      "eyebrow": "La Grande Migration",
+      "title": "Où sont les troupeaux, mois par mois",
+      "intro": "Plus d’un million de gnous, accompagnés de zèbres et de gazelles, suivent la pluie autour du Serengeti dans une boucle qui dure un an. Voici le schéma habituel. Ce sont les pluies qui fixent le calendrier : chaque mois peut être en avance ou en retard.",
+      "note": "les pluies décident",
+      "group": "Mois de l’année",
+      "previous": "Mois précédent",
+      "next": "Mois suivant",
+      "map": "Croquis du Serengeti",
+      "sketch": "un croquis, pas un relevé",
+      "north": "Nord",
+      "northHint": "Rivière Mara",
+      "west": "Ouest",
+      "westHint": "Rivière Grumeti",
+      "centre": "Centre",
+      "centreHint": "Seronera",
+      "south": "Sud",
+      "southHint": "Plaines de Ndutu",
+      "border": "Kenya",
+      "seasons": {
+        "warm": "Chaud, plutôt sec",
+        "longRains": "Grandes pluies",
+        "dry": "Saison sèche",
+        "shortRains": "Petites pluies"
+      },
+      "months": [
+        { "where": "Plaines du Sud, autour de Ndutu", "what": "Les troupeaux sont dispersés sur les plaines d’herbe rase du sud du Serengeti et de l’aire de conservation du Ngorongoro. L’herbe est verte et les premiers petits naissent vers la fin du mois." },
+        { "where": "Plaines du Sud, saison des naissances", "what": "La plupart des petits naissent à quelques semaines d’intervalle, en général à cette période. Avec autant de jeunes animaux à découvert, lions, guépards et hyènes ne sont jamais loin." },
+        { "where": "Encore au sud, les troupeaux se regroupent", "what": "Les plaines commencent à sécher et les troupeaux se resserrent en dérivant vers l’ouest et le nord. Les grandes pluies débutent souvent ce mois-ci : attendez-vous à des averses et à bien moins de véhicules." },
+        { "where": "Traversée du Serengeti central", "what": "De longues colonnes remontent vers le nord-ouest, par les kopjes de Moru, en direction de Seronera. C’est le mois le plus humide : certaines pistes sont boueuses et certains camps ferment, mais le parc est vert et calme." },
+        { "where": "Du Serengeti central vers le corridor ouest", "what": "Les pluies faiblissent et les troupeaux continuent d’avancer, beaucoup obliquant vers l’ouest. Le rut commence, et la plaine résonne des appels et des poursuites des mâles." },
+        { "where": "Corridor ouest, près de la rivière Grumeti", "what": "La saison sèche s’installe. Les troupeaux se massent à l’ouest et certains doivent traverser la Grumeti, où vivent de très grands crocodiles. D’autres remontent déjà vers le nord." },
+        { "where": "Cap au nord, les premiers troupeaux à la rivière Mara", "what": "La tête de la migration atteint le nord du Serengeti. Bien des années, les premières traversées de la Mara ont lieu ce mois-ci ; d’autres, pas avant août." },
+        { "where": "Nord du Serengeti et rivière Mara", "what": "Les troupeaux paissent des deux côtés de la rivière, et beaucoup ont passé la frontière vers le Maasai Mara, au Kenya. Les traversées ont lieu quand les animaux le décident, ce qui peut vouloir dire des heures d’attente sur la berge." },
+        { "where": "Nord du Serengeti, traversées dans les deux sens", "what": "À peu près comme en août. Des groupes traversent la Mara dans un sens puis dans l’autre selon les pâturages : le nord reste l’endroit où être." },
+        { "where": "Toujours au nord, retour vers le sud en fin de mois", "what": "Les troupeaux restent au nord jusqu’à ce que les premiers orages se forment au sud. Dès que les petites pluies commencent, ils reprennent la route du retour." },
+        { "where": "Descente vers le sud par l’est et le centre", "what": "Les petites pluies font pousser une herbe nouvelle et les troupeaux descendent vite par Lobo et le Serengeti central. Ils sont dispersés et en mouvement : les observations changent d’un jour à l’autre." },
+        { "where": "Arrivée sur les plaines du Sud", "what": "À la fin de l’année, la plupart des troupeaux ont retrouvé l’herbe rase autour de Ndutu et du sud du Serengeti, là où la boucle a commencé." }
+      ],
+      "guideLink": "Quand visiter la Tanzanie"
+    },
+    "parks": {
+      "eyebrow": "Les parcs",
+      "title": "Là où se font les sorties en brousse",
+      "intro": "Chaque parc a son caractère : plaines ouvertes, fond de cratère, pays de baobabs, lac alcalin. La plupart des safaris en relient deux ou trois.",
+      "rail": "Parcs de safari",
+      "all": "Toutes les destinations"
+    },
+    "notes": {
+      "eyebrow": "Bon à savoir",
+      "title": "À quoi ressemble vraiment une journée de safari",
+      "note": "prévoir une couche chaude",
+      "items": [
+        { "title": "La journée commence tôt", "body": "Les animaux sont les plus actifs à l’aube puis en fin d’après-midi : la plupart des journées débutent donc par un café dans le noir et une sortie aux premières lueurs. Le milieu de journée est plus calme et se passe souvent au camp." },
+        { "title": "Il y a vraiment de la route", "body": "Les parcs du Nord sont à plusieurs heures de route les uns des autres, et une partie de cette route est cahoteuse. Un séjour plus long, ou un vol sur l’un des trajets, vous laisse plus de temps avec les animaux et moins en transit." },
+        { "title": "Saison sèche ou saison verte", "body": "De juin à octobre, c’est la saison sèche : l’herbe est rase et les animaux se regroupent près de l’eau. Ils sont donc plus faciles à trouver, et les parcs sont au plus fort de leur fréquentation. De novembre à mai, tout est plus vert et plus calme, avec les pluies les plus fortes en général entre mars et mai." },
+        { "title": "Rien ne suit un horaire", "body": "Ce sont des animaux sauvages dans de très grands parcs. Un bon guide augmente beaucoup vos chances, mais personne ne peut promettre un léopard ou une traversée de rivière un jour donné." },
+        { "title": "Quoi emporter", "body": "Des vêtements de couleurs neutres, une couche chaude pour le petit matin (il fait froid au bord du cratère), un chapeau, de la crème solaire et des jumelles si vous en avez. Les sacs souples voyagent mieux que les valises rigides, et les petits avions ont des limites de poids strictes." }
+      ]
+    },
+    "band": {
+      "title": "Dites-nous quand vous pouvez partir",
+      "intro": "Le mois décide de l’endroit où sont les animaux, et donc de l’itinéraire. Donnez-nous vos dates et nous vous proposerons les parcs qui ont du sens."
+    }
+  },
+  "kilimanjaro": {
+    "metaTitle": "Kilimandjaro : les voies comparées",
+    "metaDescription": "Comparez les voies du Kilimandjaro : durée, difficulté et altitude. Ascensions par Lemosho, Machame, Umbwe et Rongai préparées depuis Moshi.",
+    "hero": {
+      "eyebrow": "Ascension du Kilimandjaro",
+      "title": "Le toit de l’Afrique, un pas lent après l’autre",
+      "intro": "Le pic Uhuru culmine à 5 895 m au-dessus de la mer, et on y monte à pied. Ni corde, ni technique d’escalade. Ce que la montagne demande, c’est du temps, de la patience et une voie qui vous convient. Nous préparons les ascensions depuis Moshi, la ville à son pied.",
+      "note": "pole pole",
+      "compare": "Comparer les voies"
+    },
+    "explorer": {
+      "eyebrow": "Explorateur de voies",
+      "title": "Choisissez une voie, puis comptez les jours",
+      "intro": "Chaque ligne est tracée à partir des camps et des altitudes de l’itinéraire. Choisissez un jour pour voir où il commence, où il finit et combien de dénivelé vous prenez ou perdez.",
+      "routes": "Voies",
+      "lengths": "Durée",
+      "days": "Jours de l’ascension",
+      "profile": "Profil d’altitude",
+      "day": "Jour {n}",
+      "leg": "De {from} à {to}",
+      "up": "{n} m de montée",
+      "down": "{n} m de descente",
+      "highPoint": "Point haut",
+      "walking": "Marche",
+      "difficulty": "Difficulté",
+      "highestNight": "Nuit la plus haute",
+      "summitDay": "Sommet",
+      "forest": "Forêt humide",
+      "moorland": "Bruyères et landes",
+      "desert": "Désert alpin",
+      "arctic": "Zone sommitale",
+      "approx": "Les altitudes sont approximatives et proviennent de l’itinéraire. Sur la montagne, votre guide peut modifier le programme selon la météo ou l’état du groupe.",
+      "noProfile": "Cet itinéraire n’indique pas encore l’altitude des camps : il n’y a donc pas de profil à tracer. Les journées sont ci-dessous.",
+      "itinerary": "Voir l’itinéraire complet",
+      "quote": "Demander des dates et un prix",
+      "scroll": "Faites glisser le graphique pour suivre la voie.",
+      "emptyTitle": "Nos itinéraires d’ascension sont en cours de rédaction",
+      "emptyBody": "En attendant, dites-nous quand vous aimeriez monter et de combien de jours vous disposez. Nous vous proposerons une voie et le programme jour par jour."
+    },
+    "others": {
+      "title": "Aussi possibles sur demande",
+      "action": "Se renseigner sur cette voie"
+    },
+    "climbs": {
+      "eyebrow": "Toutes les ascensions",
+      "title": "Toutes les ascensions que nous publions",
+      "intro": "Les mêmes itinéraires, sous forme de fiches. Ouvrez-en une pour le programme complet jour par jour et ce qui est inclus.",
+      "rail": "Ascensions du Kilimandjaro",
+      "all": "Toutes les ascensions du Kilimandjaro"
+    },
+    "prep": {
+      "eyebrow": "Avant de partir",
+      "title": "Ce que la montagne vous demande",
+      "note": "doucement, doucement",
+      "items": [
+        { "title": "Condition physique", "body": "Ces voies ne comportent aucun passage d’escalade, mais les journées sont longues : plusieurs heures de marche la plupart des jours, et bien davantage la nuit du sommet, qui commence vers minuit. Marcher régulièrement en terrain vallonné dans les mois qui précèdent, avec les chaussures et le sac que vous emporterez, est la préparation la plus utile." },
+        { "title": "Altitude", "body": "La vraie difficulté, c’est l’altitude, et la forme physique n’en protège pas. Chacun réagit différemment, et personne ne sait à l’avance comment il se sentira. Davantage de jours sur la montagne laissent au corps plus de temps pour s’adapter. Marchez lentement, buvez beaucoup et dites franchement à votre guide comment vous allez. S’il dit qu’il est temps de redescendre, on redescend." },
+        { "title": "Meilleurs mois", "body": "Les périodes les plus sèches vont en général de janvier à début mars et de juin à octobre. Avril et mai apportent les grandes pluies, novembre les petites, avec de la boue en forêt et des nuages sur les pentes hautes. La montagne se gravit toute l’année, et près du sommet le temps peut changer en une heure, quel que soit le mois." }
+      ],
+      "disclaimer": "Ces indications sont générales et ne constituent pas un avis médical. Consultez votre médecin avant un trek en haute altitude, surtout en cas de problème cardiaque ou pulmonaire.",
+      "caption": "Des marcheurs dans la montée"
+    },
+    "band": {
+      "title": "Vous pensez à l’ascension ?",
+      "intro": "Dites-nous quand, à combien, et si vous êtes déjà monté en altitude. Nous vous proposerons une voie et un nombre de jours, en vous expliquant simplement pourquoi."
+    }
+  },
+  "zanzibar": {
+    "metaTitle": "Séjours à Zanzibar et Stone Town",
+    "metaDescription": "Séjours balnéaires à Zanzibar, tours de l’île, snorkeling, lunes de miel et combinés safari et plage. Voyez ce que peut offrir une journée sur l’île.",
+    "hero": {
+      "eyebrow": "Séjours à Zanzibar",
+      "title": "Après la poussière, la mer",
+      "intro": "Une eau tiède, du sable blanc, des boutres qui sortent au crépuscule et une vieille ville de pierre qui sent encore le clou de girofle. Venez quelques jours à la fin d’un safari, ou faites de l’île tout le voyage.",
+      "note": "karibu Zanzibar",
+      "browse": "Voir les séjours à Zanzibar"
+    },
+    "ways": {
+      "eyebrow": "Façons d’en profiter",
+      "title": "Choisissez votre rythme sur l’île",
+      "intro": "Certains veulent une plage et un livre. D’autres veulent être dans l’eau ou dans la vieille ville tous les jours. La plupart des séjours finissent par mêler les deux.",
+      "list": "Types de séjour à Zanzibar"
+    },
+    "days": {
+      "eyebrow": "Vos journées sur l’île",
+      "title": "Une journée, heure par heure",
+      "intro": "Parcourez la journée. Rien n’est figé : c’est un aperçu de ce qu’une journée ici peut contenir.",
+      "group": "Moment de la journée",
+      "also": "À la même heure",
+      "moments": [
+        { "label": "Aube", "time": "6 h 30", "title": "Stone Town avant la chaleur", "body": "Les ruelles sont fraîches et à moitié endormies. Portes sculptées, marché aux poissons qui s’installe, vendeurs de café avec leurs cafetières en laiton. À cette heure, une visite guidée à pied se termine avant que le soleil ne tape.", "also": ["Les fermes d’épices de l’intérieur, tant qu’il fait frais", "La forêt de Jozani et ses colobes roux"] },
+        { "label": "Matin", "time": "10 h", "title": "Cap sur le récif", "body": "Un bateau en bois, un masque et des palmes, une eau claire au-dessus du corail. Des poissons de récif partout, des tortues avec un peu de chance et, de temps à autre, des dauphins qui accompagnent le bateau. La mer est en général plus calme le matin.", "also": ["Un pique-nique sur un banc de sable, jusqu’à ce que la marée le reprenne", "Prison Island et ses tortues géantes"] },
+        { "label": "Après-midi", "time": "14 h", "title": "Ne presque rien faire", "body": "Sur la côte est, la mer se retire très loin et le lagon devient une longue marche peu profonde vers le récif. Lire, dormir, se baigner quand l’eau revient. C’est pour cela que la plupart des gens sont venus.", "also": ["Une marche dans le lagon à marée basse", "Un déjeuner tardif de poisson grillé, les pieds dans le sable"] },
+        { "label": "Coucher du soleil", "time": "18 h 30", "title": "Un boutre au coucher du soleil", "body": "Si près de l’équateur, le soleil descend vite. Du pont d’un boutre, on regarde le ciel changer et la ville s’allumer. Ensuite, les étals du soir aux jardins de Forodhani.", "also": ["Un dîner sur la plage", "Les toits de Stone Town à la nuit tombée"] }
+      ]
+    },
+    "trips": {
+      "eyebrow": "Séjours à Zanzibar",
+      "title": "Des itinéraires pour commencer",
+      "intro": "Chacun peut être allongé, raccourci ou associé à un safari.",
+      "rail": "Séjours à Zanzibar",
+      "all": "Tous les séjours à Zanzibar",
+      "emptyTitle": "Nos itinéraires à Zanzibar sont en cours de rédaction",
+      "emptyBody": "En attendant, dites-nous de combien de jours vous disposez et quel genre de plage vous aimez. Nous organiserons l’île autour de cela."
+    },
+    "combo": {
+      "eyebrow": "Safari et plage",
+      "title": "La brousse d’abord, la mer ensuite",
+      "body": "L’ordre habituel, c’est le safari d’abord et la côte ensuite : des réveils matinaux et des pistes poussiéreuses, puis un court vol d’Arusha ou du Serengeti vers Zanzibar, et plus rien à faire que se reposer. Nous préparons les deux moitiés comme un seul voyage, pour que les vols et les transferts s’enchaînent.",
+      "note": "on enlève les chaussures",
+      "safaris": "Voir les safaris"
+    },
+    "island": {
+      "eyebrow": "L’île",
+      "read": "En savoir plus : {name}"
+    },
+    "band": {
+      "title": "Combien de jours au bord de la mer ?",
+      "intro": "Dites-nous quand vous venez et à quoi ressemble le reste de votre voyage. Nous vous proposerons une côte, un hébergement et la façon d’y arriver."
+    }
+  },
+  "dayTrips": {
+    "metaTitle": "Excursions d’un jour depuis Moshi",
+    "metaDescription": "Excursions depuis Moshi : cascades et plantations de café, sources chaudes, un parc national tout proche, balades dans les villages et montgolfière.",
+    "hero": {
+      "eyebrow": "Excursions à la journée",
+      "title": "Départ le matin, retour le soir",
+      "intro": "Une cascade et une plantation de café sur les pentes du Kilimandjaro, des sources chaudes en pays sec, un parc national à une heure de route. De courtes sorties pour la veille d’une ascension, le lendemain d’un safari ou une journée libre à Moshi. Les expériences culturelles et d’aventure sont ici aussi.",
+      "note": "prenez un maillot",
+      "browse": "Voir les excursions"
+    },
+    "filter": {
+      "eyebrow": "Choisir une sortie",
+      "title": "De courtes sorties, classées par durée",
+      "intro": "Filtrez selon le genre de journée que vous voulez. Le grand chiffre indique le nombre de jours.",
+      "group": "Filtrer les excursions",
+      "all": "Tout",
+      "oneTitle": "Une journée",
+      "oneHint": "Aller et retour dans la journée.",
+      "moreTitle": "Deux jours ou plus",
+      "moreHint": "Une nuit sur place, ou une expérience à glisser dans un voyage plus long.",
+      "noneTitle": "Rien de publié ici pour l’instant",
+      "noneBody": "Nous pouvons tout de même l’organiser. Dites-nous ce que vous avez en tête et de combien de temps vous disposez.",
+      "noneAction": "L’organiser avec nous",
+      "allDay": "Toutes les excursions à la journée",
+      "allCulture": "Toutes les expériences culture et aventure",
+      "emptyTitle": "Nos excursions sont en cours de rédaction",
+      "emptyBody": "En attendant, dites-nous où vous logez et ce qui vous tente. Nous vous proposerons une sortie."
+    },
+    "toOrder": {
+      "eyebrow": "Organisé sur mesure",
+      "title": "Des idées sans itinéraire fixe pour l’instant",
+      "intro": "Ce sont des expériences que nous montons sur demande. Dites-nous ce qui vous intéresse et nous construirons la journée autour.",
+      "action": "Se renseigner"
+    },
+    "practical": {
+      "eyebrow": "Comment se passe une excursion",
+      "title": "Des journées simples, quelques détails utiles",
+      "note": "karibu",
+      "items": [
+        { "title": "Le point de départ", "body": "La plupart des excursions partent de Moshi et y reviennent. La page de chaque sortie donne le programme de la journée, du trajet aller à l’heure du retour." },
+        { "title": "Quoi emporter", "body": "Des chaussures qui accrochent, un chapeau, de la crème solaire, une veste de pluie légère et un peu de monnaie. Pour les sources et la cascade, un maillot et une serviette." },
+        { "title": "Les bons jours", "body": "La veille d’une ascension, pour se dégourdir les jambes. Le lendemain, pour les reposer. Ou n’importe quelle journée libre entre un safari et un vol." }
+      ]
+    },
+    "band": {
+      "title": "Une journée libre à Moshi ?",
+      "intro": "Dites-nous où vous logez et ce qui vous tente : une marche, une baignade, un marché, un point de vue. Nous vous proposerons une journée qui convient."
+    }
+  }
+}

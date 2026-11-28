@@ -1,1 +1,205 @@
-{}
+{
+  "list": {
+    "eyebrow": "The full catalogue",
+    "note": "start anywhere",
+    "titles": {
+      "ALL": "Every trip we run",
+      "SAFARI": "Safaris",
+      "KILIMANJARO": "Kilimanjaro climbs",
+      "ZANZIBAR": "Zanzibar holidays",
+      "CULTURAL_ADVENTURE": "Culture and adventure",
+      "DAY_TRIP": "Day trips"
+    },
+    "intros": {
+      "ALL": "Safaris, Kilimanjaro climbs, days on Zanzibar and short outings from Moshi. Each one is a starting point: the dates, the pace and where you sleep are settled with you.",
+      "SAFARI": "Game drives in the northern parks and beyond, from a long weekend to a full week on the plains. Every route can be run privately on your own dates.",
+      "KILIMANJARO": "The routes up the mountain, with the number of days each one takes. More days means more time to get used to the altitude.",
+      "ZANZIBAR": "Beach days, Stone Town and the reef, on their own or at the end of a safari.",
+      "CULTURAL_ADVENTURE": "Village walks, time with the people who live beside the parks, and a few ways of seeing the country that do not involve a vehicle.",
+      "DAY_TRIP": "Out in the morning and back by evening. Good for a spare day before a climb or after a safari."
+    },
+    "metaTitles": {
+      "ALL": "Tanzania tours and safari packages",
+      "SAFARI": "Tanzania safari packages",
+      "KILIMANJARO": "Kilimanjaro climbs by route",
+      "ZANZIBAR": "Zanzibar holiday packages",
+      "CULTURAL_ADVENTURE": "Cultural and adventure tours",
+      "DAY_TRIP": "Day trips in northern Tanzania"
+    },
+    "metaDescriptions": {
+      "ALL": "Every safari, Kilimanjaro climb, Zanzibar holiday and day trip from Go Away Tours & Travel in Moshi. Filter by type, place, difficulty and style.",
+      "SAFARI": "Safari packages in Tanzania with full day-by-day itineraries, planned from Moshi on your own dates. Ask for a quote on any of them.",
+      "KILIMANJARO": "Kilimanjaro climbing packages by route and number of days, each with a day-by-day itinerary, planned by a team based in Moshi.",
+      "ZANZIBAR": "Zanzibar beach holidays, island tours and safari-and-beach trips, each with a day-by-day plan you can adjust.",
+      "CULTURAL_ADVENTURE": "Village walks, community visits and other ways to see Tanzania, with clear itineraries and a quote on request.",
+      "DAY_TRIP": "Day trips and short excursions with Go Away Tours & Travel: out in the morning, back by evening, with a clear plan for the day."
+    },
+    "pageSuffix": "page {page}",
+    "typesLabel": "Trip type",
+    "allTypes": "All trips",
+    "filters": {
+      "title": "Narrow it down",
+      "toggle": "Filters",
+      "activeCount": "{count} active",
+      "search": "Search",
+      "searchPlaceholder": "Serengeti, Lemosho, honeymoon",
+      "destination": "Destination",
+      "anyDestination": "Anywhere",
+      "category": "Kind of trip",
+      "anyCategory": "Any kind",
+      "difficulty": "Difficulty",
+      "anyDifficulty": "Any level",
+      "style": "Travel style",
+      "anyStyle": "Private or group",
+      "apply": "Show trips",
+      "activeLabel": "Active filters",
+      "remove": "Remove filter: {label}",
+      "clearAll": "Clear all"
+    },
+    "count": "{count, plural, =0 {No trips} one {# trip} other {# trips}}",
+    "range": "Showing {from} to {to} of {total}",
+    "resultsLabel": "Trips",
+    "pagination": {
+      "label": "Pages of trips",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "current": "Page {page}, current page"
+    },
+    "empty": {
+      "title": "Nothing fits those filters together",
+      "body": "No trip in the catalogue matches all of them at once. Loosen one, or tell us what you were looking for and we will plan it for you.",
+      "clear": "Clear the filters",
+      "plan": "Plan a trip with us"
+    },
+    "tailor": {
+      "note": "not on the list?",
+      "title": "A trip does not have to be on this page",
+      "body": "Longer, shorter, a different park, a rest day in the middle. Tell us and we plan it to order.",
+      "cta": "Plan your trip"
+    }
+  },
+  "detail": {
+    "nav": {
+      "label": "On this page",
+      "overview": "Overview",
+      "itinerary": "Itinerary",
+      "included": "Included",
+      "prices": "Dates & prices",
+      "gallery": "Gallery"
+    },
+    "facts": {
+      "label": "Key facts",
+      "duration": "Duration",
+      "type": "Trip type",
+      "difficulty": "Difficulty",
+      "route": "Route",
+      "groupSize": "Group size",
+      "travelStyle": "Travel style",
+      "start": "Starts",
+      "end": "Ends",
+      "startEnd": "Starts and ends",
+      "groupFrom": "{min, plural, one {From # traveller} other {From # travellers}}",
+      "groupRange": "{min} to {max} travellers",
+      "groupExact": "{max, plural, one {# traveller} other {# travellers}}"
+    },
+    "price": {
+      "label": "Price",
+      "onRequest": "Price on request",
+      "seePrices": "Dates and prices"
+    },
+    "cta": {
+      "contact": "Contact us",
+      "notBookable": "Currently not available for booking",
+      "notBookableHint": "Write to us and we can suggest something close to it.",
+      "whatsapp": "Hello, I am interested in this trip: {title}."
+    },
+    "overview": {
+      "eyebrow": "Overview",
+      "title": "About this trip",
+      "highlightsTitle": "What stands out",
+      "note": "the short version",
+      "placesTitle": "Places on this trip"
+    },
+    "route": {
+      "eyebrow": "On the map",
+      "title": "Where this trip takes you",
+      "intro": "Choose a place on the map to read about it."
+    },
+    "itinerary": {
+      "eyebrow": "Day by day",
+      "title": "The itinerary",
+      "intro": "A plan to start from. Days can be swapped, slowed down or added before you travel.",
+      "note": "pole pole",
+      "expandAll": "Open all days",
+      "collapseAll": "Close all days",
+      "day": "Day {day}",
+      "activities": "What you do",
+      "locations": "Along the way",
+      "accommodation": "Where you sleep",
+      "meals": "Meals",
+      "travelTime": "On the road",
+      "emptyTitle": "The day-by-day plan is written with you",
+      "emptyBody": "This trip has no fixed itinerary published yet. Ask us and we send the full plan for your dates."
+    },
+    "included": {
+      "eyebrow": "What is covered",
+      "title": "Included and not included",
+      "included": "Included",
+      "excluded": "Not included",
+      "onRequest": "We list exactly what is covered in your quote.",
+      "optionalTitle": "Optional extras",
+      "optionalIntro": "Mention any of these when you ask for your quote.",
+      "optionalOnRequest": "price on request",
+      "waysTitle": "Ways to do this trip",
+      "tiersTitle": "Level of comfort",
+      "tiersBody": "Tell us the level of comfort you want and we match the places you sleep to it.",
+      "stylesTitle": "Private or shared",
+      "stylePrivate": "Your own guide and vehicle, on the dates you choose.",
+      "styleGroup": "You share the trip with other travellers on a set departure."
+    },
+    "prices": {
+      "eyebrow": "Dates and prices",
+      "title": "When it runs and what it costs",
+      "datesTitle": "Open departures",
+      "spotsLeft": "{count, plural, one {# place left} other {# places left}}",
+      "spotsOpen": "Places available",
+      "askDate": "Ask about this date",
+      "ownDatesTitle": "Your own dates",
+      "ownDatesBody": "No fixed departures are listed for this trip at the moment. Tell us when you would like to travel.",
+      "rulesTitle": "Prices",
+      "anyStyle": "All travel styles",
+      "option": "Option",
+      "travellers": "Travellers",
+      "adult": "Adult",
+      "child": "Child",
+      "perPerson": "per person",
+      "perGroup": "per group",
+      "paxRange": "{min} to {max}",
+      "paxFrom": "{min} or more",
+      "paxUpTo": "up to {max}",
+      "anyPax": "Any group size",
+      "noChildPrice": "on request",
+      "onRequestTitle": "Prices on request",
+      "onRequestBody": "The price depends on your dates, how many of you travel and where you choose to sleep, so we quote each trip individually. Send us those three things and we reply with a full price and what it covers.",
+      "noteLabel": "Good to know"
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "title": "Photographs",
+      "open": "Open photo {n} of {total}",
+      "more": "+{count} more",
+      "dialogLabel": "Photo viewer",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "counter": "{n} of {total}"
+    },
+    "related": {
+      "eyebrow": "Keep looking",
+      "title": "Trips close to this one",
+      "viewAll": "All trips",
+      "railLabel": "Related trips"
+    }
+  }
+}

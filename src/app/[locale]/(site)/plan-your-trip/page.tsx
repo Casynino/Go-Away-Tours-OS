@@ -1,0 +1,103 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { listDestinations } from '@/lib/catalog';
+import { asFailureCode, issueFormToken, looksLikeReference } from '@/lib/enquiries';
+import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
+import { getSettings } from '@/lib/settings';
+import { routing } from '@/i18n/routing';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { PageHero } from '@/components/media/PageHero';
+import { Breadcrumbs } from '@/components/site/Breadcrumbs';
+import { Section } from '@/components/site/Section';
+import { Confirmation } from '@/components/enquiries/Confirmation';
+import { TripPlanner } from '@/components/enquiries/TripPlanner';
+import { sendTripPlan, sendTripPlanPlain } from './actions';
+
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'planner' });
+  return buildMetadata({ locale, path: '/plan-your-trip', title: t('meta.title'), description: t('meta.description') });
+}
+
+export default async function PlanYourTripPage({ params, searchParams }: Props) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  const [query, t, f, m, c, settings, places] = await Promise.all([
+    searchParams,
+    getTranslations('planner'),
+    getTranslations('forms'),
+    getTranslations('meta'),
+    getTranslations('common'),
+    getSettings(),
+    // The planner still works from free text if the list of places cannot be read.
+    listDestinations().catch((error: unknown) => {
+      console.error('Planner: destinations could not be loaded:', error instanceof Error ? error.name : 'unknown error');
+      return [];
+    }),
+  ]);
+
+  // A plain form post comes back here with the outcome in the address.
+  const sent = typeof query.sent === 'string' && looksLikeReference(query.sent) ? query.sent : null;
+  const failed = asFailureCode(typeof query.failed === 'string' ? query.failed : undefined);
+
+  // Arriving from a destination page ("Plan a trip here"): that place starts ticked. Only a slug we really have.
+  const wanted = typeof query.destination === 'string' ? query.destination : '';
+  const preselected = places.some((place) => place.slug === wanted) ? [wanted] : [];
+
+  // The date pickers offer the same window the server accepts: from yesterday (time zones) to three years ahead.
+  const now = new Date();
+  const minDate = new Date(now.getTime() - DAY_MS).toISOString().slice(0, 10);
+  const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 3, now.getUTCMonth(), now.getUTCDate())).toISOString().slice(0, 10);
+
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: m('breadcrumbHome'), url: absoluteUrl(locale, '/') },
+          { name: t('hero.crumb'), url: absoluteUrl(locale, '/plan-your-trip') },
+        ])}
+      />
+
+      <PageHero
+        clips={['savannah-aerial', 'giraffe', 'zanzibar-coast']}
+        portraitClip="elephant-portrait"
+        pauseLabel={c('video.pause')}
+        playLabel={c('video.play')}
+        eyebrow={t('hero.eyebrow')}
+        title={t('hero.title')}
+        intro={t('hero.intro')}
+        note={t('hero.note')}
+        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: t('hero.crumb') }]} />}
+      />
+
+      <Section tone="paper" space="md" id="planner">
+        {sent ? (
+          <Confirmation kind="planner" reference={sent} className="mx-auto max-w-4xl" />
+        ) : (
+          <TripPlanner
+            locale={locale}
+            token={issueFormToken('planner')}
+            send={sendTripPlan}
+            sendPlain={sendTripPlanPlain}
+            failure={failed ? f(`status.${failed}`) : undefined}
+            destinations={places.map((place) => ({ slug: place.slug, name: place.name, imageUrl: place.heroImageUrl }))}
+            initialDestinations={preselected}
+            currencies={settings.commerce.enabledCurrencies}
+            defaultCurrency={settings.commerce.defaultCurrency}
+            minDate={minDate}
+            maxDate={maxDate}
+          />
+        )}
+      </Section>
+    </>
+  );
+}

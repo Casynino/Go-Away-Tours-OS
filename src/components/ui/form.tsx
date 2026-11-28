@@ -43,7 +43,7 @@ export function TextField({ label, name, hint, error, className, id, ...rest }: 
       </label>
       <input id={fieldId} name={name} className="field" aria-invalid={error ? true : undefined} aria-describedby={describedBy} {...rest} />
       {error ? (
-        <p id={`${fieldId}-error`} className="mt-1.5 text-sm text-[#f6a58c]">
+        <p id={`${fieldId}-error`} className="mt-1.5 text-sm text-danger-soft">
           {error}
         </p>
       ) : hint ? (
@@ -72,7 +72,7 @@ export function FormMessage({ state, className }: { state: FormState; className?
   return (
     <p
       role={state.ok ? 'status' : 'alert'}
-      className={cn('flex items-start gap-2 text-sm', state.ok ? 'text-[#9fe0c0]' : 'text-[#f6a58c]', className)}
+      className={cn('flex items-start gap-2 text-sm', state.ok ? 'text-success' : 'text-danger-soft', className)}
     >
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
       {state.message}

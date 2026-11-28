@@ -1,1 +1,20 @@
-{}
+{
+  "linksLabel": "Pie de página",
+  "blurb": "Una agencia de viajes en Moshi, a los pies del Kilimanjaro. Cada viaje se planifica a medida y hablas con las personas que lo llevan.",
+  "groups": {
+    "trips": "Viajes",
+    "planning": "Preparación",
+    "company": "La empresa"
+  },
+  "postcardNote": "Escríbenos",
+  "postcardText": "Cuéntanos cuándo te gustaría venir y quién viaja. El resto lo armamos juntos.",
+  "postcardAction": "Contactar con la oficina",
+  "address": "Dirección",
+  "phone": "Teléfono",
+  "whatsapp": "WhatsApp",
+  "email": "Correo",
+  "hours": "Horario",
+  "follow": "Síguenos",
+  "newTab": "se abre en una pestaña nueva",
+  "rights": "© {year} {name}. Todos los derechos reservados."
+}

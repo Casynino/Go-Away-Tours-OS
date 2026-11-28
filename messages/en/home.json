@@ -1,1 +1,113 @@
-{}
+{
+  "metaTitle": "Go Away Tours & Travel | Tanzania safaris & Kilimanjaro",
+  "metaDescription": "A tour company in Moshi, at the foot of Kilimanjaro. Safaris, Kilimanjaro climbs, Zanzibar holidays and day trips, planned around your dates.",
+  "hero": {
+    "line1": "Go where",
+    "line2": "you feel",
+    "line3": "most alive",
+    "note": "karibu Tanzania",
+    "intro": "Wildlife safaris, Kilimanjaro climbs and slow days on Zanzibar, each one planned with you from our office in Moshi.",
+    "explore": "Explore safaris",
+    "cue": "Start looking around",
+    "place": "Written from Moshi, Tanzania",
+    "captions": {
+      "savannah": "Low over the savannah at dusk",
+      "lioness": "A lioness on the move",
+      "zebras": "Zebras on green plains",
+      "giraffe": "A giraffe at an acacia",
+      "coast": "A palm coast from the air",
+      "elephant": "An elephant under big clouds"
+    }
+  },
+  "ways": {
+    "title": "Three ways in, and a couple of side doors",
+    "intro": "Most trips here begin with one of three things: the animals, the mountain or the sea. Pick one and have a look.",
+    "note": "start anywhere",
+    "label": "Kinds of trip",
+    "items": {
+      "safaris": {
+        "text": "Days out in an open-roof vehicle with a guide who knows where to look, and evenings in camp or at a lodge.",
+        "cta": "See the safaris"
+      },
+      "kilimanjaro": {
+        "text": "Africa's highest mountain, climbed on foot over several days. The route you choose decides the pace and the scenery.",
+        "cta": "See the climbs"
+      },
+      "zanzibar": {
+        "text": "White sand, warm water and the old lanes of Stone Town. A trip of its own, or the quiet end to a safari.",
+        "cta": "See Zanzibar"
+      },
+      "dayTrips": {
+        "text": "Out from Moshi in the morning and back by evening. Good for the days either side of a longer trip.",
+        "cta": "See the day trips"
+      },
+      "culture": {
+        "text": "Walks with a local guide, time in a village, a balloon over the plains at first light.",
+        "cta": "Browse all tours"
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Featured trips",
+    "title": "A few trips to start from",
+    "intro": "Each one is a starting point. Change the length, the pace or the places, and we will price it for you.",
+    "viewAll": "View all tours"
+  },
+  "map": {
+    "title": "Find your way around Tanzania",
+    "intro": "Choose a place on the map to see what it is like, then open it for the trips that go there.",
+    "note": "go on, pick one"
+  },
+  "destinations": {
+    "title": "Places worth the journey",
+    "intro": "Parks, a mountain and an island. Each has its own season and its own reason to go.",
+    "viewAll": "All destinations"
+  },
+  "why": {
+    "eyebrow": "How we work",
+    "title": "Planned in Moshi, close to the mountain",
+    "intro": "No big promises here. Just how a trip with us is put together.",
+    "note": "pole pole, no rushing",
+    "items": {
+      "moshi": {
+        "title": "Based in Moshi",
+        "text": "Our office is in Moshi, the town at the foot of Kilimanjaro. Your trip is planned and looked after from here."
+      },
+      "order": {
+        "title": "Every trip is planned to order",
+        "text": "The itineraries on this site are starting points. We fit the route, the length and the pace to your dates and the people travelling."
+      },
+      "direct": {
+        "title": "You deal with the team who run your trip",
+        "text": "The people who answer your first message are the people who organise the journey. Nobody stands in between."
+      },
+      "group": {
+        "title": "Private or small group",
+        "text": "Travel with just your own party, or ask about joining a small group on the trips that offer it."
+      },
+      "comfort": {
+        "title": "You choose the comfort level",
+        "text": "Budget, standard, mid-range or luxury. Tell us which suits you and we quote for that."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "What travellers told us afterwards",
+    "intro": "Their own words, printed as they sent them.",
+    "viewAll": "Read all reviews",
+    "rating": "Rated {rating} out of 5"
+  },
+  "newsletter": {
+    "title": "Letters from Moshi",
+    "intro": "An occasional email about seasons, routes and trip ideas. Nothing else.",
+    "note": "from the foot of the mountain",
+    "emailLabel": "Email address",
+    "placeholder": "you@example.com",
+    "submit": "Sign me up",
+    "privacy": "We use your address only for this newsletter. To be taken off the list, write to us and we will remove you.",
+    "success": "Asante. If that address was not on the list yet, it is now.",
+    "invalid": "That does not look like an email address. Please check it.",
+    "rateLimited": "Too many tries from this connection. Please wait a while and try again.",
+    "error": "We could not save that just now. Please try again in a moment."
+  }
+}

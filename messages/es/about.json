@@ -1,1 +1,177 @@
-{}
+{
+  "meta": {
+    "title": "Operador turístico en Moshi",
+    "description": "Un operador turístico de Moshi, al pie del Kilimanjaro. Cómo preparamos safaris, ascensiones y estancias en Zanzíbar, y qué pensamos del viaje."
+  },
+  "hero": {
+    "eyebrow": "Sobre nosotros",
+    "title": "Tanzania, preparada desde Moshi",
+    "intro": "Go Away Tours & Travel es un operador turístico de Moshi, la ciudad al pie del Kilimanjaro. Organizamos safaris, ascensiones, estancias en las islas y excursiones de un día, cada viaje pensado para quienes lo hacen.",
+    "note": "karibu sana"
+  },
+  "story": {
+    "eyebrow": "Quiénes somos",
+    "title": "Preparamos viajes en el país donde vivimos",
+    "p1": "Nuestra oficina está en Moshi. En las mañanas despejadas el Kilimanjaro se alza justo sobre los tejados, y la carretera hacia el oeste lleva a Arusha y, más allá, a los parques de safari del norte.",
+    "p2": "Para nosotros todos los viajes empiezan igual: con el mensaje de alguien que quiere ver leones, llegar al punto más alto de África o pasar una semana en la playa sin hacer nada. Lo leemos con atención, le preguntamos qué es lo que más le importa y a partir de ahí construimos la ruta. Los viajes de esta web son puntos de partida. Casi todos se pueden cambiar, y así debe ser.",
+    "p3": "Preferimos contarle con claridad lo que supone un viaje, los trayectos largos, las noches frías en la montaña, los meses de lluvia, antes que venderle una postal. Tanzania no necesita exageraciones.",
+    "teamLink": "Conocer al equipo"
+  },
+  "places": {
+    "label": "Lugares a los que llevamos a nuestros viajeros"
+  },
+  "beliefs": {
+    "eyebrow": "En qué creemos",
+    "title": "Algunas cosas que mantenemos siempre",
+    "intro": "Nada de esto es complicado. Es, sencillamente, lo que hace que un viaje aquí salga bien.",
+    "note": "despacio, despacio",
+    "items": {
+      "pace": {
+        "title": "Menos lugares, más tiempo",
+        "body": "Los parques están lejos unos de otros y las carreteras son lentas. Preferimos que pase la tarde observando elefantes a que los vea de pasada desde un coche en marcha. Por eso planificamos menos paradas y estancias más largas."
+      },
+      "season": {
+        "title": "La temporada manda",
+        "body": "Las manadas siguen la lluvia y la hierba, así que su ubicación cambia a lo largo del año. La montaña tiene meses más despejados y meses más húmedos. Partimos de las fechas en que puede viajar y le contamos con franqueza cómo es esa época."
+      },
+      "polepole": {
+        "title": "Pole pole",
+        "body": "Significa despacio, y en el Kilimanjaro lo oirá todo el día. Caminar despacio y dar tiempo al cuerpo para acostumbrarse a la altura importa más que estar en forma. Preferimos añadir un día antes que meterle prisa."
+      },
+      "plain": {
+        "title": "Decir qué está incluido",
+        "body": "Nuestros presupuestos detallan lo que cubre el precio y lo que no. Cuando un precio no está confirmado, lo decimos y le invitamos a pedir presupuesto. No publicamos cifras que no podamos mantener."
+      }
+    }
+  },
+  "journey": {
+    "eyebrow": "Cómo preparamos un viaje",
+    "title": "De su primer mensaje al camino",
+    "intro": "Cuatro pasos. Puede detenerse en cualquiera, y nada queda reservado antes del tercero.",
+    "notice": "una consulta nunca es una reserva",
+    "position": "{current} de {total}",
+    "cta": "Empezar con el planificador",
+    "steps": {
+      "inquiry": {
+        "status": "Consulta",
+        "title": "Usted nos escribe",
+        "body": "Envíe el planificador de viaje, una solicitud de presupuesto o un mensaje de WhatsApp. Basta con unas fechas aproximadas, quiénes viajan y lo que más desea ver. Es una pregunta, no una reserva: no se reserva nada y no se compromete a nada."
+      },
+      "design": {
+        "status": "Propuesta",
+        "title": "Trazamos la ruta",
+        "body": "Alguien de aquí lee su mensaje y le responde con una ruta día a día, dónde dormiría y un precio con lo que incluye. Cambie lo que quiera. Seguimos ajustando hasta que todo encaje."
+      },
+      "confirm": {
+        "status": "Confirmado",
+        "title": "Lo confirmamos",
+        "body": "Cuando nos da el visto bueno, comprobamos que todo esté disponible para sus fechas. Su viaje solo queda reservado cuando nosotros mismos se lo confirmamos. Ningún formulario de esta web confirma un viaje por sí solo."
+      },
+      "travel": {
+        "status": "En ruta",
+        "title": "Usted viaja",
+        "body": "Llega y el plan está listo. Las personas que prepararon el viaje siguen localizables mientras dura: si hay que cambiar algo, sabe a quién pedírselo."
+      }
+    }
+  },
+  "arrange": {
+    "eyebrow": "Qué organizamos",
+    "title": "De la sabana al arrecife",
+    "intro": "Se combinan bien. Un safari puede terminar en la playa, y una ascensión puede empezar con un día en los parques.",
+    "label": "Qué organizamos",
+    "items": {
+      "safaris": {
+        "title": "Safaris de fauna",
+        "body": "Los parques del norte y el sur, más tranquilo, por carretera o en avioneta."
+      },
+      "kilimanjaro": {
+        "title": "Ascensiones al Kilimanjaro",
+        "body": "Una ruta elegida según su ritmo, con tiempo para acostumbrarse a la altura."
+      },
+      "zanzibar": {
+        "title": "Vacaciones en Zanzíbar",
+        "body": "Días de playa, Stone Town y el arrecife, por sí solos o después de un safari."
+      },
+      "dayTrips": {
+        "title": "Excursiones de un día",
+        "body": "Salida de Moshi por la mañana y regreso antes de la noche."
+      },
+      "culture": {
+        "title": "Cultura y aventura",
+        "body": "Caminatas, visitas a aldeas, vuelos en globo y tiempo con la gente que vive aquí."
+      },
+      "tailor": {
+        "title": "Viajes a medida",
+        "body": "Empiece con una hoja en blanco y lo construimos con usted."
+      }
+    }
+  },
+  "where": {
+    "eyebrow": "Dónde estamos",
+    "title": "Nos encuentra en Moshi",
+    "body": "Moshi es la ciudad de la que salen quienes suben al Kilimanjaro, a poca distancia en coche del Aeropuerto Internacional del Kilimanjaro. Si ya está aquí, avísenos y pase a vernos.",
+    "note": "estamos aquí",
+    "mapLabel": "Mapa esquemático de Tanzania con Moshi señalado en el noreste",
+    "moshi": "Moshi",
+    "address": "Dirección",
+    "hours": "Horario",
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "contactCta": "Contactar",
+    "teamCta": "Conocer al equipo"
+  },
+  "team": {
+    "meta": {
+      "title": "Nuestro equipo en Moshi",
+      "description": "El equipo de Go Away Tours & Travel en Moshi: quién prepara su viaje, quién le guía y quién responde cuando llama."
+    },
+    "hero": {
+      "eyebrow": "Nuestro equipo",
+      "title": "Las personas detrás de su viaje",
+      "intro": "Un viaje lo prepara una persona, lo guía una persona y lo cuida una persona. Estas son las personas con las que trata cuando viaja con nosotros.",
+      "note": "karibu"
+    },
+    "grid": {
+      "eyebrow": "En la oficina y sobre el terreno",
+      "title": "Quiénes somos",
+      "label": "Miembros del equipo",
+      "photoAlt": "Retrato de {name}"
+    },
+    "empty": {
+      "eyebrow": "Retratos en camino",
+      "title": "Todavía no hemos puesto aquí nuestras caras",
+      "body": "Preferimos dejar esta página honesta antes que llenarla con fotos de desconocidos. Los nombres y retratos aparecerán aquí cuando el equipo los añada. Mientras tanto, le contamos quién hace qué y cómo contactarnos hoy mismo.",
+      "note": "solo personas reales"
+    },
+    "roles": {
+      "eyebrow": "Quién hace qué",
+      "title": "Con quién va a tratar",
+      "intro": "Sea cual sea el viaje, estas son las personas que participan en él.",
+      "items": {
+        "planner": {
+          "title": "Quien prepara su viaje",
+          "body": "Lee su consulta, redacta la ruta y el presupuesto, y es su contacto desde el primer mensaje."
+        },
+        "guide": {
+          "title": "Su guía de safari",
+          "body": "Conduce, encuentra los animales y conoce los parques. En un safari, el guía es la persona con la que pasa sus días."
+        },
+        "crew": {
+          "title": "Su equipo de montaña",
+          "body": "En el Kilimanjaro sube con un guía que marca el ritmo, y con porteadores y un cocinero que cargan y atienden el campamento."
+        },
+        "office": {
+          "title": "La oficina de Moshi",
+          "body": "Se ocupa de reservas, traslados y cambios mientras usted viaja, y es a quien llama si los planes se mueven."
+        }
+      }
+    },
+    "reach": {
+      "eyebrow": "Hablar con el equipo",
+      "title": "Hable con nosotros directamente",
+      "body": "Haga una pregunta, compruebe una fecha o simplemente salude. Lo lee una persona y responde una persona.",
+      "contactCta": "Contactar",
+      "aboutCta": "Cómo trabajamos"
+    }
+  }
+}

@@ -1,4 +1,36 @@
 {
-  "title": "Go Away Tours & Travel | Safaris in Tansania, Kilimandscharo und Sansibar",
-  "description": "Ein tansanischer Reiseveranstalter für Safaris, Kilimandscharo-Besteigungen und Sansibar-Urlaub, ganz nach Ihren Wünschen geplant."
+  "title": "Go Away Tours & Travel | Safaris in Tansania & Kilimandscharo",
+  "description": "Ein tansanischer Reiseveranstalter für Safaris, Kilimandscharo-Besteigungen und Sansibar-Urlaub, ganz nach Ihren Wünschen geplant.",
+  "siteName": "Go Away Tours & Travel",
+  "defaultImageAlt": "Eine einzelne Akazie in der Savanne bei Sonnenuntergang",
+  "breadcrumbHome": "Startseite",
+  "requestQuote": "Angebot anfragen",
+  "pageOf": "Seite {page} von {pageCount}",
+  "from": "ab",
+  "tripCount": "{count, plural, one {# Reise} other {# Reisen}}",
+  "enums": {
+    "serviceLine": {
+      "SAFARI": "Safari",
+      "KILIMANJARO": "Kilimandscharo-Besteigung",
+      "ZANZIBAR": "Sansibar",
+      "CULTURAL_ADVENTURE": "Kultur & Abenteuer",
+      "DAY_TRIP": "Tagesausflug"
+    },
+    "difficulty": {
+      "EASY": "Leicht",
+      "MODERATE": "Mittel",
+      "CHALLENGING": "Anspruchsvoll",
+      "STRENUOUS": "Sehr anstrengend"
+    },
+    "travelStyle": {
+      "PRIVATE": "Privatreise",
+      "GROUP": "Gruppenreise"
+    },
+    "accommodationTier": {
+      "BUDGET": "Budget",
+      "STANDARD": "Standard",
+      "MID_RANGE": "Mittelklasse",
+      "LUXURY": "Luxus"
+    }
+  }
 }

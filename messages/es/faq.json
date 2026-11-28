@@ -1,1 +1,33 @@
-{}
+{
+  "metaTitle": "Preguntas sobre viajar a Tanzania",
+  "metaDescription": "Respuestas claras sobre visados, salud, equipaje, propinas, la mejor época y la subida al Kilimanjaro, de un operador con base en Moshi.",
+  "eyebrow": "Preguntas",
+  "title": "Respuestas claras antes de reservar",
+  "intro": "Visados, vacunas, qué llevar, cuándo venir. Si la tuya no está, pregúntanos y la añadimos.",
+  "note": "uliza tu",
+  "topics": "Temas",
+  "general": "General",
+  "search": {
+    "label": "Buscar en las preguntas",
+    "placeholder": "Visado, malaria, propinas…",
+    "clear": "Borrar la búsqueda",
+    "count": "{count, plural, =0 {Ninguna pregunta coincide} one {# pregunta} other {# preguntas}}",
+    "none": "No hay nada que coincida con «{query}».",
+    "noneHint": "Prueba con una palabra más corta o envíanos la pregunta directamente.",
+    "ask": "Pregúntanos"
+  },
+  "disclaimer": "Los requisitos de entrada, las tasas y las recomendaciones de salud cambian. Consulta las fuentes oficiales para tu nacionalidad antes de reservar.",
+  "still": {
+    "eyebrow": "No está en la lista",
+    "title": "¿Aún tienes alguna duda?",
+    "text": "Envíanosla. Te responderán las personas que preparan los viajes, y una buena pregunta suele acabar en esta página.",
+    "contact": "Contactar"
+  },
+  "empty": {
+    "note": "uliza tu",
+    "title": "Todavía no hay preguntas publicadas",
+    "text": "Esta página se va llenando con lo que nos preguntan los viajeros. Mientras tanto, lo más rápido es escribirnos.",
+    "contact": "Hacer una pregunta",
+    "guide": "Leer la guía de viaje"
+  }
+}

@@ -1,4 +1,36 @@
 {
-  "title": "Go Away Tours & Travel | Safaris en Tanzanie, Kilimandjaro et Zanzibar",
-  "description": "Un tour-opérateur tanzanien pour les safaris, l'ascension du Kilimandjaro et les séjours à Zanzibar, organisés autour de vous."
+  "title": "Go Away Tours & Travel | Safaris en Tanzanie et Kilimandjaro",
+  "description": "Un tour-opérateur tanzanien pour les safaris, l'ascension du Kilimandjaro et les séjours à Zanzibar, organisés autour de vous.",
+  "siteName": "Go Away Tours & Travel",
+  "defaultImageAlt": "Un acacia solitaire dans la savane au coucher du soleil",
+  "breadcrumbHome": "Accueil",
+  "requestQuote": "Demander un devis",
+  "pageOf": "Page {page} sur {pageCount}",
+  "from": "à partir de",
+  "tripCount": "{count, plural, one {# voyage} other {# voyages}}",
+  "enums": {
+    "serviceLine": {
+      "SAFARI": "Safari",
+      "KILIMANJARO": "Ascension du Kilimandjaro",
+      "ZANZIBAR": "Zanzibar",
+      "CULTURAL_ADVENTURE": "Culture et aventure",
+      "DAY_TRIP": "Excursion à la journée"
+    },
+    "difficulty": {
+      "EASY": "Facile",
+      "MODERATE": "Modéré",
+      "CHALLENGING": "Exigeant",
+      "STRENUOUS": "Très exigeant"
+    },
+    "travelStyle": {
+      "PRIVATE": "Voyage privé",
+      "GROUP": "Départ en groupe"
+    },
+    "accommodationTier": {
+      "BUDGET": "Économique",
+      "STANDARD": "Standard",
+      "MID_RANGE": "Milieu de gamme",
+      "LUXURY": "Luxe"
+    }
+  }
 }

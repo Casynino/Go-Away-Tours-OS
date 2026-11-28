@@ -1,1 +1,126 @@
-{}
+{
+  "meta": {
+    "title": "Planifique su viaje a Tanzania",
+    "description": "Diseñe su viaje a Tanzania en cinco pasos: lugares, fechas y forma de viajar. Nuestro equipo en Moshi le responde con una ruta y un precio."
+  },
+  "hero": {
+    "crumb": "Planificar su viaje",
+    "eyebrow": "Viaje a medida",
+    "title": "Diseñe el viaje que tiene en mente",
+    "intro": "Cinco pasos breves. Elija los lugares que le atraen, díganos cuándo y con quién, y nosotros trazamos una ruta a su medida y le enviamos un precio.",
+    "note": "basta con una idea aproximada"
+  },
+  "progress": {
+    "label": "Pasos del planificador",
+    "stepOf": "Paso {current} de {total}"
+  },
+  "steps": {
+    "where": {
+      "name": "Dónde",
+      "title": "¿Adónde le gustaría ir?",
+      "intro": "Elija tantos como quiera. ¿Aún no lo sabe? Sáltese los lugares y cuéntenos qué le gustaría ver."
+    },
+    "when": {
+      "name": "Cuándo y quién",
+      "title": "¿Cuándo, y quién viaja?",
+      "intro": "No hacen falta fechas exactas. Un mes o una estación bastan para empezar."
+    },
+    "style": {
+      "name": "Estilo",
+      "title": "¿Cómo le gusta viajar?",
+      "intro": "Nos ayuda a elegir campamentos y lodges. Deje abierto lo que aún no haya decidido."
+    },
+    "you": {
+      "name": "Sobre usted",
+      "title": "¿Adónde le enviamos la propuesta?",
+      "intro": "Respondemos por correo electrónico. Un teléfono ayuda si surge alguna duda rápida."
+    },
+    "review": {
+      "name": "Revisión",
+      "title": "¿Está todo bien?",
+      "intro": "Revise los detalles, cambie lo que quiera y envíenoslo."
+    }
+  },
+  "destinations": {
+    "legend": "Lugares",
+    "empty": "Estamos actualizando nuestra lista de lugares. Indique adónde le gustaría ir en el campo de abajo.",
+    "otherLabel": "¿Otro lugar, o aún no lo sabe?",
+    "otherPlaceholder": "Por ejemplo: Ruaha, el lago Natron, o donde mejor se vea la fauna en agosto"
+  },
+  "interests": {
+    "legend": "¿Qué le atrae?",
+    "wildlife": "Grandes animales",
+    "migration": "La Gran Migración",
+    "kilimanjaro": "Subir al Kilimanjaro",
+    "beach": "Playa y océano",
+    "culture": "Cultura y vida local",
+    "walking": "Caminatas y senderismo",
+    "photography": "Fotografía",
+    "balloon": "Vuelo en globo",
+    "family": "Viajar con niños",
+    "honeymoon": "Luna de miel"
+  },
+  "when": {
+    "datesLegend": "Fechas del viaje",
+    "windowLabel": "O describa la época del año",
+    "windowPlaceholder": "Por ejemplo: finales de junio, unos diez días",
+    "partyLegend": "Viajeros"
+  },
+  "style": {
+    "tierLegend": "Su alojamiento",
+    "tierOpen": "Aún no lo sé",
+    "tierOpenHint": "Le proponemos lo que mejor encaje con la ruta.",
+    "tiers": {
+      "BUDGET": "Campamentos sencillos y casas de huéspedes. Importan más los días fuera que la habitación.",
+      "STANDARD": "Lodges y campamentos de lona cómodos, con baño propio.",
+      "MID_RANGE": "Lodges y campamentos bien situados, con más espacio y más servicio.",
+      "LUXURY": "Lodges y campamentos pequeños y especiales, en los mejores enclaves."
+    },
+    "budgetLegend": "Presupuesto por persona",
+    "budgetHint": "Bastan cifras aproximadas. Déjelo vacío si prefiere ver lo que le proponemos.",
+    "budgetMin": "Desde",
+    "budgetMax": "Hasta",
+    "budgetCurrency": "Moneda",
+    "requirements": "¿Qué debemos tener en cuenta?",
+    "requirementsHint": "Dietas, movilidad, edades de los niños, un cumpleaños o aniversario durante el viaje."
+  },
+  "you": {
+    "comments": "¿Algo más?",
+    "commentsHint": "Vuelos ya reservados, lugares que ya conoce, cosas que prefiere evitar."
+  },
+  "nav": {
+    "back": "Atrás",
+    "next": "Continuar",
+    "send": "Enviar mi plan"
+  },
+  "review": {
+    "edit": "Cambiar",
+    "empty": "Sin indicar",
+    "needs": "A tener en cuenta",
+    "contact": "Responder a",
+    "note": "Al enviarlo nos pide una propuesta. No hay nada reservado ni ningún pago pendiente."
+  },
+  "summary": {
+    "title": "Su viaje hasta ahora",
+    "note": "va tomando forma",
+    "empty": "Elija un lugar o dos y su viaje empezará a aparecer aquí.",
+    "where": "Dónde",
+    "interests": "Intereses",
+    "when": "Cuándo",
+    "who": "Quién",
+    "stay": "Alojamiento",
+    "budget": "Presupuesto",
+    "adults": "{count, plural, one {# adulto} other {# adultos}}",
+    "children": "{count, plural, one {# niño} other {# niños}}",
+    "from": "desde el {date}",
+    "flexible": "fechas flexibles",
+    "flexibleOnly": "Fechas abiertas",
+    "budgetRange": "de {min} a {max} {currency} por persona",
+    "budgetMin": "desde {min} {currency} por persona",
+    "budgetMax": "hasta {max} {currency} por persona"
+  },
+  "help": {
+    "title": "¿Prefiere comentarlo antes?",
+    "link": "Contacte con nosotros"
+  }
+}

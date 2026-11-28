@@ -1,1 +1,113 @@
-{}
+{
+  "metaTitle": "Go Away Tours & Travel | Safaris in Tansania & Kilimandscharo",
+  "metaDescription": "Ein Reiseveranstalter in Moshi am Fuß des Kilimandscharo. Safaris, Besteigungen, Sansibar-Urlaub und Tagesausflüge, geplant nach Ihren Reisedaten.",
+  "hero": {
+    "line1": "Dorthin, wo Sie",
+    "line2": "sich am lebendigsten",
+    "line3": "fühlen",
+    "note": "karibu Tanzania",
+    "intro": "Safaris, Kilimandscharo-Besteigungen und ruhige Tage auf Sansibar. Jede Reise planen wir gemeinsam mit Ihnen, von unserem Büro in Moshi aus.",
+    "explore": "Safaris entdecken",
+    "cue": "Jetzt umsehen",
+    "place": "Geschrieben in Moshi, Tansania",
+    "captions": {
+      "savannah": "Tief über der Savanne in der Abenddämmerung",
+      "lioness": "Eine Löwin unterwegs",
+      "zebras": "Zebras auf grüner Ebene",
+      "giraffe": "Eine Giraffe an einer Akazie",
+      "coast": "Eine Palmenküste aus der Luft",
+      "elephant": "Ein Elefant unter großen Wolken"
+    }
+  },
+  "ways": {
+    "title": "Drei Wege hinein und ein paar Seitentüren",
+    "intro": "Die meisten Reisen beginnen hier mit einem von drei Wünschen: die Tiere, der Berg oder das Meer. Wählen Sie einen und sehen Sie sich um.",
+    "note": "fangen Sie irgendwo an",
+    "label": "Reisearten",
+    "items": {
+      "safaris": {
+        "text": "Tage im Geländewagen mit offenem Dach, mit einem Guide, der weiß, wo man hinschauen muss. Abends im Camp oder in der Lodge.",
+        "cta": "Zu den Safaris"
+      },
+      "kilimanjaro": {
+        "text": "Der höchste Berg Afrikas, zu Fuß in mehreren Tagen bestiegen. Die Route, die Sie wählen, bestimmt Tempo und Landschaft.",
+        "cta": "Zu den Besteigungen"
+      },
+      "zanzibar": {
+        "text": "Weißer Sand, warmes Wasser und die alten Gassen von Stone Town. Eine Reise für sich oder der ruhige Abschluss einer Safari.",
+        "cta": "Zu Sansibar"
+      },
+      "dayTrips": {
+        "text": "Morgens ab Moshi, abends wieder zurück. Gut für die Tage vor oder nach einer längeren Reise.",
+        "cta": "Zu den Tagesausflügen"
+      },
+      "culture": {
+        "text": "Wanderungen mit einem einheimischen Guide, Zeit in einem Dorf, eine Ballonfahrt über die Ebenen bei Sonnenaufgang.",
+        "cta": "Alle Reisen ansehen"
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Ausgewählte Reisen",
+    "title": "Ein paar Reisen für den Anfang",
+    "intro": "Jede ist ein Ausgangspunkt. Ändern Sie Dauer, Tempo oder Orte, und wir nennen Ihnen den Preis dafür.",
+    "viewAll": "Alle Reisen ansehen"
+  },
+  "map": {
+    "title": "Tansania auf einen Blick",
+    "intro": "Wählen Sie einen Ort auf der Karte und sehen Sie, wie es dort ist. Auf seiner Seite finden Sie die Reisen, die dorthin führen.",
+    "note": "nur zu, suchen Sie einen aus"
+  },
+  "destinations": {
+    "title": "Orte, die den Weg lohnen",
+    "intro": "Parks, ein Berg und eine Insel. Jeder Ort hat seine Jahreszeit und seinen eigenen Grund für einen Besuch.",
+    "viewAll": "Alle Reiseziele"
+  },
+  "why": {
+    "eyebrow": "So arbeiten wir",
+    "title": "Geplant in Moshi, ganz nah am Berg",
+    "intro": "Keine großen Versprechen. Nur so entsteht eine Reise mit uns.",
+    "note": "pole pole, ohne Eile",
+    "items": {
+      "moshi": {
+        "title": "Zu Hause in Moshi",
+        "text": "Unser Büro liegt in Moshi, der Stadt am Fuß des Kilimandscharo. Von hier aus wird Ihre Reise geplant und betreut."
+      },
+      "order": {
+        "title": "Jede Reise wird individuell geplant",
+        "text": "Die Reiseverläufe auf dieser Website sind Ausgangspunkte. Route, Dauer und Tempo passen wir an Ihre Reisedaten und Ihre Mitreisenden an."
+      },
+      "direct": {
+        "title": "Sie sprechen mit dem Team, das Ihre Reise durchführt",
+        "text": "Wer Ihre erste Nachricht beantwortet, organisiert auch Ihre Reise. Niemand steht dazwischen."
+      },
+      "group": {
+        "title": "Privat oder in kleiner Gruppe",
+        "text": "Reisen Sie nur mit Ihren eigenen Leuten, oder fragen Sie nach einem Platz in einer kleinen Gruppe, wo eine Reise das anbietet."
+      },
+      "comfort": {
+        "title": "Sie wählen den Komfort",
+        "text": "Budget, Standard, Mittelklasse oder Luxus. Sagen Sie uns, was zu Ihnen passt, und wir erstellen das Angebot dafür."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Was uns Reisende danach erzählt haben",
+    "intro": "Ihre eigenen Worte, so veröffentlicht, wie sie uns geschickt wurden.",
+    "viewAll": "Alle Bewertungen lesen",
+    "rating": "Bewertung: {rating} von 5"
+  },
+  "newsletter": {
+    "title": "Briefe aus Moshi",
+    "intro": "Ab und zu eine E-Mail über Jahreszeiten, Routen und Reiseideen. Sonst nichts.",
+    "note": "vom Fuß des Berges",
+    "emailLabel": "E-Mail-Adresse",
+    "placeholder": "sie@beispiel.de",
+    "submit": "Anmelden",
+    "privacy": "Wir verwenden Ihre Adresse nur für diesen Newsletter. Zum Abmelden schreiben Sie uns, und wir nehmen Sie aus der Liste.",
+    "success": "Asante. Falls diese Adresse noch nicht auf der Liste stand, steht sie jetzt darauf.",
+    "invalid": "Das sieht nicht nach einer E-Mail-Adresse aus. Bitte prüfen Sie die Eingabe.",
+    "rateLimited": "Zu viele Versuche über diese Verbindung. Bitte warten Sie einen Moment und versuchen Sie es dann erneut.",
+    "error": "Das konnten wir gerade nicht speichern. Bitte versuchen Sie es gleich noch einmal."
+  }
+}

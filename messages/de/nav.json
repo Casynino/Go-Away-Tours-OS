@@ -1,1 +1,46 @@
-{}
+{
+  "primaryLabel": "Hauptnavigation",
+  "homeLink": "Go Away Tours & Travel, Startseite",
+  "home": "Start",
+  "safaris": "Safaris",
+  "kilimanjaro": "Kilimandscharo",
+  "zanzibar": "Sansibar",
+  "destinations": "Reiseziele",
+  "dayTrips": "Tagesausflüge",
+  "tours": "Alle Reisen",
+  "travelGuide": "Reiseführer",
+  "about": "Über uns",
+  "team": "Unser Team",
+  "faq": "Fragen",
+  "reviews": "Bewertungen",
+  "contact": "Kontakt",
+  "plan": "Reise planen",
+  "planShort": "Planen",
+  "requestQuote": "Angebot anfragen",
+  "more": "Mehr",
+  "menu": "Menü",
+  "close": "Menü schließen",
+  "tabsLabel": "Schnellnavigation",
+  "sheetLabel": "Alle Seiten",
+  "contactLabel": "So erreichen Sie uns",
+  "call": "Anrufen",
+  "whatsapp": "WhatsApp",
+  "email": "E-Mail",
+  "moreNote": "Karibu. Lassen Sie sich Zeit.",
+  "groups": {
+    "trips": "Weitere Reisearten",
+    "know": "Vor der Reise",
+    "company": "Das Unternehmen"
+  },
+  "hints": {
+    "dayTrips": "Morgens los, abends zurück",
+    "tours": "Alle unsere Reisen, mit Filtern",
+    "destinations": "Parks, Berge und Inseln auf der Karte",
+    "travelGuide": "Reisezeit, Gepäck, Visum und Geld",
+    "faq": "Klare Antworten vor der Buchung",
+    "reviews": "Was Reisende uns danach erzählt haben",
+    "about": "Wer wir sind und wie wir arbeiten",
+    "team": "Die Menschen, die planen und führen",
+    "contact": "Direkt ins Büro"
+  }
+}

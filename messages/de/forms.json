@@ -1,1 +1,90 @@
-{}
+{
+  "trap": "Dieses Feld bitte leer lassen",
+  "sending": "Wird gesendet …",
+  "privacy": "Wir verwenden diese Angaben, um Ihre Anfrage zu beantworten.",
+  "status": {
+    "sent": "Gesendet. Vielen Dank.",
+    "invalid": "Einige Angaben stimmen noch nicht. Sie sind im Formular markiert.",
+    "blocked": "Das Senden hat nicht geklappt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal.",
+    "rateLimited": "Von Ihnen sind in kurzer Zeit mehrere Anfragen eingegangen. Bitte warten Sie einen Moment und versuchen Sie es dann erneut.",
+    "packageUnavailable": "Für diese Reise nehmen wir im Moment keine Anfragen an. Wählen Sie eine andere oder schreiben Sie uns über die Kontaktseite.",
+    "departureUnavailable": "Dieser Termin ist für Ihre Gruppe nicht mehr verfügbar. Wählen Sie einen anderen oder nennen Sie uns Ihre eigenen Daten.",
+    "error": "Bei uns ist etwas schiefgegangen und Ihre Anfrage wurde nicht gespeichert. Bitte versuchen Sie es gleich noch einmal."
+  },
+  "errors": {
+    "required": "Bitte füllen Sie dieses Feld aus.",
+    "tooLong": "Das ist zu lang. Bitte kürzen Sie den Text.",
+    "email": "Geben Sie eine E-Mail-Adresse an, an die wir antworten können.",
+    "phone": "Geben Sie eine Nummer mit Ländervorwahl an oder lassen Sie das Feld leer.",
+    "date": "Geben Sie ein gültiges Datum an.",
+    "datePast": "Dieses Datum liegt in der Vergangenheit.",
+    "dateFar": "Wir planen bis zu drei Jahre im Voraus.",
+    "dateOrder": "Das Enddatum liegt vor dem Startdatum.",
+    "datesOrFlexible": "Nennen Sie ein Startdatum oder kreuzen Sie an, dass Ihre Daten flexibel sind.",
+    "adults": "Geben Sie 1 bis 50 Erwachsene an.",
+    "children": "Geben Sie 0 bis 30 Kinder an.",
+    "budget": "Geben Sie den Betrag nur in Ziffern an.",
+    "budgetOrder": "Der obere Betrag ist niedriger als der erste.",
+    "choice": "Bitte wählen Sie eine der angebotenen Möglichkeiten.",
+    "name": "Bitte geben Sie Ihren Namen nur mit Buchstaben ein.",
+    "messageShort": "Erzählen Sie uns etwas mehr, damit wir Ihnen sinnvoll antworten können.",
+    "packageUnavailable": "Für diese Reise nehmen wir im Moment keine Anfragen an.",
+    "departureUnavailable": "Dieser Termin ist für Ihre Gruppe nicht verfügbar."
+  },
+  "fields": {
+    "fullName": "Vollständiger Name",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefon oder WhatsApp",
+    "phoneHint": "Mit Ländervorwahl, zum Beispiel +49 oder +41.",
+    "country": "Wohnsitzland",
+    "optional": "Freiwillig",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "childrenHint": "Nennen Sie uns das Alter in den Anmerkungen.",
+    "travelStart": "Startdatum",
+    "travelEnd": "Enddatum",
+    "datesFlexible": "Meine Daten sind flexibel",
+    "datesFlexibleHint": "Kreuzen Sie das auch an, wenn Sie noch keine Daten haben.",
+    "fewer": "eins weniger",
+    "more": "eins mehr"
+  },
+  "confirm": {
+    "stamp": "eingegangen",
+    "eyebrow": "Vielen Dank",
+    "title": {
+      "contact": "Ihre Nachricht ist bei uns",
+      "planner": "Ihr Reiseplan ist bei uns",
+      "quote": "Ihre Anfrage ist bei uns"
+    },
+    "lead": {
+      "contact": "Sie ist in unserem Büro in Moshi angekommen. Heben Sie die Referenz unten auf, falls Sie nachfragen möchten.",
+      "planner": "Alles, was Sie uns mitgeteilt haben, ist in unserem Büro in Moshi angekommen. Heben Sie die Referenz unten auf, falls Sie etwas ergänzen oder ändern möchten.",
+      "quote": "Sie ist in unserem Büro in Moshi angekommen. Heben Sie die Referenz unten auf: Sie brauchen sie, wenn Sie uns zu dieser Anfrage anrufen oder schreiben."
+    },
+    "referenceLabel": "Ihre Referenz",
+    "referenceHint": "Nennen Sie sie, wenn Sie uns anrufen oder schreiben.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "nextTitle": "So geht es weiter",
+    "steps": {
+      "read": {
+        "title": "Wir lesen sie",
+        "body": "Jemand aus unserem Team geht durch, was Sie geschickt haben."
+      },
+      "reply": {
+        "title": "Wir schreiben zurück",
+        "body": "Sie erhalten eine Antwort an die angegebene E-Mail-Adresse: mit Auskünften, ein paar Rückfragen oder einem ersten Vorschlag."
+      },
+      "confirm": {
+        "title": "Sie entscheiden",
+        "body": "Wir bestätigen eine Reise erst, wenn Sie mit den Einzelheiten zufrieden sind, und das schriftlich."
+      }
+    },
+    "notConfirmed": "Dies ist eine Anfrage, keine Buchung. Es ist nichts reserviert und keine Zahlung fällig, bis wir die Einzelheiten schriftlich mit Ihnen bestätigt haben.",
+    "links": {
+      "tours": "Alle Reisen ansehen",
+      "guide": "Den Reiseführer lesen",
+      "home": "Zurück zur Startseite"
+    }
+  }
+}

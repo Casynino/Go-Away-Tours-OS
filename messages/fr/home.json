@@ -1,1 +1,113 @@
-{}
+{
+  "metaTitle": "Go Away Tours & Travel | Safaris en Tanzanie et Kilimandjaro",
+  "metaDescription": "Une agence de voyages à Moshi, au pied du Kilimandjaro. Safaris, ascensions, séjours à Zanzibar et excursions à la journée, selon vos dates.",
+  "hero": {
+    "line1": "Partez là où",
+    "line2": "l'on se sent",
+    "line3": "le plus vivant",
+    "note": "karibu Tanzania",
+    "intro": "Safaris, ascensions du Kilimandjaro et journées tranquilles à Zanzibar : chaque voyage se prépare avec vous, depuis notre bureau de Moshi.",
+    "explore": "Découvrir les safaris",
+    "cue": "Commencer la visite",
+    "place": "Écrit depuis Moshi, Tanzanie",
+    "captions": {
+      "savannah": "Au ras de la savane, à la tombée du jour",
+      "lioness": "Une lionne en marche",
+      "zebras": "Des zèbres dans la plaine verte",
+      "giraffe": "Une girafe devant un acacia",
+      "coast": "Une côte bordée de palmiers, vue du ciel",
+      "elephant": "Un éléphant sous de grands nuages"
+    }
+  },
+  "ways": {
+    "title": "Trois portes d'entrée, et quelques chemins de traverse",
+    "intro": "Ici, la plupart des voyages commencent par une envie : les animaux, la montagne ou la mer. Choisissez-en une et regardez.",
+    "note": "commencez où vous voulez",
+    "label": "Types de voyage",
+    "items": {
+      "safaris": {
+        "text": "Des journées en véhicule à toit ouvrant, avec un guide qui sait où regarder, et des soirées au camp ou au lodge.",
+        "cta": "Voir les safaris"
+      },
+      "kilimanjaro": {
+        "text": "Le plus haut sommet d'Afrique, gravi à pied en plusieurs jours. La voie que vous choisissez donne le rythme et les paysages.",
+        "cta": "Voir les ascensions"
+      },
+      "zanzibar": {
+        "text": "Sable blanc, eau tiède et vieilles ruelles de Stone Town. Un voyage à part entière, ou la fin paisible d'un safari.",
+        "cta": "Voir Zanzibar"
+      },
+      "dayTrips": {
+        "text": "Départ de Moshi le matin, retour le soir. Parfait pour les jours qui entourent un voyage plus long.",
+        "cta": "Voir les excursions"
+      },
+      "culture": {
+        "text": "Des marches avec un guide local, du temps dans un village, un vol en montgolfière au-dessus des plaines au lever du jour.",
+        "cta": "Parcourir tous les voyages"
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Voyages à la une",
+    "title": "Quelques voyages pour commencer",
+    "intro": "Chacun est un point de départ. Changez la durée, le rythme ou les étapes, et nous vous en donnons le prix.",
+    "viewAll": "Voir tous les voyages"
+  },
+  "map": {
+    "title": "Repérez-vous en Tanzanie",
+    "intro": "Choisissez un lieu sur la carte pour voir à quoi il ressemble, puis ouvrez sa page pour les voyages qui y passent.",
+    "note": "allez-y, choisissez"
+  },
+  "destinations": {
+    "title": "Des lieux qui valent le voyage",
+    "intro": "Des parcs, une montagne et une île. Chacun a sa saison et sa bonne raison d'y aller.",
+    "viewAll": "Toutes les destinations"
+  },
+  "why": {
+    "eyebrow": "Notre façon de travailler",
+    "title": "Préparé à Moshi, tout près de la montagne",
+    "intro": "Pas de grandes promesses ici. Simplement la manière dont un voyage se construit avec nous.",
+    "note": "pole pole, sans se presser",
+    "items": {
+      "moshi": {
+        "title": "Installés à Moshi",
+        "text": "Notre bureau se trouve à Moshi, la ville au pied du Kilimandjaro. C'est d'ici que votre voyage est préparé et suivi."
+      },
+      "order": {
+        "title": "Chaque voyage est fait sur mesure",
+        "text": "Les itinéraires de ce site sont des points de départ. Nous adaptons le parcours, la durée et le rythme à vos dates et aux personnes qui voyagent."
+      },
+      "direct": {
+        "title": "Vous parlez à l'équipe qui organise votre voyage",
+        "text": "Les personnes qui répondent à votre premier message sont celles qui organisent le voyage. Personne ne s'intercale."
+      },
+      "group": {
+        "title": "En privé ou en petit groupe",
+        "text": "Voyagez uniquement entre vous, ou demandez à rejoindre un petit groupe sur les voyages qui le proposent."
+      },
+      "comfort": {
+        "title": "Vous choisissez le niveau de confort",
+        "text": "Économique, standard, intermédiaire ou luxe. Dites-nous ce qui vous convient et nous établissons le devis en conséquence."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Ce que les voyageurs nous ont dit au retour",
+    "intro": "Leurs propres mots, publiés tels qu'ils nous les ont envoyés.",
+    "viewAll": "Lire tous les avis",
+    "rating": "Note : {rating} sur 5"
+  },
+  "newsletter": {
+    "title": "Lettres de Moshi",
+    "intro": "Un e-mail de temps en temps sur les saisons, les itinéraires et des idées de voyage. Rien d'autre.",
+    "note": "depuis le pied de la montagne",
+    "emailLabel": "Adresse e-mail",
+    "placeholder": "vous@exemple.com",
+    "submit": "Je m'inscris",
+    "privacy": "Votre adresse ne sert qu'à cette lettre. Pour ne plus la recevoir, écrivez-nous et nous vous retirons de la liste.",
+    "success": "Asante. Si cette adresse n'était pas encore sur la liste, elle y est maintenant.",
+    "invalid": "Cela ne ressemble pas à une adresse e-mail. Merci de vérifier.",
+    "rateLimited": "Trop d'essais depuis cette connexion. Patientez un peu, puis réessayez.",
+    "error": "Impossible d'enregistrer pour l'instant. Réessayez dans un instant."
+  }
+}

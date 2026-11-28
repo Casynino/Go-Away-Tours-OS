@@ -1,1 +1,92 @@
-{}
+{
+  "meta": {
+    "title": "Angebot oder Buchung anfragen",
+    "description": "Fragen Sie einen Preis oder eine Buchung für eine Reise an. Nennen Sie Reisedaten und Gruppengröße, und unser Team in Moshi antwortet per E-Mail."
+  },
+  "hero": {
+    "crumb": "Angebot anfragen",
+    "eyebrow": "Buchungs- und Angebotsanfrage",
+    "title": "Preis erfragen oder Buchung anfragen",
+    "intro": "Wählen Sie die Reise, sagen Sie uns, wer mitkommt und wann. Wir prüfen, was zu Ihren Daten möglich ist, und antworten mit einem Preis und den nächsten Schritten.",
+    "note": "jetzt nichts zu zahlen"
+  },
+  "unavailable": {
+    "body": "Für die Reise aus Ihrem Link nehmen wir im Moment keine Anfragen an. Wählen Sie unten eine andere oder fragen Sie uns direkt danach.",
+    "link": "Zur Kontaktseite"
+  },
+  "intent": {
+    "legend": "Was möchten Sie tun?",
+    "book": {
+      "title": "Ich möchte diese Reise buchen",
+      "body": "Wir prüfen die Verfügbarkeit zu Ihren Daten und schicken Ihnen einen Buchungsvorschlag zur Bestätigung."
+    },
+    "price": {
+      "title": "Ich möchte nur einen Preis",
+      "body": "Wir schicken Ihnen ein Angebot. Sie verpflichten sich zu nichts."
+    }
+  },
+  "trip": {
+    "legend": "Die Reise",
+    "label": "Reise auswählen",
+    "placeholder": "Nach Name oder Ort suchen",
+    "undecided": "Noch unentschieden",
+    "undecidedHint": "Schreiben Sie in die Anmerkungen, was Sie suchen, und wir schlagen Ihnen eine Reise vor.",
+    "noMatch": "Dazu passt keine Reise. Versuchen Sie einen Ortsnamen oder wählen Sie „Noch unentschieden“.",
+    "change": "Andere Reise wählen",
+    "selected": "Gewählte Reise",
+    "view": "Ganzen Reiseverlauf ansehen",
+    "results": "{count, plural, one {# Reise} other {# Reisen}}",
+    "empty": "Unsere Reisen werden gerade aktualisiert. Senden Sie die Anfrage trotzdem und schreiben Sie uns, was Sie suchen."
+  },
+  "departure": {
+    "legend": "Termin",
+    "own": "Meine eigenen Daten",
+    "spots": "{count, plural, one {# Platz frei} other {# Plätze frei}}"
+  },
+  "dates": {
+    "legend": "Reisedaten"
+  },
+  "party": {
+    "legend": "Reisende"
+  },
+  "style": {
+    "legend": "So reisen Sie",
+    "travelStyle": "Reiseart",
+    "accommodation": "Unterkunft",
+    "any": "Keine Vorliebe"
+  },
+  "requirements": {
+    "label": "Was sollten wir wissen?",
+    "hint": "Ernährung, Mobilität, Alter der Kinder, ein besonderer Anlass oder Fragen zu dieser Reise."
+  },
+  "person": {
+    "legend": "Ihre Angaben"
+  },
+  "send": {
+    "book": "Buchungsanfrage senden",
+    "price": "Preis anfragen"
+  },
+  "note": "Dies ist eine Anfrage, keine bestätigte Buchung. Es wird kein Platz reserviert und keine Zahlung fällig, bis wir die Einzelheiten schriftlich mit Ihnen bestätigt haben.",
+  "how": {
+    "title": "So läuft eine Anfrage ab",
+    "steps": {
+      "send": {
+        "title": "Sie senden die Anfrage",
+        "body": "Das dauert ein paar Minuten und verpflichtet Sie zu nichts."
+      },
+      "check": {
+        "title": "Wir prüfen und antworten",
+        "body": "Wir sehen uns Ihre Daten, die Jahreszeit und Ihre Gruppe an und schreiben Ihnen mit einem Preis oder einem Vorschlag zurück."
+      },
+      "decide": {
+        "title": "Sie entscheiden",
+        "body": "Wenn es Ihnen zusagt, bestätigen wir die Buchung schriftlich und erklären, wie Sie bezahlen."
+      }
+    }
+  },
+  "help": {
+    "title": "Passt nichts so richtig?",
+    "body": "Planen Sie Ihre eigene Route mit uns, Schritt für Schritt.",
+    "link": "Reiseplaner öffnen"
+  }
+}

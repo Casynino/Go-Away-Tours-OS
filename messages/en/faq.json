@@ -1,1 +1,33 @@
-{}
+{
+  "metaTitle": "Tanzania travel questions answered",
+  "metaDescription": "Plain answers on visas, health, packing, tipping, the best season and climbing Kilimanjaro, from a tour operator based in Moshi.",
+  "eyebrow": "Questions",
+  "title": "Plain answers before you book",
+  "intro": "Visas, vaccinations, what to pack, when to come. If yours is not here, ask us and we will add it.",
+  "note": "uliza tu",
+  "topics": "Topics",
+  "general": "General",
+  "search": {
+    "label": "Search the questions",
+    "placeholder": "Visa, malaria, tipping…",
+    "clear": "Clear search",
+    "count": "{count, plural, =0 {No questions match} one {# question} other {# questions}}",
+    "none": "Nothing here matches “{query}”.",
+    "noneHint": "Try a shorter word, or send us the question directly.",
+    "ask": "Ask us"
+  },
+  "disclaimer": "Entry rules, fees and health advice change. Please check official sources for your nationality before you book.",
+  "still": {
+    "eyebrow": "Not on the list",
+    "title": "Still have a question?",
+    "text": "Send it to us. You will hear back from the people who plan the trips, and a good question usually ends up on this page.",
+    "contact": "Contact us"
+  },
+  "empty": {
+    "note": "uliza tu",
+    "title": "No questions published yet",
+    "text": "This page fills up with the things travellers ask us. Until then, the quickest way to get an answer is to ask.",
+    "contact": "Ask a question",
+    "guide": "Read the travel guide"
+  }
+}

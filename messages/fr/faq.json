@@ -1,1 +1,33 @@
-{}
+{
+  "metaTitle": "Questions sur un voyage en Tanzanie",
+  "metaDescription": "Des réponses claires sur les visas, la santé, les bagages, les pourboires, la saison et le Kilimandjaro, par une agence basée à Moshi.",
+  "eyebrow": "Questions",
+  "title": "Des réponses claires avant de réserver",
+  "intro": "Visas, vaccins, quoi emporter, quand venir. Si votre question n’y figure pas, posez-la-nous et nous l’ajouterons.",
+  "note": "uliza tu",
+  "topics": "Thèmes",
+  "general": "Général",
+  "search": {
+    "label": "Chercher dans les questions",
+    "placeholder": "Visa, paludisme, pourboire…",
+    "clear": "Effacer la recherche",
+    "count": "{count, plural, =0 {Aucune question ne correspond} one {# question} other {# questions}}",
+    "none": "Rien ne correspond à « {query} ».",
+    "noneHint": "Essayez un mot plus court, ou envoyez-nous directement votre question.",
+    "ask": "Nous écrire"
+  },
+  "disclaimer": "Les conditions d’entrée, les tarifs et les recommandations de santé évoluent. Vérifiez les sources officielles pour votre nationalité avant de réserver.",
+  "still": {
+    "eyebrow": "Pas dans la liste",
+    "title": "Encore une question ?",
+    "text": "Envoyez-la-nous. Ce sont les personnes qui préparent les voyages qui vous répondront, et une bonne question finit souvent sur cette page.",
+    "contact": "Nous contacter"
+  },
+  "empty": {
+    "note": "uliza tu",
+    "title": "Aucune question publiée pour l’instant",
+    "text": "Cette page se remplit avec ce que les voyageurs nous demandent. En attendant, le plus rapide pour obtenir une réponse est de nous écrire.",
+    "contact": "Poser une question",
+    "guide": "Lire le guide de voyage"
+  }
+}

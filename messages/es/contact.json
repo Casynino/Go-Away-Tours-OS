@@ -1,1 +1,63 @@
-{}
+{
+  "meta": {
+    "title": "Contacto en Moshi",
+    "description": "Escriba o llame a Go Away Tours & Travel en Moshi, Tanzania. Pregunte por safaris, el Kilimanjaro o Zanzíbar y nuestro equipo le responderá."
+  },
+  "hero": {
+    "crumb": "Contacto",
+    "eyebrow": "Contacto",
+    "title": "Pregúntenos lo que quiera sobre Tanzania",
+    "intro": "Una duda sobre las estaciones, una ruta que está valorando, una fecha que no le encaja. Escríbanos y le responderá alguien que trabaja en estos viajes.",
+    "note": "karibu sana"
+  },
+  "form": {
+    "eyebrow": "Escríbanos",
+    "title": "Enviar un mensaje",
+    "intro": "Cuéntenos tanto o tan poco como quiera. Si ya sabe qué viaje le interesa, con el formulario de presupuesto tendrá un precio antes.",
+    "subject": "Asunto",
+    "message": "Su mensaje",
+    "messageHint": "Las fechas, el tamaño del grupo y lo que más le apetece ver nos ayudan a darle una respuesta útil.",
+    "send": "Enviar mensaje"
+  },
+  "panel": {
+    "eyebrow": "Directo",
+    "title": "Hable con la oficina",
+    "address": "Oficina",
+    "phone": "Teléfono",
+    "whatsapp": "WhatsApp",
+    "whatsappAction": "Iniciar un chat",
+    "email": "Correo",
+    "hours": "Horario",
+    "empty": "Pronto añadiremos aquí nuestro teléfono y nuestro correo. Mientras tanto, el formulario es la forma de contactar con nosotros, y respondemos por correo electrónico.",
+    "timeNote": "¿Llama desde el extranjero? Tanzania se rige por la hora de África Oriental, tres horas por delante de UTC todo el año.",
+    "photoNote": "nos vemos en ruta",
+    "photoCaption": "Los safaris a los parques del norte salen por carretera desde Moshi o Arusha."
+  },
+  "where": {
+    "eyebrow": "Dónde estamos",
+    "title": "Moshi, al pie del Kilimanjaro",
+    "body": "Moshi es la ciudad de la ladera sur del Kilimanjaro, donde empiezan y terminan las ascensiones. Los parques de safari del norte quedan al oeste por carretera, y Zanzíbar está a un vuelo corto desde el aeropuerto cercano.",
+    "sketchLabel": "Croquis: Moshi está al sur del monte Kilimanjaro, con el Aeropuerto Internacional del Kilimanjaro y Arusha al oeste",
+    "mountain": "Kilimanjaro",
+    "town": "Moshi",
+    "airport": "Aeropuerto JRO",
+    "arushaName": "Arusha",
+    "meru": "Monte Meru",
+    "note": "estamos aquí",
+    "openMaps": "Abrir la dirección en una app de mapas",
+    "nearby": {
+      "airport": {
+        "name": "Aeropuerto Internacional del Kilimanjaro (JRO)",
+        "distance": "unos 40 km"
+      },
+      "arusha": {
+        "name": "Arusha",
+        "distance": "unos 80 km"
+      },
+      "gates": {
+        "name": "Puertas del parque de Machame y Marangu",
+        "distance": "menos de una hora por carretera"
+      }
+    }
+  }
+}

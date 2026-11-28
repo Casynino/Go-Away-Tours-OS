@@ -1,1 +1,205 @@
-{}
+{
+  "list": {
+    "eyebrow": "Tout le catalogue",
+    "note": "par où commencer ?",
+    "titles": {
+      "ALL": "Tous nos voyages",
+      "SAFARI": "Safaris",
+      "KILIMANJARO": "Ascensions du Kilimandjaro",
+      "ZANZIBAR": "Séjours à Zanzibar",
+      "CULTURAL_ADVENTURE": "Culture et aventure",
+      "DAY_TRIP": "Excursions à la journée"
+    },
+    "intros": {
+      "ALL": "Safaris, ascensions du Kilimandjaro, journées à Zanzibar et courtes sorties au départ de Moshi. Chacun est un point de départ : les dates, le rythme et l'hébergement se décident avec vous.",
+      "SAFARI": "Des safaris dans les parcs du nord et au-delà, d'un long week-end à une semaine entière dans les plaines. Chaque itinéraire peut se faire en privé, à vos dates.",
+      "KILIMANJARO": "Les voies d'ascension, avec le nombre de jours que chacune demande. Plus de jours, c'est plus de temps pour s'habituer à l'altitude.",
+      "ZANZIBAR": "La plage, Stone Town et le récif, seuls ou à la fin d'un safari.",
+      "CULTURAL_ADVENTURE": "Marches dans les villages, moments avec ceux qui vivent au bord des parcs, et quelques façons de voir le pays sans véhicule.",
+      "DAY_TRIP": "Départ le matin, retour le soir. Idéal pour une journée libre avant une ascension ou après un safari."
+    },
+    "metaTitles": {
+      "ALL": "Voyages et safaris en Tanzanie",
+      "SAFARI": "Safaris en Tanzanie",
+      "KILIMANJARO": "Ascensions du Kilimandjaro par voie",
+      "ZANZIBAR": "Séjours à Zanzibar",
+      "CULTURAL_ADVENTURE": "Circuits culturels et aventure",
+      "DAY_TRIP": "Excursions à la journée en Tanzanie"
+    },
+    "metaDescriptions": {
+      "ALL": "Tous les safaris, ascensions du Kilimandjaro, séjours à Zanzibar et excursions de Go Away Tours & Travel. Filtrez par type, lieu et difficulté.",
+      "SAFARI": "Safaris en Tanzanie avec itinéraire détaillé jour par jour, organisés depuis Moshi à vos dates. Demandez un devis pour celui qui vous plaît.",
+      "KILIMANJARO": "Ascensions du Kilimandjaro par voie et par durée, chacune avec son itinéraire jour par jour, organisées par une équipe basée à Moshi.",
+      "ZANZIBAR": "Séjours balnéaires à Zanzibar, visites de l'île et combinés safari et plage, chacun avec un programme jour par jour que vous pouvez adapter.",
+      "CULTURAL_ADVENTURE": "Marches dans les villages, rencontres et autres façons de découvrir la Tanzanie, avec des itinéraires clairs et un devis sur demande.",
+      "DAY_TRIP": "Excursions à la journée avec Go Away Tours & Travel : départ le matin, retour le soir, avec un programme clair pour la journée."
+    },
+    "pageSuffix": "page {page}",
+    "typesLabel": "Type de voyage",
+    "allTypes": "Tous les voyages",
+    "filters": {
+      "title": "Affiner",
+      "toggle": "Filtres",
+      "activeCount": "{count, plural, one {# actif} other {# actifs}}",
+      "search": "Rechercher",
+      "searchPlaceholder": "Serengeti, Lemosho, voyage de noces",
+      "destination": "Destination",
+      "anyDestination": "Partout",
+      "category": "Genre de voyage",
+      "anyCategory": "Tous les genres",
+      "difficulty": "Difficulté",
+      "anyDifficulty": "Tous niveaux",
+      "style": "Formule",
+      "anyStyle": "Privé ou en groupe",
+      "apply": "Voir les voyages",
+      "activeLabel": "Filtres actifs",
+      "remove": "Retirer le filtre : {label}",
+      "clearAll": "Tout effacer"
+    },
+    "count": "{count, plural, =0 {Aucun voyage} one {# voyage} other {# voyages}}",
+    "range": "{from} à {to} sur {total}",
+    "resultsLabel": "Voyages",
+    "pagination": {
+      "label": "Pages de voyages",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page}",
+      "current": "Page {page}, page actuelle"
+    },
+    "empty": {
+      "title": "Rien ne correspond à ces filtres réunis",
+      "body": "Aucun voyage du catalogue ne les remplit tous à la fois. Retirez-en un, ou dites-nous ce que vous cherchiez et nous le préparons pour vous.",
+      "clear": "Effacer les filtres",
+      "plan": "Préparer un voyage avec nous"
+    },
+    "tailor": {
+      "note": "pas dans la liste ?",
+      "title": "Un voyage n'a pas besoin de figurer sur cette page",
+      "body": "Plus long, plus court, un autre parc, une journée de repos au milieu. Dites-le-nous et nous le préparons sur mesure.",
+      "cta": "Préparer votre voyage"
+    }
+  },
+  "detail": {
+    "nav": {
+      "label": "Sur cette page",
+      "overview": "Aperçu",
+      "itinerary": "Itinéraire",
+      "included": "Inclus",
+      "prices": "Dates et prix",
+      "gallery": "Photos"
+    },
+    "facts": {
+      "label": "L'essentiel",
+      "duration": "Durée",
+      "type": "Type de voyage",
+      "difficulty": "Difficulté",
+      "route": "Voie",
+      "groupSize": "Taille du groupe",
+      "travelStyle": "Formule",
+      "start": "Départ",
+      "end": "Arrivée",
+      "startEnd": "Départ et retour",
+      "groupFrom": "{min, plural, one {À partir de # voyageur} other {À partir de # voyageurs}}",
+      "groupRange": "{min} à {max} voyageurs",
+      "groupExact": "{max, plural, one {# voyageur} other {# voyageurs}}"
+    },
+    "price": {
+      "label": "Prix",
+      "onRequest": "Prix sur demande",
+      "seePrices": "Dates et prix"
+    },
+    "cta": {
+      "contact": "Nous contacter",
+      "notBookable": "Actuellement indisponible à la réservation",
+      "notBookableHint": "Écrivez-nous, nous pourrons vous proposer un voyage proche de celui-ci.",
+      "whatsapp": "Bonjour, ce voyage m'intéresse : {title}."
+    },
+    "overview": {
+      "eyebrow": "Aperçu",
+      "title": "À propos de ce voyage",
+      "highlightsTitle": "Ce qui le distingue",
+      "note": "en bref",
+      "placesTitle": "Les lieux de ce voyage"
+    },
+    "route": {
+      "eyebrow": "Sur la carte",
+      "title": "Où ce voyage vous emmène",
+      "intro": "Choisissez un lieu sur la carte pour en savoir plus."
+    },
+    "itinerary": {
+      "eyebrow": "Jour par jour",
+      "title": "L'itinéraire",
+      "intro": "Un programme pour commencer. Les journées peuvent être échangées, ralenties ou ajoutées avant votre départ.",
+      "note": "pole pole",
+      "expandAll": "Ouvrir tous les jours",
+      "collapseAll": "Fermer tous les jours",
+      "day": "Jour {day}",
+      "activities": "Au programme",
+      "locations": "En chemin",
+      "accommodation": "Où vous dormez",
+      "meals": "Repas",
+      "travelTime": "Sur la route",
+      "emptyTitle": "Le programme jour par jour s'écrit avec vous",
+      "emptyBody": "Ce voyage n'a pas encore d'itinéraire fixe publié. Demandez-le-nous et nous vous envoyons le programme complet pour vos dates."
+    },
+    "included": {
+      "eyebrow": "Ce qui est couvert",
+      "title": "Inclus et non inclus",
+      "included": "Inclus",
+      "excluded": "Non inclus",
+      "onRequest": "Votre devis précise exactement ce qui est couvert.",
+      "optionalTitle": "En option",
+      "optionalIntro": "Mentionnez celles qui vous tentent dans votre demande de devis.",
+      "optionalOnRequest": "prix sur demande",
+      "waysTitle": "Les façons de faire ce voyage",
+      "tiersTitle": "Niveau de confort",
+      "tiersBody": "Dites-nous le niveau de confort souhaité et nous choisissons vos hébergements en conséquence.",
+      "stylesTitle": "Privé ou partagé",
+      "stylePrivate": "Votre propre guide et votre propre véhicule, aux dates que vous choisissez.",
+      "styleGroup": "Vous partagez le voyage avec d'autres voyageurs, sur un départ fixé."
+    },
+    "prices": {
+      "eyebrow": "Dates et prix",
+      "title": "Quand partir et à quel prix",
+      "datesTitle": "Départs ouverts",
+      "spotsLeft": "{count, plural, one {# place restante} other {# places restantes}}",
+      "spotsOpen": "Places disponibles",
+      "askDate": "Se renseigner sur cette date",
+      "ownDatesTitle": "Vos propres dates",
+      "ownDatesBody": "Aucun départ fixe n'est annoncé pour ce voyage pour le moment. Dites-nous quand vous souhaitez partir.",
+      "rulesTitle": "Prix",
+      "anyStyle": "Toutes les formules",
+      "option": "Option",
+      "travellers": "Voyageurs",
+      "adult": "Adulte",
+      "child": "Enfant",
+      "perPerson": "par personne",
+      "perGroup": "par groupe",
+      "paxRange": "{min} à {max}",
+      "paxFrom": "{min} ou plus",
+      "paxUpTo": "jusqu'à {max}",
+      "anyPax": "Toute taille de groupe",
+      "noChildPrice": "sur demande",
+      "onRequestTitle": "Prix sur demande",
+      "onRequestBody": "Le prix dépend de vos dates, du nombre de voyageurs et de l'hébergement choisi : chaque voyage fait donc l'objet d'un devis. Donnez-nous ces trois éléments et nous vous répondons avec un prix complet et le détail de ce qu'il couvre.",
+      "noteLabel": "Bon à savoir"
+    },
+    "gallery": {
+      "eyebrow": "Galerie",
+      "title": "Photographies",
+      "open": "Ouvrir la photo {n} sur {total}",
+      "more": "+{count} autres",
+      "dialogLabel": "Visionneuse de photos",
+      "close": "Fermer",
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "counter": "{n} sur {total}"
+    },
+    "related": {
+      "eyebrow": "Pour continuer",
+      "title": "Des voyages proches de celui-ci",
+      "viewAll": "Tous les voyages",
+      "railLabel": "Voyages similaires"
+    }
+  }
+}

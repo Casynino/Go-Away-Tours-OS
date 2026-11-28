@@ -1,1 +1,92 @@
-{}
+{
+  "meta": {
+    "title": "Demander un devis ou réserver",
+    "description": "Demandez un prix ou une réservation pour un voyage Go Away Tours & Travel. Indiquez vos dates et votre groupe : notre équipe vous répond par e-mail."
+  },
+  "hero": {
+    "crumb": "Demander un devis",
+    "eyebrow": "Demande de réservation et de devis",
+    "title": "Demandez un prix, ou demandez à réserver",
+    "intro": "Choisissez le voyage, dites-nous qui part et quand. Nous vérifions ce qui est possible à vos dates et vous répondons avec un prix et la suite des étapes.",
+    "note": "rien à payer maintenant"
+  },
+  "unavailable": {
+    "body": "Le voyage indiqué dans votre lien n’est pas ouvert aux demandes pour le moment. Choisissez-en un autre ci-dessous, ou interrogez-nous directement.",
+    "link": "Aller à la page de contact"
+  },
+  "intent": {
+    "legend": "Que souhaitez-vous faire ?",
+    "book": {
+      "title": "Je veux réserver ce voyage",
+      "body": "Nous vérifions les disponibilités à vos dates et vous envoyons une proposition de réservation à confirmer."
+    },
+    "price": {
+      "title": "Je veux seulement un prix",
+      "body": "Nous vous envoyons un devis. Rien ne vous engage à réserver."
+    }
+  },
+  "trip": {
+    "legend": "Le voyage",
+    "label": "Choisir un voyage",
+    "placeholder": "Rechercher par nom ou par lieu",
+    "undecided": "Pas encore décidé",
+    "undecidedHint": "Dites-nous ce que vous cherchez dans les remarques et nous vous proposerons un voyage.",
+    "noMatch": "Aucun voyage ne correspond. Essayez un nom de lieu, ou choisissez « Pas encore décidé ».",
+    "change": "Choisir un autre voyage",
+    "selected": "Voyage choisi",
+    "view": "Voir l’itinéraire complet",
+    "results": "{count, plural, one {# voyage} other {# voyages}}",
+    "empty": "Nos voyages sont en cours de mise à jour. Envoyez quand même votre demande en nous disant ce que vous cherchez."
+  },
+  "departure": {
+    "legend": "Départ",
+    "own": "Mes propres dates",
+    "spots": "{count, plural, one {# place restante} other {# places restantes}}"
+  },
+  "dates": {
+    "legend": "Dates du voyage"
+  },
+  "party": {
+    "legend": "Voyageurs"
+  },
+  "style": {
+    "legend": "Votre façon de voyager",
+    "travelStyle": "Type de voyage",
+    "accommodation": "Hébergement",
+    "any": "Sans préférence"
+  },
+  "requirements": {
+    "label": "Que devons-nous savoir ?",
+    "hint": "Régimes alimentaires, mobilité, âge des enfants, une occasion particulière, ou vos questions sur ce voyage."
+  },
+  "person": {
+    "legend": "Vos coordonnées"
+  },
+  "send": {
+    "book": "Envoyer la demande de réservation",
+    "price": "Demander le prix"
+  },
+  "note": "Il s’agit d’une demande, pas d’une réservation confirmée. Aucune place n’est retenue et aucun paiement n’est dû tant que nous n’avons pas confirmé les détails avec vous par écrit.",
+  "how": {
+    "title": "Comment se passe une demande",
+    "steps": {
+      "send": {
+        "title": "Vous envoyez la demande",
+        "body": "Cela prend deux minutes et ne vous engage à rien."
+      },
+      "check": {
+        "title": "Nous vérifions et répondons",
+        "body": "Nous regardons vos dates, la saison et votre groupe, puis nous vous écrivons avec un prix ou une proposition."
+      },
+      "decide": {
+        "title": "Vous décidez",
+        "body": "Si cela vous convient, nous confirmons la réservation par écrit et vous expliquons comment régler."
+      }
+    }
+  },
+  "help": {
+    "title": "Rien ne correspond vraiment ?",
+    "body": "Composez votre propre itinéraire avec nous, étape par étape.",
+    "link": "Ouvrir le planificateur de voyage"
+  }
+}

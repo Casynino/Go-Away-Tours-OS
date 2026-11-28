@@ -1,1 +1,92 @@
-{}
+{
+  "meta": {
+    "title": "Solicitar presupuesto o reserva",
+    "description": "Pida precio o solicite una reserva para cualquier viaje. Indíquenos sus fechas y el tamaño del grupo y nuestro equipo en Moshi le responde por correo."
+  },
+  "hero": {
+    "crumb": "Solicitar presupuesto",
+    "eyebrow": "Solicitud de reserva y presupuesto",
+    "title": "Pida un precio, o pida reservar",
+    "intro": "Elija el viaje y díganos quién viaja y cuándo. Comprobamos qué es posible en sus fechas y le respondemos con un precio y los siguientes pasos.",
+    "note": "nada que pagar ahora"
+  },
+  "unavailable": {
+    "body": "El viaje de su enlace no admite solicitudes por ahora. Elija otro más abajo o pregúntenos directamente por él.",
+    "link": "Ir a la página de contacto"
+  },
+  "intent": {
+    "legend": "¿Qué le gustaría hacer?",
+    "book": {
+      "title": "Quiero reservar este viaje",
+      "body": "Comprobamos la disponibilidad en sus fechas y le enviamos una propuesta de reserva para que la confirme."
+    },
+    "price": {
+      "title": "Solo quiero un precio",
+      "body": "Le enviamos un presupuesto. No le compromete a reservar."
+    }
+  },
+  "trip": {
+    "legend": "El viaje",
+    "label": "Elegir un viaje",
+    "placeholder": "Buscar por nombre o lugar",
+    "undecided": "Aún no lo sé",
+    "undecidedHint": "Cuéntenos en las observaciones qué busca y le propondremos un viaje.",
+    "noMatch": "Ningún viaje coincide. Pruebe con el nombre de un lugar o elija «Aún no lo sé».",
+    "change": "Elegir otro viaje",
+    "selected": "Viaje elegido",
+    "view": "Ver el itinerario completo",
+    "results": "{count, plural, one {# viaje} other {# viajes}}",
+    "empty": "Estamos actualizando nuestros viajes. Envíe la solicitud de todos modos y cuéntenos qué busca."
+  },
+  "departure": {
+    "legend": "Salida",
+    "own": "Mis propias fechas",
+    "spots": "{count, plural, one {# plaza libre} other {# plazas libres}}"
+  },
+  "dates": {
+    "legend": "Fechas del viaje"
+  },
+  "party": {
+    "legend": "Viajeros"
+  },
+  "style": {
+    "legend": "Su forma de viajar",
+    "travelStyle": "Tipo de viaje",
+    "accommodation": "Alojamiento",
+    "any": "Sin preferencia"
+  },
+  "requirements": {
+    "label": "¿Algo que debamos saber?",
+    "hint": "Dietas, movilidad, edades de los niños, una ocasión especial o dudas sobre este viaje."
+  },
+  "person": {
+    "legend": "Sus datos"
+  },
+  "send": {
+    "book": "Enviar solicitud de reserva",
+    "price": "Pedir el precio"
+  },
+  "note": "Esto es una solicitud, no una reserva confirmada. No se guarda ninguna plaza ni hay ningún pago pendiente hasta que confirmemos los detalles con usted por escrito.",
+  "how": {
+    "title": "Cómo funciona una solicitud",
+    "steps": {
+      "send": {
+        "title": "Usted envía la solicitud",
+        "body": "Le lleva un par de minutos y no le compromete a nada."
+      },
+      "check": {
+        "title": "Comprobamos y respondemos",
+        "body": "Miramos sus fechas, la temporada y su grupo, y le escribimos con un precio o una propuesta."
+      },
+      "decide": {
+        "title": "Usted decide",
+        "body": "Si le convence, confirmamos la reserva por escrito y le explicamos cómo pagar."
+      }
+    }
+  },
+  "help": {
+    "title": "¿Nada le encaja del todo?",
+    "body": "Diseñe su propia ruta con nosotros, paso a paso.",
+    "link": "Abrir el planificador de viajes"
+  }
+}

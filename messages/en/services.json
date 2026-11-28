@@ -1,1 +1,268 @@
-{}
+{
+  "shared": {
+    "toOrder": "Planned to order",
+    "travelGuide": "Read the travel guide",
+    "faq": "Common questions",
+    "emptyAction": "Plan a trip with us"
+  },
+  "safaris": {
+    "metaTitle": "Tanzania safaris from Moshi",
+    "metaDescription": "Safaris in Tanzania planned from Moshi. Compare safari styles, follow the Great Migration month by month and see the parks before you ask for a quote.",
+    "hero": {
+      "eyebrow": "Tanzania safaris",
+      "title": "Days that start before the sun does",
+      "intro": "Coffee in the dark, the roof up, and the plains turning gold as you drive out. A safari here is early mornings and long views across the Serengeti, the Ngorongoro Crater, Tarangire and the country in between. We plan them from Moshi, around your dates.",
+      "note": "twende, let's go",
+      "browse": "See safari packages"
+    },
+    "styles": {
+      "eyebrow": "How you travel",
+      "title": "The same parks, done your way",
+      "intro": "The animals are the same for everyone. What changes is where you sleep, who shares the vehicle and how you get there. Pick a style to see what it means.",
+      "group": "Safari styles",
+      "rail": "Safari packages",
+      "allName": "All styles",
+      "allDescription": "Every safari itinerary we publish. Each one is a starting point: the route, the length and the places you stay can be adjusted to you.",
+      "seeAll": "Open these on the tours page",
+      "toOrderTitle": "No set itinerary for this style yet",
+      "toOrderBody": "We plan it to order. Tell us your dates and who is travelling, and we will put a route together for you.",
+      "toOrderAction": "Plan this safari",
+      "emptyTitle": "Our safari itineraries are being written up",
+      "emptyBody": "Until they are here, every safari is planned to order. Tell us what you would like to see and how long you have."
+    },
+    "migration": {
+      "eyebrow": "The Great Migration",
+      "title": "Where the herds are, month by month",
+      "intro": "More than a million wildebeest, with zebra and gazelle alongside, follow the rain around the Serengeti in a loop that takes a year. This is the usual pattern. The rains set the timetable, so any month can run early or late.",
+      "note": "the rains decide",
+      "group": "Months of the year",
+      "previous": "Previous month",
+      "next": "Next month",
+      "map": "Sketch of the Serengeti",
+      "sketch": "a sketch, not a survey",
+      "north": "North",
+      "northHint": "Mara River",
+      "west": "West",
+      "westHint": "Grumeti River",
+      "centre": "Centre",
+      "centreHint": "Seronera",
+      "south": "South",
+      "southHint": "Ndutu plains",
+      "border": "Kenya",
+      "seasons": {
+        "warm": "Warm, mostly dry",
+        "longRains": "Long rains",
+        "dry": "Dry season",
+        "shortRains": "Short rains"
+      },
+      "months": [
+        { "where": "Southern plains, around Ndutu", "what": "The herds are spread across the short-grass plains of the southern Serengeti and the Ngorongoro Conservation Area. The grass is green and the first calves arrive towards the end of the month." },
+        { "where": "Southern plains, calving season", "what": "Most of the calves are born within a few weeks of each other, usually around now. With so many young animals on open ground, lions, cheetahs and hyenas are never far away." },
+        { "where": "Still in the south, starting to gather", "what": "The plains begin to dry and the herds bunch together, drifting west and north. The long rains usually begin this month, so expect showers and far fewer vehicles." },
+        { "where": "Moving through the central Serengeti", "what": "Long columns head north-west past the Moru Kopjes towards Seronera. It is the wettest month: some tracks are muddy and some camps close, but the park is green and quiet." },
+        { "where": "Central Serengeti towards the Western Corridor", "what": "The rains ease and the herds keep moving, many of them turning west. The rut begins, and the plains are loud with males calling and chasing." },
+        { "where": "Western Corridor, by the Grumeti River", "what": "The dry season sets in. Herds mass in the west, and some have to cross the Grumeti River, which has very large crocodiles. Others are already heading north." },
+        { "where": "Heading north, the first herds at the Mara River", "what": "The front of the migration reaches the northern Serengeti. In many years the first crossings of the Mara River happen this month, in others not until August." },
+        { "where": "Northern Serengeti and the Mara River", "what": "The herds graze on both sides of the river, and many are across the border in Kenya's Maasai Mara. Crossings happen when the animals decide, and that can mean hours of waiting on the bank." },
+        { "where": "Northern Serengeti, crossing back and forth", "what": "Much the same as August. Groups cross the Mara River in both directions as the grazing changes, so the north is still the place to be." },
+        { "where": "Still in the north, turning south late in the month", "what": "The herds stay north until the first storms build in the south. Once the short rains start, they begin the walk back." },
+        { "where": "Coming south through the east and centre", "what": "The short rains bring new grass and the herds move quickly down through Lobo and the central Serengeti. They are spread out and on the move, so sightings change from day to day." },
+        { "where": "Arriving on the southern plains", "what": "By the end of the year most of the herds are back on the short grass around Ndutu and the southern Serengeti, where the loop began." }
+      ],
+      "guideLink": "When to visit Tanzania"
+    },
+    "parks": {
+      "eyebrow": "The parks",
+      "title": "Where the game drives happen",
+      "intro": "Each park has its own character: open plains, a crater floor, baobab country, a soda lake. Most safaris link two or three of them.",
+      "rail": "Safari parks",
+      "all": "All destinations"
+    },
+    "notes": {
+      "eyebrow": "Good to know",
+      "title": "What a safari day is really like",
+      "note": "pack a warm layer",
+      "items": [
+        { "title": "The day starts early", "body": "Animals are most active around dawn and again in the late afternoon, so most days begin with coffee in the dark and a drive at first light. The middle of the day is slower, often spent back at camp." },
+        { "title": "There is real driving", "body": "The northern parks are hours apart by road, and some of that road is rough. A longer trip, or a flight one way, gives you more time with the animals and less in transit." },
+        { "title": "Dry season or green season", "body": "June to October is dry: the grass is short and animals gather near water, so they are easier to find, and the parks are at their busiest. November to May is greener and quieter, with the heaviest rain usually between March and May." },
+        { "title": "Nothing runs to a schedule", "body": "These are wild animals in very large parks. A good guide improves your chances a great deal, but nobody can promise a leopard or a river crossing on a given day." },
+        { "title": "What to bring", "body": "Clothes in neutral colours, a warm layer for early mornings (the crater rim is cold), a hat, sunscreen and binoculars if you have them. Soft bags travel better than hard cases, and light aircraft have strict weight limits." }
+      ]
+    },
+    "band": {
+      "title": "Tell us when you can travel",
+      "intro": "The month decides where the animals are, and that decides the route. Give us your dates and we will suggest the parks that make sense."
+    }
+  },
+  "kilimanjaro": {
+    "metaTitle": "Climb Kilimanjaro: routes compared",
+    "metaDescription": "Compare Kilimanjaro routes by length, difficulty and altitude. Lemosho, Machame, Umbwe and Rongai climbs planned from Moshi, at the mountain's foot.",
+    "hero": {
+      "eyebrow": "Kilimanjaro climbing",
+      "title": "Africa's highest mountain, one slow step at a time",
+      "intro": "Uhuru Peak stands 5,895 m above sea level, and you can walk to it. No ropes, no climbing skills. What the mountain asks for is time, patience and a route that suits you. We plan climbs from Moshi, the town at its foot.",
+      "note": "pole pole",
+      "compare": "Compare the routes"
+    },
+    "explorer": {
+      "eyebrow": "Route explorer",
+      "title": "Choose a route, then count the days",
+      "intro": "Each line is drawn from the camps and altitudes in that itinerary. Pick a day to see where it starts, where it ends and how much height you gain or lose.",
+      "routes": "Routes",
+      "lengths": "Length",
+      "days": "Days of the climb",
+      "profile": "Altitude profile",
+      "day": "Day {n}",
+      "leg": "{from} to {to}",
+      "up": "Up {n} m",
+      "down": "Down {n} m",
+      "highPoint": "High point",
+      "walking": "Walking",
+      "difficulty": "Difficulty",
+      "highestNight": "Highest night",
+      "summitDay": "Summit",
+      "forest": "Rainforest",
+      "moorland": "Heath and moorland",
+      "desert": "Alpine desert",
+      "arctic": "Summit zone",
+      "approx": "Altitudes are approximate and come from the itinerary. Your guide may change the plan on the mountain for weather or for how the group is coping.",
+      "noProfile": "This itinerary does not list camp altitudes yet, so there is no profile to draw. The days are below.",
+      "itinerary": "See the full itinerary",
+      "quote": "Ask for dates and a price",
+      "scroll": "Swipe the chart sideways to follow the route.",
+      "emptyTitle": "Our climb itineraries are being written up",
+      "emptyBody": "Until they are here, tell us when you would like to climb and how many days you have. We will suggest a route and send the plan day by day."
+    },
+    "others": {
+      "title": "Also climbed on request",
+      "action": "Ask about this route"
+    },
+    "climbs": {
+      "eyebrow": "All climbs",
+      "title": "Every climb we publish",
+      "intro": "The same itineraries as cards. Open one for the full day-by-day plan and what is included.",
+      "rail": "Kilimanjaro climbs",
+      "all": "All Kilimanjaro climbs"
+    },
+    "prep": {
+      "eyebrow": "Before you go",
+      "title": "What the mountain asks of you",
+      "note": "slowly, slowly",
+      "items": [
+        { "title": "Fitness", "body": "There is no technical climbing on these routes, but the days are long: several hours on foot most days, and far longer on summit night, which starts around midnight. Regular hill walking in the months before, with the boots and the pack you will use, is the most useful preparation." },
+        { "title": "Altitude", "body": "Altitude is the real difficulty, and being fit does not protect you from it. People respond differently, and nobody knows in advance how they will feel. More days on the mountain give your body more time to adjust. Walk slowly, drink plenty and tell your guide honestly how you are doing. If the guide says it is time to go down, you go down." },
+        { "title": "Best months", "body": "The driest spells are usually January to early March and June to October. April and May bring the long rains and November the short ones, with mud in the forest and cloud on the upper slopes. The mountain can be climbed all year, and the weather near the top can change within an hour in any month." }
+      ],
+      "disclaimer": "This is general guidance, not medical advice. Speak to your doctor before a high-altitude trek, especially if you have a heart or lung condition.",
+      "caption": "Trekkers on the way up"
+    },
+    "band": {
+      "title": "Thinking about the climb?",
+      "intro": "Tell us when, how many of you, and whether you have been at altitude before. We will suggest a route and a number of days, and say plainly why."
+    }
+  },
+  "zanzibar": {
+    "metaTitle": "Zanzibar holidays and Stone Town",
+    "metaDescription": "Zanzibar beach holidays, island tours, snorkeling, honeymoons and safari and beach trips. See what a day on the island can hold.",
+    "hero": {
+      "eyebrow": "Zanzibar holidays",
+      "title": "After the dust, the sea",
+      "intro": "Warm water, white sand, dhows going out at dusk and an old stone town that still smells of cloves. Come for a few days at the end of a safari, or make the island the whole trip.",
+      "note": "karibu Zanzibar",
+      "browse": "See Zanzibar trips"
+    },
+    "ways": {
+      "eyebrow": "Ways to spend it",
+      "title": "Pick your kind of island time",
+      "intro": "Some people want a beach and a book. Others want to be in the water or in the old town every day. Most trips end up as a mix.",
+      "list": "Kinds of Zanzibar holiday"
+    },
+    "days": {
+      "eyebrow": "Your days on the island",
+      "title": "One day, hour by hour",
+      "intro": "Move through the day. None of it is fixed. It is a picture of what a day here can hold.",
+      "group": "Time of day",
+      "also": "Also at this hour",
+      "moments": [
+        { "label": "Dawn", "time": "6:30", "title": "Stone Town before the heat", "body": "The alleys are cool and half asleep. Carved doors, the fish market setting up, coffee sellers with their brass pots. A guided walk at this hour is over before the sun gets serious.", "also": ["The spice farms inland, while it is still cool", "Jozani Forest and its red colobus monkeys"] },
+        { "label": "Morning", "time": "10:00", "title": "Out to the reef", "body": "A wooden boat, a mask and fins, and clear water over coral. Reef fish everywhere, turtles if you are lucky, and now and then dolphins travelling alongside. The sea is usually calmest in the morning.", "also": ["A sandbank picnic, until the tide takes it back", "Prison Island and its giant tortoises"] },
+        { "label": "Afternoon", "time": "14:00", "title": "Do very little", "body": "On the east coast the tide goes out a long way, and the lagoon becomes a wide, shallow walk towards the reef. Read, sleep, swim when the water returns. This is what most people came for.", "also": ["A low-tide walk out across the lagoon", "A late lunch of grilled fish, feet in the sand"] },
+        { "label": "Sunset", "time": "18:30", "title": "A dhow at sunset", "body": "The sun drops fast this close to the equator. From the deck of a dhow you watch the sky turn and the town light up. Afterwards, the evening food stalls at Forodhani Gardens.", "also": ["Dinner on the beach", "Stone Town's rooftops after dark"] }
+      ]
+    },
+    "trips": {
+      "eyebrow": "Zanzibar trips",
+      "title": "Itineraries to start from",
+      "intro": "Each of these can be lengthened, shortened or joined to a safari.",
+      "rail": "Zanzibar trips",
+      "all": "All Zanzibar trips",
+      "emptyTitle": "Our Zanzibar itineraries are being written up",
+      "emptyBody": "Until they are here, tell us how many days you have and what kind of beach you like. We will plan the island around that."
+    },
+    "combo": {
+      "eyebrow": "Safari and beach",
+      "title": "Bush first, then the sea",
+      "body": "The usual order is safari first and the coast second: early starts and dusty roads, then a short flight from Arusha or the Serengeti to Zanzibar and nothing to do but rest. We plan both halves as one trip, so the flights and the transfers line up.",
+      "note": "boots off",
+      "safaris": "Look at the safaris"
+    },
+    "island": {
+      "eyebrow": "The island",
+      "read": "Read about {name}"
+    },
+    "band": {
+      "title": "How many days by the sea?",
+      "intro": "Tell us when you are coming and what the rest of your trip looks like. We will suggest a coast, a place to stay and how to get there."
+    }
+  },
+  "dayTrips": {
+    "metaTitle": "Day trips from Moshi",
+    "metaDescription": "Day trips from Moshi: waterfalls and coffee farms, warm springs, a national park close to town, village walks and balloon flights.",
+    "hero": {
+      "eyebrow": "Day trips and excursions",
+      "title": "Out in the morning, back by evening",
+      "intro": "A waterfall and a coffee farm on the slopes of Kilimanjaro, warm springs in the dry country, a national park an hour down the road. Short trips for the day before a climb, the day after a safari, or a free day in Moshi. Cultural and adventure experiences live here too.",
+      "note": "bring a swimsuit",
+      "browse": "See the trips"
+    },
+    "filter": {
+      "eyebrow": "Choose a day out",
+      "title": "Short trips, sorted by how long they take",
+      "intro": "Filter by the kind of day you want. The big figure tells you how many days it takes.",
+      "group": "Filter trips",
+      "all": "Everything",
+      "oneTitle": "One day",
+      "oneHint": "Out and back the same day.",
+      "moreTitle": "Two days or more",
+      "moreHint": "A night away, or an experience that fits into a longer trip.",
+      "noneTitle": "Nothing published under this yet",
+      "noneBody": "We can still plan it. Tell us what you have in mind and how much time you have.",
+      "noneAction": "Plan it with us",
+      "allDay": "All day trips",
+      "allCulture": "All culture and adventure trips",
+      "emptyTitle": "Our day trips are being written up",
+      "emptyBody": "Until they are here, tell us where you are staying and what you feel like doing. We will suggest a day out."
+    },
+    "toOrder": {
+      "eyebrow": "Planned to order",
+      "title": "Ideas without a fixed itinerary yet",
+      "intro": "These are experiences we put together on request. Tell us what interests you and we will build the day around it.",
+      "action": "Ask about this"
+    },
+    "practical": {
+      "eyebrow": "How a day trip works",
+      "title": "Simple days, a few useful details",
+      "note": "karibu",
+      "items": [
+        { "title": "Where it starts", "body": "Most day trips start and end in Moshi. Each trip page gives the plan for the day, from the drive out to the time you are back." },
+        { "title": "What to bring", "body": "Shoes with grip, a hat, sunscreen, a light rain jacket and a little cash. For the springs and the waterfall, a swimsuit and a towel." },
+        { "title": "Good days to choose", "body": "The day before a climb, to stretch your legs. The day after, to rest them. Or any free day between a safari and a flight." }
+      ]
+    },
+    "band": {
+      "title": "Got a free day in Moshi?",
+      "intro": "Tell us where you are staying and what you feel like: a walk, a swim, a market, a view. We will suggest a day that fits."
+    }
+  }
+}

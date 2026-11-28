@@ -1,1 +1,113 @@
-{}
+{
+  "metaTitle": "Go Away Tours & Travel | Safaris en Tanzania y Kilimanjaro",
+  "metaDescription": "Una agencia de viajes en Moshi, al pie del Kilimanjaro. Safaris, ascensos al Kilimanjaro, Zanzíbar y excursiones de un día, según tus fechas.",
+  "hero": {
+    "line1": "Viaja adonde",
+    "line2": "te sientes",
+    "line3": "más vivo",
+    "note": "karibu Tanzania",
+    "intro": "Safaris, ascensos al Kilimanjaro y días tranquilos en Zanzíbar. Cada viaje lo planificamos contigo desde nuestra oficina en Moshi.",
+    "explore": "Explorar safaris",
+    "cue": "Empieza a mirar",
+    "place": "Escrito desde Moshi, Tanzania",
+    "captions": {
+      "savannah": "A ras de la sabana al atardecer",
+      "lioness": "Una leona en marcha",
+      "zebras": "Cebras en la llanura verde",
+      "giraffe": "Una jirafa junto a una acacia",
+      "coast": "Una costa de palmeras desde el aire",
+      "elephant": "Un elefante bajo grandes nubes"
+    }
+  },
+  "ways": {
+    "title": "Tres puertas de entrada y un par de atajos",
+    "intro": "Aquí casi todos los viajes empiezan por una de tres cosas: los animales, la montaña o el mar. Elige una y echa un vistazo.",
+    "note": "empieza por donde quieras",
+    "label": "Tipos de viaje",
+    "items": {
+      "safaris": {
+        "text": "Días en un vehículo de techo abierto con un guía que sabe dónde mirar, y noches en campamento o en lodge.",
+        "cta": "Ver los safaris"
+      },
+      "kilimanjaro": {
+        "text": "La montaña más alta de África, subida a pie en varios días. La ruta que elijas marca el ritmo y el paisaje.",
+        "cta": "Ver los ascensos"
+      },
+      "zanzibar": {
+        "text": "Arena blanca, agua templada y las viejas callejuelas de Stone Town. Un viaje en sí mismo, o el final tranquilo de un safari.",
+        "cta": "Ver Zanzíbar"
+      },
+      "dayTrips": {
+        "text": "Salida de Moshi por la mañana y regreso por la tarde. Ideal para los días antes o después de un viaje más largo.",
+        "cta": "Ver las excursiones"
+      },
+      "culture": {
+        "text": "Caminatas con un guía local, tiempo en una aldea, un vuelo en globo sobre las llanuras al amanecer.",
+        "cta": "Ver todos los viajes"
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Viajes destacados",
+    "title": "Algunos viajes para empezar",
+    "intro": "Cada uno es un punto de partida. Cambia la duración, el ritmo o los lugares y te damos el precio.",
+    "viewAll": "Ver todos los viajes"
+  },
+  "map": {
+    "title": "Oriéntate en Tanzania",
+    "intro": "Elige un lugar en el mapa para ver cómo es y luego abre su página para ver los viajes que pasan por allí.",
+    "note": "venga, elige uno"
+  },
+  "destinations": {
+    "title": "Lugares que merecen el viaje",
+    "intro": "Parques, una montaña y una isla. Cada uno tiene su temporada y su propia razón para ir.",
+    "viewAll": "Todos los destinos"
+  },
+  "why": {
+    "eyebrow": "Cómo trabajamos",
+    "title": "Planificado en Moshi, muy cerca de la montaña",
+    "intro": "Aquí no hay grandes promesas. Solo cómo se prepara un viaje con nosotros.",
+    "note": "pole pole, sin prisas",
+    "items": {
+      "moshi": {
+        "title": "Con sede en Moshi",
+        "text": "Nuestra oficina está en Moshi, la ciudad al pie del Kilimanjaro. Desde aquí se planifica y se cuida tu viaje."
+      },
+      "order": {
+        "title": "Cada viaje se planifica a medida",
+        "text": "Los itinerarios de esta web son puntos de partida. Ajustamos la ruta, la duración y el ritmo a tus fechas y a quienes viajan."
+      },
+      "direct": {
+        "title": "Tratas con el equipo que organiza tu viaje",
+        "text": "Quienes responden a tu primer mensaje son quienes organizan el viaje. No hay nadie en medio."
+      },
+      "group": {
+        "title": "En privado o en grupo pequeño",
+        "text": "Viaja solo con los tuyos, o pregunta por unirte a un grupo pequeño en los viajes que lo ofrecen."
+      },
+      "comfort": {
+        "title": "Tú eliges el nivel de comodidad",
+        "text": "Económico, estándar, gama media o lujo. Dinos cuál te va mejor y preparamos el presupuesto para eso."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Lo que nos contaron los viajeros a la vuelta",
+    "intro": "Sus propias palabras, publicadas tal como nos las enviaron.",
+    "viewAll": "Leer todas las opiniones",
+    "rating": "Valoración: {rating} de 5"
+  },
+  "newsletter": {
+    "title": "Cartas desde Moshi",
+    "intro": "Un correo de vez en cuando sobre temporadas, rutas e ideas de viaje. Nada más.",
+    "note": "desde el pie de la montaña",
+    "emailLabel": "Correo electrónico",
+    "placeholder": "tu@ejemplo.com",
+    "submit": "Apuntarme",
+    "privacy": "Usamos tu dirección solo para este boletín. Para dejar de recibirlo, escríbenos y te quitamos de la lista.",
+    "success": "Asante. Si esa dirección aún no estaba en la lista, ahora sí lo está.",
+    "invalid": "Eso no parece una dirección de correo. Revísala, por favor.",
+    "rateLimited": "Demasiados intentos desde esta conexión. Espera un poco y vuelve a intentarlo.",
+    "error": "No hemos podido guardarlo ahora mismo. Inténtalo de nuevo en un momento."
+  }
+}

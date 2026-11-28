@@ -1,1 +1,126 @@
-{}
+{
+  "meta": {
+    "title": "Plan your trip to Tanzania",
+    "description": "Build your own Tanzania trip in five short steps: pick the places, dates and travel style, and our team in Moshi replies with a route and a price."
+  },
+  "hero": {
+    "crumb": "Plan your trip",
+    "eyebrow": "Custom trip planner",
+    "title": "Build the trip you have in mind",
+    "intro": "Five short steps. Pick the places that pull you, tell us when and who, and we shape a route around it and send you a price.",
+    "note": "a rough idea is enough"
+  },
+  "progress": {
+    "label": "Planner steps",
+    "stepOf": "Step {current} of {total}"
+  },
+  "steps": {
+    "where": {
+      "name": "Where",
+      "title": "Where would you like to go?",
+      "intro": "Choose as many as you like. Not sure yet? Skip the places and tell us what you want to see instead."
+    },
+    "when": {
+      "name": "When and who",
+      "title": "When, and who is coming?",
+      "intro": "Exact dates are not needed. A month or a season is enough to start."
+    },
+    "style": {
+      "name": "Style",
+      "title": "How do you like to travel?",
+      "intro": "This helps us choose camps and lodges. Leave open whatever you have not decided."
+    },
+    "you": {
+      "name": "About you",
+      "title": "Where should we send the plan?",
+      "intro": "We reply by email. A phone number helps if a quick question comes up."
+    },
+    "review": {
+      "name": "Review",
+      "title": "Does this look right?",
+      "intro": "Check the details, change anything you like, then send it to us."
+    }
+  },
+  "destinations": {
+    "legend": "Places",
+    "empty": "Our list of places is being updated. Tell us where you would like to go in the box below.",
+    "otherLabel": "Somewhere else, or not sure?",
+    "otherPlaceholder": "For example: Ruaha, Lake Natron, or wherever the wildlife is best in August"
+  },
+  "interests": {
+    "legend": "What draws you?",
+    "wildlife": "Big game",
+    "migration": "The Great Migration",
+    "kilimanjaro": "Climbing Kilimanjaro",
+    "beach": "Beach and ocean",
+    "culture": "Culture and local life",
+    "walking": "Walking and hiking",
+    "photography": "Photography",
+    "balloon": "Balloon flight",
+    "family": "Travelling with children",
+    "honeymoon": "Honeymoon"
+  },
+  "when": {
+    "datesLegend": "Travel dates",
+    "windowLabel": "Or describe the time of year",
+    "windowPlaceholder": "For example: late June, about ten days",
+    "partyLegend": "Travellers"
+  },
+  "style": {
+    "tierLegend": "Where you stay",
+    "tierOpen": "Not sure yet",
+    "tierOpenHint": "We suggest what suits the route.",
+    "tiers": {
+      "BUDGET": "Simple camps and guesthouses. The days out matter more than the room.",
+      "STANDARD": "Comfortable lodges and tented camps with your own bathroom.",
+      "MID_RANGE": "Well-placed lodges and camps with more space and more service.",
+      "LUXURY": "Small, special lodges and camps in the best settings."
+    },
+    "budgetLegend": "Budget per person",
+    "budgetHint": "Rough figures are fine. Leave it empty if you would rather see what we suggest.",
+    "budgetMin": "From",
+    "budgetMax": "Up to",
+    "budgetCurrency": "Currency",
+    "requirements": "Anything we should plan around?",
+    "requirementsHint": "Diets, mobility, children's ages, a birthday or anniversary during the trip."
+  },
+  "you": {
+    "comments": "Anything else?",
+    "commentsHint": "Flights already booked, places you have been before, things you would rather avoid."
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Continue",
+    "send": "Send my plan"
+  },
+  "review": {
+    "edit": "Change",
+    "empty": "Not given",
+    "needs": "To plan around",
+    "contact": "Reply to",
+    "note": "Sending this asks us for a proposal. Nothing is booked and no payment is due."
+  },
+  "summary": {
+    "title": "Your trip so far",
+    "note": "taking shape",
+    "empty": "Pick a place or two and your trip starts to appear here.",
+    "where": "Where",
+    "interests": "Interests",
+    "when": "When",
+    "who": "Who",
+    "stay": "Stay",
+    "budget": "Budget",
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "children": "{count, plural, one {# child} other {# children}}",
+    "from": "from {date}",
+    "flexible": "flexible",
+    "flexibleOnly": "Dates open",
+    "budgetRange": "{min} to {max} {currency} per person",
+    "budgetMin": "from {min} {currency} per person",
+    "budgetMax": "up to {max} {currency} per person"
+  },
+  "help": {
+    "title": "Rather talk it through?",
+    "link": "Contact us"
+  }
+}

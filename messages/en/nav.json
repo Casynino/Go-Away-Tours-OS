@@ -1,1 +1,46 @@
-{}
+{
+  "primaryLabel": "Main",
+  "homeLink": "Go Away Tours & Travel, home",
+  "home": "Home",
+  "safaris": "Safaris",
+  "kilimanjaro": "Kilimanjaro",
+  "zanzibar": "Zanzibar",
+  "destinations": "Destinations",
+  "dayTrips": "Day trips",
+  "tours": "All tours",
+  "travelGuide": "Travel guide",
+  "about": "About us",
+  "team": "Our team",
+  "faq": "Questions",
+  "reviews": "Reviews",
+  "contact": "Contact",
+  "plan": "Plan your trip",
+  "planShort": "Plan",
+  "requestQuote": "Request a quote",
+  "more": "More",
+  "menu": "Menu",
+  "close": "Close menu",
+  "tabsLabel": "Quick navigation",
+  "sheetLabel": "All pages",
+  "contactLabel": "Talk to us",
+  "call": "Call",
+  "whatsapp": "WhatsApp",
+  "email": "Email",
+  "moreNote": "Karibu. Take your time.",
+  "groups": {
+    "trips": "More ways to travel",
+    "know": "Before you go",
+    "company": "The company"
+  },
+  "hints": {
+    "dayTrips": "Out and back in a day",
+    "tours": "Every trip we run, with filters",
+    "destinations": "Parks, mountains and islands on the map",
+    "travelGuide": "Seasons, packing, visas and money",
+    "faq": "Plain answers before you book",
+    "reviews": "What travellers told us afterwards",
+    "about": "Who we are and how we work",
+    "team": "The people who plan and guide",
+    "contact": "Reach the office directly"
+  }
+}

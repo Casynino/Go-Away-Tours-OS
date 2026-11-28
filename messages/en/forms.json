@@ -1,1 +1,90 @@
-{}
+{
+  "trap": "Leave this field empty",
+  "sending": "Sending…",
+  "privacy": "We use these details to answer your request.",
+  "status": {
+    "sent": "Sent. Thank you.",
+    "invalid": "Some details need another look. They are marked in the form.",
+    "blocked": "We could not send this. Please reload the page and try again.",
+    "rateLimited": "Several requests have come from you in a short time. Please wait a little and try again.",
+    "packageUnavailable": "That trip is not open for requests at the moment. Choose another one, or write to us through the contact page.",
+    "departureUnavailable": "That departure is no longer available for your group. Choose another, or give us your own dates.",
+    "error": "Something went wrong on our side and your request was not saved. Please try again in a moment."
+  },
+  "errors": {
+    "required": "Please fill this in.",
+    "tooLong": "This is too long. Please shorten it.",
+    "email": "Enter an email address we can reply to.",
+    "phone": "Enter a phone number with its country code, or leave it empty.",
+    "date": "Enter a valid date.",
+    "datePast": "This date has already passed.",
+    "dateFar": "We can plan up to three years ahead.",
+    "dateOrder": "The end date is before the start date.",
+    "datesOrFlexible": "Give a start date, or tick that your dates are flexible.",
+    "adults": "Enter between 1 and 50 adults.",
+    "children": "Enter between 0 and 30 children.",
+    "budget": "Enter an amount in figures only.",
+    "budgetOrder": "The upper amount is lower than the first one.",
+    "choice": "Please choose one of the options offered.",
+    "name": "Please enter your name using letters only.",
+    "messageShort": "Tell us a little more, so we can give a useful answer.",
+    "packageUnavailable": "This trip is not open for requests at the moment.",
+    "departureUnavailable": "This departure is not available for your group."
+  },
+  "fields": {
+    "fullName": "Full name",
+    "email": "Email address",
+    "phone": "Phone or WhatsApp",
+    "phoneHint": "Include the country code, for example +44 or +1.",
+    "country": "Country of residence",
+    "optional": "Optional",
+    "adults": "Adults",
+    "children": "Children",
+    "childrenHint": "Tell us their ages in the notes.",
+    "travelStart": "Start date",
+    "travelEnd": "End date",
+    "datesFlexible": "My dates are flexible",
+    "datesFlexibleHint": "Tick this as well if you have no dates yet.",
+    "fewer": "one fewer",
+    "more": "one more"
+  },
+  "confirm": {
+    "stamp": "received",
+    "eyebrow": "Thank you",
+    "title": {
+      "contact": "Your message is with us",
+      "planner": "Your trip plan is with us",
+      "quote": "Your request is with us"
+    },
+    "lead": {
+      "contact": "It has reached our office in Moshi. Keep the reference below in case you want to follow up.",
+      "planner": "Everything you told us has reached our office in Moshi. Keep the reference below in case you want to add or change something.",
+      "quote": "It has reached our office in Moshi. Keep the reference below; you will need it if you call or write about this request."
+    },
+    "referenceLabel": "Your reference",
+    "referenceHint": "Quote it if you call or write to us.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "nextTitle": "What happens next",
+    "steps": {
+      "read": {
+        "title": "We read it",
+        "body": "A member of our team goes through what you sent."
+      },
+      "reply": {
+        "title": "We write back",
+        "body": "You get a reply at the email address you gave, with answers, a few questions of our own, or a first proposal."
+      },
+      "confirm": {
+        "title": "You decide",
+        "body": "We confirm a trip only once you are happy with the details, and we do it in writing."
+      }
+    },
+    "notConfirmed": "This is a request, not a booking. Nothing is reserved and no payment is due until we confirm the details with you in writing.",
+    "links": {
+      "tours": "Browse all trips",
+      "guide": "Read the travel guide",
+      "home": "Back to the home page"
+    }
+  }
+}

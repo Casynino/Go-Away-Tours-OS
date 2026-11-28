@@ -1,4 +1,36 @@
 {
-  "title": "Go Away Tours & Travel | Tanzania safaris, Kilimanjaro and Zanzibar",
-  "description": "A Tanzania tour operator for wildlife safaris, Kilimanjaro climbs and Zanzibar holidays, planned around you."
+  "title": "Go Away Tours & Travel | Tanzania safaris & Kilimanjaro",
+  "description": "A Tanzania tour operator for wildlife safaris, Kilimanjaro climbs and Zanzibar holidays, planned around you.",
+  "siteName": "Go Away Tours & Travel",
+  "defaultImageAlt": "A lone acacia tree on the savannah at sunset",
+  "breadcrumbHome": "Home",
+  "requestQuote": "Request a quote",
+  "pageOf": "Page {page} of {pageCount}",
+  "from": "from",
+  "tripCount": "{count, plural, one {# trip} other {# trips}}",
+  "enums": {
+    "serviceLine": {
+      "SAFARI": "Safari",
+      "KILIMANJARO": "Kilimanjaro climb",
+      "ZANZIBAR": "Zanzibar",
+      "CULTURAL_ADVENTURE": "Culture & adventure",
+      "DAY_TRIP": "Day trip"
+    },
+    "difficulty": {
+      "EASY": "Easy",
+      "MODERATE": "Moderate",
+      "CHALLENGING": "Challenging",
+      "STRENUOUS": "Strenuous"
+    },
+    "travelStyle": {
+      "PRIVATE": "Private trip",
+      "GROUP": "Group joining"
+    },
+    "accommodationTier": {
+      "BUDGET": "Budget",
+      "STANDARD": "Standard",
+      "MID_RANGE": "Mid-range",
+      "LUXURY": "Luxury"
+    }
+  }
 }

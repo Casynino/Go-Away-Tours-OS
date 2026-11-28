@@ -1,1 +1,27 @@
-{}
+{
+  "metaTitle": "Traveller reviews",
+  "metaDescription": "What people who have travelled in Tanzania with Go Away Tours & Travel have told us about their safaris, climbs and beach stays.",
+  "eyebrow": "Reviews",
+  "title": "What travellers tell us",
+  "intro": "Notes from people who have travelled with us, published as they were sent.",
+  "note": "asante sana",
+  "listLabel": "Traveller reviews",
+  "rating": "Rated {rating} out of 5",
+  "travelled": "Travelled {date}",
+  "viewTrip": "See this trip",
+  "disclosure": "These reviews were sent to us by travellers and are not independently verified.",
+  "pagination": {
+    "label": "Review pages",
+    "previous": "Newer reviews",
+    "next": "Older reviews"
+  },
+  "empty": {
+    "note": "karibuni",
+    "title": "We are just getting started collecting stories",
+    "text": "There are no reviews here yet, and we will not fill the page with invented ones. When travellers send us their words, this is where you will read them.",
+    "contact": "Get in touch",
+    "shareTitle": "Travelled with us?",
+    "shareText": "Tell us how it went. With your permission we will publish it here, as you wrote it.",
+    "shareCta": "Send us your story"
+  }
+}

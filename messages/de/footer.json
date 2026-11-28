@@ -1,1 +1,20 @@
-{}
+{
+  "linksLabel": "Fußzeile",
+  "blurb": "Ein Reiseveranstalter in Moshi, am Fuß des Kilimandscharo. Jede Reise wird individuell geplant, und Sie sprechen mit den Menschen, die sie durchführen.",
+  "groups": {
+    "trips": "Reisen",
+    "planning": "Planung",
+    "company": "Unternehmen"
+  },
+  "postcardNote": "Schreiben Sie uns",
+  "postcardText": "Sagen Sie uns, wann Sie kommen möchten und wer mitreist. Den Rest planen wir gemeinsam.",
+  "postcardAction": "Büro kontaktieren",
+  "address": "Adresse",
+  "phone": "Telefon",
+  "whatsapp": "WhatsApp",
+  "email": "E-Mail",
+  "hours": "Öffnungszeiten",
+  "follow": "Folgen Sie uns",
+  "newTab": "öffnet in einem neuen Tab",
+  "rights": "© {year} {name}. Alle Rechte vorbehalten."
+}

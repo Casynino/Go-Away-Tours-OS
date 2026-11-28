@@ -45,7 +45,14 @@ export const PHOTOS = {
 
 export type PhotoName = keyof typeof PHOTOS;
 
-export type MediaVideo = { src: string; poster: string; alt: string; portrait?: boolean };
+export type MediaVideo = {
+  src: string;
+  poster: string;
+  alt: string;
+  portrait?: boolean;
+  /** Optional 1920x1080 encode for screens 1024px and wider. No clip has one yet: add the file, then this path. */
+  srcWide?: string;
+};
 
 // Short silent loops, about 1 to 2.4 MB each, 1280x720 (portrait one is 720x1280).
 export const VIDEOS = {

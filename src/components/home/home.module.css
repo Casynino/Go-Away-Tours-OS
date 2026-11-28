@@ -1,0 +1,64 @@
+/* Home page motion that the shared kit does not cover. Only transform, opacity and clip-path are animated.
+   The global reduced-motion rule shortens every animation to its end state, so content is always visible. */
+
+/* Hero headline: each line rises out of its own mask. */
+.line {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders, taken back so the line spacing does not change. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.lineInner {
+  display: block;
+  animation: home-line-up 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--line-delay, 0ms);
+}
+@keyframes home-line-up {
+  from { transform: translateY(112%); }
+  to { transform: none; }
+}
+
+/* Scroll cue: a short line with a bead running down it. */
+.cue {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 2.75rem;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-paper) 30%, transparent);
+}
+.cue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-sun);
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cue::after { animation: home-cue 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+}
+@keyframes home-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* "Ways in" stage: the chosen photograph wipes in over the last one and settles. */
+.wipe { animation: home-wipe 0.95s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.wipe > .settle { animation: home-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes home-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes home-settle {
+  from { transform: scale(1.09); }
+  to { transform: none; }
+}
+
+/* The line under the chosen name grows from the left. */
+.mark {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mark[data-on='true'] { transform: scaleX(1); }

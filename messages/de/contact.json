@@ -1,1 +1,63 @@
-{}
+{
+  "meta": {
+    "title": "Kontakt in Moshi",
+    "description": "Schreiben Sie Go Away Tours & Travel in Moshi, Tansania, oder rufen Sie an. Ob Safari, Kilimandscharo oder Sansibar: Unser Team antwortet Ihnen."
+  },
+  "hero": {
+    "crumb": "Kontakt",
+    "eyebrow": "Kontakt",
+    "title": "Fragen Sie uns alles über Tansania",
+    "intro": "Eine Frage zu den Jahreszeiten, eine Route, bei der Sie schwanken, ein Datum, das Sie aufhält. Schreiben Sie uns, und jemand, der an diesen Reisen arbeitet, antwortet Ihnen.",
+    "note": "karibu sana"
+  },
+  "form": {
+    "eyebrow": "Schreiben Sie uns",
+    "title": "Nachricht senden",
+    "intro": "Schreiben Sie so viel oder so wenig, wie Sie mögen. Wenn Sie schon wissen, welche Reise Sie möchten, kommen Sie über das Angebotsformular schneller zu einem Preis.",
+    "subject": "Betreff",
+    "message": "Ihre Nachricht",
+    "messageHint": "Reisedaten, Gruppengröße und was Sie am liebsten sehen möchten, helfen uns bei einer brauchbaren Antwort.",
+    "send": "Nachricht senden"
+  },
+  "panel": {
+    "eyebrow": "Direkt",
+    "title": "So erreichen Sie das Büro",
+    "address": "Büro",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "whatsappAction": "Chat beginnen",
+    "email": "E-Mail",
+    "hours": "Öffnungszeiten",
+    "empty": "Telefon und E-Mail tragen wir hier noch ein. Bis dahin erreichen Sie uns über das Formular, und wir antworten per E-Mail.",
+    "timeNote": "Sie rufen aus dem Ausland an? In Tansania gilt die Ostafrikanische Zeit, das ganze Jahr drei Stunden vor UTC.",
+    "photoNote": "bis bald auf der Piste",
+    "photoCaption": "Safaris in die Parks im Norden starten auf dem Landweg in Moshi oder Arusha."
+  },
+  "where": {
+    "eyebrow": "Wo wir sind",
+    "title": "Moshi, am Fuß des Kilimandscharo",
+    "body": "Moshi ist die Stadt am Südhang des Kilimandscharo, wo die Besteigungen beginnen und enden. Die Safariparks im Norden liegen auf dem Landweg im Westen, und Sansibar ist vom nahen Flughafen aus nur einen kurzen Flug entfernt.",
+    "sketchLabel": "Kartenskizze: Moshi liegt südlich des Kilimandscharo, der Kilimanjaro International Airport und Arusha liegen westlich davon",
+    "mountain": "Kilimandscharo",
+    "town": "Moshi",
+    "airport": "Flughafen JRO",
+    "arushaName": "Arusha",
+    "meru": "Mount Meru",
+    "note": "hier sind wir",
+    "openMaps": "Adresse in einer Karten-App öffnen",
+    "nearby": {
+      "airport": {
+        "name": "Kilimanjaro International Airport (JRO)",
+        "distance": "etwa 40 km"
+      },
+      "arusha": {
+        "name": "Arusha",
+        "distance": "etwa 80 km"
+      },
+      "gates": {
+        "name": "Parkeingänge Machame und Marangu",
+        "distance": "weniger als eine Stunde Fahrt"
+      }
+    }
+  }
+}

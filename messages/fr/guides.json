@@ -1,1 +1,66 @@
-{}
+{
+  "metaTitle": "Guide de voyage en Tanzanie",
+  "metaDescription": "Des conseils pratiques pour choisir la saison, une voie sur le Kilimandjaro et associer safari et Zanzibar, écrits depuis Moshi.",
+  "eyebrow": "Guide de voyage",
+  "title": "Carnet de route",
+  "intro": "Quand venir, quelle voie choisir, comment passer de la brousse à la plage. Les questions qu’on nous pose le plus souvent, traitées sérieusement.",
+  "note": "safari njema",
+  "journal": {
+    "label": "Le carnet",
+    "guideHint": "Saisons, itinéraires et préparation",
+    "faqHint": "Visas, santé, bagages, pourboires",
+    "reviewsHint": "Ce que nous disent les voyageurs"
+  },
+  "lead": {
+    "label": "Dernier guide",
+    "note": "depuis notre bureau à Moshi",
+    "read": "Lire le guide"
+  },
+  "list": {
+    "eyebrow": "Dans le carnet",
+    "title": "À lire ensuite",
+    "earlier": "Guides précédents",
+    "read": "Lire"
+  },
+  "readingTime": "{minutes} min de lecture",
+  "published": "Publié le {date}",
+  "updated": "Mis à jour le {date}",
+  "pagination": {
+    "label": "Pages du guide",
+    "previous": "Guides plus récents",
+    "next": "Guides plus anciens"
+  },
+  "words": {
+    "eyebrow": "Swahili",
+    "title": "Quelques mots à emporter",
+    "intro": "On parle swahili partout où vous irez, et un bonjour dans cette langue ne passe jamais inaperçu.",
+    "label": "Mots swahilis et leur sens",
+    "items": {
+      "karibu": "bienvenue",
+      "asante": "merci",
+      "polePole": "doucement, sans se presser",
+      "safariNjema": "bon voyage",
+      "habari": "comment ça va ?",
+      "hakunaShida": "pas de souci",
+      "twende": "allons-y",
+      "lalaSalama": "bonne nuit"
+    }
+  },
+  "article": {
+    "back": "Tous les guides",
+    "askTitle": "Une question restée sans réponse ?",
+    "askText": "Écrivez-nous à Moshi, nous prendrons le temps de vous répondre.",
+    "askCta": "Nous écrire",
+    "signoff": "Safari njema.",
+    "keepEyebrow": "Dans le carnet",
+    "keepTitle": "À lire ensuite",
+    "railLabel": "Autres guides de voyage"
+  },
+  "empty": {
+    "note": "bientôt",
+    "title": "Les premiers guides sont en cours d’écriture",
+    "text": "Nous préférons publier quelques pages utiles plutôt que beaucoup de pages creuses. En attendant, la page des questions couvre l’essentiel, et vous pouvez toujours nous écrire.",
+    "faq": "Voir les questions",
+    "contact": "Nous poser une question"
+  }
+}

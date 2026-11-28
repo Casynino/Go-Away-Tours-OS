@@ -5,10 +5,10 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'md' | 'sm';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-sun text-night hover:bg-[#f2b556] active:bg-[#dc9530]',
-  secondary: 'border border-mist/30 text-paper hover:border-mist/60 hover:bg-white/5',
-  ghost: 'text-mist hover:text-paper hover:bg-white/5',
-  danger: 'border border-[#f08a6b]/40 text-[#f6a58c] hover:bg-[#f08a6b]/10',
+  primary: 'bg-sun text-night hover:bg-sun-hover active:bg-sun-active',
+  secondary: 'border border-mist/30 text-paper hover:border-mist/60 hover:bg-paper/5',
+  ghost: 'text-mist hover:text-paper hover:bg-paper/5',
+  danger: 'border border-danger/40 text-danger-soft hover:bg-danger/10',
 };
 const SIZES: Record<Size, string> = {
   md: 'min-h-11 px-5 text-[0.95rem]',

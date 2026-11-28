@@ -1,1 +1,66 @@
-{}
+{
+  "metaTitle": "Tanzania travel guide",
+  "metaDescription": "Practical notes on when to visit Tanzania, how to choose a Kilimanjaro route and how to combine a safari with Zanzibar, written in Moshi.",
+  "eyebrow": "Travel guide",
+  "title": "Notes for the road",
+  "intro": "When to come, which route to take, how to get from the bush to the beach. The things we are asked most often, written down properly.",
+  "note": "safari njema",
+  "journal": {
+    "label": "The journal",
+    "guideHint": "Seasons, routes and planning",
+    "faqHint": "Visas, health, packing, tipping",
+    "reviewsHint": "What travellers tell us"
+  },
+  "lead": {
+    "label": "Latest guide",
+    "note": "from our desk in Moshi",
+    "read": "Read the guide"
+  },
+  "list": {
+    "eyebrow": "More from the journal",
+    "title": "Keep reading",
+    "earlier": "Earlier guides",
+    "read": "Read"
+  },
+  "readingTime": "{minutes} min read",
+  "published": "Published {date}",
+  "updated": "Last updated {date}",
+  "pagination": {
+    "label": "Guide pages",
+    "previous": "Newer guides",
+    "next": "Older guides"
+  },
+  "words": {
+    "eyebrow": "Swahili",
+    "title": "A few words to pack",
+    "intro": "Swahili is spoken everywhere you will go, and a greeting in it is always noticed.",
+    "label": "Swahili words and what they mean",
+    "items": {
+      "karibu": "welcome",
+      "asante": "thank you",
+      "polePole": "slowly, no rush",
+      "safariNjema": "have a good journey",
+      "habari": "how are things?",
+      "hakunaShida": "no problem",
+      "twende": "let’s go",
+      "lalaSalama": "sleep well"
+    }
+  },
+  "article": {
+    "back": "All guides",
+    "askTitle": "Something this did not answer?",
+    "askText": "Write to us in Moshi and we will answer it properly.",
+    "askCta": "Ask us",
+    "signoff": "Safari njema.",
+    "keepEyebrow": "More from the journal",
+    "keepTitle": "Keep reading",
+    "railLabel": "More travel guides"
+  },
+  "empty": {
+    "note": "soon",
+    "title": "The first guides are still being written",
+    "text": "We would rather publish a few useful pages than many thin ones. Until they are ready, the questions page covers the basics, and you can always ask us directly.",
+    "faq": "Read the questions",
+    "contact": "Ask us something"
+  }
+}

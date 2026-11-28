@@ -1,1 +1,27 @@
-{}
+{
+  "metaTitle": "Bewertungen von Reisenden",
+  "metaDescription": "Was Menschen, die mit Go Away Tours & Travel in Tansania unterwegs waren, uns über ihre Safaris, Besteigungen und Strandtage erzählt haben.",
+  "eyebrow": "Bewertungen",
+  "title": "Was Reisende uns erzählen",
+  "intro": "Zeilen von Menschen, die mit uns gereist sind, veröffentlicht, wie sie uns erreicht haben.",
+  "note": "asante sana",
+  "listLabel": "Bewertungen von Reisenden",
+  "rating": "Bewertung: {rating} von 5",
+  "travelled": "Gereist im {date}",
+  "viewTrip": "Diese Reise ansehen",
+  "disclosure": "Diese Bewertungen wurden uns von Reisenden zugeschickt und sind nicht unabhängig geprüft.",
+  "pagination": {
+    "label": "Seiten der Bewertungen",
+    "previous": "Neuere Bewertungen",
+    "next": "Ältere Bewertungen"
+  },
+  "empty": {
+    "note": "karibuni",
+    "title": "Wir fangen gerade erst an, Geschichten zu sammeln",
+    "text": "Hier stehen noch keine Bewertungen, und wir füllen die Seite nicht mit erfundenen. Sobald Reisende uns schreiben, lesen Sie ihre Worte an dieser Stelle.",
+    "contact": "Kontakt aufnehmen",
+    "shareTitle": "Mit uns gereist?",
+    "shareText": "Erzählen Sie uns, wie es war. Mit Ihrer Zustimmung veröffentlichen wir es hier, so wie Sie es geschrieben haben.",
+    "shareCta": "Ihre Geschichte schicken"
+  }
+}

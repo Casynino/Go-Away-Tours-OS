@@ -1,1 +1,126 @@
-{}
+{
+  "meta": {
+    "title": "Préparez votre voyage en Tanzanie",
+    "description": "Composez votre voyage en Tanzanie en cinq étapes : lieux, dates et façon de voyager. Notre équipe de Moshi répond avec un itinéraire et un prix."
+  },
+  "hero": {
+    "crumb": "Préparer votre voyage",
+    "eyebrow": "Voyage sur mesure",
+    "title": "Composez le voyage que vous imaginez",
+    "intro": "Cinq étapes courtes. Choisissez les lieux qui vous attirent, dites-nous quand et avec qui, et nous dessinons un itinéraire autour de vos envies avant de vous envoyer un prix.",
+    "note": "une idée suffit pour commencer"
+  },
+  "progress": {
+    "label": "Étapes du planificateur",
+    "stepOf": "Étape {current} sur {total}"
+  },
+  "steps": {
+    "where": {
+      "name": "Où",
+      "title": "Où aimeriez-vous aller ?",
+      "intro": "Choisissez-en autant que vous voulez. Pas encore d’idée ? Passez les lieux et dites-nous plutôt ce que vous avez envie de voir."
+    },
+    "when": {
+      "name": "Quand et qui",
+      "title": "Quand, et qui vient ?",
+      "intro": "Pas besoin de dates précises. Un mois ou une saison suffit pour commencer."
+    },
+    "style": {
+      "name": "Style",
+      "title": "Comment aimez-vous voyager ?",
+      "intro": "Cela nous aide à choisir les camps et les lodges. Laissez ouvert ce que vous n’avez pas encore décidé."
+    },
+    "you": {
+      "name": "Vous",
+      "title": "Où envoyer la proposition ?",
+      "intro": "Nous répondons par e-mail. Un numéro de téléphone est utile si une question rapide se présente."
+    },
+    "review": {
+      "name": "Vérification",
+      "title": "Tout est correct ?",
+      "intro": "Vérifiez les détails, modifiez ce que vous voulez, puis envoyez-nous le tout."
+    }
+  },
+  "destinations": {
+    "legend": "Lieux",
+    "empty": "Notre liste de lieux est en cours de mise à jour. Indiquez où vous aimeriez aller dans le champ ci-dessous.",
+    "otherLabel": "Un autre endroit, ou pas encore d’idée ?",
+    "otherPlaceholder": "Par exemple : Ruaha, le lac Natron, ou là où la faune est la plus belle en août"
+  },
+  "interests": {
+    "legend": "Qu’est-ce qui vous attire ?",
+    "wildlife": "Grands animaux",
+    "migration": "La Grande Migration",
+    "kilimanjaro": "L’ascension du Kilimandjaro",
+    "beach": "Plage et océan",
+    "culture": "Culture et vie locale",
+    "walking": "Marche et randonnée",
+    "photography": "Photographie",
+    "balloon": "Vol en montgolfière",
+    "family": "Voyage avec des enfants",
+    "honeymoon": "Voyage de noces"
+  },
+  "when": {
+    "datesLegend": "Dates du voyage",
+    "windowLabel": "Ou décrivez la période",
+    "windowPlaceholder": "Par exemple : fin juin, une dizaine de jours",
+    "partyLegend": "Voyageurs"
+  },
+  "style": {
+    "tierLegend": "Votre hébergement",
+    "tierOpen": "Je ne sais pas encore",
+    "tierOpenHint": "Nous proposons ce qui convient à l’itinéraire.",
+    "tiers": {
+      "BUDGET": "Camps simples et maisons d’hôtes. Les journées dehors comptent plus que la chambre.",
+      "STANDARD": "Lodges et camps de toile confortables, avec votre propre salle de bain.",
+      "MID_RANGE": "Lodges et camps bien situés, avec plus d’espace et plus de service.",
+      "LUXURY": "Petits lodges et camps d’exception, dans les plus beaux sites."
+    },
+    "budgetLegend": "Budget par personne",
+    "budgetHint": "Un ordre de grandeur suffit. Laissez vide si vous préférez voir ce que nous proposons.",
+    "budgetMin": "À partir de",
+    "budgetMax": "Jusqu’à",
+    "budgetCurrency": "Devise",
+    "requirements": "De quoi devons-nous tenir compte ?",
+    "requirementsHint": "Régimes alimentaires, mobilité, âge des enfants, un anniversaire pendant le voyage."
+  },
+  "you": {
+    "comments": "Autre chose ?",
+    "commentsHint": "Vols déjà réservés, lieux que vous connaissez déjà, ce que vous préférez éviter."
+  },
+  "nav": {
+    "back": "Retour",
+    "next": "Continuer",
+    "send": "Envoyer mon projet"
+  },
+  "review": {
+    "edit": "Modifier",
+    "empty": "Non précisé",
+    "needs": "À prendre en compte",
+    "contact": "Réponse à",
+    "note": "En envoyant ce formulaire, vous nous demandez une proposition. Rien n’est réservé et aucun paiement n’est dû."
+  },
+  "summary": {
+    "title": "Votre voyage jusqu’ici",
+    "note": "il prend forme",
+    "empty": "Choisissez un lieu ou deux et votre voyage commence à se dessiner ici.",
+    "where": "Où",
+    "interests": "Envies",
+    "when": "Quand",
+    "who": "Qui",
+    "stay": "Séjour",
+    "budget": "Budget",
+    "adults": "{count, plural, one {# adulte} other {# adultes}}",
+    "children": "{count, plural, one {# enfant} other {# enfants}}",
+    "from": "à partir du {date}",
+    "flexible": "dates flexibles",
+    "flexibleOnly": "Dates ouvertes",
+    "budgetRange": "{min} à {max} {currency} par personne",
+    "budgetMin": "à partir de {min} {currency} par personne",
+    "budgetMax": "jusqu’à {max} {currency} par personne"
+  },
+  "help": {
+    "title": "Vous préférez en parler ?",
+    "link": "Contactez-nous"
+  }
+}
