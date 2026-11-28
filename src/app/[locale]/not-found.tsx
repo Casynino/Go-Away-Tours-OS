@@ -4,7 +4,7 @@ import { Scene } from '@/components/brand/Scene';
 import { buttonClass } from '@/components/ui/Button';
 
 export default async function NotFound() {
-  const t = await getTranslations('NotFound');
+  const t = await getTranslations('notfound');
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center px-safe text-center">
       <Scene />

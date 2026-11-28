@@ -240,6 +240,9 @@ model Destination {
   description    String?
   attractions    String[]
   bestTimeToVisit String?
+  // Position on the Tanzania map explorer (decimal degrees). Optional.
+  latitude       Float?
+  longitude      Float?
   heroImageUrl   String?
   heroImageAlt   String?
   isFeatured     Boolean       @default(false)
