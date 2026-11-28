@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+/* ── Brand tokens ─────────────────────────────────────────────
+   Teal comes straight from the logo (#01595A). Sand is the paper
+   colour, sun is the single warm accent (dusk light on the plains). */
+@theme {
+  --color-night: #031a1a;
+  --color-deep: #062b2b;
+  --color-forest: #0a3d3c;
+  --color-teal: #01595a;
+  --color-lagoon: #1f8a85;
+  --color-mist: #a9cfc9;
+  --color-sand: #f3eadb;
+  --color-paper: #fbf7f0;
+  --color-sun: #e8a23c;
+  --color-ember: #d2622c;
+  --color-ink: #0d1f1f;
+
+  --font-display: var(--font-display), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-script), 'Segoe Script', cursive;
+
+  --radius-card: 14px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    /* Phones must not resize text on rotate, and double-tap must not zoom the app. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+    scroll-behavior: smooth;
+    background: var(--color-night);
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-sand);
+    /* No background here: the page backdrop sits behind the body (z-index -10) on the html colour. */
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--color-sun); color: var(--color-night); }
+
+  /* iOS zooms the page when a focused field is under 16px. */
+  @media (pointer: coarse) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ── Safe areas (notch, home bar) ── */
+@utility pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@utility px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+/* Room for the fixed bottom tab bar on phones. */
+@utility pb-tabbar { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+
+/* ── Surfaces ── */
+/* Panel that sits on the drawn scene: dark, slightly see-through, hairline edge. */
+@utility panel {
+  background: color-mix(in oklab, var(--color-deep) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-mist) 14%, transparent);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+@utility hairline { border-color: color-mix(in oklab, var(--color-mist) 14%, transparent); }
+
+/* Small caps label used above headings and in tables. */
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sun);
+}
+
+/* ── Form controls (staff and public forms share these) ── */
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--color-mist) 22%, transparent);
+  background: color-mix(in oklab, var(--color-night) 70%, transparent);
+  padding: 0.6rem 0.85rem;
+  color: var(--color-paper);
+  font-size: 0.95rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder { color: color-mix(in oklab, var(--color-mist) 55%, transparent); }
+  &:hover { border-color: color-mix(in oklab, var(--color-mist) 40%, transparent); }
+  &:focus { outline: none; border-color: var(--color-sun); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-sun) 25%, transparent); }
+  &[aria-invalid='true'] { border-color: #f08a6b; }
+}
+
+/* Rows of a table become stacked cards on phones (add data-label to each td). */
+@media (max-width: 767.98px) {
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-stack tr { display: block; padding: 0.9rem 1rem; }
+  .table-stack td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; text-align: right; }
+  .table-stack td::before { content: attr(data-label); color: var(--color-mist); font-size: 0.8rem; text-align: left; flex-shrink: 0; }
+  .table-stack td[data-primary] { display: block; text-align: left; padding-bottom: 0.4rem; }
+  .table-stack td[data-primary]::before { content: none; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@utility rise-in { animation: rise-in 0.6s var(--ease-out-soft) both; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

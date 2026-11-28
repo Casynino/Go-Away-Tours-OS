@@ -1,0 +1,22 @@
+{
+  "Meta": {
+    "title": "Go Away Tours & Travel | Safaris in Tansania, Kilimandscharo und Sansibar",
+    "description": "Ein tansanischer Reiseveranstalter für Safaris, Kilimandscharo-Besteigungen und Sansibar-Urlaub, ganz nach Ihren Wünschen geplant."
+  },
+  "Common": {
+    "language": "Sprache",
+    "skipToContent": "Zum Inhalt springen",
+    "staffSignIn": "Mitarbeiter-Login"
+  },
+  "Home": {
+    "eyebrow": "Tansania, ganz nach Ihren Wünschen",
+    "heading": "Reisen Sie dorthin, wo Sie sich am lebendigsten fühlen",
+    "body": "Safaris, Kilimandscharo-Besteigungen und Sansibar-Urlaub mit einem lokalen Team aus Tansania.",
+    "soon": "Unsere neue Website wird gerade vorbereitet."
+  },
+  "NotFound": {
+    "title": "Diese Seite hat sich verlaufen",
+    "body": "Die gesuchte Seite gibt es hier nicht.",
+    "home": "Zur Startseite"
+  }
+}

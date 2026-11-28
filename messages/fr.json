@@ -1,0 +1,22 @@
+{
+  "Meta": {
+    "title": "Go Away Tours & Travel | Safaris en Tanzanie, Kilimandjaro et Zanzibar",
+    "description": "Un tour-opérateur tanzanien pour les safaris, l'ascension du Kilimandjaro et les séjours à Zanzibar, organisés autour de vous."
+  },
+  "Common": {
+    "language": "Langue",
+    "skipToContent": "Aller au contenu",
+    "staffSignIn": "Connexion du personnel"
+  },
+  "Home": {
+    "eyebrow": "La Tanzanie, organisée autour de vous",
+    "heading": "Allez là où vous vous sentez le plus vivant",
+    "body": "Safaris, ascensions du Kilimandjaro et séjours à Zanzibar avec une équipe tanzanienne locale.",
+    "soon": "Notre nouveau site est en préparation."
+  },
+  "NotFound": {
+    "title": "Cette page s'est égarée",
+    "body": "La page que vous cherchez n'est pas ici.",
+    "home": "Retour à l'accueil"
+  }
+}

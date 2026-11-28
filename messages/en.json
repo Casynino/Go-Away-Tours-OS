@@ -1,0 +1,22 @@
+{
+  "Meta": {
+    "title": "Go Away Tours & Travel | Tanzania safaris, Kilimanjaro and Zanzibar",
+    "description": "A Tanzania tour operator for wildlife safaris, Kilimanjaro climbs and Zanzibar holidays, planned around you."
+  },
+  "Common": {
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "staffSignIn": "Staff sign in"
+  },
+  "Home": {
+    "eyebrow": "Tanzania, planned around you",
+    "heading": "Go where you feel most alive",
+    "body": "Wildlife safaris, Kilimanjaro climbs and Zanzibar holidays from a local Tanzanian team.",
+    "soon": "Our new website is being prepared."
+  },
+  "NotFound": {
+    "title": "This page wandered off",
+    "body": "The page you are looking for is not here.",
+    "home": "Back to the home page"
+  }
+}
