@@ -48,5 +48,6 @@ the first admin, starter content into an empty database only). Hosting region `f
 Practice records (asked for by the owner, 29 Nov 2026): `bash scripts/sample-data.sh add|remove`, all marked "(Demo)",
 never public; remove them before real customers arrive.
 The GitHub repository `Casynino/Go-Away-Tours-OS` is **public**: never commit secrets or personal details.
-Not live yet. Needs: email service (`RESEND_API_KEY`, `EMAIL_FROM`), photo storage (`BLOB_READ_WRITE_TOKEN`), the
-production database and hosting, real prices and owner-checked content.
+Live since 29 Nov 2026 at https://go-away-tours.vercel.app (Vercel project `go-away-tours`; every push to `main`
+deploys, so push only when Nino says so). Still open: email service, photo storage, own domain, real prices.
+Email needs `RESEND_API_KEY` and `EMAIL_FROM`; photo uploads need `BLOB_READ_WRITE_TOKEN`.
