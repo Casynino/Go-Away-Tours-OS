@@ -7,32 +7,6 @@ import styles from './nino.module.css';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Calls back with how far an element has travelled up the screen, 0 to 1, while it is on screen. */
-function useTravel(ref: React.RefObject<HTMLElement | null>, apply: (el: HTMLElement, progress: number) => void) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const run = () => {
-      raf = 0;
-      const box = el.getBoundingClientRect();
-      const h = window.innerHeight;
-      apply(el, Math.min(1, Math.max(0, (h * 0.86 - box.top) / (box.height + h * 0.3))));
-    };
-    const ask = () => {
-      raf ||= requestAnimationFrame(run);
-    };
-    run();
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', ask);
-      window.removeEventListener('resize', ask);
-    };
-  }, [ref, apply]);
-}
-
 /** A thin line at the very top showing how far down the page you are. */
 export function Progress() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -78,36 +52,6 @@ export function Typed({ words }: { words: string[] }) {
       <span className="sr-only">{words.join(', ')}</span>
     </>
   );
-}
-
-const lightWords = (el: HTMLElement, progress: number) => {
-  const words = el.querySelectorAll<HTMLElement>('[data-word]');
-  const lit = calm() ? words.length : progress * 1.5 * words.length;
-  words.forEach((word, i) => (word.style.opacity = String(Math.min(1, Math.max(0.16, lit - i)))));
-};
-
-/** A long sentence that lights up word by word as it is read down the page. */
-export function ReadingLight({ text, className }: { text: string; className?: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  useTravel(ref, lightWords);
-  return (
-    <p ref={ref} className={className}>
-      {text.split(' ').map((word, i) => (
-        <span key={i} data-word>
-          {word}{' '}
-        </span>
-      ))}
-    </p>
-  );
-}
-
-const fillLine = (el: HTMLElement, progress: number) => el.style.setProperty('--fill', String(calm() ? 1 : Math.min(1, progress * 1.35)));
-
-/** The steps of a project, joined by a line that fills as you scroll. */
-export function Timeline({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLOListElement>(null);
-  useTravel(ref, fillLine);
-  return <ol ref={ref} className={styles.timeline}>{children}</ol>;
 }
 
 /** Leans a card towards the pointer. Touch screens get a slow float instead (in the stylesheet). */

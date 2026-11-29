@@ -1,19 +1,20 @@
-// "Developed by Nino" leads here: who built the system, what is live, and how to reach them. Kept small and short:
-// few words, no boxed buttons. Words and projects: work.ts. Moving parts: Motion.tsx, Gallery.tsx, TechWorld.tsx.
+// "Developed by Nino" leads here: who built the system, their work and how to reach them. Few words, work first.
+// Words and projects: work.ts. The wall of work: Wall.tsx. Moving parts: Motion.tsx and the picture in TechWorld.tsx.
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, MessageCircle, PenTool, Server, TrendingUp } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
-import { Gallery } from './Gallery';
-import { Progress, ReadingLight, Screens, Tilt, Timeline, Typed } from './Motion';
+import { Progress, Typed } from './Motion';
 import { TechWorld } from './TechWorld';
-import { ABOUT, CONTACT, FEATURED, LIVE, MORE_WORK, ROLES, STACK, STEPS, TYPED } from './work';
+import { Wall } from './Wall';
+import { CONTACT, LIVE_COUNT, PROJECTS, ROLES, STACK, STEPS, TITLE, TYPED } from './work';
 import styles from './nino.module.css';
 
-const WRAP = 'mx-auto w-full max-w-5xl px-5 sm:px-6';
+const WRAP = 'mx-auto w-full max-w-6xl px-5 sm:px-6';
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const wa = (digits: string) => `https://wa.me/${digits}`;
+const ROLE_ICONS = [Server, TrendingUp, PenTool];
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -28,7 +29,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 export default function NinoPage() {
   const phone = CONTACT.whatsapp[0];
-  const nav = [['#about', 'About'], ['#work', 'Work'], ['#stack', 'Stack']] as const;
+  const nav = [['#work', 'Work'], ['#about', 'About'], ['#stack', 'Stack']] as const;
 
   return (
     <div className={styles.page}>
@@ -53,17 +54,15 @@ export default function NinoPage() {
         <section aria-label="Introduction" className={`${WRAP} ${styles.hero}`}>
           <h1 className={styles.name} aria-label="Nino">
             {['N', 'I', 'N', 'O', '.'].map((letter, i) => (
-              <span key={i} aria-hidden style={{ animationDelay: `${0.1 + i * 0.08}s` }}>{letter}</span>
+              <span key={i} aria-hidden style={{ animationDelay: `${0.05 + i * 0.06}s` }}>{letter}</span>
             ))}
           </h1>
-          <ul className={`${styles.roles} ${styles.fade}`} style={{ animationDelay: '0.45s' }}>
-            {ROLES.map((role) => <li key={role.title}>{role.title}</li>)}
-          </ul>
-          <p className={`${styles.build} ${styles.fade}`} style={{ animationDelay: '0.58s' }}>
+          <p className={`${styles.role} ${styles.fade}`} style={{ animationDelay: '0.3s' }}>{TITLE}</p>
+          <p className={`${styles.build} ${styles.fade}`} style={{ animationDelay: '0.4s' }}>
             I design and build <br className="sm:hidden" />
             <Typed words={TYPED} />
           </p>
-          <div className={`mt-4 flex flex-wrap items-center gap-x-7 ${styles.fade}`} style={{ animationDelay: '0.72s' }}>
+          <div className={`mt-4 flex flex-wrap items-center justify-center gap-x-7 ${styles.fade}`} style={{ animationDelay: '0.5s' }}>
             <a href="#work" className={styles.link}>
               See the work <ArrowDown aria-hidden className="size-4" />
             </a>
@@ -71,110 +70,77 @@ export default function NinoPage() {
               WhatsApp me <ArrowUpRight aria-hidden className="size-4" />
             </a>
           </div>
-          <p className={`${styles.count} ${styles.fade}`} style={{ animationDelay: '0.84s' }}>
-            <b>{LIVE.length}</b> sites live <span aria-hidden>·</span> <b>{LIVE.length + MORE_WORK.length}</b> projects
+          <p className={`${styles.count} ${styles.fade}`} style={{ animationDelay: '0.6s' }}>
+            <b>{LIVE_COUNT}</b> sites live <span aria-hidden>·</span> <b>{PROJECTS.length}</b> projects
           </p>
         </section>
 
-        <Section id="about" title="What I do">
-          <ReadingLight text={ABOUT} className={styles.statement} />
-          <ul className={`${styles.lines} mt-5 sm:grid-cols-2`}>
-            {ROLES.map((role, i) => (
-              <Reveal as="li" key={role.title} delay={i * 80}>
-                <h3>{role.title}</h3>
-                <p>{role.line}</p>
-              </Reveal>
-            ))}
-          </ul>
+        <Section id="work" title="My work">
+          <Wall />
         </Section>
 
-        <Section id="work" title="Selected work">
-          <ol className="mt-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
-            {FEATURED.map((feature, i) => {
-              const site = LIVE.find((s) => s.key === feature.key)!;
-              const domain = new URL(site.url).hostname.replace(/^www\./, '');
-              const shots = Array.from({ length: feature.views }, (_, n) => `/media/work/${feature.key}-view${n + 1}.webp`);
+        <Section id="about" title="What I do">
+          <ul className={`${styles.grid} md:grid-cols-3`}>
+            {ROLES.map((role, i) => {
+              const Icon = ROLE_ICONS[i];
               return (
-                <Reveal as="li" key={feature.key} delay={(i % 2) * 110}>
-                  <Tilt>
-                    <a href={site.url} {...external} className="group block">
-                      <span className={styles.frame}>
-                        <span className={styles.bar}><i /><i /><i /><b>{domain}</b></span>
-                        <Screens name={site.name} shots={shots} />
-                      </span>
-                      <span className="mt-2.5 flex items-center gap-1.5">
-                        <span className="text-[1.05rem] font-bold text-white">{site.name}</span>
-                        <ArrowUpRight aria-hidden className="size-4 text-[#ff6a5a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </span>
-                      <span className="block text-[0.875rem] text-[#aab5cd]">{feature.headline}</span>
-                    </a>
-                  </Tilt>
+                <Reveal as="li" key={role.title} delay={i * 90} className="h-full">
+                  <div className={styles.panel}>
+                    <span className={styles.mini}><Icon aria-hidden className="size-4" /></span>
+                    <h3>{role.title}</h3>
+                    <p>{role.line}</p>
+                  </div>
                 </Reveal>
               );
-            })}
-          </ol>
-        </Section>
-
-        <Section id="live" title="All live sites">
-          <Gallery sites={LIVE} />
-        </Section>
-
-        <Section id="more" title="More work">
-          <ul className={`${styles.lines} mt-4 grid-cols-2 lg:grid-cols-3`}>
-            {MORE_WORK.map((work) => {
-              const body = (
-                <>
-                  <h3 className="flex items-center gap-1">
-                    {work.name}
-                    {work.code && <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-[#ff6a5a]" />}
-                  </h3>
-                  <p>{work.kind}</p>
-                </>
-              );
-              return <li key={work.name}>{work.code ? <a href={work.code} {...external} className="block hover:text-white">{body}</a> : body}</li>;
             })}
           </ul>
         </Section>
 
         <Section id="process" title="How I work">
-          <Timeline>
-            {STEPS.map((step) => (
-              <li key={step.title}>
-                <h3 className="text-[1rem]">{step.title}</h3>
-                <p className="mt-0.5 text-[0.875rem]">{step.line}</p>
-              </li>
+          <ol className={`${styles.grid} grid-cols-2 lg:grid-cols-4`}>
+            {STEPS.map((step, i) => (
+              <Reveal as="li" key={step.title} delay={i * 90} className="h-full">
+                <div className={styles.panel}>
+                  <span aria-hidden className={styles.step}>{`0${i + 1}`}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.line}</p>
+                </div>
+              </Reveal>
             ))}
-          </Timeline>
+          </ol>
         </Section>
 
         <Section id="stack" title="Tech stack">
-          <dl className={styles.stack}>
+          <ul className={`${styles.grid} grid-cols-2 lg:grid-cols-3`}>
             {STACK.map((group, i) => (
-              <Reveal key={group.area} delay={i * 60} className={styles.stackRow}>
-                <dt>{group.area}</dt>
-                <dd>
-                  {group.tools.map((tool) => <span key={tool}>{tool}</span>)}
-                </dd>
+              <Reveal as="li" key={group.area} delay={i * 60} className="h-full">
+                <div className={styles.panel}>
+                  <p className={styles.area}>{group.area}</p>
+                  <span className={styles.tools}>
+                    {group.tools.map((tool) => <span key={tool} className={styles.tag}>{tool}</span>)}
+                  </span>
+                </div>
               </Reveal>
             ))}
-          </dl>
+          </ul>
         </Section>
 
         <Section id="contact" title="Have something to build?">
-          <ul className={`${styles.lines} mt-4 sm:grid-cols-3`}>
+          <ul className={`${styles.grid} sm:grid-cols-3`}>
             {[
-              { label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-              ...CONTACT.whatsapp.map((n) => ({ label: `WhatsApp · ${n.place}`, value: n.shown, href: wa(n.digits) })),
-            ].map(({ label, value, href }) => (
-              <li key={label}>
-                <a href={href} {...(href.startsWith('mailto') ? {} : external)} className="group block">
-                  <p>{label}</p>
-                  <h3 className="flex items-center gap-1.5 break-all">
-                    {value}
-                    <ArrowUpRight aria-hidden className="size-4 shrink-0 text-[#ff6a5a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </h3>
+              { label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}`, icon: Mail },
+              ...CONTACT.whatsapp.map((n) => ({ label: `WhatsApp · ${n.place}`, value: n.shown, href: wa(n.digits), icon: MessageCircle })),
+            ].map(({ label, value, href, icon: Icon }, i) => (
+              <Reveal as="li" key={label} delay={i * 90} className="h-full">
+                <a href={href} {...(href.startsWith('mailto') ? {} : external)} className={`${styles.panel} ${styles.contact}`}>
+                  <span className={styles.mini}><Icon aria-hidden className="size-4" /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs text-[#9aa7c4]">{label}</span>
+                    <span className="block break-words text-[0.9rem] font-bold text-white">{value}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="size-4 shrink-0 text-[#ff6a5a]" />
                 </a>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Section>

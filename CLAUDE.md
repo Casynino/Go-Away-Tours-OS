@@ -19,7 +19,7 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 - "How we work" pages (`/how-we-work/<topic>`): topics in `components/how/topics.ts`, text in `messages/*/how.json`.
 - `/nino` (src/app/nino) is the owner's project list, behind the "by Nino" credit. Edit `work.ts` to add a project;
   its contacts are only the ones the owner already publishes.
-  It has its own look and live background (`TechWorld.tsx`); featured projects use `<key>-view<n>.webp` pictures.
+  It has its own look and live background (`TechWorld.tsx`); a project with `views` uses `<key>-view<n>.webp`.
 
 ## Rules
 - Every server action re-checks permission with `requireStaff(...)`; UI hiding is never the only guard.

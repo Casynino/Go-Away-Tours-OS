@@ -4,7 +4,7 @@ import '../globals.css';
 
 // The maker's page stands on its own (English only), outside the localized website and the staff app.
 export const metadata: Metadata = {
-  title: 'Nino · Systems scientist & developer',
+  title: 'Nino · Systems Engineer',
   description: 'The websites and business systems designed and built by Nino.',
 };
 
