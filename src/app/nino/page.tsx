@@ -1,5 +1,5 @@
 // "Developed by Nino" leads here: who built the system, their work and how to reach them. Few words, work first.
-// Words and projects: work.ts. The wall of work: Wall.tsx. Moving parts: Motion.tsx and the picture in TechWorld.tsx.
+// Words and projects: work.ts. The stage of work: Stage.tsx. Moving parts: Motion.tsx and the picture in TechWorld.tsx.
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -7,7 +7,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, MessageCircle, PenTool, Serve
 import { Reveal } from '@/components/motion/Reveal';
 import { Progress, Typed } from './Motion';
 import { TechWorld } from './TechWorld';
-import { Wall } from './Wall';
+import { Stage } from './Stage';
 import { CONTACT, LIVE_COUNT, PROJECTS, ROLES, STACK, STEPS, TITLE, TYPED } from './work';
 import styles from './nino.module.css';
 
@@ -76,7 +76,7 @@ export default function NinoPage() {
         </section>
 
         <Section id="work" title="My work">
-          <Wall />
+          <Stage />
         </Section>
 
         <Section id="about" title="What I do">

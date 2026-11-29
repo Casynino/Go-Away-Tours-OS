@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { ArrowUpRight, ChevronDown, Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, Clock, LogIn, Luggage, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/cn';
@@ -19,11 +19,9 @@ const SOCIAL_LABELS = {
 } as const;
 
 const FOOTER_LINK = 'inline-flex min-h-9 items-center text-[0.84rem] text-sand transition-colors hover:text-sun md:min-h-8 md:text-[0.875rem]';
-// On phones the small links under the line sit side by side with a thin stroke between them.
-const INLINE_ITEM = "flex items-center after:mx-2 after:text-paper/20 after:content-['|'] last:after:hidden md:after:hidden";
 const SMALL = 'inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper';
 
-type ContactLine = { label: string; value: string; href?: string; icon: LucideIcon; external?: boolean; /** Takes the whole width on phones, after the two numbers. */ wide?: boolean };
+type ContactLine = { label: string; value: string; href?: string; icon: LucideIcon; external?: boolean };
 
 /**
  * Site footer: one compact night band with the company and its contact details, the page links and the
@@ -40,12 +38,12 @@ export async function Footer({ children }: { children?: ReactNode }) {
   const wa = whatsappLink(settings, common('whatsapp.greeting', { name: company.name }));
 
   const lines: ContactLine[] = [];
-  if (company.address) lines.push({ label: t('address'), value: company.address, icon: MapPin, wide: true });
   if (company.phone)
     lines.push({ label: t('phone'), value: company.phone, href: `tel:${company.phone.replace(/[^\d+]/g, '')}`, icon: Phone });
   if (wa) lines.push({ label: t('whatsapp'), value: `+${company.whatsapp}`.replace(/^(\+255)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), href: wa, icon: MessageCircle, external: true });
-  if (company.email) lines.push({ label: t('email'), value: company.email, href: `mailto:${company.email}`, icon: Mail, wide: true });
-  if (company.openingHours) lines.push({ label: t('hours'), value: company.openingHours, icon: Clock, wide: true });
+  if (company.email) lines.push({ label: t('email'), value: company.email, href: `mailto:${company.email}`, icon: Mail });
+  if (company.address) lines.push({ label: t('address'), value: company.address, icon: MapPin });
+  if (company.openingHours) lines.push({ label: t('hours'), value: company.openingHours, icon: Clock });
 
   const socials = (Object.keys(SOCIAL_LABELS) as (keyof typeof SOCIAL_LABELS)[])
     .map((key) => ({ key, href: social[key], label: SOCIAL_LABELS[key] }))
@@ -60,27 +58,41 @@ export async function Footer({ children }: { children?: ReactNode }) {
         {/* One compact band: who we are and how to reach us, the page links, and the newsletter. */}
         <div className="column grid gap-x-10 gap-y-5 pb-5 pt-1 md:grid-cols-2 md:gap-y-7 md:pb-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.5fr)_minmax(0,1.15fr)]">
           <div>
-            <Link href="/" aria-label={nav('homeLink')} className="inline-block rounded-[8px]">
-              <Logo className="h-11 w-auto md:h-14" />
+            <Link href="/" aria-label={nav('homeLink')} className="mx-auto block w-max rounded-[8px] md:mx-0">
+              <Logo className="h-14 w-auto" />
             </Link>
             {lines.length > 0 && (
-              // Phones: the two numbers side by side, then email and address across. The icon says which is which.
-              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5 text-[0.84rem] md:flex md:flex-col md:gap-y-1.5 md:text-[0.875rem] md:pointer-coarse:gap-y-0">
-                {lines.map(({ label, value, href, icon: Icon, external, wide }) => (
-                  <div key={label} className={cn('flex min-w-0 items-start gap-2 md:order-none md:gap-2.5 md:pointer-coarse:py-0.5', wide ? 'order-2 col-span-2' : 'order-1')}>
-                    <Icon aria-hidden className="mt-[0.55rem] size-3.5 shrink-0 text-sun md:mt-[0.2rem] md:pointer-coarse:mt-[0.7rem]" strokeWidth={1.75} />
-                    <dt className="sr-only">{label}</dt>
-                    <dd className="min-w-0 break-words py-1.5 leading-snug text-sand md:py-0">
-                      {href ? (
-                        <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="transition-colors hover:text-sun md:pointer-coarse:inline-block md:pointer-coarse:py-2 md:pointer-coarse:leading-5">
-                          {value}
-                        </a>
-                      ) : (
-                        value
-                      )}
-                    </dd>
-                  </div>
-                ))}
+              // Phones: one aligned list, each line with its sign, its name and its value. Wider: a short plain list.
+              <dl className="mt-4 divide-y divide-paper/10 border-y border-paper/10 md:mt-3 md:space-y-1.5 md:divide-y-0 md:border-y-0 md:text-[0.875rem] md:pointer-coarse:space-y-0">
+                {lines.map(({ label, value, href, icon: Icon, external }) => {
+                  const body = (
+                    <>
+                      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-paper/[0.06] text-sun md:size-auto md:bg-transparent md:pt-[0.2rem] md:pointer-coarse:pt-[0.7rem]">
+                        <Icon className="size-4 md:size-3.5" strokeWidth={1.75} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[0.7rem] leading-tight text-mist/60 md:hidden">{label}</span>
+                        <span className="block break-words text-[0.9rem] leading-snug text-sand md:text-[0.875rem] md:pointer-coarse:py-2 md:pointer-coarse:leading-5">{value}</span>
+                      </span>
+                      {href && <ChevronRight aria-hidden className="size-4 shrink-0 text-mist/50 md:hidden" />}
+                    </>
+                  );
+                  const row = 'flex items-center gap-3 py-2.5 md:items-start md:gap-2.5 md:py-0 md:pointer-coarse:py-0.5';
+                  return (
+                    <div key={label}>
+                      <dt className="sr-only">{label}</dt>
+                      <dd>
+                        {href ? (
+                          <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={cn(row, 'group transition-colors hover:text-sun')}>
+                            {body}
+                          </a>
+                        ) : (
+                          <div className={row}>{body}</div>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             )}
           </div>
@@ -147,25 +159,27 @@ export async function Footer({ children }: { children?: ReactNode }) {
           </div>
         </div>
 
-        {/* The small print: short lines from the left on phones, one line from tablets up. The last lines are short,
-            so the floating WhatsApp button never covers words. The language is chosen at the top of the page. */}
+        {/* The small print. Phones: the two account links share a row in even halves, then the rights and the credit,
+            centred, with room underneath for the floating WhatsApp button. Wider: one line. */}
         <div className="border-t border-paper/10">
-          <div className="column flex flex-col items-start gap-x-6 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-2 text-[0.78rem] text-mist/70 md:flex-row md:flex-wrap md:items-center md:text-[0.8125rem] md:max-[88rem]:pr-20">
-            <ul className="flex md:gap-x-6">
-              <li className={INLINE_ITEM}>
-                <Link href="/account" prefetch={false} className={SMALL}>
+          <div className="column flex flex-col items-center gap-x-6 pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] text-[0.78rem] text-mist/70 md:flex-row md:flex-wrap md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] md:pt-2 md:text-[0.8125rem] md:max-[88rem]:pr-20">
+            <ul className="grid w-full grid-cols-2 divide-x divide-paper/10 border-b border-paper/10 md:flex md:w-auto md:gap-x-6 md:divide-x-0 md:border-b-0">
+              <li>
+                <Link href="/account" prefetch={false} className={cn(SMALL, 'min-h-12 w-full justify-center gap-2 text-[0.875rem] text-paper md:min-h-9 md:text-[0.8125rem] md:text-mist/70')}>
+                  <Luggage aria-hidden className="size-4 text-sun md:hidden" strokeWidth={1.75} />
                   {common('myTrips')}
                 </Link>
               </li>
               {/* The staff area is not localized, so this one link must not carry a language prefix. */}
-              <li className={INLINE_ITEM}>
-                <NextLink href="/admin/login" prefetch={false} className={SMALL}>
+              <li>
+                <NextLink href="/admin/login" prefetch={false} className={cn(SMALL, 'min-h-12 w-full justify-center gap-2 text-[0.875rem] text-paper md:min-h-9 md:text-[0.8125rem] md:text-mist/70')}>
+                  <LogIn aria-hidden className="size-4 text-sun md:hidden" strokeWidth={1.75} />
                   {common('staffSignIn')}
                 </NextLink>
               </li>
             </ul>
-            {/* The rights and who built the site belong together: one line from tablets up, two close lines on phones. */}
-            <div className="flex flex-col items-start pt-1 md:order-first md:mr-auto md:flex-row md:items-center md:gap-x-3 md:pt-0">
+            {/* The rights and who built the site belong together. */}
+            <div className="flex flex-col items-center pt-4 text-center md:order-first md:mr-auto md:flex-row md:gap-x-3 md:pt-0 md:text-left">
               <p>{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
               <span aria-hidden className="hidden h-3.5 w-px bg-paper/20 md:block" />
               <Credit label={t('developedBy')} />

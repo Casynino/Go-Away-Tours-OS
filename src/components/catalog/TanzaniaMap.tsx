@@ -161,7 +161,8 @@ export function TanzaniaMap({
     >
       <div className={cn(paper && styles.board)}>
         {guide && <p className="mb-2 text-center text-sm font-medium text-sun">{guide.labels.hint}</p>}
-        <div className="relative mx-auto aspect-square w-full max-w-[25rem]">
+        {/* The map fills its half: nearly edge to edge on phones, large beside the place on wider screens. */}
+        <div className={cn('relative mx-auto aspect-square w-full', guide ? 'max-md:-mx-2 max-md:w-[calc(100%+1rem)] max-md:max-w-[34rem] md:max-w-[42rem]' : 'max-w-[25rem]')}>
           <svg viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`} role="img" aria-label={mapLabel} className="absolute inset-0 size-full overflow-visible">
             <defs>
               <clipPath id="tz-land-clip">

@@ -1,7 +1,7 @@
 'use client';
 
 // The moving parts of the page. Each one holds still when the visitor asks for reduced motion.
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import styles from './nino.module.css';
 
@@ -51,29 +51,6 @@ export function Typed({ words }: { words: string[] }) {
       <span aria-hidden className={styles.typed}>{text}</span>
       <span className="sr-only">{words.join(', ')}</span>
     </>
-  );
-}
-
-/** Leans a card towards the pointer. Touch screens get a slow float instead (in the stylesheet). */
-export function Tilt({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const move = (e: ReactPointerEvent) => {
-    const el = ref.current;
-    if (!el || e.pointerType !== 'mouse' || calm()) return;
-    const box = el.getBoundingClientRect();
-    const x = (e.clientX - box.left) / box.width - 0.5;
-    const y = (e.clientY - box.top) / box.height - 0.5;
-    el.style.transform = `perspective(1100px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
-    el.style.setProperty('--gx', `${(x + 0.5) * 100}%`);
-    el.style.setProperty('--gy', `${(y + 0.5) * 100}%`);
-  };
-  const leave = () => {
-    if (ref.current) ref.current.style.transform = '';
-  };
-  return (
-    <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`${styles.tilt} ${className ?? ''}`}>
-      {children}
-    </div>
   );
 }
 
