@@ -10,8 +10,8 @@
     "close": "Cerrar",
     "quick": {
       "hello": {
-        "show": "Hola",
-        "send": "Hola"
+        "show": "Hola, les escribo",
+        "send": "Hola, les escribo porque me gustaría saber más sobre sus viajes."
       },
       "safari": {
         "show": "Quiero organizar un safari",
@@ -28,10 +28,6 @@
       "price": {
         "show": "¿Cuánto cuesta un viaje?",
         "send": "Hola, ¿cuánto cuesta un viaje?"
-      },
-      "question": {
-        "show": "Tengo una pregunta",
-        "send": "Hola, tengo una pregunta."
       }
     },
     "open": "Chatear por WhatsApp"

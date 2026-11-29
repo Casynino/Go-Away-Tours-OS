@@ -7,7 +7,6 @@ import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/cn';
 import { getSettings, whatsappLink } from '@/lib/settings';
 import { Credit } from './Credit';
-import { LocaleSwitcher } from './LocaleSwitcher';
 import { FOOTER_GROUPS, ROUTES } from './nav';
 
 const SOCIAL_LABELS = {
@@ -37,7 +36,7 @@ export async function Footer({ children }: { children?: ReactNode }) {
     getTranslations('common'),
     getSettings(),
   ]);
-  const { company, social, site } = settings;
+  const { company, social } = settings;
   const wa = whatsappLink(settings, common('whatsapp.greeting', { name: company.name }));
 
   const lines: ContactLine[] = [];
@@ -127,11 +126,9 @@ export async function Footer({ children }: { children?: ReactNode }) {
         </div>
 
         {/* The small print: short lines from the left on phones, one line from tablets up. The last lines are short,
-            so the floating WhatsApp button never covers words. */}
+            so the floating WhatsApp button never covers words. The language is chosen at the top of the page. */}
         <div className="border-t border-paper/10">
-          <div className="column flex flex-col items-start gap-x-6 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-2 text-[0.78rem] text-mist/70 md:flex-row md:flex-wrap md:items-center md:text-[0.8125rem]">
-            <LocaleSwitcher enabled={site.enabledLocales} variant="list" />
-            <p className="py-1 md:order-first md:mr-auto">{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
+          <div className="column flex flex-col items-start gap-x-6 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-2 text-[0.78rem] text-mist/70 md:flex-row md:flex-wrap md:items-center md:text-[0.8125rem] md:max-[88rem]:pr-20">
             <ul className="flex md:gap-x-6">
               <li className={INLINE_ITEM}>
                 <Link href="/account" prefetch={false} className={SMALL}>
@@ -145,7 +142,12 @@ export async function Footer({ children }: { children?: ReactNode }) {
                 </NextLink>
               </li>
             </ul>
-            <Credit label={t('developedBy')} className="md:w-full md:justify-center md:border-t md:border-paper/10" />
+            {/* The rights and who built the site belong together: one line from tablets up, two close lines on phones. */}
+            <div className="flex flex-col items-start pt-1 md:order-first md:mr-auto md:flex-row md:items-center md:gap-x-3 md:pt-0">
+              <p>{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
+              <span aria-hidden className="hidden h-3.5 w-px bg-paper/20 md:block" />
+              <Credit label={t('developedBy')} />
+            </div>
           </div>
         </div>
       </div>

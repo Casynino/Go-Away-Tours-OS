@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   description: 'The websites and business systems designed and built by Nino.',
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#041314', colorScheme: 'dark' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#05070f', colorScheme: 'dark' };
 
 export default function NinoLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
-      <body className="bg-night">{children}</body>
+      <body style={{ background: '#05070f' }}>{children}</body>
     </html>
   );
 }

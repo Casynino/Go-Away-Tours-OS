@@ -10,8 +10,8 @@
     "close": "Close",
     "quick": {
       "hello": {
-        "show": "Hello",
-        "send": "Hello"
+        "show": "Hello, I’m reaching out",
+        "send": "Hello, I am reaching out. I would like to know more about your trips."
       },
       "safari": {
         "show": "I want to arrange a safari",
@@ -28,10 +28,6 @@
       "price": {
         "show": "How much is a trip?",
         "send": "Hello, how much is a trip?"
-      },
-      "question": {
-        "show": "I have a question",
-        "send": "Hello, I have a question."
       }
     },
     "open": "Chat on WhatsApp"

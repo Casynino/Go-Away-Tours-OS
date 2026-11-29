@@ -5,7 +5,7 @@ import { ChatButton } from './ChatButton';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 /** The ready messages offered by the floating button, in this order (messages/<language>/common.json). */
-const QUICK = ['hello', 'safari', 'climb', 'zanzibar', 'price', 'question'] as const;
+const QUICK = ['hello', 'safari', 'climb', 'zanzibar', 'price'] as const;
 
 type Props = {
   /** "floating" is the round WhatsApp button bottom right, with ready messages (the layout mounts it once). "inline" is a text link. */
