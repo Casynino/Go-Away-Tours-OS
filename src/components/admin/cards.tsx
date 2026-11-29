@@ -3,7 +3,7 @@ import { ChevronRight, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-const TONES = {
+export const TONES = {
   sun: 'bg-sun/15 text-sun',
   sky: 'bg-[#3a9ad9]/18 text-[#7cc4f0]',
   green: 'bg-[#0f9d76]/22 text-success',
@@ -31,11 +31,11 @@ export function StatCard({ label, value, hint, icon: Icon, tone = 'mist', href }
   return href ? <Link href={href} className={cn(box, 'transition-colors')}>{inner}</Link> : <div className={box}>{inner}</div>;
 }
 
-/** A card with a heading, an optional link at its corner, and a body. */
-export function Box({ title, note, link, children, className }: { title: string; note?: string; link?: { href: string; label: string }; children: ReactNode; className?: string }) {
+/** A card with a heading bar, an optional link or figure at its corner, and a body. */
+export function Box({ title, note, link, side, flush, children, className }: { title: string; note?: string; link?: { href: string; label: string }; side?: ReactNode; flush?: boolean; children: ReactNode; className?: string }) {
   return (
-    <section className={cn('panel min-w-0 p-4 sm:p-5', className)}>
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <section className={cn('panel min-w-0 overflow-hidden', className)}>
+      <div className="box-head flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-paper">{title}</h2>
           {note && <p className="text-xs text-mist">{note}</p>}
@@ -46,28 +46,9 @@ export function Box({ title, note, link, children, className }: { title: string;
             <ChevronRight aria-hidden className="size-4" />
           </Link>
         )}
+        {side}
       </div>
-      {children}
+      <div className={cn(!flush && 'p-4 sm:p-5')}>{children}</div>
     </section>
-  );
-}
-
-/** Rows that open something. */
-export function LinkRows({ rows }: { rows: Array<{ href: string; title: string; sub: string; end?: ReactNode }> }) {
-  return (
-    <ul className="divide-y divide-mist/10">
-      {rows.map((row) => (
-        <li key={row.href}>
-          <Link href={row.href} className="flex min-h-14 items-center gap-3 py-2 hover:bg-white/5">
-            <span className="min-w-0 flex-1">
-              <span className="block break-words text-sm font-semibold text-paper">{row.title}</span>
-              <span className="line-clamp-2 break-words text-xs text-mist">{row.sub}</span>
-            </span>
-            {row.end}
-            <ChevronRight aria-hidden className="size-4 shrink-0 text-mist" />
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }

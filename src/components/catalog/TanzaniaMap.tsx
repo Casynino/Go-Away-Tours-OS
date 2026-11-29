@@ -10,6 +10,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { Photo } from '@/components/media/Photo';
 import { revealOnScroll } from '@/components/motion/observe';
+import { ROUTES } from '@/components/site/nav';
 import {
   HIGH_GROUND,
   ISLAND_PATHS,
@@ -49,7 +50,15 @@ export type MapPlaceLabels = {
   mafia: string;
 };
 
+/** What to show under the place in focus, already translated and formatted. */
+export type MapGuide = {
+  labels: { hint: string; trips: string; see: string; ask: string };
+  places: Record<string, { attractions: string[]; trips: Array<{ href: string; title: string; duration: string }> }>;
+};
+
 export type TanzaniaMapProps = {
+  /** With this, the map says it can be tapped and lists what to do at the chosen place. */
+  guide?: MapGuide;
   destinations: MapDestination[];
   /** Already translated link text, e.g. "Explore". */
   exploreLabel: string;
@@ -89,6 +98,7 @@ function at(lon: number, lat: number, rotate = 0): { transform: string } {
 
 export function TanzaniaMap({
   destinations,
+  guide,
   exploreLabel,
   mapLabel = 'Map of Tanzania',
   listLabel = 'Destinations',
@@ -120,6 +130,20 @@ export function TanzaniaMap({
     return revealOnScroll(rootRef.current, 'data-map', '0px 0px -25% 0px');
   }, []);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  const here = active ? guide?.places[active.slug] : undefined;
+
+  // After a tap on a phone the answer sits below the map: bring it up far enough to be seen, keeping the map near.
+  const reveal = () => {
+    if (!guide || window.matchMedia('(min-width: 768px)').matches) return;
+    requestAnimationFrame(() => {
+      const top = panelRef.current?.getBoundingClientRect().top;
+      if (top === undefined || top <= window.innerHeight * 0.55) return;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollBy({ top: top - window.innerHeight * 0.4, behavior: smooth ? 'smooth' : 'auto' });
+    });
+  };
+
   const select = (slug: string) => {
     setActiveSlug(slug);
     // On phones the list is a swipe row: bring the chosen name into view without moving the page.
@@ -136,6 +160,7 @@ export function TanzaniaMap({
       className={cn('tz-map grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 lg:gap-12', styles.root, paper && styles.paper, className)}
     >
       <div className={cn(paper && styles.board)}>
+        {guide && <p className="mb-2 text-center text-sm font-medium text-sun">{guide.labels.hint}</p>}
         <div className="relative mx-auto aspect-square w-full max-w-[25rem]">
           <svg viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`} role="img" aria-label={mapLabel} className="absolute inset-0 size-full overflow-visible">
             <defs>
@@ -253,7 +278,10 @@ export function TanzaniaMap({
                 style={{ left: `${(x / MAP_SIZE) * 100}%`, top: `${(y / MAP_SIZE) * 100}%`, '--pin-i': index } as CSSProperties}
                 aria-label={place.name}
                 aria-pressed={isActive}
-                onClick={() => select(place.slug)}
+                onClick={() => {
+                  select(place.slug);
+                  reveal();
+                }}
                 onFocus={() => select(place.slug)}
                 onPointerEnter={(event) => {
                   if (event.pointerType === 'mouse') select(place.slug);
@@ -271,7 +299,7 @@ export function TanzaniaMap({
       </div>
 
       {active && (
-        <div className="min-w-0">
+        <div ref={panelRef} className="min-w-0">
           {/* The place in focus: one photograph with its name on it. No paragraph: the page it links to tells the story. */}
           <div aria-live="polite">
             <Link
@@ -302,6 +330,40 @@ export function TanzaniaMap({
               </span>
             </Link>
           </div>
+
+          {guide && (
+            <div className="mt-3">
+              {here && here.attractions.length > 0 && <p className="line-clamp-3 text-sm leading-relaxed text-paper/85">{here.attractions.slice(0, 5).join(' · ')}</p>}
+              {here && here.trips.length > 0 ? (
+                <>
+                  <p className="mt-3 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-sun">{guide.labels.trips}</p>
+                  <ul className="mt-1 divide-y divide-white/12">
+                    {here.trips.slice(0, 4).map((trip) => (
+                      <li key={trip.href}>
+                        <Link href={trip.href} className="group flex min-h-13 items-center gap-3 py-2">
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[0.9375rem] font-semibold leading-snug text-paper">{trip.title}</span>
+                            <span className="block text-xs text-mist">{trip.duration}</span>
+                          </span>
+                          <ArrowRight className="size-4 shrink-0 text-sun transition-transform group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {here.trips.length > 4 && (
+                    <Link href={`/destinations/${active.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-sun">
+                      {guide.labels.see}
+                    </Link>
+                  )}
+                </>
+              ) : (
+                <Link href={ROUTES.plan} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sun">
+                  {guide.labels.ask}
+                  <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          )}
 
           {/* The other places as plain names: one swipe row on phones, a few short lines from tablets up. */}
           {destinations.length > 1 && (

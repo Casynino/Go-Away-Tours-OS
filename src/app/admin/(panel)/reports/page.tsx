@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { Banknote, CalendarCheck, Download, HandCoins, Inbox } from 'lucide-react';
 import { PageHeader } from '@/components/admin/PageHeader';
 import { AreaChart } from '@/components/admin/AreaChart';
-import { StatCard } from '@/components/admin/cards';
 import { BarList } from '@/components/admin/charts';
+import { Box, StatCard } from '@/components/admin/cards';
+import { DataTable, PaidBar, TwoLines } from '@/components/admin/DataTable';
 import { Card } from '@/components/admin/requests/parts';
 import { buttonClass } from '@/components/ui/Button';
 import { requireStaff } from '@/lib/auth';
@@ -80,25 +81,30 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <Card title="Most requested trips">
           <BarList rows={breakdown.trips} empty="No bookings in this period." />
         </Card>
-        <Card title="Who still owes" className="lg:col-span-2">
-          {outstanding.owing.length === 0 ? (
-            <p className="text-sm text-mist">Nobody owes money on a confirmed trip.</p>
-          ) : (
-            <ul className="divide-y divide-mist/10">
-              {outstanding.owing.map((b) => (
-                <li key={b.id}>
-                  <Link href={`/admin/bookings/${b.id}`} className="flex min-h-14 flex-wrap items-center justify-between gap-2 py-2 hover:bg-white/5">
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-paper">{b.fullName}</span>
-                      <span className="block text-xs text-mist">{b.reference} · {b.packageTitle}{b.travelStart ? ` · travels ${formatDate(b.travelStart, 'en')}` : ''}</span>
-                    </span>
-                    <span className="text-sm font-semibold tabular-nums text-sun">{money(b.owed, b.agreedCurrency!)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
+        <Box title="Who still owes" note="Confirmed and finished trips, soonest first" className="lg:col-span-2" flush>
+          <DataTable
+            caption="Who still owes"
+            empty="Nobody owes money on a confirmed trip."
+            columns={[
+              { key: 'who', label: 'Customer', phone: 'title' },
+              { key: 'trip', label: 'Trip', phone: 'wide' },
+              { key: 'travels', label: 'Travels' },
+              { key: 'paid', label: 'Paid', from: 'lg' },
+              { key: 'owed', label: 'Still owes', phone: 'end', align: 'right' },
+            ]}
+            rows={outstanding.owing.map((b) => ({
+              id: b.id,
+              href: `/admin/bookings/${b.id}`,
+              cells: {
+                who: <TwoLines main={b.fullName} sub={<span className="tabular-nums">{b.reference}</span>} />,
+                trip: <span className="text-sand">{b.packageTitle}</span>,
+                travels: <span className="whitespace-nowrap text-sand">{b.travelStart ? formatDate(b.travelStart, 'en') : 'No date'}</span>,
+                paid: <PaidBar text={`${money(b.amountPaid, b.agreedCurrency!)} of ${money(b.agreedAmount!, b.agreedCurrency!)}`} share={b.agreedAmount!.gt(0) ? Math.min(100, b.amountPaid.div(b.agreedAmount!).times(100).toNumber()) : 0} />,
+                owed: <span className="whitespace-nowrap font-semibold tabular-nums text-sun">{money(b.owed, b.agreedCurrency!)}</span>,
+              },
+            }))}
+          />
+        </Box>
       </div>
     </>
   );

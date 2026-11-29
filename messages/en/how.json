@@ -1,0 +1,83 @@
+{
+  "eyebrow": "How we work",
+  "open": "Read more",
+  "more": "Also about us",
+  "plan": "Plan with us",
+  "about": "About us",
+  "contact": "Contact us",
+  "levels": "The four levels",
+  "topics": {
+    "moshi": {
+      "meta": "Our office is in Moshi, at the foot of Kilimanjaro. Your trip is planned and looked after from here.",
+      "lead": "Our office is in the town at the foot of Kilimanjaro. Your trip is planned and looked after from here.",
+      "parts": {
+        "a": {
+          "title": "We live where you travel",
+          "body": "On a clear morning Kilimanjaro stands right above the rooftops, and the road west runs to Arusha and on to the safari parks of the north."
+        },
+        "b": {
+          "title": "A short drive from the airport",
+          "body": "Moshi is the town Kilimanjaro climbers set out from, a short drive from Kilimanjaro International Airport. If you are already here, tell us and come by."
+        },
+        "c": {
+          "title": "Plain answers",
+          "body": "We would rather tell you plainly what a trip involves: the long drives, the cold nights high on the mountain, the months when it rains. Tanzania is good enough without exaggeration."
+        }
+      }
+    },
+    "order": {
+      "meta": "The trips on this site are starting points. We fit route, length and pace to you.",
+      "lead": "The trips on this site are starting points. We fit route, length and pace to you.",
+      "parts": {
+        "a": {
+          "title": "You tell us",
+          "body": "Send the trip planner, a quote request or a WhatsApp message. Rough dates, who is travelling and what you most want to see are enough. This is a question, not a booking."
+        },
+        "b": {
+          "title": "We draw the route",
+          "body": "We write back with a day-by-day route, where you would sleep, and a price with what it covers. Change anything you like. We go back and forth until it is right."
+        },
+        "c": {
+          "title": "Then we confirm it",
+          "body": "When you say go ahead, we check that everything is available for your dates. Your trip is booked only once we have confirmed it to you ourselves."
+        }
+      }
+    },
+    "direct": {
+      "meta": "Whoever answers your first message also organises the journey.",
+      "lead": "Whoever answers your first message also organises the journey.",
+      "parts": {
+        "a": {
+          "title": "Your trip planner",
+          "body": "Reads your inquiry, writes the route and the quote, and stays your contact from the first message onwards."
+        },
+        "b": {
+          "title": "Your guide and crew",
+          "body": "On safari your guide drives, finds the animals and knows the parks. On Kilimanjaro you climb with a guide who sets the pace, and with porters and a cook who carry and run the camp."
+        },
+        "c": {
+          "title": "The office in Moshi",
+          "body": "Looks after bookings, transfers and changes while you are travelling, and is who you call if plans shift."
+        }
+      }
+    },
+    "comfort": {
+      "meta": "Budget, standard, mid-range or luxury. Tell us which and we quote for that.",
+      "lead": "Budget, standard, mid-range or luxury. Tell us which and we quote for that.",
+      "parts": {
+        "a": {
+          "title": "Not sure yet?",
+          "body": "Leave it open. We suggest what suits the route, and you can change it before anything is confirmed."
+        },
+        "b": {
+          "title": "You see what is included",
+          "body": "A quote from us lists what the price covers and what it does not."
+        },
+        "c": {
+          "title": "No made-up prices",
+          "body": "Where we have not confirmed a price, we say so and ask you to request one. We do not print numbers we cannot stand behind."
+        }
+      }
+    }
+  }
+}

@@ -9,6 +9,10 @@
     "title": "Schreiben Sie uns",
     "close": "Schließen",
     "quick": {
+      "hello": {
+        "show": "Hallo",
+        "send": "Hallo"
+      },
       "safari": {
         "show": "Ich möchte eine Safari planen",
         "send": "Hallo, ich möchte eine Safari planen."
@@ -29,7 +33,8 @@
         "show": "Ich habe eine Frage",
         "send": "Hallo, ich habe eine Frage."
       }
-    }
+    },
+    "open": "Auf WhatsApp schreiben"
   },
   "quoteBand": {
     "eyebrow": "Hier geht es los",
@@ -59,7 +64,11 @@
     "ocean": "Indischer Ozean",
     "zanzibar": "Sansibar",
     "pemba": "Pemba",
-    "mafia": "Mafia"
+    "mafia": "Mafia",
+    "hint": "Tippen Sie auf einen Ort und sehen Sie, was Sie dort erleben können",
+    "trips": "Reisen, die hierher führen",
+    "see": "Alle Reisen hierher ansehen",
+    "ask": "Fragen Sie uns nach einem Besuch an diesem Ort"
   },
   "myTrips": "Meine Reisen",
   "back": "Zurück"

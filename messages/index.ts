@@ -18,9 +18,10 @@ import booking from './en/booking.json';
 import forms from './en/forms.json';
 import notfound from './en/notfound.json';
 import account from './en/account.json';
+import how from './en/how.json';
 
-export const NAMESPACES = ['meta', 'common', 'nav', 'footer', 'home', 'about', 'services', 'packages', 'destinations', 'guides', 'faq', 'testimonials', 'contact', 'planner', 'booking', 'forms', 'notfound', 'account'] as const;
+export const NAMESPACES = ['meta', 'common', 'nav', 'footer', 'home', 'about', 'services', 'packages', 'destinations', 'guides', 'faq', 'testimonials', 'contact', 'planner', 'booking', 'forms', 'notfound', 'account', 'how'] as const;
 
 // English is the source of truth for message keys.
-export const enMessages = { meta, common, nav, footer, home, about, services, packages, destinations, guides, faq, testimonials, contact, planner, booking, forms, notfound, account };
+export const enMessages = { meta, common, nav, footer, home, about, services, packages, destinations, guides, faq, testimonials, contact, planner, booking, forms, notfound, account, how };
 export type Messages = typeof enMessages;

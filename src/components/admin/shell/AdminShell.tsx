@@ -1,11 +1,11 @@
 'use client';
 
-// The staff app's frame, after the ZELab panel: on tablets and computers a floating glass sidebar that folds to
-// a rail of icons; on phones a small top bar with Back, a bottom tab bar and the full menu in a drawer.
+// The staff app's frame, after the ZELab panel: on tablets and computers a floating glass sidebar that starts as
+// a rail of icons and opens to the full menu; on phones a small top bar with Back, a bottom tab bar and the full menu in a drawer.
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import {
   BookOpen,
   CalendarCheck,
@@ -62,29 +62,25 @@ type User = { name: string; role: string };
 
 // ── Remembered choices (this device only) ──
 
-const RAIL_KEY = 'goaway.admin.rail';
+const RAIL_KEY = 'goaway.admin.menu';
 const listeners = new Set<() => void>();
 function subscribeRail(onChange: () => void) {
   listeners.add(onChange);
-  window.addEventListener('resize', onChange);
   return () => {
     listeners.delete(onChange);
-    window.removeEventListener('resize', onChange);
   };
 }
-/** What the person chose; until then the panel is folded on tablets and open on computers. */
+/** Folded to a rail of icons until the person opens it; their choice is then remembered. */
 function readRail(): boolean {
   try {
-    const saved = localStorage.getItem(RAIL_KEY);
-    if (saved === '1' || saved === '0') return saved === '1';
+    return localStorage.getItem(RAIL_KEY) !== 'open';
   } catch {
-    // Storage blocked: follow the screen.
+    return true;
   }
-  return window.innerWidth < 1200;
 }
 function writeRail(rail: boolean) {
   try {
-    localStorage.setItem(RAIL_KEY, rail ? '1' : '0');
+    localStorage.setItem(RAIL_KEY, rail ? 'rail' : 'open');
   } catch {
     // Storage blocked: the choice lasts until reload.
   }
@@ -129,7 +125,7 @@ function Pages({ groups, current, replace, onPick }: { groups: NavGroup[]; curre
 
   return (
     <>
-      <label className="mx-3 mb-1 flex items-center gap-2.5 border-b border-white/15 px-1 py-2 text-mist">
+      <label className="mx-4 mb-1 flex shrink-0 items-center gap-2.5 border-b border-white/15 px-1 py-2.5 text-mist">
         <Search aria-hidden className="size-4 shrink-0" />
         <input
           data-page-search
@@ -165,12 +161,15 @@ function Pages({ groups, current, replace, onPick }: { groups: NavGroup[]; curre
             <p className="px-4 py-6 text-center text-sm text-mist">No page matches that.</p>
           )
         ) : (
-          groups.map((group) => {
+          groups.map((group, g) => {
             if (!group.label) {
               return (
-                <ul key={group.key} className="mt-1 space-y-0.5">
-                  {group.items.map((item) => <PageRow key={item.href} item={item} active={item === current} replace={replace} onClick={pick} />)}
-                </ul>
+                <div key={group.key}>
+                  <p className="nav-section">Main</p>
+                  <ul className="space-y-0.5">
+                    {group.items.map((item) => <PageRow key={item.href} item={item} active={item === current} replace={replace} onClick={pick} />)}
+                  </ul>
+                </div>
               );
             }
             const here = group.items.some((item) => item === current);
@@ -178,19 +177,20 @@ function Pages({ groups, current, replace, onPick }: { groups: NavGroup[]; curre
             const open = opened[group.key] ?? (here || group.key === 'requests');
             const GroupIcon = ICONS[group.icon!];
             return (
-              <div key={group.key} className="mt-1">
+              <div key={group.key} className="mt-0.5">
+                {g === 1 && <p className="nav-section">Workspace</p>}
                 <button
                   type="button"
                   onClick={() => setOpened((o) => ({ ...o, [group.key]: !open }))}
                   aria-expanded={open}
-                  className={cn('flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 text-left text-[0.9rem] font-semibold hover:bg-white/5', here ? 'text-paper' : 'text-sand')}
+                  className={cn('flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 text-left text-[0.9rem] hover:bg-white/5', here ? 'font-semibold text-paper' : 'text-sand')}
                 >
                   <GroupIcon aria-hidden className={cn('size-[1.1rem] shrink-0', here ? 'text-sun' : 'text-mist')} />
                   <span className="min-w-0 flex-1 truncate">{group.label}</span>
                   <ChevronDown aria-hidden className={cn('size-4 shrink-0 text-mist transition-transform', open && 'rotate-180')} />
                 </button>
                 {open && (
-                  <ul className="nav-tree ml-[1.35rem] space-y-0.5 pl-2.5">
+                  <ul className="nav-tree">
                     {group.items.map((item) => <PageRow key={item.href} item={item} active={item === current} child replace={replace} onClick={pick} />)}
                   </ul>
                 )}
@@ -203,21 +203,33 @@ function Pages({ groups, current, replace, onPick }: { groups: NavGroup[]; curre
   );
 }
 
-function Account({ user, rail }: { user: User; rail?: boolean }) {
+function Account({ user, rail, onOpen }: { user: User; rail?: boolean; onOpen?: () => void }) {
+  const [more, setMore] = useState(false);
   return (
-    <div className="shrink-0 border-t border-white/10 px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
-      {!rail && (
-        <div className="px-3 py-1.5">
-          <p className="truncate text-sm font-semibold text-paper">{user.name}</p>
-          <p className="truncate text-xs text-mist">{user.role}</p>
-        </div>
+    <div className={cn('mx-3 shrink-0 border-t border-white/10 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2', rail && 'flex flex-col items-center gap-1')}>
+      {rail ? (
+        <button type="button" onClick={onOpen} title={user.name} className="grid size-11 place-items-center rounded-full text-sm font-bold text-sun hover:bg-white/5">
+          {user.name.slice(0, 1).toUpperCase()}
+          <span className="sr-only">{user.name}: open the menu</span>
+        </button>
+      ) : (
+        <>
+          <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="flex min-h-11 w-full items-center gap-2 rounded-[10px] px-2 text-left text-sm font-semibold text-paper hover:bg-white/5">
+            <span className="min-w-0 flex-1 truncate">{user.name}</span>
+            <ChevronRight aria-hidden className={cn('size-4 shrink-0 text-mist transition-transform', more && 'rotate-90')} />
+          </button>
+          {more && (
+            <div className="px-2 pb-1">
+              <p className="truncate text-xs text-mist">{user.role}</p>
+              <Link href="/" className="flex min-h-10 items-center gap-3 text-sm text-mist hover:text-paper">
+                <ExternalLink aria-hidden className="size-4" /> View the website
+              </Link>
+            </div>
+          )}
+        </>
       )}
-      <Link href="/" title="View the website" className={cn('flex min-h-10 items-center gap-3 rounded-[10px] text-sm text-mist hover:bg-white/5 hover:text-paper', rail ? 'justify-center' : 'px-3')}>
-        <ExternalLink aria-hidden className="size-[1.1rem]" />
-        <span className={cn(rail && 'sr-only')}>View the website</span>
-      </Link>
-      <form action={staffLogout}>
-        <button title="Sign out" className={cn('flex min-h-10 w-full items-center gap-3 rounded-[10px] text-sm font-medium text-danger-soft hover:bg-white/5', rail ? 'justify-center' : 'px-3')}>
+      <form action={staffLogout} className={cn(!rail && 'w-full')}>
+        <button title="Sign out" className={cn('flex items-center gap-3 text-sm font-medium text-danger-soft hover:bg-white/5', rail ? 'size-11 justify-center rounded-full' : 'min-h-11 w-full rounded-[10px] px-2')}>
           <LogOut aria-hidden className="size-[1.1rem]" />
           <span className={cn(rail && 'sr-only')}>Sign out</span>
         </button>
@@ -233,7 +245,7 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
   const items = groups.flatMap((g) => g.items);
   const current = activeItem(items, pathname);
   const tabs = phoneTabs(items);
-  const rail = useSyncExternalStore(subscribeRail, readRail, () => false);
+  const rail = useSyncExternalStore(subscribeRail, readRail, () => true);
   const panel = useRef<HTMLElement>(null);
 
   // The drawer remembers the page it was opened on, so changing page closes it.
@@ -254,17 +266,21 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
     };
   }, [drawer]);
 
+  const openSearch = useCallback(() => {
+    writeRail(false);
+    requestAnimationFrame(() => panel.current?.querySelector<HTMLInputElement>('[data-page-search]')?.focus());
+  }, []);
+
   // ⌘K or Ctrl+K reaches the page search from anywhere.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return;
       e.preventDefault();
-      writeRail(false);
-      requestAnimationFrame(() => panel.current?.querySelector<HTMLInputElement>('[data-page-search]')?.focus());
+      openSearch();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [openSearch]);
 
   const home = pathname === '/admin';
 
@@ -275,10 +291,16 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
       {/* ── Tablets and computers ── */}
       <aside ref={panel} aria-label="Navigation" className={cn('fixed bottom-3 left-3 top-3 z-30 hidden md:block print:!hidden', rail ? 'w-[4.75rem]' : 'w-[15.25rem]')}>
         <div className="nav-panel flex h-full min-h-0 flex-col">
-          <Link href="/admin" className="mx-auto mb-1 block px-2 pt-4">
-            <Logo className={cn('w-auto', rail ? 'h-9' : 'h-16')} priority />
-            <span className="sr-only">Overview</span>
-          </Link>
+          {rail ? (
+            <div className="mx-3 flex shrink-0 justify-center border-b border-white/10 pb-1 pt-3">
+              <button type="button" onClick={openSearch} title="Search pages" className="grid size-11 place-items-center rounded-full text-mist hover:bg-white/5 hover:text-paper">
+                <Search aria-hidden className="size-[1.15rem]" />
+                <span className="sr-only">Search pages</span>
+              </button>
+            </div>
+          ) : (
+            <span aria-hidden className="h-3 shrink-0" />
+          )}
           {rail ? (
             <nav aria-label="Admin sections" className="flex min-h-0 flex-1 flex-col items-center gap-1 overflow-y-auto py-2 [scrollbar-width:none]">
               {groups.map((group, g) => (
@@ -290,7 +312,7 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
                     const active = item === current || (group.key === 'website' && group.items.some((i) => i === current));
                     const label = group.key === 'website' ? 'Website' : item.label;
                     return (
-                      <Link key={item.href} href={item.href} title={label} aria-current={active ? 'page' : undefined} className={cn('relative grid size-11 shrink-0 place-items-center rounded-full', active ? 'bg-white/10 text-sun' : 'text-mist hover:bg-white/5 hover:text-paper')}>
+                      <Link key={item.href} href={item.href} title={label} aria-current={active ? 'page' : undefined} className={cn('relative grid size-11 shrink-0 place-items-center rounded-full', active ? 'nav-active text-sun' : 'text-mist hover:bg-white/5 hover:text-paper')}>
                         <Icon aria-hidden className="size-[1.15rem]" />
                         <span className="sr-only">{label}</span>
                       </Link>
@@ -302,14 +324,14 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
           ) : (
             <Pages groups={groups} current={current} />
           )}
-          <Account user={user} rail={rail} />
+          <Account user={user} rail={rail} onOpen={() => writeRail(false)} />
         </div>
         <button
           type="button"
           onClick={() => writeRail(!rail)}
           aria-expanded={!rail}
           title={rail ? 'Open the menu' : 'Fold the menu'}
-          className="absolute -right-3.5 top-6 grid size-8 place-items-center rounded-full border border-white/15 bg-deep text-paper shadow-lg hover:bg-forest"
+          className="absolute -right-3.5 top-5 grid size-8 place-items-center rounded-full border border-white/15 bg-deep text-paper shadow-lg hover:bg-forest"
         >
           {rail ? <ChevronRight aria-hidden className="size-4" /> : <ChevronLeft aria-hidden className="size-4" />}
           <span className="sr-only">{rail ? 'Open the menu' : 'Fold the menu'}</span>

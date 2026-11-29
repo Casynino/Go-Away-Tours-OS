@@ -16,8 +16,9 @@ type Props = {
 };
 
 /**
- * The floating "Chat" button. Pressing it offers a few ready messages; choosing one opens WhatsApp with it
- * typed, and the visitor sends it themselves.
+ * The floating WhatsApp button: the icon alone, with a ring that spreads from it so people notice it can be
+ * tapped. Pressing it offers a few ready messages; choosing one opens WhatsApp with it typed, and the visitor
+ * sends it themselves.
  */
 export function ChatButton({ label, title, closeLabel, quick, className }: Props) {
   const [open, setOpen] = useState(false);
@@ -51,19 +52,19 @@ export function ChatButton({ label, title, closeLabel, quick, className }: Props
     // z-20 keeps it under the header and the menu; `.wa-float` (globals.css) lifts it clear of a bottom action bar on phones.
     <div ref={box} className={cn('wa-float fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-[max(1rem,env(safe-area-inset-right))] z-20 transition-transform duration-300 md:bottom-6 md:right-6', className)}>
       {open && (
-        <div id={panelId} role="dialog" aria-label={title} className="rise-in absolute bottom-full right-0 mb-3 max-h-[calc(100dvh-10rem)] w-[min(18.5rem,calc(100vw-2rem))] overflow-y-auto rounded-[16px] border border-paper/12 bg-night/96 p-2 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl">
-          <div className="flex items-center justify-between gap-3 pl-3">
-            <p className="text-[0.8125rem] font-semibold text-mist">{title}</p>
-            <button type="button" onClick={() => { setOpen(false); button.current?.focus(); }} aria-label={closeLabel} className="grid size-10 place-items-center rounded-full text-mist hover:bg-paper/10 hover:text-paper">
-              <X aria-hidden className="size-4" />
+        <div id={panelId} role="dialog" aria-label={title} className="rise-in absolute bottom-full right-0 mb-2.5 max-h-[calc(100dvh-10rem)] w-60 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[14px] border border-paper/12 bg-night/96 p-1 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.8)] backdrop-blur-xl">
+          <div className="flex items-center justify-between gap-2 border-b border-paper/10 pl-2.5">
+            <p className="text-xs font-semibold text-mist">{title}</p>
+            <button type="button" onClick={() => { setOpen(false); button.current?.focus(); }} aria-label={closeLabel} className="grid size-9 place-items-center rounded-full text-mist hover:bg-paper/10 hover:text-paper">
+              <X aria-hidden className="size-3.5" />
             </button>
           </div>
-          <ul className="divide-y divide-paper/10">
+          <ul>
             {quick.map((q, i) => (
               <li key={q.href}>
-                <a ref={i === 0 ? first : undefined} href={q.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="group/q flex min-h-12 items-center justify-between gap-3 rounded-[8px] px-3 py-2 text-[0.9375rem] leading-snug text-paper transition-colors hover:bg-paper/[0.06] hover:text-sun">
+                <a ref={i === 0 ? first : undefined} href={q.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="group/q flex min-h-10 items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[0.84rem] leading-snug text-paper transition-colors hover:bg-paper/[0.07] hover:text-sun">
                   {q.text}
-                  <ChevronsRight aria-hidden className="size-4 shrink-0 text-sun transition-transform duration-200 group-hover/q:translate-x-1" />
+                  <ChevronsRight aria-hidden className="size-3.5 shrink-0 text-sun transition-transform duration-200 group-hover/q:translate-x-0.5" />
                 </a>
               </li>
             ))}
@@ -76,10 +77,12 @@ export function ChatButton({ label, title, closeLabel, quick, className }: Props
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        className="ml-auto flex min-h-12 items-center gap-2 rounded-full bg-teal pl-4 pr-5 text-[0.95rem] font-semibold text-paper shadow-card-lg transition-colors hover:bg-forest"
+        aria-label={label}
+        title={label}
+        className="relative ml-auto grid size-12 place-items-center md:size-14 rounded-full bg-[#25d366] text-white shadow-card-lg transition-transform hover:scale-105 active:scale-95"
       >
-        <WhatsAppIcon className="size-[1.35rem] text-[#25d366]" />
-        {label}
+        {!open && <span aria-hidden className="wa-ring" />}
+        <WhatsAppIcon className="relative size-6 md:size-7" />
       </button>
     </div>
   );

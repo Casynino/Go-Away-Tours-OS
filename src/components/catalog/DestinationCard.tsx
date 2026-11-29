@@ -68,10 +68,11 @@ export function DestinationCard({
           <span aria-hidden className="absolute inset-0 bg-forest" />
         )}
       </span>
-      <span className="block px-3.5 pb-3.5 pt-3">
+      {/* Two lines are kept for the name and two for the region, so every card in a row is the same size. */}
+      <span className="flex flex-1 flex-col px-3.5 pb-3.5 pt-3">
         {number && <span className="block text-[0.6875rem] font-semibold tabular-nums text-sun">{number}</span>}
-        <Heading className="mt-0.5 font-display text-[1.0625rem] leading-tight text-paper">{place.name}</Heading>
-        {place.region && <span className="mt-1 block truncate text-xs text-mist">{place.region}</span>}
+        <Heading className="mt-0.5 line-clamp-2 min-h-[2.5em] font-display text-[1.0625rem] leading-tight text-paper">{place.name}</Heading>
+        <span className="mt-1.5 line-clamp-2 min-h-[2.7em] text-xs leading-[1.35] text-mist">{place.region}</span>
         {showCount && <span className="mt-1.5 block text-xs font-medium text-sun">{countLabel}</span>}
       </span>
     </Link>

@@ -14,6 +14,7 @@ import { listDestinations } from '@/lib/catalog';
 import { absoluteUrl, breadcrumbLd, buildMetadata, type JsonLdData } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { DestinationCard } from '@/components/catalog/DestinationCard';
+import { mapGuide } from '@/components/catalog/map-guide';
 import { TanzaniaMap } from '@/components/catalog/TanzaniaMap';
 import { PageHero } from '@/components/media/PageHero';
 import { Reveal } from '@/components/motion/Reveal';
@@ -39,12 +40,13 @@ export default async function DestinationsPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, m, c, nav, destinations] = await Promise.all([
+  const [t, m, c, nav, destinations, guide] = await Promise.all([
     getTranslations('destinations'),
     getTranslations('meta'),
     getTranslations('common'),
     getTranslations('nav'),
     listDestinations(),
+    mapGuide(locale),
   ]);
 
   const pageUrl = absoluteUrl(locale, '/destinations');
@@ -114,6 +116,7 @@ export default async function DestinationsPage({ params }: Props) {
             <div className="glass mt-4 p-3 sm:p-5">
               <TanzaniaMap
                 destinations={destinations}
+                guide={guide}
                 heading="h3"
                 exploreLabel={c('map.explore')}
                 mapLabel={c('map.label')}

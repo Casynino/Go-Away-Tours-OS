@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Plus } from 'lucide-react';
 import { PageHeader } from '@/components/admin/PageHeader';
-import { ListControls, Pager, RequestList, travellerText } from '@/components/admin/requests/parts';
+import { DataTable, PaidBar, TwoLines } from '@/components/admin/DataTable';
+import { formatDateTime, ListControls, Pager, StatusBadge, travellerText } from '@/components/admin/requests/parts';
 import { listQuery, PAGE_SIZE } from '@/components/admin/requests/query';
 import { buttonClass } from '@/components/ui/Button';
 import { bookingTone } from '@/components/admin/requests/tones';
@@ -66,25 +67,45 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
           </Link>
         }
       />
-      <ListControls path="/admin/bookings" views={views} view={view} q={q} />
-      <RequestList
-        path="/admin/bookings"
-        empty={q ? 'Nothing matches that search.' : 'No booking requests here.'}
-        rows={rows.map((b) => ({
-          id: b.id,
-          name: b.fullName,
-          reference: b.reference,
-          about: b.packageTitle,
-          facts: [travellerText(b.adults, b.children), b.travelStart ? formatDateRange(b.travelStart, b.travelEnd ?? b.travelStart, 'en') : 'Dates not given'].filter(Boolean) as string[],
-          assignee: b.assignedTo?.name ?? null,
-          received: b.createdAt,
-          badge: { label: BOOKING_STATUS_LABELS[b.status], tone: bookingTone(b.status) },
-          money:
-            b.agreedAmount && b.agreedCurrency
-              ? { text: `${money(b.amountPaid, b.agreedCurrency)} of ${money(b.agreedAmount, b.agreedCurrency)}`, share: b.agreedAmount.gt(0) ? Math.min(100, b.amountPaid.div(b.agreedAmount).times(100).toNumber()) : 0 }
-              : null,
-        }))}
-      />
+      <section aria-label="Booking list" className="panel overflow-hidden">
+        <ListControls path="/admin/bookings" views={views} view={view} q={q} />
+        <DataTable
+          caption="Bookings"
+          empty={q ? 'Nothing matches that search.' : 'No booking requests here.'}
+          columns={[
+            { key: 'who', label: 'Customer', phone: 'title' },
+            { key: 'trip', label: 'Trip', phone: 'wide' },
+            { key: 'dates', label: 'Travel dates', from: 'lg' },
+            { key: 'paid', label: 'Paid' },
+            { key: 'received', label: 'Received', from: '2xl', phone: 'hide' },
+            { key: 'assigned', label: 'Assigned to', from: 'xl' },
+            { key: 'status', label: 'Status', phone: 'end', align: 'right' },
+          ]}
+          rows={rows.map((b) => ({
+            id: b.id,
+            href: `/admin/bookings/${b.id}`,
+            cells: {
+              who: <TwoLines main={b.fullName} sub={<span className="tabular-nums">{b.reference}</span>} />,
+              trip: (
+                <>
+                  <span className="block break-words text-sand">{b.packageTitle}</span>
+                  <span className="block text-xs text-mist">{travellerText(b.adults, b.children)}</span>
+                </>
+              ),
+              dates: <span className="text-sand">{b.travelStart ? formatDateRange(b.travelStart, b.travelEnd ?? b.travelStart, 'en') : <span className="text-mist">Not given</span>}</span>,
+              paid:
+                b.agreedAmount && b.agreedCurrency ? (
+                  <PaidBar text={`${money(b.amountPaid, b.agreedCurrency)} of ${money(b.agreedAmount, b.agreedCurrency)}`} share={b.agreedAmount.gt(0) ? Math.min(100, b.amountPaid.div(b.agreedAmount).times(100).toNumber()) : 0} />
+                ) : (
+                  <span className="text-xs text-mist">No price yet</span>
+                ),
+              received: <span className="text-xs text-mist">{formatDateTime(b.createdAt)}</span>,
+              assigned: b.assignedTo ? <span className="text-sand">{b.assignedTo.name}</span> : <span className="text-xs text-mist">Nobody</span>,
+              status: <StatusBadge label={BOOKING_STATUS_LABELS[b.status]} tone={bookingTone(b.status)} />,
+            },
+          }))}
+        />
+      </section>
       <Pager path="/admin/bookings" view={view} q={q} page={page} pages={Math.ceil(total / PAGE_SIZE)} />
     </>
   );

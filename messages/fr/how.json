@@ -1,0 +1,83 @@
+{
+  "eyebrow": "Notre façon de travailler",
+  "open": "En savoir plus",
+  "more": "Aussi sur nous",
+  "plan": "Préparer avec nous",
+  "about": "À propos",
+  "contact": "Nous contacter",
+  "levels": "Les quatre niveaux",
+  "topics": {
+    "moshi": {
+      "meta": "Notre bureau est à Moshi, au pied du Kilimandjaro. Votre voyage est préparé et suivi d’ici.",
+      "lead": "Notre bureau se trouve dans la ville au pied du Kilimandjaro. Votre voyage est préparé et suivi d’ici.",
+      "parts": {
+        "a": {
+          "title": "Nous vivons là où vous voyagez",
+          "body": "Par un matin clair, le Kilimandjaro se dresse juste au-dessus des toits, et la route de l’ouest mène à Arusha puis aux parcs du nord."
+        },
+        "b": {
+          "title": "Près de l’aéroport",
+          "body": "Moshi est la ville d’où partent les ascensions du Kilimandjaro, à courte distance de l’aéroport international du Kilimandjaro. Si vous êtes déjà là, prévenez-nous et passez nous voir."
+        },
+        "c": {
+          "title": "Des réponses franches",
+          "body": "Nous préférons vous dire simplement ce qu’implique un voyage : les longs trajets, les nuits froides en altitude, les mois de pluie. La Tanzanie n’a pas besoin qu’on exagère."
+        }
+      }
+    },
+    "order": {
+      "meta": "Les voyages de ce site sont des points de départ. Nous adaptons itinéraire, durée et rythme.",
+      "lead": "Les voyages de ce site sont des points de départ. Nous adaptons l’itinéraire, la durée et le rythme à vous.",
+      "parts": {
+        "a": {
+          "title": "Vous nous dites",
+          "body": "Envoyez le planificateur, une demande de devis ou un message WhatsApp. Des dates approximatives, les voyageurs et ce que vous voulez voir suffisent. C’est une question, pas une réservation."
+        },
+        "b": {
+          "title": "Nous traçons l’itinéraire",
+          "body": "Nous répondons avec un programme jour par jour, les hébergements et un prix avec ce qu’il comprend. Changez ce que vous voulez, jusqu’à ce que tout convienne."
+        },
+        "c": {
+          "title": "Puis nous confirmons",
+          "body": "Quand vous donnez votre accord, nous vérifions les disponibilités. Votre voyage n’est réservé qu’une fois que nous vous l’avons confirmé nous-mêmes."
+        }
+      }
+    },
+    "direct": {
+      "meta": "La personne qui répond à votre premier message organise aussi le voyage.",
+      "lead": "La personne qui répond à votre premier message organise aussi le voyage.",
+      "parts": {
+        "a": {
+          "title": "Votre conseiller voyage",
+          "body": "Lit votre demande, rédige l’itinéraire et le devis, et reste votre contact dès le premier message."
+        },
+        "b": {
+          "title": "Votre guide et l’équipe",
+          "body": "En safari, votre guide conduit, trouve les animaux et connaît les parcs. Sur le Kilimandjaro, un guide donne le rythme, avec des porteurs et un cuisinier pour le camp."
+        },
+        "c": {
+          "title": "Le bureau à Moshi",
+          "body": "S’occupe des réservations, des transferts et des changements pendant votre voyage ; c’est lui que vous appelez si les plans changent."
+        }
+      }
+    },
+    "comfort": {
+      "meta": "Économique, standard, milieu de gamme ou luxe. Dites-nous et nous chiffrons.",
+      "lead": "Économique, standard, milieu de gamme ou luxe. Dites-nous lequel et nous établissons le devis.",
+      "parts": {
+        "a": {
+          "title": "Pas encore décidé ?",
+          "body": "Laissez la question ouverte. Nous proposons ce qui convient à l’itinéraire, et vous pouvez changer avant toute confirmation."
+        },
+        "b": {
+          "title": "Vous voyez ce qui est compris",
+          "body": "Notre devis indique ce que le prix couvre et ce qu’il ne couvre pas."
+        },
+        "c": {
+          "title": "Aucun prix inventé",
+          "body": "Quand un prix n’est pas confirmé, nous le disons et vous invitons à le demander. Nous n’affichons pas de chiffres que nous ne pouvons pas tenir."
+        }
+      }
+    }
+  }
+}

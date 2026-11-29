@@ -1,0 +1,83 @@
+{
+  "eyebrow": "Cómo trabajamos",
+  "open": "Leer más",
+  "more": "Más sobre nosotros",
+  "plan": "Planifica con nosotros",
+  "about": "Quiénes somos",
+  "contact": "Contacto",
+  "levels": "Los cuatro niveles",
+  "topics": {
+    "moshi": {
+      "meta": "Nuestra oficina está en Moshi, al pie del Kilimanjaro. Tu viaje se prepara y se cuida desde aquí.",
+      "lead": "Nuestra oficina está en la ciudad al pie del Kilimanjaro. Tu viaje se prepara y se cuida desde aquí.",
+      "parts": {
+        "a": {
+          "title": "Vivimos donde tú viajas",
+          "body": "En una mañana clara el Kilimanjaro se alza justo sobre los tejados, y la carretera al oeste lleva a Arusha y a los parques de safari del norte."
+        },
+        "b": {
+          "title": "Cerca del aeropuerto",
+          "body": "De Moshi parten quienes suben al Kilimanjaro, a poca distancia del Aeropuerto Internacional del Kilimanjaro. Si ya estás aquí, avísanos y ven a vernos."
+        },
+        "c": {
+          "title": "Respuestas claras",
+          "body": "Preferimos contarte sin rodeos lo que implica un viaje: los trayectos largos, las noches frías en la montaña, los meses de lluvia. Tanzania no necesita exageraciones."
+        }
+      }
+    },
+    "order": {
+      "meta": "Los viajes de esta web son puntos de partida. Ajustamos ruta, duración y ritmo.",
+      "lead": "Los viajes de esta web son puntos de partida. Ajustamos la ruta, la duración y el ritmo a ti.",
+      "parts": {
+        "a": {
+          "title": "Tú nos cuentas",
+          "body": "Envía el planificador, una solicitud de presupuesto o un mensaje de WhatsApp. Bastan fechas aproximadas, quién viaja y qué quieres ver. Es una consulta, no una reserva."
+        },
+        "b": {
+          "title": "Dibujamos la ruta",
+          "body": "Respondemos con un recorrido día a día, el alojamiento y un precio con lo que incluye. Cambia lo que quieras hasta que encaje."
+        },
+        "c": {
+          "title": "Luego confirmamos",
+          "body": "Cuando das el visto bueno, comprobamos la disponibilidad. Tu viaje queda reservado solo cuando te lo confirmamos nosotros mismos."
+        }
+      }
+    },
+    "direct": {
+      "meta": "Quien responde a tu primer mensaje también organiza el viaje.",
+      "lead": "Quien responde a tu primer mensaje también organiza el viaje.",
+      "parts": {
+        "a": {
+          "title": "Quien planifica tu viaje",
+          "body": "Lee tu consulta, escribe la ruta y el presupuesto, y sigue siendo tu contacto desde el primer mensaje."
+        },
+        "b": {
+          "title": "Tu guía y el equipo",
+          "body": "En safari tu guía conduce, encuentra los animales y conoce los parques. En el Kilimanjaro un guía marca el ritmo, con porteadores y cocinero para el campamento."
+        },
+        "c": {
+          "title": "La oficina en Moshi",
+          "body": "Se ocupa de reservas, traslados y cambios mientras viajas, y es a quien llamas si cambian los planes."
+        }
+      }
+    },
+    "comfort": {
+      "meta": "Económico, estándar, gama media o lujo. Dinos cuál y presupuestamos.",
+      "lead": "Económico, estándar, gama media o lujo. Dinos cuál y preparamos el presupuesto.",
+      "parts": {
+        "a": {
+          "title": "¿Aún no lo sabes?",
+          "body": "Déjalo abierto. Te proponemos lo que encaja con la ruta y puedes cambiarlo antes de confirmar."
+        },
+        "b": {
+          "title": "Ves lo que incluye",
+          "body": "Nuestro presupuesto indica qué cubre el precio y qué no."
+        },
+        "c": {
+          "title": "Sin precios inventados",
+          "body": "Si un precio no está confirmado, lo decimos y te pedimos que lo solicites. No publicamos cifras que no podamos mantener."
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight, Mail, MessageCircle, Phone, Search } from 'lucide-react';
+import { Mail, MessageCircle, Phone, Search } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { TIME_ZONE } from '@/lib/format';
@@ -33,11 +33,14 @@ export function StatusBadge({ label, tone }: { label: string; tone: Tone }) {
 
 export type ListView = { key: string; label: string; count: number };
 
-/** View tabs and a search box. Plain links and a GET form, so the address always says what is shown. */
+/**
+ * View tabs and a search box at the head of a list card. Plain links and a GET form, so the address always says
+ * what is shown.
+ */
 export function ListControls({ path, views, view, q }: { path: string; views: ListView[]; view: string; q: string }) {
   return (
-    <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <nav aria-label="Show" className="tab-row min-w-0">
+    <div className="box-head flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <nav aria-label="Show" className="segmented self-start">
         {views.map((v) => (
           <Link
             key={v.key}
@@ -45,77 +48,26 @@ export function ListControls({ path, views, view, q }: { path: string; views: Li
             // Changing the view is not a new page to go back through.
             replace
             aria-current={v.key === view ? 'page' : undefined}
-            className={cn(
-              'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors',
-              v.key === view ? 'border-sun bg-sun/15 text-paper' : 'hairline text-mist hover:text-paper',
-            )}
           >
             {v.label}
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs tabular-nums">{v.count}</span>
+            <span className="rounded-full bg-white/10 px-1.5 py-px text-xs tabular-nums">{v.count}</span>
           </Link>
         ))}
       </nav>
-      <form action={path} role="search" className="relative lg:w-72">
+      <SearchBox action={path} q={q} placeholder="Name, email or reference">
         <input type="hidden" name="view" value={view} />
-        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist" />
-        <input type="search" name="q" defaultValue={q} maxLength={80} placeholder="Name, email or reference" aria-label="Search" className="field !pl-9" />
-      </form>
+      </SearchBox>
     </div>
   );
 }
 
-export type ListRow = {
-  id: string;
-  name: string;
-  reference: string;
-  about: string;
-  facts: string[];
-  assignee: string | null;
-  received: Date;
-  badge: { label: string; tone: Tone };
-  /** Shown once a price is agreed: what is paid, and how far along that is (0 to 100). */
-  money?: { text: string; share: number } | null;
-};
-
-export function RequestList({ path, rows, empty }: { path: string; rows: ListRow[]; empty: string }) {
-  if (rows.length === 0) return <p className="panel p-8 text-center text-mist">{empty}</p>;
+export function SearchBox({ action, q, placeholder, children }: { action?: string; q: string; placeholder: string; children?: ReactNode }) {
   return (
-    <ul className="panel divide-y divide-mist/12 overflow-hidden">
-      {rows.map((row) => (
-        <li key={row.id}>
-          <Link href={`${path}/${row.id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-white/5 sm:px-5">
-            <span className="grid min-w-0 flex-1 gap-x-5 gap-y-1.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_minmax(0,0.9fr)_12rem]">
-              <span className="min-w-0">
-                {/* The name gets the whole line, so it is never cut short by the status. */}
-                <span className="block break-words text-[0.95rem] font-semibold text-paper md:truncate">{row.name}</span>
-                <span className="block text-xs tabular-nums text-mist">{row.reference} · {formatDateTime(row.received)}</span>
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-sm text-sand">{row.about}</span>
-                <span className="block truncate text-xs text-mist">{row.facts.join(' · ')}</span>
-              </span>
-              <span className="min-w-0">
-                {row.money ? (
-                  <>
-                    <span className="block truncate text-xs tabular-nums text-sand">{row.money.text}</span>
-                    <span aria-hidden className="mt-1 block h-1.5 max-w-52 overflow-hidden rounded-full bg-white/10">
-                      <span className="block h-full rounded-full bg-[#0f9d76]" style={{ width: `${row.money.share}%` }} />
-                    </span>
-                  </>
-                ) : (
-                  <span className="text-xs text-mist max-xl:hidden">No price yet</span>
-                )}
-              </span>
-              <span className="flex flex-wrap items-center gap-2 xl:flex-col xl:items-end xl:gap-1">
-                <StatusBadge {...row.badge} />
-                <span className="truncate text-xs text-mist">{row.assignee ?? 'Not assigned'}</span>
-              </span>
-            </span>
-            <ChevronRight aria-hidden className="size-5 shrink-0 text-mist" />
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <form action={action} role="search" className="relative w-full lg:w-72">
+      {children}
+      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist" />
+      <input type="search" name="q" defaultValue={q} maxLength={80} placeholder={placeholder} aria-label="Search" className="field !pl-9" />
+    </form>
   );
 }
 

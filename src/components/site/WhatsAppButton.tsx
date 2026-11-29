@@ -5,10 +5,10 @@ import { ChatButton } from './ChatButton';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 /** The ready messages offered by the floating button, in this order (messages/<language>/common.json). */
-const QUICK = ['safari', 'climb', 'zanzibar', 'price', 'question'] as const;
+const QUICK = ['hello', 'safari', 'climb', 'zanzibar', 'price', 'question'] as const;
 
 type Props = {
-  /** "floating" is the "Chat" button bottom right, with ready messages (the layout mounts it once). "inline" is a text link. */
+  /** "floating" is the round WhatsApp button bottom right, with ready messages (the layout mounts it once). "inline" is a text link. */
   variant?: 'floating' | 'inline';
   /** For "inline": "auto" follows the Section it sits in, "night" and "paper" force light or ink colours. */
   tone?: 'auto' | 'night' | 'paper';
@@ -39,5 +39,5 @@ export async function WhatsAppButton({ variant = 'floating', message, label, cla
     text: t(`whatsapp.quick.${key}.show`),
     href: whatsappLink(settings, t(`whatsapp.quick.${key}.send`))!,
   }));
-  return <ChatButton label={text} title={t('whatsapp.title')} closeLabel={t('whatsapp.close')} quick={quick} className={className} />;
+  return <ChatButton label={label ?? t('whatsapp.open')} title={t('whatsapp.title')} closeLabel={t('whatsapp.close')} quick={quick} className={className} />;
 }

@@ -30,7 +30,8 @@ uniform float uGo;     // metres driven along the track
 uniform float uDusk;   // 0 golden hour, 1 night
 uniform float uDim;    // 0 at the top of the page, towards 1 behind content
 uniform float uRise;   // how far the balloon has climbed, 0..1
-uniform vec2 uLook;    // pointer, -1..1, eased
+uniform vec2 uLook;    // pointer (on phones a slow sway of its own), eased
+uniform float uPace;   // 1 on wide screens; more on narrow ones, so movement is as easy to see there
 
 const float F = 1.15;      // focal length, in screen heights
 const float CAM = 2.1;     // eye height above the ground, metres
@@ -127,7 +128,7 @@ void main(){
   if (uv.y > hz) {
     float cy = uv.y - hz;
     float zc = 0.30 / (cy + 0.085);
-    vec2 P = vec2((uv.x - 0.5) * asp * zc * 0.9 + uLook.x * 0.02, zc * 1.5 + uT * 0.008) * 1.25;
+    vec2 P = vec2((uv.x - 0.5) * asp * zc * 0.9 + uLook.x * 0.02 + uT * 0.006 * (uPace - 1.0), zc * 1.5 + uT * 0.008 * uPace) * 1.25;
     float w = fbm3(P * 0.6 + 4.0) - 0.5;
     float dens = smoothstep(0.50, 0.74, fbm5(P + 1.3 * w)) * smoothstep(0.012, 0.11, cy) * (1.0 - 0.45 * smoothstep(0.35, 0.6, cy));
     float under = exp(-sdist * 2.2);
@@ -246,14 +247,16 @@ void main(){
       tc += sunCol * (0.11 * topLight + 0.05 * side * tr.y) * gold;
       tc += vec3(0.030, 0.040, 0.014) * tr.y * noise(vec2(lx * 40.0, ly * 60.0)) * gold;
       tc = mix(tc, haze * mix(0.86, 0.50, k2), fogT * 0.62);
-      col = mix(col, tc, tr.x);
+      // on a narrow screen a tree about to pass would fill the sky as a dark smudge: it thins away instead
+      float near = mix(1.0, smoothstep(6.0, 15.0, zt), step(1.05, uPace));
+      col = mix(col, tc, tr.x * near);
     }
   }
 
   // ── a balloon on the evening air ─────────────────────────────────────────
   {
     float R = 0.040 * mix(0.85, 1.0, clamp(asp, 0.0, 1.0));
-    vec2 bc = vec2(0.5 - 0.31 * min(asp, 1.5) / asp + 0.012 * sin(uT * 0.06), hz + 0.235 + 0.20 * uRise + 0.004 * sin(uT * 0.35));
+    vec2 bc = vec2(0.5 - 0.31 * min(asp, 1.5) / asp + 0.012 * sin(uT * 0.06) + 0.050 * (uPace - 1.0) * sin(uT * 0.11), hz + 0.235 + 0.20 * uRise + 0.004 * uPace * uPace * sin(uT * 0.35 * uPace));
     vec2 b = (uv - bc) * vec2(asp, 1.0) / R;
     float prof = b.y >= 0.0 ? sqrt(max(0.0, 1.0 - b.y * b.y)) : 1.0 - 0.80 * pow(clamp(-b.y / 1.42, 0.0, 1.0), 1.55);
     float bpx = px / R;
@@ -286,7 +289,7 @@ void main(){
   for (int n = 0; n < 7; n++) {
     float fn = float(n);
     float sp = 0.010 + 0.004 * hash(vec2(fn, 1.0));
-    vec2 bp = vec2(fract(0.12 * fn + 0.31 * hash(vec2(fn, 2.0)) + uT * sp), hz + 0.19 + 0.05 * hash(vec2(fn, 3.0)) + 0.012 * sin(uT * 0.4 + fn));
+    vec2 bp = vec2(fract(0.12 * fn + 0.31 * hash(vec2(fn, 2.0)) + uT * sp * uPace), hz + 0.19 + 0.05 * hash(vec2(fn, 3.0)) + 0.012 * sin(uT * 0.4 + fn));
     bp.x = bp.x * 1.3 - 0.15;
     vec2 q = (uv - bp) * vec2(asp, 1.0) / (0.0085 + 0.004 * hash(vec2(fn, 5.0)));
     float flap = 0.35 + 0.45 * sin(uT * 5.5 + fn * 1.7);
@@ -351,7 +354,7 @@ export function WorldScene() {
     gl.enableVertexAttribArray(at);
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     const U = (name: string) => gl.getUniformLocation(prog, name);
-    const uRes = U('uRes'), uT = U('uT'), uGo = U('uGo'), uDusk = U('uDusk'), uDim = U('uDim'), uRise = U('uRise'), uLook = U('uLook');
+    const uRes = U('uRes'), uT = U('uT'), uGo = U('uGo'), uDusk = U('uDusk'), uDim = U('uDim'), uRise = U('uRise'), uLook = U('uLook'), uPace = U('uPace');
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // For looking at one moment while working on the picture: /?dusk=0.6&dim=0 (development only).
@@ -359,9 +362,17 @@ export function WorldScene() {
     const fixedDusk = debug?.get('dusk') ?? null;
     const fixedDim = debug?.get('dim') ?? null;
 
+    // A phone has no pointer to lean the view with and shows only a narrow slice, so there the drive is brisker,
+    // the view sways by itself as from a moving vehicle, and birds, clouds and balloon cross sooner.
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    // Fixed when the page opens: a changing value would make things jump as a phone's address bar slides.
+    const pace = Math.min(2.4, Math.max(1, (1.25 * window.innerHeight) / Math.max(1, window.innerWidth)));
+    gl.uniform1f(uPace, pace);
+    const speed = touch ? 1.7 : 0.55; // metres a second
+
     // Painted under screen size and stretched, with a limit on the number of pixels so any device keeps up.
     // A phone's dense screen gets more than one painted pixel per point, or the picture looks soft.
-    let budget = window.matchMedia('(pointer: coarse)').matches ? 560_000 : 900_000;
+    let budget = touch ? 560_000 : 900_000;
     const size = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       const k = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(budget / Math.max(1, w * h)));
@@ -401,11 +412,15 @@ export function WorldScene() {
       now.dusk += (to.dusk - now.dusk) * ease;
       now.dim += (to.dim - now.dim) * ease;
       now.rise += (to.rise - now.rise) * ease;
+      if (touch && !still) {
+        lookTo[0] = 2.2 * Math.sin(t * 0.34) + 0.6 * Math.sin(t * 0.83);
+        lookTo[1] = 0.55 * Math.sin(t * 0.47) + 0.22 * Math.sin(t * 2.3);
+      }
       look[0] += (lookTo[0] - look[0]) * ease;
       look[1] += (lookTo[1] - look[1]) * ease;
       gl.uniform1f(uT, t);
-      // the vehicle idles forward on its own, and each screen of scrolling is a good stretch of track
-      gl.uniform1f(uGo, 40 + t * 0.55 + now.screens * 9);
+      // the vehicle drives forward on its own, and each screen of scrolling is a good stretch of track
+      gl.uniform1f(uGo, 40 + t * speed + now.screens * (touch ? 13 : 9));
       gl.uniform1f(uDusk, now.dusk);
       gl.uniform1f(uDim, now.dim);
       gl.uniform1f(uRise, now.rise);

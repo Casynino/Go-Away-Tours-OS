@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { getFeaturedPackages, listDestinations, listPackages, listTestimonials } from '@/lib/catalog';
 import { formatDuration } from '@/lib/format';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { VIDEOS, type PhotoName, type VideoName } from '@/lib/media';
 import { buildMetadata, organizationLd } from '@/lib/seo';
-import { getSettings, whatsappLink } from '@/lib/settings';
+import { getSettings } from '@/lib/settings';
+import { DestinationCard } from '@/components/catalog/DestinationCard';
+import { mapGuide } from '@/components/catalog/map-guide';
 import { TanzaniaMap } from '@/components/catalog/TanzaniaMap';
 import { Photo } from '@/components/media/Photo';
 import { Rail } from '@/components/motion/Rail';
@@ -20,16 +22,10 @@ import { AutoVideo } from '@/components/media/AutoVideo';
 import { Testimonials } from '@/components/home/Testimonials';
 import { TripLine } from '@/components/home/TripLine';
 import { NudgeArrow } from '@/components/site/NudgeArrow';
+import { TopicCard } from '@/components/how/TopicCard';
+import { HOW_TOPICS } from '@/components/how/topics';
 
 type Props = { params: Promise<{ locale: string }> };
-
-// How the company works, as four short facts, each with a picture. Plain facts only.
-const HOW = [
-  { key: 'moshi', photo: 'kili-forest' },
-  { key: 'order', photo: 'safari-vehicle-grass' },
-  { key: 'direct', photo: 'kili-hikers' },
-  { key: 'comfort', photo: 'dhow-sunset' },
-] as const;
 
 // Small, quiet building blocks. Everything on this page sits straight on the live world behind it
 // (src/components/site/WorldScene.tsx), so shapes stay small and the picture stays in view.
@@ -49,7 +45,7 @@ export default async function HomePage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, nav, c, m, settings, featured, destinations, testimonials, safaris, climbs, island, dayTrips, culture] = await Promise.all([
+  const [t, nav, c, m, settings, featured, destinations, testimonials, safaris, climbs, island, dayTrips, culture, guide, how] = await Promise.all([
     getTranslations('home'),
     getTranslations('nav'),
     getTranslations('common'),
@@ -64,9 +60,10 @@ export default async function HomePage({ params }: Props) {
     listPackages({ serviceLine: 'ZANZIBAR', perPage: 1 }),
     listPackages({ serviceLine: 'DAY_TRIP', perPage: 1 }),
     listPackages({ serviceLine: 'CULTURAL_ADVENTURE', perPage: 1 }),
+    mapGuide(locale),
+    getTranslations('how'),
   ]);
 
-  const whatsapp = whatsappLink(settings);
   const trips = (total: number) => (total > 0 ? m('tripCount', { count: total }) : null);
 
   // The way in most people take, shown large…
@@ -211,18 +208,7 @@ export default async function HomePage({ params }: Props) {
                 gapClassName="gap-2.5 sm:gap-3"
               >
                 {destinations.map((place, index) => (
-                  <Link key={place.slug} href={`${ROUTES.destinations}/${place.slug}`} className="glass group block overflow-hidden">
-                    <span className="relative block aspect-[4/3] overflow-hidden">
-                      {place.heroImageUrl && (
-                        <Photo src={place.heroImageUrl} alt={place.heroImageAlt ?? ''} fill sizes="14rem" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                      )}
-                    </span>
-                    <span className="block px-3.5 pb-3.5 pt-3">
-                      <span className="block text-[0.6875rem] font-semibold tabular-nums text-sun">{String(index + 1).padStart(2, '0')}</span>
-                      <span className="mt-0.5 block font-display text-[1.0625rem] leading-tight text-paper">{place.name}</span>
-                      {place.region && <span className="mt-1 block truncate text-xs text-mist">{place.region}</span>}
-                    </span>
-                  </Link>
+                  <DestinationCard key={place.slug} destination={place} index={index + 1} sizes="15rem" />
                 ))}
               </Rail>
             </div>
@@ -266,6 +252,7 @@ export default async function HomePage({ params }: Props) {
             <div className="glass mt-4 p-3 sm:p-5">
               <TanzaniaMap
                 destinations={destinations}
+                guide={guide}
                 exploreLabel={c('map.explore')}
                 mapLabel={c('map.label')}
                 listLabel={c('map.list')}
@@ -285,34 +272,21 @@ export default async function HomePage({ params }: Props) {
 
         {/* ── How a trip with us is put together: the line, the way in, then four pictures with one fact each ── */}
         <section aria-labelledby="home-how" className="column">
-          <div className="flex flex-col gap-x-10 gap-y-4 md:flex-row md:items-end md:justify-between">
-            <h2 id="home-how" className={`${H2} max-w-[24ch]`}>
+          <div className="flex flex-col gap-x-10 gap-y-1 md:flex-row md:items-center md:justify-between">
+            <h2 id="home-how" className="max-w-[30ch] font-display text-[1.3rem] leading-snug text-paper on-world sm:text-[1.75rem] sm:leading-tight">
               {t('how.a')} <span className="text-sun">{t('how.b')}</span>
             </h2>
-            <div className="flex shrink-0 flex-col items-start gap-1 md:items-end">
-              <Link href={ROUTES.plan} className="group inline-flex min-h-12 items-center gap-3.5 font-display text-[1.75rem] leading-none text-sun on-world sm:text-[2.15rem]">
-                {nav('plan')}
-                <NudgeArrow />
-              </Link>
-              {whatsapp && (
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={QUIET}>
-                  <MessageCircle className="size-4" aria-hidden />
-                  {t('how.whatsapp')}
-                </a>
-              )}
-            </div>
+            <Link href={ROUTES.plan} className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 self-start text-[0.95rem] font-semibold text-sun on-world md:self-auto">
+              {nav('plan')}
+              <NudgeArrow />
+            </Link>
           </div>
 
-          <ol className="mt-5 grid grid-cols-2 gap-x-2.5 gap-y-5 sm:gap-x-3 lg:grid-cols-4">
-            {HOW.map((step, index) => (
-              <Reveal as="li" key={step.key} delay={index * 70}>
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-[14px] ring-1 ring-white/10 lg:aspect-[16/11]">
-                  <Photo name={step.photo} alt="" fill sizes="(min-width: 1024px) 22rem, 50vw" className="object-cover" />
-                </span>
-                <span className="mt-3 flex items-baseline gap-2.5 border-t border-white/20 pt-2.5">
-                  <span aria-hidden className="font-display text-[1.35rem] leading-none text-sun">{`0${index + 1}`}</span>
-                  <span className="text-[0.875rem] font-medium leading-snug text-paper on-world sm:text-[0.9375rem]">{t(`why.items.${step.key}.title`)}</span>
-                </span>
+          {/* Four facts about the company. Each card opens a page that explains it. */}
+          <ol className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            {HOW_TOPICS.map((topic, index) => (
+              <Reveal as="li" key={topic.key} delay={index * 70} className="h-full">
+                <TopicCard topic={topic} title={t(`why.items.${topic.key}.title`)} open={how('open')} />
               </Reveal>
             ))}
           </ol>

@@ -14,6 +14,9 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 - `src/components/ui/form.tsx` shared form pieces; use `useFormAction` so fields are not cleared on a validation error.
 - `src/components/brand/Scene.tsx` drawn dusk backdrop used behind staff and sign-in screens.
 - Design tokens and phone/safe-area rules are in `src/app/globals.css`.
+- Staff overview: rows from `src/lib/dashboard.ts` (role scoped), counting in `src/lib/dashboard-figures.ts` (tested).
+  Lists use `components/admin/DataTable.tsx`. The sidebar starts folded (owner's choice).
+- "How we work" pages (`/how-we-work/<topic>`): topics in `components/how/topics.ts`, text in `messages/*/how.json`.
 
 ## Rules
 - Every server action re-checks permission with `requireStaff(...)`; UI hiding is never the only guard.

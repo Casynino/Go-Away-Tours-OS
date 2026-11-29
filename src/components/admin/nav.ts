@@ -25,7 +25,7 @@ export type NavGroup = { key: string; label?: string; icon?: NavIcon; items: Nav
 // One list drives the sidebar, the phone's tab bar and its menu. Add a page here when it exists.
 const CONTENT: Permission[] = ['tours.manage', 'destinations.manage', 'content.manage'];
 const GROUPS: NavGroup[] = [
-  { key: 'main', items: [{ href: '/admin', label: 'Overview', icon: 'overview', permissions: ['dashboard.view'] }] },
+  { key: 'main', items: [{ href: '/admin', label: 'Home', icon: 'overview', permissions: ['dashboard.view'] }] },
   {
     key: 'requests',
     label: 'Requests',
@@ -41,21 +41,21 @@ const GROUPS: NavGroup[] = [
     label: 'Website',
     icon: 'website',
     items: [
-      { href: '/admin/content', label: 'All sections', icon: 'website', permissions: CONTENT },
+      { href: '/admin/content', label: 'Content', icon: 'website', permissions: CONTENT },
       { href: '/admin/content/trips', label: 'Trips', icon: 'trips', permissions: ['tours.manage'] },
       { href: '/admin/content/destinations', label: 'Destinations', icon: 'destinations', permissions: ['destinations.manage'] },
-      { href: '/admin/content/faqs', label: 'Questions', icon: 'faqs', permissions: ['content.manage'] },
-      { href: '/admin/content/guides', label: 'Travel guides', icon: 'guides', permissions: ['content.manage'] },
+      { href: '/admin/content/faqs', label: 'FAQs', icon: 'faqs', permissions: ['content.manage'] },
+      { href: '/admin/content/guides', label: 'Guides', icon: 'guides', permissions: ['content.manage'] },
       { href: '/admin/content/reviews', label: 'Reviews', icon: 'reviews', permissions: ['content.manage'] },
       { href: '/admin/content/team', label: 'Team', icon: 'team', permissions: ['content.manage'] },
     ],
   },
-  { key: 'business', items: [{ href: '/admin/reports', label: 'Reports', icon: 'reports', permissions: ['reports.view'] }] },
   {
     key: 'admin',
     label: 'Admin',
     icon: 'admin',
     items: [
+      { href: '/admin/reports', label: 'Reports', icon: 'reports', permissions: ['reports.view'] },
       { href: '/admin/users', label: 'Staff', icon: 'staff', permissions: ['users.manage'] },
       { href: '/admin/settings', label: 'Settings', icon: 'settings', permissions: ['settings.manage'] },
     ],

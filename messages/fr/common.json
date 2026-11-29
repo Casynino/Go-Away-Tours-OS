@@ -9,6 +9,10 @@
     "title": "Envoyez-nous un message",
     "close": "Fermer",
     "quick": {
+      "hello": {
+        "show": "Bonjour",
+        "send": "Bonjour"
+      },
       "safari": {
         "show": "Je veux organiser un safari",
         "send": "Bonjour, je veux organiser un safari."
@@ -29,7 +33,8 @@
         "show": "J’ai une question",
         "send": "Bonjour, j’ai une question."
       }
-    }
+    },
+    "open": "Discuter sur WhatsApp"
   },
   "quoteBand": {
     "eyebrow": "Par ici",
@@ -59,7 +64,11 @@
     "ocean": "Océan Indien",
     "zanzibar": "Zanzibar",
     "pemba": "Pemba",
-    "mafia": "Mafia"
+    "mafia": "Mafia",
+    "hint": "Touchez un lieu pour voir ce que vous pouvez y faire",
+    "trips": "Voyages qui passent ici",
+    "see": "Voir tous les voyages ici",
+    "ask": "Demandez-nous comment visiter ce lieu"
   },
   "myTrips": "Mes voyages",
   "back": "Retour"

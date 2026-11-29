@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllPublishedSlugs, type PublishedSlugs } from '@/lib/catalog';
 import { absoluteUrl, languageAlternates } from '@/lib/seo';
 import { routing } from '@/i18n/routing';
+import { HOW_TOPICS } from '@/components/how/topics';
 
 // Rebuilt at most once an hour; admin changes also refresh the catalog cache it reads from.
 export const revalidate = 3600;
@@ -22,6 +23,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Fr
   { path: '/travel-guide', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/team', priority: 0.5, changeFrequency: 'monthly' },
+  ...HOW_TOPICS.map((topic) => ({ path: `/how-we-work/${topic.key}`, priority: 0.4, changeFrequency: 'monthly' as const })),
   { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/testimonials', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' },

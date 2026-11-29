@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import type { InquiryStatus, Prisma } from '@prisma/client';
 import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/admin/PageHeader';
-import { ListControls, Pager, RequestList, travellerText } from '@/components/admin/requests/parts';
+import { DataTable, TwoLines } from '@/components/admin/DataTable';
+import { formatDateTime, ListControls, Pager, StatusBadge, travellerText } from '@/components/admin/requests/parts';
 import { listQuery, PAGE_SIZE } from '@/components/admin/requests/query';
 import { inquiryTone } from '@/components/admin/requests/tones';
 import { requireStaff } from '@/lib/auth';
@@ -52,21 +53,38 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHeader eyebrow="Requests" title="Inquiries" intro="Messages and custom trip plans from the website." />
-      <ListControls path="/admin/inquiries" views={views} view={view} q={q} />
-      <RequestList
-        path="/admin/inquiries"
-        empty={q ? 'Nothing matches that search.' : 'No inquiries here.'}
-        rows={rows.map((i) => ({
-          id: i.id,
-          name: i.fullName,
-          reference: i.reference,
-          about: i.subject || INQUIRY_TYPE_LABELS[i.type],
-          facts: [INQUIRY_TYPE_LABELS[i.type], travellerText(i.adults, i.children)].filter(Boolean) as string[],
-          assignee: i.assignedTo?.name ?? null,
-          received: i.createdAt,
-          badge: { label: INQUIRY_STATUS_LABELS[i.status], tone: inquiryTone(i.status) },
-        }))}
-      />
+      <section aria-label="Inquiry list" className="panel overflow-hidden">
+        <ListControls path="/admin/inquiries" views={views} view={view} q={q} />
+        <DataTable
+          caption="Inquiries"
+          empty={q ? 'Nothing matches that search.' : 'No inquiries here.'}
+          columns={[
+            { key: 'who', label: 'Customer', phone: 'title' },
+            { key: 'about', label: 'About', phone: 'wide' },
+            { key: 'people', label: 'Travellers', from: 'xl' },
+            { key: 'received', label: 'Received' },
+            { key: 'assigned', label: 'Assigned to', from: 'lg' },
+            { key: 'status', label: 'Status', phone: 'end', align: 'right' },
+          ]}
+          rows={rows.map((i) => ({
+            id: i.id,
+            href: `/admin/inquiries/${i.id}`,
+            cells: {
+              who: <TwoLines main={i.fullName} sub={<span className="tabular-nums">{i.reference}</span>} />,
+              about: (
+                <>
+                  <span className="line-clamp-2 break-words text-sand">{i.subject || INQUIRY_TYPE_LABELS[i.type]}</span>
+                  <span className="block text-xs text-mist">{INQUIRY_TYPE_LABELS[i.type]}</span>
+                </>
+              ),
+              people: <span className="text-sand">{travellerText(i.adults, i.children) ?? <span className="text-mist">Not given</span>}</span>,
+              received: <span className="text-xs text-mist">{formatDateTime(i.createdAt)}</span>,
+              assigned: i.assignedTo ? <span className="text-sand">{i.assignedTo.name}</span> : <span className="text-xs text-mist">Nobody</span>,
+              status: <StatusBadge label={INQUIRY_STATUS_LABELS[i.status]} tone={inquiryTone(i.status)} />,
+            },
+          }))}
+        />
+      </section>
       <Pager path="/admin/inquiries" view={view} q={q} page={page} pages={Math.ceil(total / PAGE_SIZE)} />
     </>
   );

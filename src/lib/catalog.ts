@@ -682,6 +682,47 @@ export async function listDestinations(options: { featuredOnly?: boolean; limit?
   return destinations(await currentLocale(), Boolean(options.featuredOnly), limit);
 }
 
+/** What a visitor can see at each place and which published trips go there, for the map. */
+export type MapPlaceDetail = { attractions: string[]; trips: Array<{ slug: string; title: string; durationDays: number; durationNights: number | null }> };
+
+const mapPlaces = unstable_cache(
+  async (locale: string): Promise<Record<string, MapPlaceDetail>> => {
+    const rows = await db.destination.findMany({
+      where: { status: PUBLISHED },
+      select: {
+        id: true,
+        slug: true,
+        attractions: true,
+        packages: {
+          where: { package: { status: PUBLISHED } },
+          select: { package: { select: { id: true, slug: true, title: true, durationDays: true, durationNights: true, isFeatured: true } } },
+        },
+      },
+    });
+    const places = await translate(locale, 'destination', rows);
+    const trips = await translate(locale, 'tourPackage', places.flatMap((place) => place.packages.map((p) => p.package)));
+    const titles = new Map(trips.map((trip) => [trip.id, trip.title]));
+    return Object.fromEntries(
+      places.map((place) => [
+        place.slug,
+        {
+          attractions: place.attractions,
+          trips: place.packages
+            .map((p) => p.package)
+            .sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.durationDays - b.durationDays || a.title.localeCompare(b.title))
+            .map((trip) => ({ slug: trip.slug, title: titles.get(trip.id) ?? trip.title, durationDays: trip.durationDays, durationNights: trip.durationNights })),
+        },
+      ]),
+    );
+  },
+  ['catalog:map-places'],
+  catalogCache,
+);
+
+export async function getMapPlaces(): Promise<Record<string, MapPlaceDetail>> {
+  return mapPlaces(await currentLocale());
+}
+
 const destinationBySlug = unstable_cache(
   async (locale: string, slug: string): Promise<DestinationDetail | null> => {
     const found = await db.destination.findFirst({

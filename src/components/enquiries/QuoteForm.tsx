@@ -457,7 +457,7 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
                 )}
 
                 <div hidden={Boolean(fixed)}>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
                     <Field label={f('fields.travelStart')} name="travelStart" type="date" min={minDate} max={maxDate} error={errors.travelStart} />
                     <Field label={f('fields.travelEnd')} name="travelEnd" type="date" min={minDate} max={maxDate} error={errors.travelEnd} />
                   </div>
@@ -567,6 +567,7 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
           {/* The send bar: a small bar at the foot of the screen on phones, a plain row from tablets up. */}
           <div
             data-action-bar
+            data-form-bar
             className="sticky bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-20 -mx-2 rounded-[12px] border border-white/12 bg-night/95 p-2 shadow-[0_12px_28px_-14px_rgb(0_0_0/0.9)] md:static md:mx-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
           >
             <Notice state={shown} className="mb-2 md:mb-3" />

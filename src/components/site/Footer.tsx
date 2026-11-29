@@ -39,7 +39,7 @@ export async function Footer({ children }: { children?: ReactNode }) {
   if (company.address) lines.push({ label: t('address'), value: company.address, icon: MapPin });
   if (company.phone)
     lines.push({ label: t('phone'), value: company.phone, href: `tel:${company.phone.replace(/[^\d+]/g, '')}`, icon: Phone });
-  if (wa) lines.push({ label: t('whatsapp'), value: `+${company.whatsapp}`, href: wa, icon: MessageCircle, external: true });
+  if (wa) lines.push({ label: t('whatsapp'), value: `+${company.whatsapp}`.replace(/^(\+255)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), href: wa, icon: MessageCircle, external: true });
   if (company.email) lines.push({ label: t('email'), value: company.email, href: `mailto:${company.email}`, icon: Mail });
   if (company.openingHours) lines.push({ label: t('hours'), value: company.openingHours, icon: Clock });
 
@@ -80,13 +80,14 @@ export async function Footer({ children }: { children?: ReactNode }) {
             )}
           </div>
 
-          <nav aria-label={t('linksLabel')} className="grid grid-cols-3 gap-x-5">
+          {/* Phones: each group in two even columns, one group under another. Wider: three columns side by side. */}
+          <nav aria-label={t('linksLabel')} className="grid gap-y-3 md:grid-cols-3 md:gap-x-5">
             {FOOTER_GROUPS.map((group) => (
-              <div key={group.id}>
+              <div key={group.id} className="border-t border-paper/10 pt-3 md:border-t-0 md:pt-0">
                 <p className="text-[0.75rem] font-medium text-mist/60">{t(`groups.${group.id}`)}</p>
-                <ul className="mt-1.5">
+                <ul className="mt-1 grid grid-cols-2 gap-x-4 md:grid-cols-1">
                   {group.items.map((key) => (
-                    <li key={key}>
+                    <li key={key} className="min-w-0">
                       <Link href={ROUTES[key]} className={FOOTER_LINK}>
                         {nav(key)}
                       </Link>
@@ -120,18 +121,25 @@ export async function Footer({ children }: { children?: ReactNode }) {
           </div>
         </div>
 
+        {/* The small print: centred and short on phones, one line from tablets up. */}
         <div className="border-t border-paper/10">
-          <div className="column flex flex-col gap-x-6 gap-y-1 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 text-[0.8125rem] text-mist/70 md:flex-row md:flex-wrap md:items-center">
-            <p className="md:mr-auto">{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
-            <LocaleSwitcher enabled={site.enabledLocales} variant="list" />
-            <Link href="/account" prefetch={false} className="inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper">
-              {common('myTrips')}
-            </Link>
-            {/* The staff area is not localized, so this one link must not carry a language prefix. */}
-            <NextLink href="/admin/login" prefetch={false} className="inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper">
-              {common('staffSignIn')}
-            </NextLink>
+          <div className="column flex flex-col items-center gap-x-6 gap-y-1 pt-3 text-center text-[0.8125rem] text-mist/70 md:flex-row md:flex-wrap md:text-left">
+            <p className="order-3 md:order-none md:mr-auto">{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
+            <LocaleSwitcher enabled={site.enabledLocales} variant="list" className="order-1 md:order-none" />
+            <div className="order-2 flex gap-x-6 md:order-none">
+              <Link href="/account" prefetch={false} className="inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper">
+                {common('myTrips')}
+              </Link>
+              {/* The staff area is not localized, so this one link must not carry a language prefix. */}
+              <NextLink href="/admin/login" prefetch={false} className="inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper">
+                {common('staffSignIn')}
+              </NextLink>
+            </div>
           </div>
+          {/* Room underneath on phones, so the floating WhatsApp button never covers a line. */}
+          <p className="column pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] pt-2 text-center text-xs text-mist/60 md:pb-4">
+            {t('developedBy')} <span className="font-semibold text-paper">Nino</span>
+          </p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,83 @@
+{
+  "eyebrow": "So arbeiten wir",
+  "open": "Mehr lesen",
+  "more": "Mehr über uns",
+  "plan": "Mit uns planen",
+  "about": "Über uns",
+  "contact": "Kontakt",
+  "levels": "Die vier Stufen",
+  "topics": {
+    "moshi": {
+      "meta": "Unser Büro ist in Moshi am Fuß des Kilimandscharo. Von hier planen und betreuen wir Ihre Reise.",
+      "lead": "Unser Büro liegt in der Stadt am Fuß des Kilimandscharo. Von hier planen und betreuen wir Ihre Reise.",
+      "parts": {
+        "a": {
+          "title": "Wir leben, wo Sie reisen",
+          "body": "An klaren Morgen steht der Kilimandscharo direkt über den Dächern, und die Straße nach Westen führt nach Arusha und weiter zu den Safariparks des Nordens."
+        },
+        "b": {
+          "title": "Kurze Fahrt vom Flughafen",
+          "body": "Von Moshi brechen die Kilimandscharo-Bergsteiger auf, eine kurze Fahrt vom Kilimanjaro International Airport. Wenn Sie schon hier sind, sagen Sie Bescheid und kommen Sie vorbei."
+        },
+        "c": {
+          "title": "Klare Antworten",
+          "body": "Wir sagen lieber offen, was eine Reise bedeutet: lange Fahrten, kalte Nächte hoch am Berg, Monate mit Regen. Tansania braucht keine Übertreibung."
+        }
+      }
+    },
+    "order": {
+      "meta": "Die Reisen auf dieser Seite sind Ausgangspunkte. Route, Dauer und Tempo passen wir Ihnen an.",
+      "lead": "Die Reisen auf dieser Seite sind Ausgangspunkte. Route, Dauer und Tempo passen wir an Sie an.",
+      "parts": {
+        "a": {
+          "title": "Sie erzählen",
+          "body": "Schicken Sie den Reiseplaner, eine Angebotsanfrage oder eine WhatsApp-Nachricht. Ungefähre Daten, wer reist und was Sie sehen möchten genügen. Das ist eine Frage, keine Buchung."
+        },
+        "b": {
+          "title": "Wir zeichnen die Route",
+          "body": "Wir antworten mit einem Tagesplan, den Unterkünften und einem Preis samt Leistungen. Ändern Sie, was Sie möchten, bis alles passt."
+        },
+        "c": {
+          "title": "Dann bestätigen wir",
+          "body": "Wenn Sie zustimmen, prüfen wir die Verfügbarkeit. Gebucht ist Ihre Reise erst, wenn wir sie Ihnen selbst bestätigt haben."
+        }
+      }
+    },
+    "direct": {
+      "meta": "Wer Ihre erste Nachricht beantwortet, organisiert auch die Reise.",
+      "lead": "Wer Ihre erste Nachricht beantwortet, organisiert auch die Reise.",
+      "parts": {
+        "a": {
+          "title": "Ihre Reiseplanung",
+          "body": "Liest Ihre Anfrage, schreibt Route und Angebot und bleibt von der ersten Nachricht an Ihr Kontakt."
+        },
+        "b": {
+          "title": "Guide und Mannschaft",
+          "body": "Auf Safari fährt Ihr Guide, findet die Tiere und kennt die Parks. Am Kilimandscharo gibt ein Guide das Tempo vor; Träger und Koch tragen und führen das Lager."
+        },
+        "c": {
+          "title": "Das Büro in Moshi",
+          "body": "Kümmert sich während der Reise um Buchungen, Transfers und Änderungen. Dort rufen Sie an, wenn sich Pläne verschieben."
+        }
+      }
+    },
+    "comfort": {
+      "meta": "Budget, Standard, Mittelklasse oder Luxus. Sagen Sie es uns, wir rechnen danach.",
+      "lead": "Budget, Standard, Mittelklasse oder Luxus. Sagen Sie uns, was passt, und wir erstellen das Angebot.",
+      "parts": {
+        "a": {
+          "title": "Noch unsicher?",
+          "body": "Lassen Sie es offen. Wir schlagen vor, was zur Route passt, und Sie können vor der Bestätigung noch wechseln."
+        },
+        "b": {
+          "title": "Sie sehen, was enthalten ist",
+          "body": "Unser Angebot zeigt, was der Preis abdeckt und was nicht."
+        },
+        "c": {
+          "title": "Keine erfundenen Preise",
+          "body": "Ist ein Preis nicht bestätigt, sagen wir das und bitten Sie, ihn anzufragen. Wir nennen keine Zahlen, für die wir nicht einstehen können."
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Search } from 'lucide-react';
 import { PageHeader } from '@/components/admin/PageHeader';
-import { Card } from '@/components/admin/requests/parts';
+import { DataTable, TwoLines } from '@/components/admin/DataTable';
+import { Card, SearchBox, StatusBadge } from '@/components/admin/requests/parts';
 import { requireStaff } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { formatDate } from '@/lib/format';
@@ -51,32 +51,48 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHeader eyebrow="Customers" title="People who wrote to us" />
-      <form role="search" className="relative mb-4 max-w-sm">
-        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist" />
-        <input type="search" name="q" defaultValue={q} maxLength={80} placeholder="Name, email or phone" aria-label="Search" className="field !pl-9" />
-      </form>
-      {list.length === 0 ? (
-        <p className="panel p-8 text-center text-mist">{q ? 'Nothing matches that search.' : 'No customers yet.'}</p>
-      ) : (
-        <ul className="grid gap-2.5">
-          {list.map((p) => (
-            <li key={p.key} className="panel p-4 sm:px-5">
-              <p className="font-semibold text-paper">
-                {p.name}
-                {p.email && registered.has(p.email) && <span className="ml-2 rounded-full bg-lagoon/25 px-2 py-0.5 text-xs font-medium text-mist">Has an account</span>}
-              </p>
-              <p className="break-all text-sm text-mist">{[p.email, p.phone, p.country].filter(Boolean).join(' · ')}</p>
-              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                {p.requests.map((r) => (
-                  <Link key={r.href} href={r.href} className="inline-flex min-h-9 items-center text-xs font-semibold text-sun">
-                    {r.reference} <span className="ml-1.5 font-normal text-mist">{formatDate(r.at, 'en')}</span>
-                  </Link>
-                ))}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
+      <section aria-label="Customer list" className="panel overflow-hidden">
+        <div className="box-head flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-mist">{list.length} {list.length === 1 ? 'person' : 'people'}</p>
+          <SearchBox q={q} placeholder="Name, email or phone" />
+        </div>
+        <DataTable
+          caption="Customers"
+          empty={q ? 'Nothing matches that search.' : 'No customers yet.'}
+          columns={[
+            { key: 'who', label: 'Name', phone: 'title' },
+            { key: 'contact', label: 'Contact', phone: 'wide' },
+            { key: 'country', label: 'Country', from: 'xl' },
+            { key: 'requests', label: 'Requests', phone: 'wide' },
+            { key: 'latest', label: 'Latest', from: 'lg' },
+            { key: 'account', label: 'Account', phone: 'end', align: 'right' },
+          ]}
+          rows={list.map((p) => ({
+            id: p.key,
+            cells: {
+              who: <TwoLines main={p.name} />,
+              contact: (
+                <>
+                  <span className="block break-all text-sand">{p.email ?? p.phone}</span>
+                  {p.email && p.phone && <span className="block text-xs text-mist">{p.phone}</span>}
+                </>
+              ),
+              country: <span className="text-sand">{p.country ?? <span className="text-mist">Not given</span>}</span>,
+              requests: (
+                <span className="flex flex-wrap gap-x-3">
+                  {p.requests.map((r) => (
+                    <Link key={r.href} href={r.href} className="inline-flex min-h-9 items-center text-xs font-semibold tabular-nums text-sun">
+                      {r.reference}
+                    </Link>
+                  ))}
+                </span>
+              ),
+              latest: <span className="whitespace-nowrap text-xs text-mist">{formatDate(new Date(latest(p)), 'en')}</span>,
+              account: p.email && registered.has(p.email) ? <StatusBadge label="Has account" tone="good" /> : <span className="text-xs text-mist">None</span>,
+            },
+          }))}
+        />
+      </section>
       {subscribers && (
         <Card title={`Newsletter sign-ups (${subscribers.length})`} className="mt-6">
           {subscribers.length === 0 ? (

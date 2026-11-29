@@ -22,7 +22,7 @@ function smooth(points: Array<[number, number]>) {
   }, `M${points[0][0]},${points[0][1]}`);
 }
 
-export function AreaChart({ labels, series, unit = '', caption }: { labels: string[]; series: Series[]; unit?: string; caption: string }) {
+export function AreaChart({ labels, series, unit = '', caption, ticks, head = 'Month' }: { labels: string[]; series: Series[]; unit?: string; caption: string; /** Axis texts when not one per month; an empty one is left out. */ ticks?: string[]; head?: string }) {
   const [at, setAt] = useState<number | null>(null);
   const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values)));
   const last = Math.max(labels.length - 1, 1);
@@ -95,8 +95,8 @@ export function AreaChart({ labels, series, unit = '', caption }: { labels: stri
           <div aria-hidden className="relative mt-1.5 h-4 text-[0.68rem] text-mist">
             {labels.map((label, m) => (
               // Every other month on a narrow screen, so the names never collide.
-              <span key={label} className={`absolute whitespace-nowrap ${m === 0 ? '' : m === last ? '-translate-x-full' : '-translate-x-1/2'} ${labels.length > 6 && m % 2 !== last % 2 ? 'max-sm:hidden' : ''}`} style={{ left: `${x(m)}%` }}>
-                {label.split(' ')[0]}
+              <span key={label} className={`absolute whitespace-nowrap ${m === 0 ? '' : m === last ? '-translate-x-full' : '-translate-x-1/2'} ${!ticks && labels.length > 6 && m % 2 !== last % 2 ? 'max-sm:hidden' : ''}`} style={{ left: `${x(m)}%` }}>
+                {ticks ? ticks[m] : label.split(' ')[0]}
               </span>
             ))}
           </div>
@@ -108,7 +108,7 @@ export function AreaChart({ labels, series, unit = '', caption }: { labels: stri
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr className="text-mist">
-              <th className="py-1 font-medium">Month</th>
+              <th className="py-1 font-medium">{head}</th>
               {series.map((s) => <th key={s.name} className="py-1 text-right font-medium">{s.name}</th>)}
             </tr>
           </thead>
