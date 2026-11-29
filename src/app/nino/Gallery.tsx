@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { FIELDS, type Field, type LiveSite } from './work';
 import styles from './nino.module.css';
 
-/** Every live site, in equal cards, with one row of choices above to narrow them down. */
+/** Every live site, all one size, with a row of words above to narrow them down. */
 export function Gallery({ sites }: { sites: LiveSite[] }) {
   const [field, setField] = useState<Field | 'all'>('all');
   const shown = field === 'all' ? sites : sites.filter((s) => s.field === field);
@@ -22,25 +22,18 @@ export function Gallery({ sites }: { sites: LiveSite[] }) {
         ))}
       </div>
       {/* The key restarts the entrance whenever the choice changes. */}
-      <ul key={field} className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
+      <ul key={field} className="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 lg:grid-cols-3">
         {shown.map((site, i) => (
           <li key={site.key} className={styles.pop} style={{ animationDelay: `${i * 55}ms` }}>
-            <a href={site.url} target="_blank" rel="noopener noreferrer" className={`group ${styles.card}`}>
-              <span className={styles.bar}>
-                <i /><i /><i />
-                <b>{new URL(site.url).hostname.replace(/^www\./, '')}</b>
+            <a href={site.url} target="_blank" rel="noopener noreferrer" className="group block">
+              <span className={styles.thumb}>
+                <Image src={`/media/work/${site.key}.webp`} alt={`${site.name}: the home page`} fill sizes="(min-width: 1024px) 20rem, 50vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.08]" />
               </span>
-              <span className="relative block aspect-[16/10] overflow-hidden">
-                <Image src={`/media/work/${site.key}.webp`} alt={`${site.name}: the home page`} fill sizes="(min-width: 1024px) 23rem, 50vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.08]" />
+              <span className="mt-2 flex items-start gap-1">
+                <span className="min-w-0 flex-1 truncate text-[0.875rem] font-bold text-white">{site.name}</span>
+                <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-[#ff6a5a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
-              <span className="flex flex-1 flex-col p-2.5 sm:p-4">
-                <span className="truncate font-mono text-[0.7rem] uppercase tracking-wide text-[#9aa7c4]">{site.kind}</span>
-                <span className="mt-1 flex items-start gap-1">
-                  <span className="line-clamp-2 min-h-[2.5em] min-w-0 flex-1 text-[0.9rem] font-bold leading-tight text-white sm:text-[1.05rem]">{site.name}</span>
-                  <ArrowUpRight aria-hidden className="size-4 shrink-0 text-[#ff6a5a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-                <span className="mt-1.5 line-clamp-3 min-h-[4.2em] text-sm leading-[1.4] text-[#aab5cd] max-sm:hidden">{site.about}</span>
-              </span>
+              <span className="block truncate text-xs text-[#9aa7c4]">{site.kind}</span>
             </a>
           </li>
         ))}

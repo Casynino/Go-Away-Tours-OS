@@ -80,33 +80,6 @@ export function Typed({ words }: { words: string[] }) {
   );
 }
 
-/** Counts up to a number the first time it is seen. */
-export function Count({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || calm()) return;
-    let raf = 0;
-    const watch = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      watch.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const k = Math.min(1, (now - start) / 1400);
-        el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    });
-    watch.observe(el);
-    return () => {
-      watch.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [to]);
-  return <span ref={ref}>{to}</span>;
-}
-
 const lightWords = (el: HTMLElement, progress: number) => {
   const words = el.querySelectorAll<HTMLElement>('[data-word]');
   const lit = calm() ? words.length : progress * 1.5 * words.length;

@@ -6,14 +6,14 @@ export type Field = keyof typeof FIELDS;
 
 export type LiveSite = { key: string; name: string; kind: string; url: string; about: string; field: Field };
 
-/** The six shown large, with more pictures (public/media/work/<key>-view<n>.webp) and what is inside each. */
-export const FEATURED: Array<{ key: string; views: number; headline: string; inside: string[] }> = [
-  { key: 'zelab', views: 1, headline: 'Every box accounted for.', inside: ['Stock out to sales reps, and returns', 'Settlements and money still owed', 'Commission for each rep', 'Reports for the owner'] },
-  { key: 'superdrive', views: 1, headline: 'Sales, stock and credit in one place.', inside: ['Counter sales and pickup notes', 'Warehouse stock', 'Cash and daily closing', 'Credit, recorded against a person'] },
-  { key: 'target', views: 3, headline: 'Cargo you can follow from China.', inside: ['Booking air cargo', 'Tracking to collection', 'Next flights and rates', 'Buying in China for customers'] },
-  { key: 'swiftcargo', views: 2, headline: 'Sea freight, measured and priced.', inside: ['Loose cargo and full containers', 'Shipment tracking', 'CBM calculator and prices', 'Sailing schedule'] },
-  { key: 'jadel', views: 1, headline: 'An academy and its shop, together.', inside: ['Academy programmes', 'Player registration', 'Sportswear shop', 'Trophies and news'] },
-  { key: 'goaway', views: 3, headline: 'From a first message to a booked trip.', inside: ['Website in four languages', 'Trip planner and quotations', 'Bookings and payments', 'Staff dashboard with roles'] },
+/** The six shown first, with more pictures (public/media/work/<key>-view<n>.webp) and one line each. */
+export const FEATURED: Array<{ key: string; views: number; headline: string }> = [
+  { key: 'zelab', views: 1, headline: 'Every box accounted for.' },
+  { key: 'superdrive', views: 1, headline: 'Sales, stock and credit in one place.' },
+  { key: 'target', views: 3, headline: 'Cargo you can follow from China.' },
+  { key: 'swiftcargo', views: 2, headline: 'Sea freight, measured and priced.' },
+  { key: 'jadel', views: 1, headline: 'An academy and its shop, together.' },
+  { key: 'goaway', views: 3, headline: 'From a first message to a booked trip.' },
 ];
 
 export const LIVE: LiveSite[] = [
@@ -67,35 +67,31 @@ export const MORE_WORK: OtherWork[] = [
 
 export const TYPED = ['stock systems', 'cargo tracking', 'booking platforms', 'online stores', 'school systems', 'company websites'];
 
-export const ABOUT = 'I start with the business, not the screen: who does what, where the stock goes, where the money goes. Then I design the system around that, and build it until people can do their work on it.';
+export const ABOUT = 'I start with how the business runs, then design and build the system around it.';
 
-export const STRENGTHS = [
-  { title: 'Systems thinking', text: 'I sit with how the work really happens and write down the people, the steps, the money and the rules before anything is drawn.', skills: ['Systems analysis', 'Business strategy'] },
-  { title: 'Design', text: 'I design interfaces that are clear on a phone first, so staff and customers understand them without training.', skills: ['UI/UX design', 'Graphic design'] },
-  { title: 'Engineering', text: 'I build the product myself, from the database to the screen, then put it online and keep improving it.', skills: ['Web platforms', 'iOS & Android apps'] },
+export const ROLES = [
+  { title: 'Systems scientist', line: 'I study who does what, and where stock and money go.' },
+  { title: 'Systems engineer', line: 'I build the database, the rules and the screens.' },
+  { title: 'Business developer', line: 'I shape the idea so it earns and grows.' },
+  { title: 'Product designer', line: 'I make it clear and easy on any phone.' },
 ];
-
-export const WHY = 'A beautiful screen that does not match the way people work gets left unused. When a system follows the real flow of stock and money, the team uses it every day and the owner can trust the numbers.';
 
 export const STEPS = [
-  { title: 'Listen and map', text: 'You explain the business. I map who does what, what must be recorded and where things go wrong today.' },
-  { title: 'Design', text: 'You see the screens and the flow before the heavy work starts, and we adjust them together.' },
-  { title: 'Build', text: 'I build it in pieces you can open and try, with roles and checks so each person sees only their own work.' },
-  { title: 'Launch and improve', text: 'It goes online, your team starts using it, and we refine it from what they actually meet.' },
+  { title: 'Understand', line: 'You explain the business. I map it.' },
+  { title: 'Design', line: 'You see the screens before they are built.' },
+  { title: 'Build', line: 'You try it piece by piece.' },
+  { title: 'Launch', line: 'Your team uses it, and we improve it.' },
 ];
 
-export const SKILLS = [
-  { group: 'Product', items: ['Web platforms', 'iOS & Android apps', 'Admin dashboards'] },
-  { group: 'Connections', items: ['Online payments', 'API integrations', 'Maps & location', 'AI integration'] },
-  { group: 'Foundations', items: ['Cloud & databases', 'Systems analysis', 'UI/UX design'] },
+/** What the projects here are built with. */
+export const STACK = [
+  { area: 'Web', tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
+  { area: 'Mobile', tools: ['React Native', 'Flutter', 'Swift'] },
+  { area: 'Backend', tools: ['Node.js', 'Prisma', 'Laravel'] },
+  { area: 'Data', tools: ['PostgreSQL', 'Neon', 'Supabase', 'Firebase', 'MongoDB'] },
+  { area: 'Connect', tools: ['Mobile money', 'Stripe', 'Google Maps', 'WhatsApp', 'AI'] },
+  { area: 'Cloud', tools: ['Vercel', 'GitHub'] },
 ];
-
-export const BUILT_WITH = [
-  ['Mobile', 'React Native · Flutter · Swift'],
-  ['Web', 'Next.js · React · TypeScript'],
-  ['Backend & data', 'Node.js · PostgreSQL · Supabase · Firebase'],
-  ['Payments & maps', 'Stripe · Mobile money · Google Maps'],
-] as const;
 
 /** The contact details the maker publishes on their own portfolio. */
 export const CONTACT = {
