@@ -15,6 +15,7 @@ const THUMBS: Record<Exclude<NavKey, 'home'>, PhotoName> = {
   destinations: 'ngorongoro-view',
   travelGuide: 'kili-trail',
   faq: 'zebras-plain',
+  howToUse: 'safari-vehicle-road',
   reviews: 'elephants-river',
   about: 'kili-forest',
   team: 'safari-vehicle-road',
@@ -24,9 +25,9 @@ const THUMBS: Record<Exclude<NavKey, 'home'>, PhotoName> = {
 };
 
 const TRIPS = ['safaris', 'kilimanjaro', 'zanzibar', 'dayTrips', 'tours'] as const satisfies readonly NavKey[];
-const EXPLORE = ['destinations', 'travelGuide', 'faq', 'reviews'] as const satisfies readonly NavKey[];
+const EXPLORE = ['destinations', 'travelGuide', 'faq', 'howToUse', 'reviews'] as const satisfies readonly NavKey[];
 const COMPANY = ['about', 'team', 'contact'] as const satisfies readonly NavKey[];
-const KNOW = ['travelGuide', 'faq', 'reviews'] as const satisfies readonly NavKey[];
+const KNOW = ['travelGuide', 'faq', 'howToUse', 'reviews'] as const satisfies readonly NavKey[];
 
 /**
  * Site header. Fixed and see-through over a hero, a slim solid bar once the page moves, so every page should

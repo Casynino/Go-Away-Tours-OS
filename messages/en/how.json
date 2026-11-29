@@ -79,5 +79,38 @@
         }
       }
     }
+  },
+  "use": {
+    "title": "How to use this website",
+    "intro": "Watch how a request becomes a confirmed trip, or read the steps below. There is no payment online.",
+    "film": "Film: from a request to a confirmed trip",
+    "note": "46 seconds, in English. The names and prices in it are examples.",
+    "steps": "Step by step",
+    "step": {
+      "choose": {
+        "title": "Choose a trip",
+        "body": "Look through the safaris, Kilimanjaro climbs, Zanzibar holidays and day trips. Not sure yet? Plan your own."
+      },
+      "send": {
+        "title": "Send your request",
+        "body": "Tell us your dates, who is travelling and how to reach you. You get a reference number."
+      },
+      "read": {
+        "title": "We read it",
+        "body": "A member of our team goes through what you sent. A request is not yet a booking."
+      },
+      "price": {
+        "title": "You get a price",
+        "body": "We write back with answers, any questions of our own and a quotation."
+      },
+      "confirm": {
+        "title": "You confirm",
+        "body": "When you are happy with the details we confirm the trip and record what you have paid."
+      },
+      "mine": {
+        "title": "Follow it in My trips",
+        "body": "Create an account and sign in. Requests you send while signed in show there, with the price, what is paid and what is left."
+      }
+    }
   }
 }

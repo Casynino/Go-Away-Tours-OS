@@ -79,5 +79,38 @@
         }
       }
     }
+  },
+  "use": {
+    "title": "Cómo usar esta web",
+    "intro": "Vea en el vídeo cómo una solicitud se convierte en un viaje confirmado, o lea los pasos. No se paga en línea.",
+    "film": "Vídeo: de una solicitud a un viaje confirmado",
+    "note": "46 segundos, en inglés. Los nombres y precios que aparecen son ejemplos.",
+    "steps": "Paso a paso",
+    "step": {
+      "choose": {
+        "title": "Elija un viaje",
+        "body": "Mire los safaris, las subidas al Kilimanjaro, las vacaciones en Zanzíbar y las excursiones. ¿Aún no lo sabe? Planee el suyo."
+      },
+      "send": {
+        "title": "Envíe su solicitud",
+        "body": "Díganos las fechas, quién viaja y cómo contactarle. Recibirá un número de referencia."
+      },
+      "read": {
+        "title": "La leemos",
+        "body": "Alguien de nuestro equipo revisa lo que envió. Una solicitud todavía no es una reserva."
+      },
+      "price": {
+        "title": "Recibe un precio",
+        "body": "Le contestamos con respuestas, nuestras preguntas y un presupuesto."
+      },
+      "confirm": {
+        "title": "Usted confirma",
+        "body": "Cuando los detalles le convenzan, confirmamos el viaje y anotamos lo que haya pagado."
+      },
+      "mine": {
+        "title": "Sígalo en Mis viajes",
+        "body": "Cree una cuenta e inicie sesión. Las solicitudes enviadas con la sesión iniciada aparecen allí, con el precio, lo pagado y lo pendiente."
+      }
+    }
   }
 }

@@ -12,6 +12,7 @@ export const ROUTES = {
   about: '/about',
   team: '/team',
   faq: '/faq',
+  howToUse: '/how-to-use',
   reviews: '/testimonials',
   contact: '/contact',
   plan: '/plan-your-trip',
@@ -22,7 +23,7 @@ export type NavKey = keyof typeof ROUTES;
 
 export const FOOTER_GROUPS = [
   { id: 'trips', items: ['safaris', 'kilimanjaro', 'zanzibar', 'dayTrips', 'tours', 'destinations'] },
-  { id: 'planning', items: ['plan', 'requestQuote', 'travelGuide', 'faq'] },
+  { id: 'planning', items: ['plan', 'requestQuote', 'travelGuide', 'faq', 'howToUse'] },
   { id: 'company', items: ['about', 'team', 'reviews', 'contact'] },
 ] as const satisfies readonly { id: string; items: readonly NavKey[] }[];
 

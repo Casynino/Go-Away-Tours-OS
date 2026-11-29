@@ -25,6 +25,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: Fr
   { path: '/team', priority: 0.5, changeFrequency: 'monthly' },
   ...HOW_TOPICS.map((topic) => ({ path: `/how-we-work/${topic.key}`, priority: 0.4, changeFrequency: 'monthly' as const })),
   { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/how-to-use', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/testimonials', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' },
 ];

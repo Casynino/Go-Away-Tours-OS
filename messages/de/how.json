@@ -79,5 +79,38 @@
         }
       }
     }
+  },
+  "use": {
+    "title": "So nutzen Sie diese Website",
+    "intro": "Sehen Sie im Video, wie aus einer Anfrage eine bestätigte Reise wird, oder lesen Sie die Schritte unten. Keine Online-Zahlung.",
+    "film": "Video: von der Anfrage zur bestätigten Reise",
+    "note": "46 Sekunden, auf Englisch. Namen und Preise darin sind Beispiele.",
+    "steps": "Schritt für Schritt",
+    "step": {
+      "choose": {
+        "title": "Reise wählen",
+        "body": "Sehen Sie sich Safaris, Kilimandscharo-Besteigungen, Sansibar-Urlaube und Tagesausflüge an. Noch unsicher? Planen Sie Ihre eigene Reise."
+      },
+      "send": {
+        "title": "Anfrage senden",
+        "body": "Nennen Sie Termine, Reisende und wie wir Sie erreichen. Sie erhalten eine Referenznummer."
+      },
+      "read": {
+        "title": "Wir lesen sie",
+        "body": "Jemand aus unserem Team prüft Ihre Angaben. Eine Anfrage ist noch keine Buchung."
+      },
+      "price": {
+        "title": "Sie erhalten einen Preis",
+        "body": "Wir antworten mit Auskünften, eigenen Rückfragen und einem Angebot."
+      },
+      "confirm": {
+        "title": "Sie bestätigen",
+        "body": "Wenn alles passt, bestätigen wir die Reise und vermerken Ihre Zahlungen."
+      },
+      "mine": {
+        "title": "In Meine Reisen verfolgen",
+        "body": "Legen Sie ein Konto an und melden Sie sich an. Angemeldet gesendete Anfragen erscheinen dort, mit Preis, bezahltem Betrag und Rest."
+      }
+    }
   }
 }

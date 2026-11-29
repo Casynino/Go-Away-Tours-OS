@@ -79,5 +79,38 @@
         }
       }
     }
+  },
+  "use": {
+    "title": "Comment utiliser ce site",
+    "intro": "Voyez en vidéo comment une demande devient un voyage confirmé, ou lisez les étapes ci-dessous. Aucun paiement en ligne.",
+    "film": "Vidéo : d’une demande à un voyage confirmé",
+    "note": "46 secondes, en anglais. Les noms et les prix montrés sont des exemples.",
+    "steps": "Étape par étape",
+    "step": {
+      "choose": {
+        "title": "Choisissez un voyage",
+        "body": "Parcourez les safaris, les ascensions du Kilimandjaro, les séjours à Zanzibar et les excursions. Pas encore décidé ? Composez le vôtre."
+      },
+      "send": {
+        "title": "Envoyez votre demande",
+        "body": "Indiquez vos dates, les voyageurs et comment vous joindre. Vous recevez un numéro de référence."
+      },
+      "read": {
+        "title": "Nous la lisons",
+        "body": "Un membre de notre équipe étudie votre message. Une demande n’est pas encore une réservation."
+      },
+      "price": {
+        "title": "Vous recevez un prix",
+        "body": "Nous vous répondons avec des réponses, nos éventuelles questions et un devis."
+      },
+      "confirm": {
+        "title": "Vous confirmez",
+        "body": "Quand les détails vous conviennent, nous confirmons le voyage et notons ce que vous avez payé."
+      },
+      "mine": {
+        "title": "Suivez-le dans Mes voyages",
+        "body": "Créez un compte et connectez-vous. Les demandes envoyées en étant connecté y apparaissent, avec le prix, le montant payé et le reste."
+      }
+    }
   }
 }
