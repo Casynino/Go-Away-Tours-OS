@@ -2,21 +2,19 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { asFailureCode, issueFormToken, listRequestablePackages, looksLikeReference } from '@/lib/enquiries';
+import { asFailureCode, issueFormToken, listRequestablePackages, verifySent } from '@/lib/enquiries';
 import { SERVICE_LINE_KEYS, formatDateRange, formatDuration } from '@/lib/format';
 import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
 import { routing } from '@/i18n/routing';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
-import { Photo } from '@/components/media/Photo';
-import { Reveal } from '@/components/motion/Reveal';
-import { RevealImage } from '@/components/motion/RevealImage';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { Section } from '@/components/site/Section';
 import { Confirmation } from '@/components/enquiries/Confirmation';
 import { QuoteForm, type QuoteOption } from '@/components/enquiries/QuoteForm';
+import styles from '@/components/enquiries/enquiries.module.css';
 import { sendRequest, sendRequestPlain } from './actions';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -45,7 +43,7 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
   ]);
 
   // A plain form post comes back here with the outcome in the address.
-  const sent = typeof query.sent === 'string' && looksLikeReference(query.sent) ? query.sent : null;
+  const sent = verifySent('quote', query.sent, query.sig) ? query.sent : null;
   const failed = asFailureCode(typeof query.failed === 'string' ? query.failed : undefined);
 
   // ?tour=<slug> preselects a trip, but only one that is published and open for requests.
@@ -75,6 +73,22 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
   const minDate = new Date(now.getTime() - DAY_MS).toISOString().slice(0, 10);
   const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 3, now.getUTCMonth(), now.getUTCDate())).toISOString().slice(0, 10);
 
+  // The three steps of a request: a fold on phones, an open list from tablets up.
+  const steps = (
+    <ol className="md:grid md:grid-cols-3 md:gap-x-6 lg:block">
+      {HOW.map((key, i) => (
+        <li key={key} className="relative pb-4 pl-10 last:pb-0 md:pb-0 lg:pb-4">
+          {i < HOW.length - 1 && <span aria-hidden className="absolute bottom-0 left-[0.8125rem] top-8 w-px bg-ink/15 md:hidden lg:block" />}
+          <span aria-hidden className="absolute left-0 top-0 grid size-[1.6875rem] place-items-center rounded-full border border-teal/50 bg-paper text-[0.8125rem] font-semibold text-teal">
+            {i + 1}
+          </span>
+          <p className="pt-0.5 font-semibold leading-snug text-ink">{t(`how.steps.${key}.title`)}</p>
+          <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink/70">{t(`how.steps.${key}.body`)}</p>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <>
       <JsonLd
@@ -84,88 +98,62 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
         ])}
       />
 
+      {/* The picture is the chosen trip's when the visitor came from one. How a request works rides on the sheet. */}
       <PageHero
         photo="safari-vehicle-grass"
         imageUrl={preselected?.heroImageUrl}
         imageAlt={preselected?.heroImageAlt}
+        panel="sheet"
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         intro={t('hero.intro')}
         note={t('hero.note')}
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: t('hero.crumb') }]} />}
-      />
+      >
+        <details className={`${styles.fold} -my-2 border-t border-ink/10 md:hidden`}>
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            {t('how.title')}
+            <ChevronDown aria-hidden className={`${styles.foldMark} size-[1.125rem] text-ink/55`} />
+          </summary>
+          <div className="pb-3 pt-2">{steps}</div>
+        </details>
+        <div className="hidden border-t border-ink/10 pt-5 md:block">
+          <h2 className="mb-4 font-sans text-[0.8125rem] font-semibold tracking-normal text-teal">{t('how.title')}</h2>
+          {steps}
+        </div>
+      </PageHero>
 
-      <Section tone="paper" space="md" id="request">
+      <Section space="md" id="request" className="scroll-mt-20">
         {sent ? (
-          <Confirmation kind="quote" reference={sent} className="mx-auto max-w-4xl" />
+          <Confirmation kind="quote" reference={sent} className="mx-auto max-w-3xl" />
         ) : (
-          <div className="grid gap-x-14 gap-y-12 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7">
-              {linkedTripUnavailable && (
-                <p role="status" className="mb-9 rounded-[10px] border-l-4 border-ember bg-sand px-4 py-3 text-[0.9375rem] leading-relaxed text-ink/85">
+          <>
+            {linkedTripUnavailable && (
+              <p role="status" className="mb-8 flex max-w-3xl gap-2.5 rounded-[16px] bg-ember/[0.08] px-4 py-3.5 text-[0.9375rem] leading-relaxed text-ink/85">
+                <span>
                   {t('unavailable.body')}{' '}
                   <Link href="/contact" className="font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal">
                     {t('unavailable.link')}
                   </Link>
-                </p>
-              )}
-              <QuoteForm
-                locale={locale}
-                token={issueFormToken('quote')}
-                send={sendRequest}
-                sendPlain={sendRequestPlain}
-                failure={failed ? f(`status.${failed}`) : undefined}
-                options={options}
-                initialSlug={preselected?.slug ?? null}
-                minDate={minDate}
-                maxDate={maxDate}
-              />
-            </div>
-
-            <aside aria-labelledby="request-how-heading" className="lg:col-span-5">
-              <div className="lg:sticky lg:top-28">
-                <div className="relative">
-                  <RevealImage from="right" className="aspect-[4/3] rounded-[14px] lg:aspect-[5/4]">
-                    <Photo name="lionesses-grass" fill sizes="(min-width: 1024px) 38vw, 92vw" />
-                  </RevealImage>
-                  {/* The steps card overlaps the foot of the photograph. */}
-                  <div className="relative isolate -mt-16 ml-4 overflow-hidden rounded-[14px] bg-deep p-6 text-sand sm:ml-10 sm:p-7 lg:-mt-24 lg:ml-8">
-                    <div aria-hidden className="contour-lines-light pointer-events-none absolute inset-0 -z-10" />
-                    <h2 id="request-how-heading" className="text-[1.6rem] leading-tight text-paper">
-                      {t('how.title')}
-                    </h2>
-                    <ol className="mt-5">
-                      {HOW.map((key, i) => (
-                        <Reveal as="li" key={key} delay={i * 110} className="flex gap-4 border-t py-4 hairline first:border-t-0 first:pt-0 last:pb-0">
-                          <span aria-hidden className="font-display text-[1.6rem] leading-none text-sun">
-                            {i + 1}
-                          </span>
-                          <div>
-                            <p className="font-semibold text-paper">{t(`how.steps.${key}.title`)}</p>
-                            <p className="mt-1 text-[0.9375rem] leading-relaxed text-mist">{t(`how.steps.${key}.body`)}</p>
-                          </div>
-                        </Reveal>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-
-                <div className="mt-8 border-t border-ink/15 pt-6">
-                  <p className="font-display text-[1.35rem] leading-tight text-ink">{t('help.title')}</p>
-                  <p className="mt-1.5 text-ink/70">{t('help.body')}</p>
-                  <Link
-                    href="/plan-your-trip"
-                    className="group/plan mt-2 inline-flex min-h-11 items-center gap-2 border-b border-teal/40 font-semibold text-teal transition-colors hover:border-teal"
-                  >
-                    {t('help.link')}
-                    <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/plan:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
-            </aside>
-          </div>
+                </span>
+              </p>
+            )}
+            <QuoteForm
+              locale={locale}
+              token={issueFormToken('quote')}
+              send={sendRequest}
+              sendPlain={sendRequestPlain}
+              failure={failed ? f(`status.${failed}`) : undefined}
+              options={options}
+              initialSlug={preselected?.slug ?? null}
+              minDate={minDate}
+              maxDate={maxDate}
+            />
+          </>
         )}
       </Section>
+
+      <Section tone="window">{t('window')}</Section>
     </>
   );
 }

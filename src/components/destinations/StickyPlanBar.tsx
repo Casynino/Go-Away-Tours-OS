@@ -1,5 +1,5 @@
 'use client';
-// Phone-only action bar that sits above the tab bar on a destination page.
+// Phone-only action bar fixed to the bottom edge of a destination page: the place on the left, the main button on the right.
 // Usage: <StickyPlanBar afterId="destination-hero" untilId="destination-close" title={name} label={t('sticky.label')} action={t('sticky.action')} href="/plan-your-trip" />
 // It appears once the hero has scrolled away and steps aside again when the closing band (which has the same links) is on screen.
 
@@ -8,7 +8,6 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { buttonClass } from '@/components/ui/Button';
-import { observe } from '@/components/motion/observe';
 
 type Props = {
   /** id of the element that must have left the screen before the bar shows. */
@@ -21,43 +20,62 @@ type Props = {
   href: ComponentProps<typeof Link>['href'];
 };
 
+/** Height of the site header on phones: the hero counts as gone once only this much of it is left. */
+const HEADER = 56;
+
 export function StickyPlanBar({ afterId, untilId, label, title, action, href }: Props) {
-  const [heroVisible, setHeroVisible] = useState(true);
-  const [closeVisible, setCloseVisible] = useState(false);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById(afterId);
     const close = document.getElementById(untilId);
-    const stops: Array<() => void> = [];
-    if (hero) stops.push(observe(hero, (entry) => setHeroVisible(entry.isIntersecting)));
-    // Reached or passed: once the closing band has scrolled above the screen the bar must stay away from the footer.
-    if (close) stops.push(observe(close, (entry) => setCloseVisible(entry.isIntersecting || entry.boundingClientRect.top < 0)));
-    return () => stops.forEach((stop) => stop());
-  }, [afterId, untilId]);
+    const phone = window.matchMedia('(max-width: 47.99rem)');
+    let frame = 0;
 
-  const shown = !heroVisible && !closeVisible;
+    // Measured on scroll (once per frame) and not with an observer: an observer says nothing when the page jumps
+    // from one place where neither marker is on screen to another, for example from the footer back to a section.
+    const measure = () => {
+      frame = 0;
+      if (!phone.matches) return setShown(false);
+      const pastHero = hero ? hero.getBoundingClientRect().bottom <= HEADER : true;
+      const beforeClose = close ? close.getBoundingClientRect().top >= window.innerHeight : true;
+      setShown(pastHero && beforeClose);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+
+    queue();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    phone.addEventListener('change', queue);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      phone.removeEventListener('change', queue);
+    };
+  }, [afterId, untilId]);
 
   return (
     <div
+      data-action-bar
       className={cn(
-        'fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-30 px-3 pb-2 transition-[transform,opacity] duration-500 ease-out-soft md:hidden',
-        shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
+        'fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-paper/95 text-ink shadow-[0_-10px_30px_-18px_rgb(13_31_31/0.35)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-out-soft md:hidden',
+        shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0',
       )}
       inert={!shown}
     >
-      <Link
-        href={href}
-        className="flex min-h-14 items-center justify-between gap-4 rounded-[14px] border bg-deep/95 py-2 pl-4 pr-2 text-paper backdrop-blur hairline"
-      >
-        <span className="min-w-0">
-          <span className="block text-[0.75rem] leading-tight text-mist">{label}</span>
-          <span className="block truncate font-display text-[1.05rem] leading-tight">{title}</span>
-        </span>
-        <span className={buttonClass('primary', 'md', 'shrink-0 gap-1.5 px-4')}>
+      <div className="flex items-center justify-between gap-4 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-2.5">
+        <p className="min-w-0">
+          <span className="block text-[0.78rem] leading-tight text-ink/65">{label}</span>
+          <span className="mt-0.5 block truncate font-display text-[1.1rem] leading-tight">{title}</span>
+        </p>
+        <Link href={href} className={buttonClass('primary', 'md', 'shrink-0 gap-1.5 !rounded-full')}>
           {action}
           <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
-        </span>
-      </Link>
+        </Link>
+      </div>
     </div>
   );
 }

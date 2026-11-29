@@ -11,10 +11,11 @@
     "hero": {
       "eyebrow": "Safaris in Tansania",
       "title": "Tage, die vor der Sonne beginnen",
-      "intro": "Kaffee im Dunkeln, das Dach offen, und die Ebene wird golden, während Sie hinausfahren. Eine Safari hier bedeutet frühe Morgen und weite Blicke über die Serengeti, den Ngorongoro-Krater, Tarangire und das Land dazwischen. Wir planen sie in Moshi, passend zu Ihren Reisedaten.",
+      "intro": "Pirschfahrten durch die Serengeti, den Ngorongoro-Krater und Tarangire, in Moshi geplant und auf Ihre Reisedaten abgestimmt.",
       "note": "twende, los geht’s",
       "browse": "Safari-Reisen ansehen"
     },
+    "window": "Kaffee im Dunkeln, das Dach offen, und die Ebene wird golden.",
     "styles": {
       "eyebrow": "Wie Sie reisen",
       "title": "Dieselben Parks, auf Ihre Art",
@@ -101,10 +102,11 @@
     "hero": {
       "eyebrow": "Kilimandscharo-Besteigung",
       "title": "Afrikas höchster Berg, Schritt für langsamen Schritt",
-      "intro": "Der Uhuru Peak liegt 5.895 m über dem Meer, und man kann zu Fuß hinaufgehen. Kein Seil, keine Klettertechnik. Der Berg verlangt Zeit, Geduld und eine Route, die zu Ihnen passt. Wir planen Besteigungen in Moshi, der Stadt an seinem Fuß.",
+      "intro": "Der Uhuru Peak ist 5.895 m hoch, und man kann zu Fuß hinaufgehen: ohne Seil, ohne Klettertechnik. Er verlangt Zeit, Geduld und die richtige Route.",
       "note": "pole pole",
       "compare": "Routen vergleichen"
     },
+    "window": "Auf diesem Berg hat es niemand eilig.",
     "explorer": {
       "eyebrow": "Routen-Explorer",
       "title": "Route wählen, dann die Tage zählen",
@@ -131,6 +133,8 @@
       "itinerary": "Den ganzen Tourenverlauf ansehen",
       "quote": "Termine und Preis anfragen",
       "scroll": "Wischen Sie seitwärts, um der Route zu folgen.",
+      "previousDay": "Vorheriger Tag",
+      "nextDay": "Nächster Tag",
       "emptyTitle": "Unsere Besteigungen werden gerade ausgearbeitet",
       "emptyBody": "Bis dahin sagen Sie uns, wann Sie gehen möchten und wie viele Tage Sie haben. Wir schlagen eine Route vor und schicken Ihnen den Plan Tag für Tag."
     },
@@ -168,10 +172,11 @@
     "hero": {
       "eyebrow": "Sansibar-Urlaub",
       "title": "Nach dem Staub das Meer",
-      "intro": "Warmes Wasser, weißer Sand, Dhaus, die in der Abenddämmerung auslaufen, und eine alte Steinstadt, die noch nach Nelken riecht. Kommen Sie für ein paar Tage am Ende einer Safari, oder machen Sie die Insel zur ganzen Reise.",
+      "intro": "Warmes Wasser, weißer Sand und eine alte Steinstadt, die noch nach Nelken riecht. Ein paar Tage nach der Safari oder die ganze Reise.",
       "note": "karibu Zanzibar",
       "browse": "Sansibar-Reisen ansehen"
     },
+    "window": "Die Dhaus laufen in der Dämmerung aus. Sie können an Bord sein.",
     "ways": {
       "eyebrow": "Wie Sie die Zeit verbringen",
       "title": "Wählen Sie Ihre Art von Inselzeit",
@@ -222,10 +227,11 @@
     "hero": {
       "eyebrow": "Tagesausflüge und Exkursionen",
       "title": "Morgens los, abends zurück",
-      "intro": "Ein Wasserfall und eine Kaffeefarm an den Hängen des Kilimandscharo, warme Quellen im trockenen Land, ein Nationalpark eine Stunde die Straße hinunter. Kurze Ausflüge für den Tag vor einer Besteigung, den Tag nach einer Safari oder einen freien Tag in Moshi. Auch Kultur- und Abenteuererlebnisse sind hier zu Hause.",
+      "intro": "Wasserfälle, Kaffeefarmen, warme Quellen und ein Nationalpark eine Stunde entfernt. Kurze Ausflüge, Kulturbesuche und kleine Abenteuer für einen freien Tag in Moshi.",
       "note": "Badesachen mitnehmen",
       "browse": "Ausflüge ansehen"
     },
+    "window": "Ein freier Tag reicht für einen Wasserfall und eine Kaffeefarm.",
     "filter": {
       "eyebrow": "Einen Ausflug wählen",
       "title": "Kurze Ausflüge, nach Dauer geordnet",

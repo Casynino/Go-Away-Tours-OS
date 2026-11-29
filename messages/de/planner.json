@@ -7,7 +7,7 @@
     "crumb": "Reise planen",
     "eyebrow": "Individuelle Reiseplanung",
     "title": "Stellen Sie die Reise zusammen, die Sie im Kopf haben",
-    "intro": "Fünf kurze Schritte. Wählen Sie die Orte, die Sie anziehen, sagen Sie uns wann und mit wem, und wir bauen eine Route darum und schicken Ihnen einen Preis.",
+    "intro": "Fünf kurze Schritte. Sagen Sie uns wohin, wann und mit wem: Wir bauen eine Route darum und schicken Ihnen einen Preis.",
     "note": "eine grobe Idee genügt"
   },
   "progress": {
@@ -18,7 +18,7 @@
     "where": {
       "name": "Wohin",
       "title": "Wohin möchten Sie reisen?",
-      "intro": "Wählen Sie so viele Orte, wie Sie möchten. Noch unsicher? Überspringen Sie die Orte und sagen Sie uns stattdessen, was Sie sehen möchten."
+      "intro": "Wählen Sie beliebig viele Orte, oder überspringen Sie sie und sagen Sie uns, was Sie sehen möchten."
     },
     "when": {
       "name": "Wann und wer",
@@ -122,5 +122,6 @@
   "help": {
     "title": "Lieber erst darüber sprechen?",
     "link": "Kontakt aufnehmen"
-  }
+  },
+  "window": "Sie bringen die Idee mit. Wir zeichnen die Route."
 }

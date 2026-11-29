@@ -258,3 +258,38 @@ server is running on port 3000). Examples: `scripts/shot.sh / /tmp/x/home-phone.
 your pages at 390x844, 820x1180 and 1440x900 (top and scrolled) and fix what looks wrong before you finish.** With a
 scroll offset, fixed bars are drawn where they sit on the tall capture, so judge them on the unscrolled shot.
 Scroll-reveal content below the fold may be captured in its hidden "pending" state: that is a capture artifact, not a bug.
+
+## Owner note, 28 Nov 2026 (late): no big icons, no bulky shapes
+
+Looking at the phone home screen the owner said the big icons along the bottom are "not my view" and are "big for no
+reason". He wants clean, quiet, well-proportioned shapes and a clean page "like other good sites". So, everywhere on the
+public site:
+- No bottom icon bar (already stated above). Navigation is the burger menu.
+- **Icons are small and rare**: 16–20px, thin stroke, only where they carry meaning (an arrow on a link, a clock next to
+  a duration, a pin next to a place). Never an icon inside a big coloured tile or circle as decoration, never a row of
+  large icon buttons, never icons used to fill space.
+- **Shapes are calm**: no oversized pills, no chunky filled blocks, no heavy outlines. Chips are slim (32–36px tall,
+  44px tap area via padding), buttons are one consistent height, cards are plain and well-proportioned.
+- Let photographs, typography and spacing do the work. When in doubt, remove the ornament.
+
+## Owner note, 28 Nov 2026 (late): NO scrolling text band (marquee)
+
+The owner pointed at the teal band of destination names sliding across the home page and said: "no need of this, and
+don't put this on any of my sites next time". So:
+- **Remove the marquee band from the home page** and do not use `<Marquee>` (or any endlessly scrolling strip of words,
+  names or logos) anywhere on the site, including inside "windows" over the living backdrop.
+- A window carries one short, still line (a serif pull line or a script note), nothing that scrolls sideways.
+- Where the marquee was, simply let the sections follow each other with good spacing.
+
+## Owner note, 29 Nov 2026: the DRAWN landscape backdrop is rejected. The backdrop is now REAL PHOTOGRAPHY.
+
+The owner saw the drawn SVG landscape behind the site and said it is "bad" and "not realistic". Beside real photos and
+video it read as a cartoon. It has been removed. This note overrides the "Living backdrop" section above:
+- `LivingBackdrop` now shows **real photographs** (from `PHOTOS`), fixed behind the page, drifting slowly, and changing
+  as the page is scrolled. Nothing drawn, no illustrated animals, clouds, balloons or vehicles anywhere on the public site.
+- Everything else about the layout stays: ivory **sheets** carry the content and **windows** are the gaps where the
+  photograph behind shows through, with one short still line on a small paper label.
+- The site must read as a **clean, realistic, well-designed travel site**: real photography and real video, calm ivory
+  surfaces, excellent type and spacing. No illustration, no ornament, no cartoon elements. If something drawn is still
+  on a public page (other than the map of Tanzania and the Kilimanjaro altitude chart, which are information), remove it.
+- Do not report the missing drawn landscape as a problem, and do not rebuild it.

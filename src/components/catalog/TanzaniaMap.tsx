@@ -1,10 +1,11 @@
 'use client';
 // Interactive map of Tanzania: a pin for each destination, and a detail card for the one in focus.
 // Usage: <TanzaniaMap destinations={await listDestinations()} exploreLabel={t('explore')} mapLabel={t('mapLabel')} listLabel={t('places')} />
-// Sits on a night section. Destinations without coordinates still appear in the list, just without a pin.
+// tone="night" (default) sits on a night section; tone="paper" is a light expedition map for an ivory sheet.
+// Destinations without coordinates still appear in the list, just without a pin.
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { Photo } from '@/components/media/Photo';
@@ -24,6 +25,7 @@ import {
   isOnMap,
   project,
 } from './tanzania-geo';
+import styles from './TanzaniaMap.module.css';
 
 /** The fields the map reads. `DestinationCardData` from src/lib/catalog.ts fits this shape. */
 export type MapDestination = {
@@ -57,6 +59,11 @@ export type TanzaniaMapProps = {
   listLabel?: string;
   /** Names written on the map. Pass translations where they differ from English. */
   placeLabels?: Partial<MapPlaceLabels>;
+  /**
+   * night (default): pale ink on a dark section.
+   * paper: an expedition map on ivory paper (warm land, teal ink), with an ivory place card. For sheets.
+   */
+  tone?: 'night' | 'paper';
   heading?: 'h2' | 'h3' | 'h4';
   className?: string;
 };
@@ -86,9 +93,11 @@ export function TanzaniaMap({
   mapLabel = 'Map of Tanzania',
   listLabel = 'Destinations',
   placeLabels,
+  tone = 'night',
   heading: Heading = 'h3',
   className,
 }: TanzaniaMapProps) {
+  const paper = tone === 'paper';
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const places = { ...DEFAULT_PLACES, ...placeLabels };
@@ -121,8 +130,12 @@ export function TanzaniaMap({
   };
 
   return (
-    <div ref={rootRef} className={cn('tz-map grid gap-0 lg:grid-cols-12 lg:items-center lg:gap-12', className)}>
-      <div className="lg:col-span-7">
+    <div
+      ref={rootRef}
+      data-tone={tone}
+      className={cn('tz-map grid gap-4 lg:grid-cols-12 lg:items-center lg:gap-12', styles.root, paper && styles.paper, className)}
+    >
+      <div className={cn('lg:col-span-7', paper && styles.board)}>
         <div className="relative mx-auto aspect-square w-full max-w-[46rem]">
           <svg viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`} role="img" aria-label={mapLabel} className="absolute inset-0 size-full overflow-visible">
             <defs>
@@ -258,29 +271,54 @@ export function TanzaniaMap({
       </div>
 
       {active && (
-        <div className="relative z-10 -mt-3 rounded-t-[20px] rounded-b-[14px] border bg-deep/95 p-4 pt-2.5 hairline lg:col-span-5 lg:mt-0 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-          <span className="mx-auto mb-3 block h-1 w-10 rounded-full bg-mist/30 lg:hidden" aria-hidden="true" />
-
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:gap-0">
+          {/* Phones: the place in focus as one compact card. Desktop: a photo with the story beside the map. */}
           <div aria-live="polite">
-            <div key={active.slug} className="rise-in flex gap-4 lg:block">
-              <div className="relative aspect-[4/5] w-[6.5rem] shrink-0 overflow-hidden rounded-[10px] bg-forest sm:w-36 lg:aspect-[3/2] lg:w-full lg:rounded-[14px]">
+            <div
+              key={active.slug}
+              className={cn(
+                'rise-in flex gap-3.5 rounded-[20px] border p-3 lg:block lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none',
+                paper ? 'border-ink/8 bg-paper shadow-card' : 'bg-deep/95 hairline',
+              )}
+            >
+              <div
+                className={cn(
+                  'relative aspect-square w-[6.25rem] shrink-0 overflow-hidden rounded-[14px] sm:w-32 lg:aspect-[3/2] lg:w-full lg:rounded-card',
+                  paper ? 'bg-sand lg:shadow-card' : 'bg-forest',
+                )}
+              >
                 {active.heroImageUrl ? (
-                  <Photo src={active.heroImageUrl} alt={active.heroImageAlt ?? ''} fill quality={60} sizes="(min-width: 1024px) 36vw, 144px" />
+                  <Photo src={active.heroImageUrl} alt={active.heroImageAlt ?? ''} fill quality={60} sizes="(min-width: 1024px) 36vw, 128px" />
                 ) : (
-                  <div className="contour-lines-light absolute inset-0" aria-hidden="true" />
+                  <div className={cn('absolute inset-0', paper ? 'contour-lines' : 'contour-lines-light')} aria-hidden="true" />
                 )}
               </div>
-              <div className="min-w-0 lg:mt-6">
-                {active.region && <p className="text-[0.8125rem] text-mist">{active.region}</p>}
-                <Heading className="text-[1.6rem] leading-[1.05] text-paper lg:mt-1 lg:text-[2.5rem]">{active.name}</Heading>
+              <div className="flex min-w-0 flex-col lg:mt-6">
+                {active.region && (
+                  <p className={cn('flex items-center gap-1.5 text-[0.8125rem]', paper ? 'text-ink/65' : 'text-mist')}>
+                    <MapPin className={cn('size-3.5 shrink-0', paper ? 'text-teal' : 'text-sun')} strokeWidth={1.75} aria-hidden="true" />
+                    <span className="truncate">{active.region}</span>
+                  </p>
+                )}
+                <Heading className={cn('mt-0.5 text-[1.3rem] leading-[1.1] lg:mt-1.5 lg:text-[2.4rem] lg:leading-[1.05]', paper ? 'text-ink' : 'text-paper')}>
+                  {active.name}
+                </Heading>
                 {active.summary && (
-                  <p className="mt-1.5 line-clamp-3 text-[0.9rem] leading-snug text-sand/90 lg:mt-3 lg:line-clamp-none lg:max-w-[46ch] lg:text-base lg:leading-relaxed">
+                  <p
+                    className={cn(
+                      'mt-1 line-clamp-2 text-[0.875rem] leading-snug lg:mt-3 lg:line-clamp-none lg:max-w-[46ch] lg:text-base lg:leading-relaxed',
+                      paper ? 'text-ink/70' : 'text-sand/90',
+                    )}
+                  >
                     {active.summary}
                   </p>
                 )}
                 <Link
                   href={`/destinations/${active.slug}`}
-                  className="group mt-1 inline-flex min-h-11 items-center gap-2 font-semibold text-sun lg:mt-3"
+                  className={cn(
+                    'group mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-1 text-[0.95rem] font-semibold lg:mt-5 lg:rounded-full lg:px-5 lg:pt-0 lg:transition-colors',
+                    paper ? 'text-teal lg:bg-teal lg:text-paper lg:hover:bg-forest' : 'text-sun lg:bg-sun lg:text-night lg:hover:bg-sun-hover',
+                  )}
                 >
                   {exploreLabel}
                   <span className="sr-only">: {active.name}</span>
@@ -290,28 +328,45 @@ export function TanzaniaMap({
             </div>
           </div>
 
+          {/* Phones: a swipe row of chips, shown above the card. Desktop: a numbered list under the story. */}
           {destinations.length > 1 && (
             <ul
               ref={listRef}
               aria-label={listLabel}
-              className="rail-track -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:mt-7 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-0 lg:overflow-visible lg:border-t lg:px-0 lg:hairline"
+              className={cn(
+                styles.chips,
+                'order-first -mx-4 px-4 lg:order-none lg:mx-0 lg:mt-8 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-0 lg:overflow-visible lg:border-t lg:px-0 lg:py-0',
+                paper ? 'lg:border-ink/12' : 'lg:hairline',
+              )}
             >
               {destinations.map((place, index) => {
                 const isActive = place.slug === active.slug;
                 return (
-                  <li key={place.slug} className="shrink-0">
+                  <li key={place.slug} className="shrink-0 lg:min-w-0">
                     <button
                       type="button"
                       data-slug={place.slug}
                       aria-pressed={isActive}
                       onClick={() => select(place.slug)}
                       className={cn(
-                        'flex min-h-11 items-center gap-3 whitespace-nowrap rounded-[10px] border px-3.5 text-[0.9rem] transition-colors',
-                        'lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:text-left lg:hairline',
-                        isActive ? 'border-sun/70 bg-sun/10 text-paper lg:bg-transparent' : 'text-mist hairline hover:text-paper',
+                        styles.chip,
+                        'lg:min-h-12 lg:w-full lg:gap-3 lg:whitespace-normal lg:!rounded-none lg:!border-x-0 lg:!border-t-0 lg:!bg-transparent lg:!px-0 lg:text-left lg:text-[0.95rem] lg:leading-snug',
+                        paper
+                          ? isActive
+                            ? 'border-transparent bg-teal text-paper lg:border-ink/12 lg:text-ink'
+                            : 'border-ink/12 bg-paper text-ink/80 hover:border-ink/30 lg:text-ink/65 lg:hover:text-ink'
+                          : isActive
+                            ? 'border-transparent bg-sun text-night lg:text-paper lg:hairline'
+                            : 'bg-paper/5 text-mist hairline hover:text-paper',
                       )}
                     >
-                      <span className={cn('hidden w-6 font-display text-[0.95rem] lg:inline', isActive ? 'text-sun' : 'text-mist/60')} aria-hidden="true">
+                      <span
+                        className={cn(
+                          'hidden w-6 font-display text-[0.95rem] lg:inline',
+                          isActive ? (paper ? 'text-teal' : 'text-sun') : paper ? 'text-ink/40' : 'text-mist/60',
+                        )}
+                        aria-hidden="true"
+                      >
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       {place.name}

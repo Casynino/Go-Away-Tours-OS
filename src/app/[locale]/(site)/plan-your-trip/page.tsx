@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listDestinations } from '@/lib/catalog';
-import { asFailureCode, issueFormToken, looksLikeReference } from '@/lib/enquiries';
+import { asFailureCode, issueFormToken, verifySent } from '@/lib/enquiries';
 import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
 import { getSettings } from '@/lib/settings';
 import { routing } from '@/i18n/routing';
@@ -46,7 +46,7 @@ export default async function PlanYourTripPage({ params, searchParams }: Props) 
   ]);
 
   // A plain form post comes back here with the outcome in the address.
-  const sent = typeof query.sent === 'string' && looksLikeReference(query.sent) ? query.sent : null;
+  const sent = verifySent('planner', query.sent, query.sig) ? query.sent : null;
   const failed = asFailureCode(typeof query.failed === 'string' ? query.failed : undefined);
 
   // Arriving from a destination page ("Plan a trip here"): that place starts ticked. Only a slug we really have.
@@ -79,9 +79,9 @@ export default async function PlanYourTripPage({ params, searchParams }: Props) 
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: t('hero.crumb') }]} />}
       />
 
-      <Section tone="paper" space="md" id="planner">
+      <Section space="md" id="planner" className="scroll-mt-20">
         {sent ? (
-          <Confirmation kind="planner" reference={sent} className="mx-auto max-w-4xl" />
+          <Confirmation kind="planner" reference={sent} className="mx-auto max-w-3xl" />
         ) : (
           <TripPlanner
             locale={locale}
@@ -98,6 +98,8 @@ export default async function PlanYourTripPage({ params, searchParams }: Props) 
           />
         )}
       </Section>
+
+      <Section tone="window">{t('window')}</Section>
     </>
   );
 }

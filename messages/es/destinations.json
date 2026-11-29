@@ -4,8 +4,11 @@
     "metaDescription": "Recorre Tanzania en el mapa. Cada parque nacional, montaña e isla tiene su página: cómo es el lugar, cuándo ir y los viajes que pasan por allí.",
     "eyebrow": "Destinos",
     "title": "Tanzania, lugar por lugar",
-    "intro": "Elige un punto del mapa. Cada lugar se abre con cómo es, cuándo conviene ir y los viajes que pasan por él.",
+    "intro": "Cada lugar se abre con cómo es, cuándo conviene ir y los viajes que pasan por él.",
     "note": "empieza por donde quieras",
+    "map": {
+      "title": "Elige un lugar en el mapa"
+    },
     "reel": {
       "title": "Casi todos los viajes unen dos o tres",
       "body": "Los parques del norte están a menos de un día de carretera entre sí, así que se enlazan en coche. A la costa y al sur se suele llegar con un vuelo corto. Dinos de cuánto tiempo dispones y vemos qué encaja."
@@ -13,7 +16,6 @@
     "grid": {
       "eyebrow": "Todos los destinos",
       "title": "Todos los lugares, uno junto a otro",
-      "intro": "Abre cualquiera para verlo completo: el paisaje, lo que es probable que veas y los mejores meses para ir.",
       "railLabel": "Todos los destinos"
     },
     "empty": {
@@ -26,10 +28,20 @@
     "seeTours": "Viajes que pasan por aquí",
     "position": "Posición",
     "visitedBy": "Incluido en",
+    "nav": {
+      "label": "En esta página",
+      "about": "Resumen",
+      "sights": "Qué ver",
+      "photos": "Fotos",
+      "tours": "Viajes",
+      "nearby": "Cerca"
+    },
     "about": {
       "eyebrow": "El lugar",
       "title": "Cómo es",
-      "empty": "Todavía estamos escribiendo nuestras notas sobre {name}. Pregúntanos y te contamos lo que sabemos."
+      "empty": "Todavía estamos escribiendo nuestras notas sobre {name}. Pregúntanos y te contamos lo que sabemos.",
+      "more": "Seguir leyendo",
+      "less": "Ver menos"
     },
     "locator": {
       "eyebrow": "En el mapa",
@@ -51,17 +63,17 @@
       "note": "luz de primera y última hora",
       "label": "Fotografías: {name}"
     },
+    "window": "{name}, un viaje a la medida de tus fechas.",
     "tours": {
       "eyebrow": "Viajes",
       "title": "Viajes que pasan por {name}",
-      "intro": "Cualquiera de ellos se puede mover, acortar o alargar según tus fechas.",
       "label": "Viajes que pasan por {name}",
       "emptyTitle": "Aún no hay un itinerario cerrado aquí",
       "emptyBody": "No hemos publicado un viaje ya montado que pase por {name}, pero todos nuestros viajes se planifican a medida. Dinos que lo quieres en tu ruta y la construimos alrededor."
     },
     "nearby": {
       "eyebrow": "Cerca",
-      "title": "Los lugares más cercanos en el mapa",
+      "title": "Los lugares más cercanos",
       "intro": "Distancias en línea recta desde {name}. Por carretera se tarda más, así que pregúntanos qué combina bien.",
       "all": "Todos los destinos",
       "label": "Lugares cerca de {name}",

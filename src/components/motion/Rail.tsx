@@ -1,11 +1,13 @@
 'use client';
-// Horizontal scroll-snap carousel: free swipe on touch, prev/next buttons on mouse devices, arrow keys when focused.
+// Horizontal scroll-snap carousel: free swipe on touch with the next card peeking in, small round prev/next buttons
+// over the edges on mouse devices, arrow keys when focused, and an optional slim position line.
 // Usage: <Rail label="Safari packages" itemClassName="w-[82%] sm:w-[46%] lg:w-[31%]" progress>{cards}</Rail>
 
 import { Children, useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { prefersReducedMotion } from './observe';
+import styles from './Rail.module.css';
 
 export type RailProps = {
   children: ReactNode;
@@ -19,9 +21,11 @@ export type RailProps = {
   gapClassName?: string;
   /** Let the track run to the screen edges past the page padding (px-safe / lg:px-10). */
   bleed?: boolean;
-  /** Show a thin position bar under the track. */
+  /** Show a slim position line under the track. */
   progress?: boolean;
-  /** 'night' for dark sections, 'paper' for light ones. */
+  /** Where the position line sits. 'start' (default) lines up with the cards, 'center' suits a centred phone layout. */
+  progressAlign?: 'start' | 'center';
+  /** 'night' for dark sections, 'paper' for light ones. Colours the position line; the buttons are ivory on both. */
   tone?: 'night' | 'paper';
   className?: string;
 };
@@ -37,6 +41,7 @@ export function Rail({
   gapClassName = 'gap-4 lg:gap-6',
   bleed = false,
   progress = false,
+  progressAlign = 'start',
   tone = 'night',
   className,
 }: RailProps) {
@@ -115,62 +120,48 @@ export function Rail({
   };
 
   const fits = edges.start && edges.end;
-  const buttonTone =
-    tone === 'night'
-      ? 'border-mist/30 text-paper hover:border-mist/70 hover:bg-paper/5'
-      : 'border-ink/20 text-ink hover:border-ink/50 hover:bg-ink/5';
 
   return (
-    <div ref={rootRef} role="group" aria-roledescription="carousel" aria-label={label} className={cn('rail relative', className)}>
-      <ul
-        ref={trackRef}
-        tabIndex={0}
-        onKeyDown={onKeyDown}
-        className={cn('rail-track flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain', bleed && 'rail-bleed', gapClassName)}
-      >
-        {Children.map(children, (child) =>
-          child === null || child === undefined || child === false ? null : (
-            <li className={cn('shrink-0 snap-start', itemClassName)}>{child}</li>
-          ),
-        )}
-      </ul>
-
-      {(progress || !fits) && (
-        <div className={cn('mt-5 flex items-center gap-5', fits && 'hidden')}>
-          {progress ? (
-            <div className={cn('rail-progress h-0.5 flex-1', tone === 'night' ? 'bg-mist/20 text-sun' : 'bg-ink/15 text-teal')} aria-hidden="true">
-              <span className="rail-progress-thumb" />
-            </div>
-          ) : (
-            <span className="flex-1" />
+    <div ref={rootRef} role="group" aria-roledescription="carousel" aria-label={label} className={cn('rail relative', styles.root, className)}>
+      {/* flow-root keeps the track's negative margins inside this box, so the buttons centre on the cards. */}
+      <div className="relative flow-root">
+        <ul
+          ref={trackRef}
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          className={cn('rail-track flex overflow-x-auto', styles.track, bleed ? 'rail-bleed' : styles.inset, gapClassName)}
+        >
+          {Children.map(children, (child) =>
+            child === null || child === undefined || child === false ? null : (
+              <li className={cn('shrink-0 snap-start', itemClassName)}>{child}</li>
+            ),
           )}
-          {/* Buttons are for mouse and trackpad; touch screens swipe. */}
-          <div className="hidden gap-2 [@media(pointer:fine)]:flex">
-            <button
-              type="button"
-              onClick={() => scrollByPage(-1)}
-              disabled={edges.start}
-              aria-label={prevLabel}
-              className={cn(
-                'group/btn grid size-11 place-items-center rounded-[10px] border transition-colors disabled:cursor-default disabled:opacity-35',
-                buttonTone,
-              )}
-            >
-              <ChevronLeft className="size-5 transition-transform duration-300 group-enabled/btn:group-hover/btn:-translate-x-0.5" strokeWidth={1.5} />
+        </ul>
+
+        {/* Buttons are for mouse and trackpad; touch screens swipe. Each one disappears when there is nothing that way. */}
+        {!fits && (
+          <>
+            <button type="button" onClick={() => scrollByPage(-1)} disabled={edges.start} aria-label={prevLabel} className={cn(styles.arrow, styles.prev)}>
+              <ChevronLeft className="size-[1.125rem]" strokeWidth={1.75} aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              onClick={() => scrollByPage(1)}
-              disabled={edges.end}
-              aria-label={nextLabel}
-              className={cn(
-                'group/btn grid size-11 place-items-center rounded-[10px] border transition-colors disabled:cursor-default disabled:opacity-35',
-                buttonTone,
-              )}
-            >
-              <ChevronRight className="size-5 transition-transform duration-300 group-enabled/btn:group-hover/btn:translate-x-0.5" strokeWidth={1.5} />
+            <button type="button" onClick={() => scrollByPage(1)} disabled={edges.end} aria-label={nextLabel} className={cn(styles.arrow, styles.next)}>
+              <ChevronRight className="size-[1.125rem]" strokeWidth={1.75} aria-hidden="true" />
             </button>
-          </div>
+          </>
+        )}
+      </div>
+
+      {progress && !fits && (
+        <div
+          className={cn(
+            styles.progress,
+            'mt-5 w-20 sm:w-28',
+            progressAlign === 'center' && 'mx-auto',
+            tone === 'night' ? 'bg-paper/20 text-sun' : 'bg-ink/12 text-teal',
+          )}
+          aria-hidden="true"
+        >
+          <span className={styles.thumb} />
         </div>
       )}
     </div>

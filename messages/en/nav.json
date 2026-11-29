@@ -41,6 +41,28 @@
     "reviews": "What travellers told us afterwards",
     "about": "Who we are and how we work",
     "team": "The people who plan and guide",
-    "contact": "Reach the office directly"
+    "contact": "Reach the office directly",
+    "safaris": "Game drives in the national parks",
+    "kilimanjaro": "The routes up, day by day",
+    "zanzibar": "Beaches, Stone Town and the reef",
+    "plan": "A few questions, then a route for you",
+    "requestQuote": "Dates and a price for your trip",
+    "home": "Back to the start"
+  },
+  "panel": {
+    "tripsTrigger": "Safaris & trips",
+    "open": "Open menu",
+    "trips": "Trips",
+    "explore": "Explore",
+    "company": "Company",
+    "places": "Places",
+    "know": "Before you go",
+    "allDestinations": "All destinations",
+    "allDestinationsHint": "Every park, peak and island on the map",
+    "tripsKicker": "Planned to order",
+    "tripsTitle": "Tell us your dates and we shape the route",
+    "placesKicker": "On the map",
+    "placesTitle": "See where each park, peak and island lies",
+    "language": "Language"
   }
 }

@@ -192,7 +192,7 @@ export default async function ZanzibarPage({ params }: Props) {
               <TripRail packages={packages} locale={locale} label={t('zanzibar.trips.rail')} tone="paper" />
             </Reveal>
           ) : (
-            <EmptyTrips tone="paper" title={t('zanzibar.trips.emptyTitle')} body={t('zanzibar.trips.emptyBody')} actionLabel={t('shared.emptyAction')} />
+            <EmptyTrips title={t('zanzibar.trips.emptyTitle')} body={t('zanzibar.trips.emptyBody')} actionLabel={t('shared.emptyAction')} />
           )}
         </div>
       </Section>

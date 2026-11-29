@@ -35,22 +35,41 @@
   transition: opacity 0.25s;
   box-shadow: inset 0 0 0 3px var(--color-sun);
 }
+/* A tile that is not picked steps back a little once something else is. */
+.tile { transition: opacity 0.25s; }
+
+/* Interest chips: the chip turns teal and its little photo gives way to a tick. */
+.pick { transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.pick:has(input:checked) {
+  background-color: var(--color-teal);
+  border-color: var(--color-teal);
+  color: var(--color-paper);
+}
+.pick:has(input:focus-visible) { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+@media (hover: hover) {
+  .pick:hover:not(:has(input:checked)) { border-color: color-mix(in oklab, var(--color-ink) 32%, transparent); }
+}
+.pickTick { opacity: 0; transform: scale(0.5); transition: opacity 0.2s, transform 0.3s var(--ease-out-soft); }
+.pick:has(input:checked) .pickTick { opacity: 1; transform: none; }
 .tile:has(input:checked) .tileRing { opacity: 1; }
 
 /* Plain option cards (accommodation level, intent). */
 .option { transition: border-color 0.2s, background-color 0.2s; }
 .option:has(input:checked) {
   border-color: var(--color-teal);
-  background-color: color-mix(in oklab, var(--color-teal) 8%, transparent);
+  background-color: color-mix(in oklab, var(--color-teal) 7%, var(--color-paper));
+}
+@media (hover: hover) {
+  .option:hover:not(:has(input:checked)) { border-color: color-mix(in oklab, var(--color-ink) 30%, transparent); }
 }
 .option:has(input:focus-visible) { outline: 2px solid var(--color-teal); outline-offset: 2px; }
 .option .dot { transform: scale(0); transition: transform 0.3s var(--ease-out-soft); }
 .option:has(input:checked) .dot { transform: none; }
 
-/* The route line in the progress indicator fills as the steps are completed. */
+/* A segment of the progress bar fills from the left when its step is reached. */
 .routeFill {
   transform-origin: left;
-  transition: transform 0.7s var(--ease-out-soft);
+  transition: transform 0.6s var(--ease-out-soft);
 }
 
 /* A line of the live summary appearing. */
@@ -68,6 +87,13 @@
 }
 .follow { animation: enq-line 0.6s var(--ease-out-soft) both; animation-delay: var(--follow, 0ms); }
 
+/* The tick on the confirmation is drawn: the ring first, then the mark. */
+.drawRing { stroke-dasharray: 1; stroke-dashoffset: 1; animation: enq-draw 0.6s var(--ease-out-soft) 0.1s forwards; }
+.drawTick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: enq-draw 0.4s var(--ease-out-soft) 0.6s forwards; }
+@keyframes enq-draw {
+  to { stroke-dashoffset: 0; }
+}
+
 /* The locator's dashed road is drawn towards the pin. */
 .road {
   stroke-dasharray: 5 7;
@@ -79,3 +105,19 @@
 @keyframes enq-road {
   to { stroke-dashoffset: -240; }
 }
+
+/* Trip cards of the request form: the chosen one takes a teal edge; the tick comes from `.tile`. */
+.trip { transition: border-color 0.2s, box-shadow 0.2s, opacity 0.25s; }
+.trip:has(input:checked) {
+  border-color: var(--color-teal);
+  border-style: solid;
+  box-shadow: 0 0 0 1.5px var(--color-teal);
+}
+.trip:has(input:focus-visible) { outline-color: var(--color-teal); }
+@media (hover: hover) {
+  .trip:hover:not(:has(input:checked)) { border-color: color-mix(in oklab, var(--color-ink) 30%, transparent); }
+}
+
+/* The "how a request works" fold on phones: the chevron turns when it is open. */
+.fold[open] .foldMark { transform: rotate(180deg); }
+.foldMark { transition: transform 0.3s var(--ease-out-soft); }

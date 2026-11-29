@@ -1,4 +1,5 @@
-// Public routes and how the navigation groups them. Labels live in messages/<locale>/nav.json under the same keys.
+// Public routes. Labels live in messages/<locale>/nav.json under the same keys (one-line descriptions under `hints`).
+// The header's menus are put together in Header.tsx; the footer's groups are below.
 export const ROUTES = {
   home: '/',
   safaris: '/safaris',
@@ -18,16 +19,6 @@ export const ROUTES = {
 } as const;
 
 export type NavKey = keyof typeof ROUTES;
-
-/** Always visible in the desktop header. */
-export const PRIMARY_NAV = ['safaris', 'kilimanjaro', 'zanzibar', 'destinations'] as const satisfies readonly NavKey[];
-
-/** The "More" panel. */
-export const MORE_GROUPS = [
-  { id: 'trips', items: ['dayTrips', 'tours'] },
-  { id: 'know', items: ['travelGuide', 'faq', 'reviews'] },
-  { id: 'company', items: ['about', 'team', 'contact'] },
-] as const satisfies readonly { id: string; items: readonly NavKey[] }[];
 
 export const FOOTER_GROUPS = [
   { id: 'trips', items: ['safaris', 'kilimanjaro', 'zanzibar', 'dayTrips', 'tours', 'destinations'] },

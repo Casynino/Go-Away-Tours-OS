@@ -1,33 +1,39 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
-import { Scene } from '@/components/brand/Scene';
 import { getCurrentUser } from '@/lib/auth';
 import { isStaffRole } from '@/lib/permissions';
-import { SignInDoor } from './LoginForm';
+import { LoginFilm } from './LoginFilm';
+import { SignInGate } from './LoginForm';
+import styles from './login.module.css';
 
 export const metadata: Metadata = { title: 'Staff sign in' };
 
+/**
+ * The door to the office. The whole page is one moving picture: the company's own evening at the
+ * foot of Kilimanjaro, with the camp and its fire, the office and its sign, a safari vehicle coming
+ * home along the track, elephants, giraffes and zebra, a balloon, a bush plane, and dhows on the bay
+ * (see docs/scene/world.py). Over it: the logo, a welcome and one "Sign in" action.
+ */
 export default async function StaffLoginPage() {
   const user = await getCurrentUser();
   if (user && isStaffRole(user.role)) redirect('/admin');
 
   return (
-    <main id="top" className="flex min-h-dvh flex-col px-safe pt-safe pb-safe">
-      <Scene lively />
-
-      <div className="pt-[clamp(1.5rem,7dvh,5rem)]">
-        <SignInDoor logo={<Logo className="h-[clamp(4.75rem,13dvh,7rem)] w-auto" priority />} />
-      </div>
-
-      {/* Sits on the dark foreground of the scene */}
-      <p className="mt-auto pb-4 pt-10 text-center text-sm text-mist">
-        Staff area.{' '}
-        <Link href="/" className="font-medium text-sand underline decoration-mist/40 underline-offset-4 transition-colors hover:text-paper">
-          Go to the website
-        </Link>
-      </p>
+    <main id="top" className={styles.stage}>
+      <LoginFilm />
+      <div className={styles.shade} aria-hidden />
+      <SignInGate
+        logo={<Logo className={styles.logo} priority />}
+        exit={
+          <Link href="/" className={styles.exit}>
+            <ArrowLeft className="size-4" aria-hidden />
+            Back to the website
+          </Link>
+        }
+      />
     </main>
   );
 }

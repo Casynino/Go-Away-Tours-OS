@@ -15,7 +15,12 @@
     "p1": "Nuestra oficina está en Moshi. En las mañanas despejadas el Kilimanjaro se alza justo sobre los tejados, y la carretera hacia el oeste lleva a Arusha y, más allá, a los parques de safari del norte.",
     "p2": "Para nosotros todos los viajes empiezan igual: con el mensaje de alguien que quiere ver leones, llegar al punto más alto de África o pasar una semana en la playa sin hacer nada. Lo leemos con atención, le preguntamos qué es lo que más le importa y a partir de ahí construimos la ruta. Los viajes de esta web son puntos de partida. Casi todos se pueden cambiar, y así debe ser.",
     "p3": "Preferimos contarle con claridad lo que supone un viaje, los trayectos largos, las noches frías en la montaña, los meses de lluvia, antes que venderle una postal. Tanzania no necesita exageraciones.",
+    "more": "Seguir leyendo",
     "teamLink": "Conocer al equipo"
+  },
+  "windows": {
+    "welcome": "Venga por los leones, por la cumbre o por una semana de no hacer nada.",
+    "karibu": "Karibu significa bienvenido. Y lo decimos de verdad."
   },
   "places": {
     "label": "Lugares a los que llevamos a nuestros viajeros"
@@ -172,6 +177,7 @@
       "body": "Haga una pregunta, compruebe una fecha o simplemente salude. Lo lee una persona y responde una persona.",
       "contactCta": "Contactar",
       "aboutCta": "Cómo trabajamos"
-    }
+    },
+    "window": "Usted habla con las personas que organizan su viaje."
   }
 }

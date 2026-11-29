@@ -1,23 +1,8 @@
-import { getTranslations } from 'next-intl/server';
-import { PHOTOS } from '@/lib/media';
-import { getSettings, whatsappLink } from '@/lib/settings';
-import { TabBarClient } from './TabBarClient';
-
-/** Phone navigation: a fixed bottom bar below md, with a full-height "Menu" sheet for everything else. */
-export async function TabBar() {
-  const [settings, common] = await Promise.all([getSettings(), getTranslations('common')]);
-  const { company, site } = settings;
-  const photo = PHOTOS['giraffe-golden'];
-
-  return (
-    <TabBarClient
-      enabledLocales={site.enabledLocales}
-      contact={{
-        phone: company.phone ? `tel:${company.phone.replace(/[^\d+]/g, '')}` : null,
-        whatsapp: whatsappLink(settings, common('whatsapp.greeting', { name: company.name })),
-        email: company.email ? `mailto:${company.email}` : null,
-      }}
-      photo={{ src: photo.src, alt: photo.alt }}
-    />
-  );
+/**
+ * Retired. The public site has no bottom tab bar any more (the owner keeps that for the staff dashboard);
+ * navigation on phones is the burger menu in the header (SiteMenu.tsx).
+ * This empty component only keeps older imports compiling. Remove the import, then delete this file.
+ */
+export function TabBar() {
+  return null;
 }

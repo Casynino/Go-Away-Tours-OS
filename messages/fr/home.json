@@ -42,44 +42,53 @@
         "cta": "Voir les excursions"
       },
       "culture": {
+        "name": "Culture",
         "text": "Des marches avec un guide local, du temps dans un village, un vol en montgolfière au-dessus des plaines au lever du jour.",
         "cta": "Parcourir tous les voyages"
+      },
+      "plan": {
+        "text": "Pas encore décidé ? Donnez-nous vos dates et ce que vous voulez voir avant tout, et nous dessinons un itinéraire avec vous.",
+        "cta": "Commencer"
       }
     }
   },
   "featured": {
     "eyebrow": "Voyages à la une",
     "title": "Quelques voyages pour commencer",
-    "intro": "Chacun est un point de départ. Changez la durée, le rythme ou les étapes, et nous vous en donnons le prix.",
-    "viewAll": "Voir tous les voyages"
+    "intro": "Des points de départ, pas des forfaits figés. Chacun s'adapte à vos dates.",
+    "viewAll": "Tout voir"
+  },
+  "windows": {
+    "first": "Le matin dans la savane vaut bien un réveil à l'aube.",
+    "second": "Pole pole. C'est lentement que l'on gravit la montagne."
   },
   "map": {
     "title": "Repérez-vous en Tanzanie",
-    "intro": "Choisissez un lieu sur la carte pour voir à quoi il ressemble, puis ouvrez sa page pour les voyages qui y passent.",
+    "intro": "Choisissez un lieu sur la carte pour voir à quoi il ressemble.",
     "note": "allez-y, choisissez"
   },
   "destinations": {
     "title": "Des lieux qui valent le voyage",
-    "intro": "Des parcs, une montagne et une île. Chacun a sa saison et sa bonne raison d'y aller.",
-    "viewAll": "Toutes les destinations"
+    "intro": "Des parcs, une montagne et une île, chacun avec sa saison.",
+    "viewAll": "Tout voir"
   },
   "why": {
     "eyebrow": "Notre façon de travailler",
     "title": "Préparé à Moshi, tout près de la montagne",
     "intro": "Pas de grandes promesses ici. Simplement la manière dont un voyage se construit avec nous.",
-    "note": "pole pole, sans se presser",
+    "note": "posez-nous vos questions",
     "items": {
       "moshi": {
         "title": "Installés à Moshi",
-        "text": "Notre bureau se trouve à Moshi, la ville au pied du Kilimandjaro. C'est d'ici que votre voyage est préparé et suivi."
+        "text": "Notre bureau est dans la ville au pied du Kilimandjaro. Votre voyage est préparé et suivi d'ici."
       },
       "order": {
         "title": "Chaque voyage est fait sur mesure",
-        "text": "Les itinéraires de ce site sont des points de départ. Nous adaptons le parcours, la durée et le rythme à vos dates et aux personnes qui voyagent."
+        "text": "Les voyages de ce site sont des points de départ. Parcours, durée et rythme s'adaptent à vous."
       },
       "direct": {
         "title": "Vous parlez à l'équipe qui organise votre voyage",
-        "text": "Les personnes qui répondent à votre premier message sont celles qui organisent le voyage. Personne ne s'intercale."
+        "text": "La personne qui répond à votre premier message organise aussi le voyage."
       },
       "group": {
         "title": "En privé ou en petit groupe",
@@ -87,7 +96,7 @@
       },
       "comfort": {
         "title": "Vous choisissez le niveau de confort",
-        "text": "Économique, standard, intermédiaire ou luxe. Dites-nous ce qui vous convient et nous établissons le devis en conséquence."
+        "text": "Économique, standard, intermédiaire ou luxe. Dites-nous lequel et le devis suit."
       }
     }
   },

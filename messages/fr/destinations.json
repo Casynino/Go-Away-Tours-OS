@@ -4,8 +4,11 @@
     "metaDescription": "Parcourez la Tanzanie sur la carte. Chaque parc, montagne et île a sa page : le lieu, quand y aller et les voyages qui y passent.",
     "eyebrow": "Destinations",
     "title": "La Tanzanie, lieu par lieu",
-    "intro": "Choisissez un point sur la carte. Chaque lieu s'ouvre sur ce qu'on y trouve, la bonne saison et les voyages qui y passent.",
+    "intro": "Chaque lieu s'ouvre sur ce qu'on y trouve, la bonne saison et les voyages qui y passent.",
     "note": "commencez où vous voulez",
+    "map": {
+      "title": "Choisissez un lieu sur la carte"
+    },
     "reel": {
       "title": "La plupart des voyages en relient deux ou trois",
       "body": "Les parcs du nord sont à moins d'une journée de route les uns des autres : on les relie en voiture. La côte et le sud se rejoignent le plus souvent par un court vol. Dites-nous de combien de temps vous disposez, nous verrons ce qui tient dedans."
@@ -13,7 +16,6 @@
     "grid": {
       "eyebrow": "Toutes les destinations",
       "title": "Tous les lieux, côte à côte",
-      "intro": "Ouvrez celui qui vous intrigue pour en savoir plus : le paysage, ce que vous avez des chances de voir et les meilleurs mois pour y aller.",
       "railLabel": "Toutes les destinations"
     },
     "empty": {
@@ -26,10 +28,20 @@
     "seeTours": "Les voyages qui y passent",
     "position": "Position",
     "visitedBy": "Au programme de",
+    "nav": {
+      "label": "Sur cette page",
+      "about": "Aperçu",
+      "sights": "À voir",
+      "photos": "Photos",
+      "tours": "Voyages",
+      "nearby": "À proximité"
+    },
     "about": {
       "eyebrow": "Le lieu",
       "title": "Sur place",
-      "empty": "Nous rédigeons encore nos notes sur {name}. Écrivez-nous, nous vous dirons ce que nous savons."
+      "empty": "Nous rédigeons encore nos notes sur {name}. Écrivez-nous, nous vous dirons ce que nous savons.",
+      "more": "Lire la suite",
+      "less": "Réduire"
     },
     "locator": {
       "eyebrow": "Sur la carte",
@@ -51,17 +63,17 @@
       "note": "lumière du matin et du soir",
       "label": "Photographies : {name}"
     },
+    "window": "{name}, un voyage conçu autour de vos dates.",
     "tours": {
       "eyebrow": "Voyages",
       "title": "Les voyages qui passent par {name}",
-      "intro": "Chacun peut être décalé, raccourci ou prolongé selon vos dates.",
       "label": "Les voyages qui passent par {name}",
       "emptyTitle": "Pas encore d'itinéraire tout fait ici",
       "emptyBody": "Nous n'avons pas publié de voyage prêt à partir passant par {name}, mais chacun de nos voyages est conçu sur mesure. Dites-nous que vous y tenez et nous construirons l'itinéraire autour."
     },
     "nearby": {
       "eyebrow": "À proximité",
-      "title": "Les lieux les plus proches sur la carte",
+      "title": "Les lieux les plus proches",
       "intro": "Distances à vol d'oiseau depuis {name}. Par la route c'est plus long : demandez-nous ce qui se combine bien.",
       "all": "Toutes les destinations",
       "label": "Lieux proches de {name}",

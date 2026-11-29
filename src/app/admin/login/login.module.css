@@ -1,0 +1,354 @@
+/* Staff sign-in: the film is the page. Everything here sits over it.
+   Phones and upright tablets: the words in the sky, the action at the foot, the form as a sheet from below.
+   Computers: the words in the evening sky on the left, the form as a card on the right. */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--color-night);
+  color: var(--color-paper);
+}
+
+/* ── The film ── */
+.film {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--color-night);
+}
+.film img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.reel {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.reel[data-ready='true'] { opacity: 1; }
+@media (orientation: portrait) {
+  /* A tablet is squarer than the upright film: give up starry sky before the camp. */
+  .film img { object-position: 50% 45%; }
+}
+
+/* Where the words sit, the picture is quietened a little. Never a flat wash. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-night) 62%, transparent) 0%, color-mix(in oklab, var(--color-night) 30%, transparent) 22%, transparent 40%),
+    linear-gradient(to top, color-mix(in oklab, var(--color-night) 78%, transparent) 0%, color-mix(in oklab, var(--color-night) 40%, transparent) 12%, transparent 26%);
+}
+
+/* ── The page over the film ── */
+.frame {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.1rem) max(1.25rem, env(safe-area-inset-left)) calc(env(safe-area-inset-bottom, 0px) + 0.75rem)
+    max(1.25rem, env(safe-area-inset-right));
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: clamp(4.5rem, 11dvh, 6rem);
+  filter: drop-shadow(0 2px 14px color-mix(in oklab, var(--color-night) 55%, transparent));
+}
+
+.intro {
+  margin-top: clamp(0.5rem, 1.6dvh, 1rem);
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+}
+.script {
+  font-family: var(--font-script);
+  font-size: clamp(1.6rem, 7vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--color-sun);
+  text-shadow: 0 1px 14px color-mix(in oklab, var(--color-night) 70%, transparent);
+}
+.tagline {
+  margin-top: 0.35rem;
+  max-width: 17ch;
+  font-size: clamp(1.7rem, 7.6vw, 2.15rem);
+  line-height: 1.07;
+  color: var(--color-paper);
+  text-shadow: 0 1px 22px color-mix(in oklab, var(--color-night) 70%, transparent);
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: 0.25rem;
+}
+.open {
+  min-width: 11rem;
+  min-height: 3rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--color-night) 90%, transparent);
+  transition: background-color 0.15s, opacity 0.3s var(--ease-out-soft), visibility 0s linear 0s;
+}
+.open svg { transition: transform 0.3s var(--ease-out-soft); }
+.open:hover svg { transform: translateX(2px); }
+
+.exit {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--color-sand) 82%, transparent);
+  text-shadow: 0 1px 10px color-mix(in oklab, var(--color-night) 80%, transparent);
+  transition: color 0.15s;
+}
+.exit:hover { color: var(--color-paper); }
+
+/* ── The scrim and the form ── */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: color-mix(in oklab, var(--color-night) 16%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  cursor: default;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid color-mix(in oklab, var(--color-mist) 18%, transparent);
+  border-radius: 26px 26px 0 0;
+  padding: 0.6rem max(1.25rem, env(safe-area-inset-left)) calc(1.4rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-right));
+  background: color-mix(in oklab, var(--color-deep) 95%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 -18px 50px -20px color-mix(in oklab, var(--color-night) 85%, transparent);
+  text-align: left;
+  transform: translateY(104%);
+  visibility: hidden;
+  transition: transform 0.5s var(--ease-out-soft), opacity 0.35s ease, visibility 0s linear 0.5s;
+}
+.grip {
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin: 0 auto 0.35rem;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-mist) 34%, transparent);
+}
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.title {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--color-paper);
+}
+.close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--color-mist) 80%, transparent);
+  transition: color 0.15s, background-color 0.15s;
+}
+.close:hover {
+  color: var(--color-paper);
+  background: color-mix(in oklab, var(--color-paper) 8%, transparent);
+}
+.note {
+  margin: 0.2rem 0 1.15rem;
+  max-width: 34ch;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-mist);
+}
+.form {
+  display: grid;
+  gap: 0.95rem;
+}
+.secret { position: relative; }
+.secret input { padding-right: 3rem; }
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: 0.15rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 8px;
+  color: color-mix(in oklab, var(--color-mist) 75%, transparent);
+  transform: translateY(-50%);
+  transition: color 0.15s;
+}
+.reveal:hover { color: var(--color-paper); }
+.submit {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.2rem;
+  border-radius: 999px;
+}
+
+/* Open: by the button (data-open), or without any script through the link's #sign-in target. */
+.gate[data-open='true'] .panel,
+.gate:not([data-js]) .panel:target {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.gate[data-open='true'] .scrim,
+.gate:not([data-js]):has(.panel:target) .scrim {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.gate[data-open='true'] .open,
+.gate:not([data-js]):has(.panel:target) .open {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0.3s;
+}
+
+/* Short phones: the words must clear the mountain's snow. */
+@media (orientation: portrait) and (max-height: 700px) {
+  .frame { padding-top: calc(env(safe-area-inset-top, 0px) + 0.85rem); }
+  .logo { height: 3.5rem; }
+  .intro { margin-top: 0.4rem; }
+  .script { font-size: 1.45rem; }
+  .tagline { margin-top: 0.2rem; font-size: 1.5rem; }
+}
+
+/* ── Upright tablets: the same stack, the form as a card floating above the foot ── */
+@media (min-width: 640px) {
+  .frame { padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem); }
+  .logo { height: clamp(4.75rem, 8dvh, 6rem); }
+  .script { font-size: 2rem; }
+  .tagline { font-size: clamp(2.1rem, 4.2dvh, 2.75rem); }
+  .scrim { background: color-mix(in oklab, var(--color-night) 38%, transparent); }
+  .panel {
+    inset: auto auto clamp(1.5rem, 7dvh, 5rem) 50%;
+    width: min(26rem, calc(100% - 3rem));
+    max-height: calc(100dvh - 3rem);
+    border: 1px solid color-mix(in oklab, var(--color-mist) 16%, transparent);
+    border-radius: 24px;
+    padding: 1.6rem 1.75rem 1.75rem;
+    background: color-mix(in oklab, var(--color-deep) 90%, transparent);
+    box-shadow: 0 30px 70px -28px color-mix(in oklab, var(--color-night) 95%, transparent);
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+  .gate[data-open='true'] .panel,
+  .gate:not([data-js]) .panel:target {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .grip { display: none; }
+}
+
+/* ── Computers and tablets on their side: words in the sky on the left, the card on the right ── */
+@media (min-width: 700px) and (orientation: landscape) {
+  .shade {
+    background:
+      radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--color-night) 66%, transparent) 0%, color-mix(in oklab, var(--color-night) 34%, transparent) 34%, transparent 62%),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-night) 40%, transparent) 0%, transparent 22%);
+  }
+  .frame {
+    align-items: flex-start;
+    padding: calc(env(safe-area-inset-top, 0px) + clamp(1.25rem, 3.4dvh, 2.25rem)) max(clamp(1.5rem, 5vw, 5rem), env(safe-area-inset-right)) 1.5rem
+      max(clamp(1.5rem, 5vw, 5rem), env(safe-area-inset-left));
+    text-align: left;
+  }
+  .logo { height: clamp(4rem, 10dvh, 6.25rem); margin-left: -0.4rem; }
+  .intro { margin-top: clamp(0.6rem, 2.2dvh, 1.75rem); }
+  .script { font-size: clamp(1.7rem, 4dvh, 2.5rem); }
+  .tagline {
+    margin-top: 0.4rem;
+    max-width: 17ch;
+    font-size: clamp(2rem, 5.6dvh, 3.75rem);
+    line-height: 1.04;
+  }
+  .actions {
+    margin-top: clamp(1rem, 2.8dvh, 1.75rem);
+    align-items: flex-start;
+  }
+  .exit {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + clamp(1.25rem, 3.4dvh, 2.25rem));
+    right: max(clamp(1.5rem, 5vw, 5rem), env(safe-area-inset-right));
+    margin-right: -0.9rem;
+  }
+  .scrim { background: color-mix(in oklab, var(--color-night) 42%, transparent); }
+  .panel {
+    inset: 50% max(clamp(1.5rem, 6vw, 6.5rem), env(safe-area-inset-right)) auto auto;
+    width: min(25rem, calc(100% - 3rem));
+    transform: translate(18px, -50%);
+  }
+  .gate[data-open='true'] .panel,
+  .gate:not([data-js]) .panel:target { transform: translate(0, -50%); }
+}
+
+/* A phone on its side: little height, so the words step aside for the form. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .frame {
+    align-items: flex-start;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    text-align: left;
+  }
+  .script { display: none; }
+  .logo { height: 3.25rem; margin-left: -0.25rem; }
+  .tagline { font-size: 1.6rem; max-width: 17ch; }
+  .intro { margin-top: 0.5rem; }
+  .actions { margin-top: 0.9rem; align-items: flex-start; }
+  .open { min-height: 2.75rem; }
+  .panel {
+    inset: 0.75rem max(1rem, env(safe-area-inset-right)) auto auto;
+    width: min(22rem, 52vw);
+    max-height: calc(100dvh - 1.5rem);
+    border: 1px solid color-mix(in oklab, var(--color-mist) 16%, transparent);
+    border-radius: 20px;
+    padding: 1rem 1.25rem 1.25rem;
+    opacity: 0;
+    transform: translate(18px, 0);
+  }
+  .gate[data-open='true'] .panel,
+  .gate:not([data-js]) .panel:target { opacity: 1; transform: none; }
+  .grip, .note { display: none; }
+  .title { font-size: 1.35rem; }
+  .form { gap: 0.6rem; margin-top: 0.5rem; }
+  .exit { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 0.6rem); right: max(1rem, env(safe-area-inset-right)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .scrim, .open, .reel { transition: none; }
+}

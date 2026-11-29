@@ -11,10 +11,11 @@
     "hero": {
       "eyebrow": "Tanzania safaris",
       "title": "Days that start before the sun does",
-      "intro": "Coffee in the dark, the roof up, and the plains turning gold as you drive out. A safari here is early mornings and long views across the Serengeti, the Ngorongoro Crater, Tarangire and the country in between. We plan them from Moshi, around your dates.",
+      "intro": "Game drives across the Serengeti, the Ngorongoro Crater and Tarangire, planned from Moshi around your dates.",
       "note": "twende, let's go",
       "browse": "See safari packages"
     },
+    "window": "Coffee in the dark, the roof up, and the plains turning gold.",
     "styles": {
       "eyebrow": "How you travel",
       "title": "The same parks, done your way",
@@ -101,10 +102,11 @@
     "hero": {
       "eyebrow": "Kilimanjaro climbing",
       "title": "Africa's highest mountain, one slow step at a time",
-      "intro": "Uhuru Peak stands 5,895 m above sea level, and you can walk to it. No ropes, no climbing skills. What the mountain asks for is time, patience and a route that suits you. We plan climbs from Moshi, the town at its foot.",
+      "intro": "Uhuru Peak is 5,895 m high and you can walk to it: no ropes, no climbing skills. It asks for time, patience and the right route.",
       "note": "pole pole",
       "compare": "Compare the routes"
     },
+    "window": "Nobody hurries on this mountain.",
     "explorer": {
       "eyebrow": "Route explorer",
       "title": "Choose a route, then count the days",
@@ -131,6 +133,8 @@
       "itinerary": "See the full itinerary",
       "quote": "Ask for dates and a price",
       "scroll": "Swipe the chart sideways to follow the route.",
+      "previousDay": "Previous day",
+      "nextDay": "Next day",
       "emptyTitle": "Our climb itineraries are being written up",
       "emptyBody": "Until they are here, tell us when you would like to climb and how many days you have. We will suggest a route and send the plan day by day."
     },
@@ -168,10 +172,11 @@
     "hero": {
       "eyebrow": "Zanzibar holidays",
       "title": "After the dust, the sea",
-      "intro": "Warm water, white sand, dhows going out at dusk and an old stone town that still smells of cloves. Come for a few days at the end of a safari, or make the island the whole trip.",
+      "intro": "Warm water, white sand and an old stone town that still smells of cloves. A few days after a safari, or the whole trip.",
       "note": "karibu Zanzibar",
       "browse": "See Zanzibar trips"
     },
+    "window": "Dhows go out at dusk. You can be on one.",
     "ways": {
       "eyebrow": "Ways to spend it",
       "title": "Pick your kind of island time",
@@ -222,10 +227,11 @@
     "hero": {
       "eyebrow": "Day trips and excursions",
       "title": "Out in the morning, back by evening",
-      "intro": "A waterfall and a coffee farm on the slopes of Kilimanjaro, warm springs in the dry country, a national park an hour down the road. Short trips for the day before a climb, the day after a safari, or a free day in Moshi. Cultural and adventure experiences live here too.",
+      "intro": "Waterfalls, coffee farms, warm springs and a national park an hour away. Short trips, cultural visits and small adventures for a free day in Moshi.",
       "note": "bring a swimsuit",
       "browse": "See the trips"
     },
+    "window": "A free day is enough for a waterfall and a coffee farm.",
     "filter": {
       "eyebrow": "Choose a day out",
       "title": "Short trips, sorted by how long they take",

@@ -1,4 +1,5 @@
-// Tanzania Safaris: video hero, safari styles chooser, the Great Migration month by month, the parks, practical notes.
+// Tanzania Safaris: video hero with its sheet, safari styles chooser, a window on the landscape, the Great Migration
+// month by month (the page's one night band), the parks, practical notes.
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -11,19 +12,17 @@ import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
 import { DestinationCard } from '@/components/catalog/DestinationCard';
 import { PageHero } from '@/components/media/PageHero';
 import { Photo } from '@/components/media/Photo';
-import { Parallax } from '@/components/motion/Parallax';
 import { Rail } from '@/components/motion/Rail';
 import { Reveal } from '@/components/motion/Reveal';
+import { RevealImage } from '@/components/motion/RevealImage';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
-import { ButtonLink } from '@/components/site/ButtonLink';
 import { QuoteBand } from '@/components/site/QuoteBand';
 import { Section } from '@/components/site/Section';
-import { buttonClass } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { MigrationYear } from '@/components/services/MigrationYear';
 import { StyleChooser } from '@/components/services/StyleChooser';
-import { ArrowLink, CategoryPhoto, EmptyTrips, NotesAccordion, ServiceMotion, TripCard, noteItems, toursHref } from '@/components/services/shared';
+import { ArrowLink, CategoryPhoto, EmptyTrips, HeroActions, NotesAccordion, ServiceMotion, TripCard, noteItems, toursHref } from '@/components/services/shared';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -35,7 +34,7 @@ const STYLE_PHOTOS: readonly PhotoName[] = [
   'safari-vehicle-grass', 'lionesses-grass', 'elephants-river', 'leopard-tree', 'jeep-buffalo-herd', 'zebras-plain',
   'serengeti-acacia-sunset', 'lion-pride', 'elephant-drinking', 'giraffe-golden', 'manyara-elephant',
 ];
-const PANEL_SIZES = '(min-width: 1024px) 60vw, 92vw';
+const PANEL_SIZES = '(min-width: 1024px) 60vw, (min-width: 640px) 92vw, 1px';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -89,6 +88,7 @@ export default async function SafarisPage({ params }: Props) {
 
       <PageHero
         size="tall"
+        panel="sheet"
         clips={['savannah-aerial', 'lioness-walk', 'zebras', 'giraffe']}
         portraitClip="elephant-portrait"
         pauseLabel={c('video.pause')}
@@ -98,30 +98,20 @@ export default async function SafarisPage({ params }: Props) {
         intro={t('safaris.hero.intro')}
         note={t('safaris.hero.note')}
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('safaris') }]} />}
-        actions={
-          <>
-            <a href="#styles" className={buttonClass('primary', 'md')}>
-              {t('safaris.hero.browse')}
-            </a>
-            <ButtonLink href="/plan-your-trip" variant="secondary">
-              {nav('plan')}
-            </ButtonLink>
-          </>
-        }
+        actions={<HeroActions anchor="#styles" anchorLabel={t('safaris.hero.browse')} planLabel={nav('plan')} />}
       />
 
       {/* Styles and packages */}
-      <Section tone="paper" id="styles" labelledBy="styles-heading" className="scroll-mt-20">
+      <Section id="styles" labelledBy="styles-heading" className="scroll-mt-16">
         <SectionHeading
           id="styles-heading"
-          tone="paper"
           align="split"
           eyebrow={t('safaris.styles.eyebrow')}
           title={t('safaris.styles.title')}
-          intro={t('safaris.styles.intro')}
+          intro={<span className="max-md:hidden">{t('safaris.styles.intro')}</span>}
           action={{ href: toursHref('SAFARI'), label: nav('tours') }}
         />
-        <div className="mt-10 lg:mt-14">
+        <div className="mt-3 md:mt-10 lg:mt-14">
           {categories.length > 0 || packages.length > 0 ? (
             <StyleChooser
               all={{
@@ -142,7 +132,7 @@ export default async function SafarisPage({ params }: Props) {
               cards={packages.map((pkg) => ({
                 id: pkg.id,
                 category: pkg.categorySlug,
-                node: <TripCard pkg={pkg} locale={locale} heading="h4" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 44vw, 78vw" />,
+                node: <TripCard pkg={pkg} locale={locale} heading="h4" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 42vw, 76vw" />,
               }))}
               labels={{
                 group: t('safaris.styles.group'),
@@ -156,18 +146,21 @@ export default async function SafarisPage({ params }: Props) {
               }}
             />
           ) : (
-            <EmptyTrips tone="paper" title={t('safaris.styles.emptyTitle')} body={t('safaris.styles.emptyBody')} actionLabel={t('shared.emptyAction')} />
+            <EmptyTrips title={t('safaris.styles.emptyTitle')} body={t('safaris.styles.emptyBody')} actionLabel={t('shared.emptyAction')} />
           )}
         </div>
       </Section>
 
-      {/* The Great Migration through the year */}
+      {/* A gap where the living landscape shows through. */}
+      <Section tone="window" as="div">
+        {t('safaris.window')}
+      </Section>
+
+      {/* The Great Migration through the year: the one night band on this page. */}
       {months.length === 12 && (
         <Section tone="night" labelledBy="migration-heading">
-          <div aria-hidden className="absolute inset-0 -z-20 opacity-[0.16]">
-            <Parallax speed={0.08} className="absolute inset-x-0 -inset-y-[10%]">
-              <Photo name="wildebeest-crossing" alt="" fill sizes="100vw" quality={45} />
-            </Parallax>
+          <div aria-hidden className="absolute inset-0 -z-20 opacity-[0.14]">
+            <Photo name="wildebeest-crossing" alt="" fill sizes="100vw" quality={45} />
           </div>
           <div aria-hidden className="absolute inset-0 -z-20 bg-linear-to-b from-night via-night/40 to-night" />
           <SectionHeading
@@ -175,10 +168,10 @@ export default async function SafarisPage({ params }: Props) {
             align="split"
             eyebrow={t('safaris.migration.eyebrow')}
             title={t('safaris.migration.title')}
-            intro={t('safaris.migration.intro')}
+            intro={<span className="max-md:line-clamp-2">{t('safaris.migration.intro')}</span>}
             note={t('safaris.migration.note')}
           />
-          <Reveal className="mt-10 lg:mt-14">
+          <Reveal className="mt-6 lg:mt-12">
             <MigrationYear
               months={months}
               labels={{
@@ -205,40 +198,43 @@ export default async function SafarisPage({ params }: Props) {
               }}
             />
           </Reveal>
-          <div className="mt-8">
-            <ArrowLink href="/travel-guide">{t('safaris.migration.guideLink')}</ArrowLink>
+          <div className="mt-2">
+            <ArrowLink href="/travel-guide" tone="night">
+              {t('safaris.migration.guideLink')}
+            </ArrowLink>
           </div>
         </Section>
       )}
 
       {/* The parks */}
       {parks.length > 0 && (
-        <Section tone="deep" labelledBy="parks-heading">
+        <Section tone="sheet-sand" labelledBy="parks-heading">
           <SectionHeading
             id="parks-heading"
             align="split"
             eyebrow={t('safaris.parks.eyebrow')}
             title={t('safaris.parks.title')}
-            intro={t('safaris.parks.intro')}
+            intro={<span className="max-md:hidden">{t('safaris.parks.intro')}</span>}
             action={{ href: '/destinations', label: t('safaris.parks.all') }}
           />
-          <Reveal className="mt-10 lg:mt-14">
+          <Reveal className="mt-4 md:mt-10 lg:mt-14">
             <Rail
               label={t('safaris.parks.rail')}
               prevLabel={c('carousel.previous')}
               nextLabel={c('carousel.next')}
-              itemClassName="w-[72%] sm:w-[40%] lg:w-[23.5%]"
+              tone="paper"
+              itemClassName="w-[68%] sm:w-[40%] lg:w-[23.5%]"
               progress
               bleed
             >
               {parks.map((place, i) => (
-                // Alternate cards sit a step lower, so the row reads as a path rather than a shelf.
-                <div key={place.slug} className={i % 2 === 1 ? 'lg:pt-12' : 'lg:pb-12'}>
+                // Alternate cards sit a step lower on wide screens, so the row reads as a path rather than a shelf.
+                <div key={place.slug} className={i % 2 === 1 ? 'h-full lg:pt-10' : 'h-full lg:pb-10'}>
                   <DestinationCard
                     destination={place}
                     index={i + 1}
                     countLabel={m('tripCount', { count: place.packageCount })}
-                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 40vw, 72vw"
+                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 40vw, 68vw"
                   />
                 </div>
               ))}
@@ -247,29 +243,29 @@ export default async function SafarisPage({ params }: Props) {
         </Section>
       )}
 
-      {/* Practical notes: a full-bleed photograph, with the notes on a sheet of paper laid over it. */}
-      <section aria-labelledby="notes-heading" className="relative isolate overflow-clip bg-night">
-        <Parallax speed={0.06} className="absolute inset-x-0 -inset-y-[8%] -z-20">
-          <Photo name="safari-vehicle-grass" alt="" fill sizes="100vw" quality={60} className="object-[30%_50%]" />
-        </Parallax>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-night/10 via-night/10 to-night/70 lg:bg-linear-to-r lg:from-night/0 lg:via-night/10 lg:to-night/55" />
-        <div className="mx-auto max-w-7xl px-safe pb-10 pt-[46vw] sm:pt-[38vw] md:pb-16 lg:px-10 lg:py-24">
-          <Reveal className="paper-grain relative rounded-[14px] bg-paper p-6 text-ink sm:p-9 lg:ml-auto lg:w-[54%] lg:p-12">
-            <SectionHeading id="notes-heading" tone="paper" eyebrow={t('safaris.notes.eyebrow')} title={t('safaris.notes.title')} note={t('safaris.notes.note')} />
-            <div className="mt-7">
+      {/* Practical notes: a tall photograph with a handwritten label, and the notes as an accordion beside it. */}
+      <Section labelledBy="notes-heading">
+        <div className="grid gap-x-14 gap-y-6 lg:grid-cols-12 lg:items-start">
+          <div className="relative lg:sticky lg:top-24 lg:col-span-5">
+            <RevealImage from="left" className="aspect-[16/10] rounded-[20px] sm:aspect-[21/9] sm:rounded-card lg:aspect-[4/5]">
+              <Photo name="safari-vehicle-grass" fill sizes="(min-width: 1024px) 38vw, 92vw" quality={60} className="object-[30%_50%]" />
+            </RevealImage>
+            <p className="absolute -bottom-3 right-4 -rotate-2 rounded-full bg-paper px-4 py-1.5 font-script text-[1.35rem] leading-tight text-teal shadow-card lg:right-auto lg:-left-3 lg:bottom-8">
+              {t('safaris.notes.note')}
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <SectionHeading id="notes-heading" eyebrow={t('safaris.notes.eyebrow')} title={t('safaris.notes.title')} />
+            <div className="mt-4 md:mt-7">
               <NotesAccordion name="safari-notes" items={noteItems(t.raw('safaris.notes.items'))} />
             </div>
-            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-1">
-              <ArrowLink href="/travel-guide" tone="paper">
-                {t('shared.travelGuide')}
-              </ArrowLink>
-              <ArrowLink href="/faq" tone="paper">
-                {t('shared.faq')}
-              </ArrowLink>
+            <div className="mt-3 flex flex-wrap gap-x-8">
+              <ArrowLink href="/travel-guide">{t('shared.travelGuide')}</ArrowLink>
+              <ArrowLink href="/faq">{t('shared.faq')}</ArrowLink>
             </div>
-          </Reveal>
+          </div>
         </div>
-      </section>
+      </Section>
 
       <QuoteBand photo="lion-pride" title={t('safaris.band.title')} intro={t('safaris.band.intro')} />
     </>

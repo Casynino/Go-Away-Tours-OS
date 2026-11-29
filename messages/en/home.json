@@ -42,44 +42,53 @@
         "cta": "See the day trips"
       },
       "culture": {
+        "name": "Culture",
         "text": "Walks with a local guide, time in a village, a balloon over the plains at first light.",
         "cta": "Browse all tours"
+      },
+      "plan": {
+        "text": "Not sure yet? Tell us your dates and what you most want to see, and we shape a route with you.",
+        "cta": "Start planning"
       }
     }
   },
   "featured": {
     "eyebrow": "Featured trips",
     "title": "A few trips to start from",
-    "intro": "Each one is a starting point. Change the length, the pace or the places, and we will price it for you.",
-    "viewAll": "View all tours"
+    "intro": "Starting points, not fixed packages. We fit each one to your dates.",
+    "viewAll": "All tours"
+  },
+  "windows": {
+    "first": "Morning on the plains is worth the early start.",
+    "second": "Pole pole. Slowly is how the mountain is climbed."
   },
   "map": {
     "title": "Find your way around Tanzania",
-    "intro": "Choose a place on the map to see what it is like, then open it for the trips that go there.",
+    "intro": "Pick a place on the map to see what it is like.",
     "note": "go on, pick one"
   },
   "destinations": {
     "title": "Places worth the journey",
-    "intro": "Parks, a mountain and an island. Each has its own season and its own reason to go.",
-    "viewAll": "All destinations"
+    "intro": "Parks, a mountain and an island, each with its own season.",
+    "viewAll": "All places"
   },
   "why": {
     "eyebrow": "How we work",
     "title": "Planned in Moshi, close to the mountain",
     "intro": "No big promises here. Just how a trip with us is put together.",
-    "note": "pole pole, no rushing",
+    "note": "ask us anything",
     "items": {
       "moshi": {
         "title": "Based in Moshi",
-        "text": "Our office is in Moshi, the town at the foot of Kilimanjaro. Your trip is planned and looked after from here."
+        "text": "Our office is in the town at the foot of Kilimanjaro. Your trip is planned and looked after from here."
       },
       "order": {
         "title": "Every trip is planned to order",
-        "text": "The itineraries on this site are starting points. We fit the route, the length and the pace to your dates and the people travelling."
+        "text": "The trips on this site are starting points. We fit route, length and pace to you."
       },
       "direct": {
         "title": "You deal with the team who run your trip",
-        "text": "The people who answer your first message are the people who organise the journey. Nobody stands in between."
+        "text": "Whoever answers your first message also organises the journey."
       },
       "group": {
         "title": "Private or small group",
@@ -87,7 +96,7 @@
       },
       "comfort": {
         "title": "You choose the comfort level",
-        "text": "Budget, standard, mid-range or luxury. Tell us which suits you and we quote for that."
+        "text": "Budget, standard, mid-range or luxury. Tell us which and we quote for that."
       }
     }
   },

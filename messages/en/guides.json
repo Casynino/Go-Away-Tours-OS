@@ -5,6 +5,7 @@
   "title": "Notes for the road",
   "intro": "When to come, which route to take, how to get from the bush to the beach. The things we are asked most often, written down properly.",
   "note": "safari njema",
+  "window": "Twende. Let’s go.",
   "journal": {
     "label": "The journal",
     "guideHint": "Seasons, routes and planning",
@@ -54,7 +55,8 @@
     "signoff": "Safari njema.",
     "keepEyebrow": "More from the journal",
     "keepTitle": "Keep reading",
-    "railLabel": "More travel guides"
+    "railLabel": "More travel guides",
+    "window": "Pole pole. Slowly is how you see the most."
   },
   "empty": {
     "note": "soon",

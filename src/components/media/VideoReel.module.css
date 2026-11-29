@@ -1,0 +1,60 @@
+/* The reel's control: one small glass capsule holding the clip ticks and the pause button. */
+
+.control {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-paper) 26%, transparent);
+  background: color-mix(in oklab, var(--color-night) 55%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ticks {
+  display: flex;
+  gap: 0.3rem;
+  padding-left: 0.9rem;
+  padding-right: 0.15rem;
+}
+.tick {
+  display: block;
+  width: 1.125rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-paper) 32%, transparent);
+}
+.tick > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-paper);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.tick[data-state='done'] > span { transform: scaleX(1); }
+.tick[data-state='hold'] > span { transform: scaleX(0.12); }
+.tick[data-state='run'] > span { animation: reel-run var(--reel-hold, 8s) linear forwards; }
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--color-paper);
+  transition: background-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:hover { background: color-mix(in oklab, var(--color-paper) 14%, transparent); }
+.button:active { background: color-mix(in oklab, var(--color-paper) 22%, transparent); }
+.button:focus-visible { border-radius: 999px; outline-offset: -3px; }
+
+@keyframes reel-run {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick > span { animation: none !important; }
+}

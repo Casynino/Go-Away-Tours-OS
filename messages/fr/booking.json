@@ -36,7 +36,11 @@
     "selected": "Voyage choisi",
     "view": "Voir l’itinéraire complet",
     "results": "{count, plural, one {# voyage} other {# voyages}}",
-    "empty": "Nos voyages sont en cours de mise à jour. Envoyez quand même votre demande en nous disant ce que vous cherchez."
+    "empty": "Nos voyages sont en cours de mise à jour. Envoyez quand même votre demande en nous disant ce que vous cherchez.",
+    "all": "Tous",
+    "showAll": "Voir les {count} voyages",
+    "showFewer": "Voir moins",
+    "filter": "Filtrer les voyages par type"
   },
   "departure": {
     "legend": "Départ",
@@ -88,5 +92,24 @@
     "title": "Rien ne correspond vraiment ?",
     "body": "Composez votre propre itinéraire avec nous, étape par étape.",
     "link": "Ouvrir le planificateur de voyage"
-  }
+  },
+  "summary": {
+    "title": "Votre demande",
+    "note": "demandez d’abord",
+    "trip": "Voyage",
+    "request": "Demande",
+    "intent": {
+      "book": "Demande de réservation",
+      "price": "Devis"
+    },
+    "when": "Quand",
+    "who": "Qui",
+    "style": "Préférences",
+    "adults": "{count, plural, one {# adulte} other {# adultes}}",
+    "children": "{count, plural, one {# enfant} other {# enfants}}",
+    "from": "à partir du {date}",
+    "flexible": "dates flexibles",
+    "flexibleOnly": "Dates ouvertes"
+  },
+  "window": "Demandez librement. Rien n’est réservé sans votre accord."
 }

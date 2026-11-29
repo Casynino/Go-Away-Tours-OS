@@ -5,6 +5,7 @@
   "title": "Notizen für unterwegs",
   "intro": "Wann man kommt, welche Route man nimmt, wie man aus dem Busch an den Strand gelangt. Was wir am häufigsten gefragt werden, einmal gründlich aufgeschrieben.",
   "note": "safari njema",
+  "window": "Twende. Auf geht’s.",
   "journal": {
     "label": "Das Reisejournal",
     "guideHint": "Reisezeit, Routen und Planung",
@@ -54,7 +55,8 @@
     "signoff": "Safari njema.",
     "keepEyebrow": "Mehr aus dem Journal",
     "keepTitle": "Weiterlesen",
-    "railLabel": "Weitere Reiseführer-Beiträge"
+    "railLabel": "Weitere Reiseführer-Beiträge",
+    "window": "Pole pole. Wer langsam reist, sieht am meisten."
   },
   "empty": {
     "note": "bald",

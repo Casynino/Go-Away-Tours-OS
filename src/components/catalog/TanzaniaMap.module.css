@@ -1,0 +1,104 @@
+/* Light "expedition map on ivory paper" variant of the Tanzania map, plus the chip row and place card shared by
+   both tones. The night colours and the draw-in animation are in globals.css; this file only overrides them. */
+
+/* ── Paper tone: warm land, pale water, teal ink ── */
+.paper :global(.tz-land) { fill: color-mix(in oklab, var(--color-sand) 86%, var(--color-sun)); }
+.paper :global(.tz-island) { stroke: color-mix(in oklab, var(--color-teal) 60%, transparent); stroke-width: 1.1; }
+.paper :global(.tz-water) { fill: color-mix(in oklab, var(--color-mist) 62%, var(--color-paper)); }
+.paper :global(.tz-shore) { stroke: color-mix(in oklab, var(--color-lagoon) 55%, transparent); }
+.paper :global(.tz-water-stop) { stop-color: color-mix(in oklab, var(--color-mist) 62%, var(--color-paper)); }
+.paper :global(.tz-pool) {
+  fill: color-mix(in oklab, var(--color-mist) 70%, var(--color-paper));
+  stroke: color-mix(in oklab, var(--color-lagoon) 55%, transparent);
+}
+.paper :global(#tz-contour path) { stroke: color-mix(in oklab, var(--color-teal) 13%, transparent); }
+.paper :global(.tz-rings ellipse) { stroke: color-mix(in oklab, var(--color-teal) 26%, transparent); }
+.paper :global(.tz-outline) { stroke: color-mix(in oklab, var(--color-teal) 82%, transparent); stroke-width: 1.6; }
+.paper :global(.tz-border) { stroke: color-mix(in oklab, var(--color-teal) 45%, transparent); }
+.paper :global(.tz-grid line) { stroke: color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.paper :global(.tz-grid text),
+.paper :global(.tz-furniture text) { fill: color-mix(in oklab, var(--color-ink) 55%, transparent); }
+.paper :global(.tz-furniture circle),
+.paper :global(.tz-furniture path) { stroke: color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.paper :global(.tz-furniture .tz-north) { fill: var(--color-ember); stroke: none; }
+.paper :global(.tz-names text) { fill: color-mix(in oklab, var(--color-teal) 78%, transparent); }
+.paper :global(.tz-names .tz-ocean) { fill: color-mix(in oklab, var(--color-lagoon) 80%, transparent); }
+
+/* Pins on paper: teal ink dots with an ivory ring; the chosen one turns to the sun accent with a teal ring. */
+.paper :global(.tz-pin-dot) {
+  background: var(--color-teal);
+  box-shadow: 0 0 0 2.5px var(--color-paper), 0 2px 5px rgb(13 31 31 / 0.3);
+}
+.paper :global(.tz-pin[data-active='true'] .tz-pin-dot) {
+  background: var(--color-sun);
+  box-shadow: 0 0 0 2.5px var(--color-paper), 0 0 0 4.5px var(--color-teal), 0 3px 8px rgb(13 31 31 / 0.3);
+}
+.paper :global(.tz-pin-pulse) { border-color: var(--color-teal); }
+.paper :global(.tz-pin-tag) {
+  background: var(--color-teal);
+  color: var(--color-paper);
+  box-shadow: 0 4px 12px -4px rgb(13 31 31 / 0.4);
+}
+
+/* Both tones: a rounder name tag and a slightly larger dot, easier to see and to hit. */
+.root :global(.tz-pin-tag) { border-radius: 999px; padding: 0.25rem 0.7rem; bottom: calc(50% + 0.95rem); }
+.root :global(.tz-pin-dot),
+.root :global(.tz-pin-pulse) { width: 0.7rem; height: 0.7rem; }
+
+/* The sheet of paper the light map is drawn on. */
+.board {
+  border-radius: 20px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  background:
+    radial-gradient(120% 90% at 30% 20%, color-mix(in oklab, var(--color-paper) 70%, transparent), transparent 70%),
+    color-mix(in oklab, var(--color-sand) 55%, var(--color-paper));
+  padding: 0.75rem;
+}
+@media (min-width: 40rem) {
+  .board { border-radius: 22px; padding: 1.25rem; }
+}
+
+/* Chips to pick a place from: one swipe row on phones, a numbered list beside the map on wide screens.
+   These rules sit in the "components" layer so the responsive utilities on the elements can override them
+   (plain module rules would win over every utility and pin the list to a single row). */
+@layer components {
+  .chips {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-block: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding-inline: 0.95rem;
+    border-radius: 999px;
+    /* Width and style only: the colour comes from utilities on the element. */
+    border-width: 1px;
+    border-style: solid;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    scroll-snap-align: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out-soft);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* A slim chip with a full 44px touch area. */
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset: -0.25rem 0;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip:focus-visible { border-radius: 999px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip:active { transform: none; }
+}

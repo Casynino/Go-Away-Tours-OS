@@ -11,10 +11,11 @@
     "hero": {
       "eyebrow": "Safaris en Tanzania",
       "title": "Días que empiezan antes que el sol",
-      "intro": "Café a oscuras, el techo abierto y la llanura volviéndose dorada mientras sale a la pista. Aquí un safari son madrugones y vistas largas sobre el Serengeti, el cráter del Ngorongoro, Tarangire y todo lo que hay entre medias. Los organizamos desde Moshi, según sus fechas.",
+      "intro": "Safaris por el Serengeti, el cráter del Ngorongoro y Tarangire, organizados desde Moshi según sus fechas.",
       "note": "twende, vámonos",
       "browse": "Ver los safaris"
     },
+    "window": "Café a oscuras, el techo abierto y la llanura volviéndose dorada.",
     "styles": {
       "eyebrow": "Su forma de viajar",
       "title": "Los mismos parques, a su manera",
@@ -101,10 +102,11 @@
     "hero": {
       "eyebrow": "Ascensión al Kilimanjaro",
       "title": "La montaña más alta de África, paso a paso y sin prisa",
-      "intro": "El pico Uhuru se alza a 5895 m sobre el nivel del mar, y se puede llegar caminando. Sin cuerdas, sin técnica de escalada. Lo que pide la montaña es tiempo, paciencia y una ruta que le vaya bien. Organizamos las ascensiones desde Moshi, la ciudad que está a sus pies.",
+      "intro": "El pico Uhuru mide 5895 m y se puede llegar caminando: sin cuerdas ni escalada. Pide tiempo, paciencia y la ruta adecuada.",
       "note": "pole pole",
       "compare": "Comparar las rutas"
     },
+    "window": "En esta montaña nadie tiene prisa.",
     "explorer": {
       "eyebrow": "Explorador de rutas",
       "title": "Elija una ruta y luego cuente los días",
@@ -131,6 +133,8 @@
       "itinerary": "Ver el itinerario completo",
       "quote": "Pedir fechas y precio",
       "scroll": "Deslice el gráfico hacia los lados para seguir la ruta.",
+      "previousDay": "Día anterior",
+      "nextDay": "Día siguiente",
       "emptyTitle": "Estamos redactando nuestros itinerarios de ascensión",
       "emptyBody": "Mientras tanto, díganos cuándo le gustaría subir y cuántos días tiene. Le propondremos una ruta y le enviaremos el plan día a día."
     },
@@ -168,10 +172,11 @@
     "hero": {
       "eyebrow": "Vacaciones en Zanzíbar",
       "title": "Después del polvo, el mar",
-      "intro": "Agua templada, arena blanca, dhows que salen al atardecer y una vieja ciudad de piedra que todavía huele a clavo. Venga unos días al final de un safari, o haga de la isla el viaje entero.",
+      "intro": "Agua templada, arena blanca y una vieja ciudad de piedra que todavía huele a clavo. Unos días después de un safari, o el viaje entero.",
       "note": "karibu Zanzibar",
       "browse": "Ver viajes a Zanzíbar"
     },
+    "window": "Los dhows salen al atardecer. Usted puede ir a bordo.",
     "ways": {
       "eyebrow": "Formas de pasarlo",
       "title": "Elija su manera de estar en la isla",
@@ -222,10 +227,11 @@
     "hero": {
       "eyebrow": "Excursiones de un día",
       "title": "Salir por la mañana, volver al atardecer",
-      "intro": "Una cascada y un cafetal en las laderas del Kilimanjaro, manantiales templados en tierra seca, un parque nacional a una hora de carretera. Salidas cortas para la víspera de una ascensión, el día después de un safari o un día libre en Moshi. Las experiencias culturales y de aventura también están aquí.",
+      "intro": "Cascadas, cafetales, manantiales templados y un parque nacional a una hora. Salidas cortas, visitas culturales y pequeñas aventuras para un día libre en Moshi.",
       "note": "traiga bañador",
       "browse": "Ver las excursiones"
     },
+    "window": "Un día libre basta para una cascada y un cafetal.",
     "filter": {
       "eyebrow": "Elija una salida",
       "title": "Salidas cortas, ordenadas por duración",

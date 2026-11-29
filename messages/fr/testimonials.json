@@ -5,6 +5,7 @@
   "title": "Ce que nous disent les voyageurs",
   "intro": "Quelques mots de personnes qui ont voyagé avec nous, publiés tels que nous les avons reçus.",
   "note": "asante sana",
+  "window": "Asante sana. Merci beaucoup.",
   "listLabel": "Avis de voyageurs",
   "rating": "Note : {rating} sur 5",
   "travelled": "Voyage en {date}",

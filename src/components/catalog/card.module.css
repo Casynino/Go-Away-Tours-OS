@@ -1,0 +1,112 @@
+/* Shared behaviour of the catalog cards: lift and photo zoom for a mouse, a short press for a finger.
+   Only transform, opacity and box-shadow change. */
+
+.card {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.45s var(--ease-out-soft),
+    box-shadow 0.45s var(--ease-out-soft),
+    border-color 0.3s;
+}
+.photo {
+  transition: transform 1.4s var(--ease-out-soft);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgb(13 31 31 / 0.06), 0 28px 60px -24px rgb(13 31 31 / 0.28);
+  }
+  .card:hover .photo,
+  .card:focus-visible .photo { transform: scale(1.06); }
+  .card:hover .go { transform: translate(1px, -1px); }
+}
+
+/* The press: quick down, soft release. */
+.card:active {
+  transform: scale(0.985);
+  transition-duration: 0.12s;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: 3px;
+  border-radius: 22px;
+}
+
+.go { transition: transform 0.45s var(--ease-out-soft), background-color 0.3s, color 0.3s; }
+
+/* The small label on a photo: ivory, readable on any picture without darkening it. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 1px 2px rgb(13 31 31 / 0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card titles are always the display serif, whatever heading level the page asks for (h4 has no global style). */
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Overlay variant: the only darkening on the photo. `.shade` lies exactly behind the text block, however many
+   lines it holds, and `.shadeFade` is the soft edge above it. The rest of the picture stays clear. */
+.shade,
+.shadeFade {
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.shade {
+  inset-block: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 92%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 84%, transparent) 55%,
+    color-mix(in oklab, var(--color-night) 72%, transparent) 100%
+  );
+}
+.shadeFade {
+  bottom: 100%;
+  height: 7rem;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 72%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 50%, transparent) 30%,
+    color-mix(in oklab, var(--color-night) 24%, transparent) 60%,
+    color-mix(in oklab, var(--color-night) 7%, transparent) 84%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover,
+  .card:active,
+  .card .photo,
+  .card:hover .photo,
+  .card .go { transform: none; }
+}
+
+/* An ivory card takes its height from its content. Pages written for the older photo-only card pass forced
+   aspect ratios in className ("!aspect-[4/3]"); those would crop the text, so they are switched off here.
+   Important rules in an earlier layer win over important utilities, which is why this sits in "components". */
+@layer components {
+  .sheet { aspect-ratio: auto !important; }
+}

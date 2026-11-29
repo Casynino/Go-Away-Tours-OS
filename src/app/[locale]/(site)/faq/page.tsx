@@ -8,11 +8,11 @@ import { absoluteUrl, breadcrumbLd, buildMetadata, faqPageLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
 import { Photo } from '@/components/media/Photo';
-import { Parallax } from '@/components/motion/Parallax';
-import { Reveal } from '@/components/motion/Reveal';
+import { RevealImage } from '@/components/motion/RevealImage';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { ButtonLink } from '@/components/site/ButtonLink';
 import { Section } from '@/components/site/Section';
+import { SectionHeading } from '@/components/site/SectionHeading';
 import { WhatsAppButton } from '@/components/site/WhatsAppButton';
 import { ROUTES } from '@/components/site/nav';
 import { EmptyJournal } from '@/components/editorial/EmptyJournal';
@@ -65,14 +65,16 @@ export default async function FaqPage({ params }: Props) {
       />
 
       <PageHero
+        panel="sheet"
         photo="safari-vehicle-road"
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
         note={t('note')}
-        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('faq') }]} />}
-      />
-      <JournalNav current="faq" />
+        breadcrumb={<Breadcrumbs tone="night" items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('faq') }]} />}
+      >
+        <JournalNav current="faq" />
+      </PageHero>
 
       {total === 0 ? (
         <EmptyJournal headingId="faq-empty" photo="kili-trail" note={t('empty.note')} title={t('empty.title')} text={t('empty.text')}>
@@ -84,12 +86,13 @@ export default async function FaqPage({ params }: Props) {
           </ButtonLink>
         </EmptyJournal>
       ) : (
-        <Section tone="paper">
+        <Section tone="sheet-sand" space="md">
           <FaqExplorer
             groups={groups}
-            note={t('note')}
+            footnote={t('disclaimer')}
             labels={{
               topics: t('topics'),
+              all: t('all'),
               searchLabel: t('search.label'),
               searchPlaceholder: t('search.placeholder'),
               clear: t('search.clear'),
@@ -104,34 +107,29 @@ export default async function FaqPage({ params }: Props) {
               </ButtonLink>
             }
           />
-          <p className="mt-12 max-w-[68ch] border-t border-ink/15 pt-5 text-sm leading-relaxed text-ink/65 lg:ml-[calc(33.333%+1rem)]">
-            {t('disclaimer')}
-          </p>
         </Section>
       )}
 
+      <Section tone="window">{t('window')}</Section>
+
+      {/* Not on the list: a picture of the trail beside the way to ask. */}
       {total > 0 && (
-        <section aria-labelledby="faq-still" className="relative isolate overflow-clip bg-night">
-          <Parallax speed={0.1} className="absolute inset-x-0 -inset-y-[12%] -z-10">
-            <Photo name="kili-forest" fill sizes="100vw" alt="" quality={60} />
-          </Parallax>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-night/85 via-night/35 to-night/45" />
-          <div className="mx-auto max-w-7xl px-safe pb-10 pt-40 md:pb-14 md:pt-56 lg:px-10 lg:pb-16 lg:pt-72">
-            <Reveal className="max-w-xl rounded-[14px] bg-paper p-6 text-ink sm:p-9">
-              <p className="eyebrow !text-teal">{t('still.eyebrow')}</p>
-              <h2 id="faq-still" className="mt-3 text-[clamp(1.8rem,3.6vw,2.75rem)] leading-[1.05]">
-                {t('still.title')}
-              </h2>
-              <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink/75">{t('still.text')}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href={ROUTES.contact} tone="paper">
+        <Section labelledBy="faq-still" space="md">
+          <div className="grid gap-x-12 gap-y-5 md:grid-cols-12 md:items-center">
+            <RevealImage from="left" className="aspect-[16/9] rounded-[20px] md:col-span-6 md:aspect-[4/3] md:rounded-card lg:col-span-7 lg:aspect-[16/9]">
+              <Photo name="kili-forest" fill sizes="(min-width: 1024px) 56vw, (min-width: 768px) 48vw, 92vw" />
+            </RevealImage>
+            <div className="md:col-span-6 lg:col-span-4 lg:col-start-9">
+              <SectionHeading id="faq-still" eyebrow={t('still.eyebrow')} title={t('still.title')} intro={t('still.text')} />
+              <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7">
+                <ButtonLink href={ROUTES.contact} tone="paper" fullOnPhone>
                   {t('still.contact')}
                 </ButtonLink>
-                <WhatsAppButton variant="inline" tone="paper" />
+                <WhatsAppButton variant="inline" tone="paper" className="max-md:w-full" />
               </div>
-            </Reveal>
+            </div>
           </div>
-        </section>
+        </Section>
       )}
     </>
   );

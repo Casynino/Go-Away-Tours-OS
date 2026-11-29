@@ -16,5 +16,7 @@
   "hours": "Horaires d'ouverture",
   "follow": "Suivez-nous",
   "newTab": "s'ouvre dans un nouvel onglet",
-  "rights": "© {year} {name}. Tous droits réservés."
+  "rights": "© {year} {name}. Tous droits réservés.",
+  "newsletterTitle": "Lettres de Moshi",
+  "newsletterIntro": "Un e-mail de temps en temps sur les saisons, les itinéraires et des idées de voyage. Rien d'autre."
 }

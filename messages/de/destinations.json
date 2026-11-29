@@ -4,8 +4,11 @@
     "metaDescription": "Tansania auf der Karte entdecken. Jeder Park, jeder Berg und jede Insel hat eine eigene Seite: der Ort, die Reisezeit und passende Reisen.",
     "eyebrow": "Reiseziele",
     "title": "Tansania, Ort für Ort",
-    "intro": "Wählen Sie einen Punkt auf der Karte. Zu jedem Ort erfahren Sie, wie es dort ist, wann die beste Zeit ist und welche Reisen dort vorbeiführen.",
+    "intro": "Zu jedem Ort erfahren Sie, wie es dort ist, wann die beste Zeit ist und welche Reisen dort vorbeiführen.",
     "note": "fangen Sie irgendwo an",
+    "map": {
+      "title": "Wählen Sie einen Ort auf der Karte"
+    },
     "reel": {
       "title": "Die meisten Reisen verbinden zwei oder drei davon",
       "body": "Die Parks im Norden liegen höchstens eine Tagesfahrt auseinander und lassen sich gut auf der Straße verbinden. Die Küste und den Süden erreicht man meist mit einem kurzen Flug. Sagen Sie uns, wie viel Zeit Sie haben, und wir schauen, was hineinpasst."
@@ -13,7 +16,6 @@
     "grid": {
       "eyebrow": "Alle Reiseziele",
       "title": "Alle Orte nebeneinander",
-      "intro": "Öffnen Sie einen Ort für das ganze Bild: die Landschaft, was Sie voraussichtlich sehen und die besten Monate für die Reise.",
       "railLabel": "Alle Reiseziele"
     },
     "empty": {
@@ -26,10 +28,20 @@
     "seeTours": "Reisen, die hierher führen",
     "position": "Lage",
     "visitedBy": "Teil von",
+    "nav": {
+      "label": "Auf dieser Seite",
+      "about": "Überblick",
+      "sights": "Sehenswertes",
+      "photos": "Fotos",
+      "tours": "Reisen",
+      "nearby": "In der Nähe"
+    },
     "about": {
       "eyebrow": "Der Ort",
       "title": "Wie es dort ist",
-      "empty": "Wir schreiben noch an unseren Notizen zu {name}. Fragen Sie uns, wir erzählen Ihnen, was wir wissen."
+      "empty": "Wir schreiben noch an unseren Notizen zu {name}. Fragen Sie uns, wir erzählen Ihnen, was wir wissen.",
+      "more": "Weiterlesen",
+      "less": "Weniger anzeigen"
     },
     "locator": {
       "eyebrow": "Auf der Karte",
@@ -51,17 +63,17 @@
       "note": "Licht am Morgen und am Abend",
       "label": "Fotos: {name}"
     },
+    "window": "{name}, geplant nach Ihren Reisedaten.",
     "tours": {
       "eyebrow": "Reisen",
       "title": "Reisen mit Station hier: {name}",
-      "intro": "Jede davon lässt sich verschieben, kürzen oder verlängern, passend zu Ihren Daten.",
       "label": "Reisen mit Station hier: {name}",
       "emptyTitle": "Hier gibt es noch keine fertige Route",
       "emptyBody": "Wir haben noch keine fertige Reise über {name} veröffentlicht, aber jede unserer Reisen wird individuell geplant. Sagen Sie uns, dass dieser Ort dabei sein soll, und wir bauen die Route darum herum."
     },
     "nearby": {
       "eyebrow": "In der Nähe",
-      "title": "Die nächsten Orte auf der Karte",
+      "title": "Die nächsten Orte",
       "intro": "Luftlinie ab {name} gemessen. Auf der Straße dauert es länger, fragen Sie uns also, was sich gut verbinden lässt.",
       "all": "Alle Reiseziele",
       "label": "Orte in der Nähe: {name}",

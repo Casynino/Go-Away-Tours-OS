@@ -15,7 +15,12 @@
     "p1": "Our office is in Moshi. On a clear morning Kilimanjaro stands right above the rooftops, and the road west runs to Arusha and on to the safari parks of the north.",
     "p2": "Every trip starts the same way for us: a message from someone who wants to see lions, or stand on the highest point in Africa, or do nothing at all on a beach for a week. We read it properly, ask what matters to you, and build the route from there. The trips on this site are starting points. Most can be changed, and that is how it should be.",
     "p3": "We would rather tell you plainly what a trip involves, the long drives, the cold nights high on the mountain, the months when it rains, than sell you a picture. Tanzania is good enough without exaggeration.",
+    "more": "Read the rest",
     "teamLink": "Meet the team"
+  },
+  "windows": {
+    "welcome": "Come for the lions, the summit, or a week of nothing at all.",
+    "karibu": "Karibu means welcome. We mean it."
   },
   "places": {
     "label": "Places we take people"
@@ -172,6 +177,7 @@
       "body": "Ask a question, check a date, or just say hello. A person reads it and a person answers.",
       "contactCta": "Contact us",
       "aboutCta": "How we work"
-    }
+    },
+    "window": "You talk to the people who run your trip."
   }
 }

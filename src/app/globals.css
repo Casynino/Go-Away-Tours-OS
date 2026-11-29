@@ -659,3 +659,138 @@
 }
 @utility rounded-card { border-radius: 22px; }
 @utility rounded-sheet { border-radius: 28px; }
+
+/* ── Photo backdrop (src/components/site/LivingBackdrop.tsx): the slow drift on the photograph behind the page ── */
+@keyframes backdrop-drift {
+  from { transform: scale(1.03) translate3d(-0.6%, 0.4%, 0); }
+  to { transform: scale(1.1) translate3d(0.8%, -0.8%, 0); }
+}
+.backdrop-drift { animation: backdrop-drift 38s ease-in-out infinite alternate; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .backdrop-drift { animation: none; } }
+
+/* ════════════════════════════════════════════════════════════════════
+   DAYLIGHT SHELL  (appended block, revision 2)
+   Shared pieces of the public site's light look: the gutter that the
+   framed hero, the sheets and the header all line up on, the ivory
+   sheet surface, the paper label in a window, chips, and the menu.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* The margin between a panel and the edge of the screen (and between two panels): 8 / 12 / 16px.
+   PageHero uses the same numbers, so heroes, sheets and the header line up. */
+@utility gutter-x {
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+  @media (min-width: 48rem) {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 64rem) {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+@utility gutter-t {
+  padding-top: 0.5rem;
+  @media (min-width: 48rem) { padding-top: 0.75rem; }
+  @media (min-width: 64rem) { padding-top: 1rem; }
+}
+@utility gutter-b {
+  padding-bottom: 0.5rem;
+  @media (min-width: 48rem) { padding-bottom: 0.75rem; }
+  @media (min-width: 64rem) { padding-bottom: 1rem; }
+}
+
+/* The ivory panel content sits on. Solid on phones; from tablets up a little of the landscape's colour comes
+   through. `sheet-sand` and `sheet-night` only change its colour, so use them together with `sheet`. */
+@utility sheet {
+  border-radius: 24px;
+  background-color: var(--sheet-bg, var(--color-paper));
+  box-shadow: 0 0 0 1px rgb(13 31 31 / 0.05), 0 1px 2px rgb(13 31 31 / 0.05), 0 26px 60px -34px rgb(13 31 31 / 0.42);
+  @media (min-width: 48rem) {
+    border-radius: 28px;
+    background-color: color-mix(in oklab, var(--sheet-bg, var(--color-paper)) var(--sheet-solid, 93%), transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.1);
+    backdrop-filter: blur(22px) saturate(1.1);
+  }
+  @media (min-width: 64rem) { border-radius: 32px; }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--sheet-bg, var(--color-paper));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@utility sheet-sand { --sheet-bg: var(--color-sand); }
+@utility sheet-night { --sheet-bg: var(--color-night); --sheet-solid: 96%; }
+
+/* Slim pill for filters, categories and quick links: 36px tall, with a 44px tap area. */
+@utility chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--chip-line, color-mix(in oklab, var(--color-ink) 13%, transparent));
+  background-color: var(--chip-bg, var(--color-paper));
+  color: var(--chip-ink, var(--color-ink));
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  &::after { content: ''; position: absolute; inset: -4px 0; }
+  &:hover { border-color: var(--chip-line-hover, color-mix(in oklab, var(--color-ink) 32%, transparent)); }
+}
+@utility chip-active {
+  --chip-bg: var(--color-teal);
+  --chip-line: var(--color-teal);
+  --chip-line-hover: var(--color-teal);
+  --chip-ink: var(--color-paper);
+}
+
+@layer components {
+  /* The one short line a window carries: a small paper label floating on the landscape. Ink on ivory, so it
+     reads the same at morning, golden hour and dusk. */
+  .window-line {
+    max-width: min(36rem, calc(100% - 1.5rem));
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-radius: 22px;
+    background-color: color-mix(in oklab, var(--color-paper) 94%, transparent);
+    box-shadow: 0 1px 2px rgb(13 31 31 / 0.08), 0 18px 40px -20px rgb(13 31 31 / 0.45);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 2.1rem);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media (min-width: 48rem) {
+    .window-line { padding: 1.6rem 2.25rem 1.75rem; border-radius: 26px; }
+  }
+
+  /* Full-screen menu on phones and tablets. */
+  .site-menu { animation: site-menu-in 0.34s var(--ease-out-soft) both; }
+
+  /* Floating WhatsApp button: on phones it steps up out of the way of a bottom action bar.
+     Mark the bar with data-action-bar; fixed and sticky Tailwind bars inside <main> are caught as well. */
+  @media (max-width: 47.98rem) {
+    body:has([data-action-bar], main .fixed.inset-x-0[class*='bottom-'], main .sticky[class*=' bottom-']) .wa-float {
+      transform: translate3d(0, -4.75rem, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu { animation: none; }
+  }
+}
+/* The newsletter form in the footer takes the site's rounded controls (unlayered, so it wins over `field`). */
+[data-site-footer] form .field { border-radius: 999px; padding-inline: 1.1rem; }
+[data-site-footer] form button[type='submit'] { border-radius: 999px; }
+
+@keyframes site-menu-in {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+/* ═══ end of daylight shell block ═══ */

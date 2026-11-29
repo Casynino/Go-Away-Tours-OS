@@ -42,44 +42,53 @@
         "cta": "Zu den Tagesausflügen"
       },
       "culture": {
+        "name": "Kultur",
         "text": "Wanderungen mit einem einheimischen Guide, Zeit in einem Dorf, eine Ballonfahrt über die Ebenen bei Sonnenaufgang.",
         "cta": "Alle Reisen ansehen"
+      },
+      "plan": {
+        "text": "Noch unentschlossen? Nennen Sie uns Ihre Termine und was Sie unbedingt sehen möchten, und wir entwerfen mit Ihnen eine Route.",
+        "cta": "Planung starten"
       }
     }
   },
   "featured": {
     "eyebrow": "Ausgewählte Reisen",
     "title": "Ein paar Reisen für den Anfang",
-    "intro": "Jede ist ein Ausgangspunkt. Ändern Sie Dauer, Tempo oder Orte, und wir nennen Ihnen den Preis dafür.",
-    "viewAll": "Alle Reisen ansehen"
+    "intro": "Ausgangspunkte, keine starren Pakete. Jede Reise passen wir an Ihre Termine an.",
+    "viewAll": "Alle Reisen"
+  },
+  "windows": {
+    "first": "Der Morgen in der Savanne ist das frühe Aufstehen wert.",
+    "second": "Pole pole. Langsam kommt man auf den Berg."
   },
   "map": {
     "title": "Tansania auf einen Blick",
-    "intro": "Wählen Sie einen Ort auf der Karte und sehen Sie, wie es dort ist. Auf seiner Seite finden Sie die Reisen, die dorthin führen.",
+    "intro": "Wählen Sie einen Ort auf der Karte und sehen Sie, wie es dort ist.",
     "note": "nur zu, suchen Sie einen aus"
   },
   "destinations": {
     "title": "Orte, die den Weg lohnen",
-    "intro": "Parks, ein Berg und eine Insel. Jeder Ort hat seine Jahreszeit und seinen eigenen Grund für einen Besuch.",
-    "viewAll": "Alle Reiseziele"
+    "intro": "Parks, ein Berg und eine Insel, jeder Ort mit seiner eigenen Jahreszeit.",
+    "viewAll": "Alle Ziele"
   },
   "why": {
     "eyebrow": "So arbeiten wir",
     "title": "Geplant in Moshi, ganz nah am Berg",
     "intro": "Keine großen Versprechen. Nur so entsteht eine Reise mit uns.",
-    "note": "pole pole, ohne Eile",
+    "note": "fragen Sie uns einfach",
     "items": {
       "moshi": {
         "title": "Zu Hause in Moshi",
-        "text": "Unser Büro liegt in Moshi, der Stadt am Fuß des Kilimandscharo. Von hier aus wird Ihre Reise geplant und betreut."
+        "text": "Unser Büro liegt in der Stadt am Fuß des Kilimandscharo. Von hier aus wird Ihre Reise geplant und betreut."
       },
       "order": {
         "title": "Jede Reise wird individuell geplant",
-        "text": "Die Reiseverläufe auf dieser Website sind Ausgangspunkte. Route, Dauer und Tempo passen wir an Ihre Reisedaten und Ihre Mitreisenden an."
+        "text": "Die Reisen auf dieser Website sind Ausgangspunkte. Route, Dauer und Tempo richten sich nach Ihnen."
       },
       "direct": {
         "title": "Sie sprechen mit dem Team, das Ihre Reise durchführt",
-        "text": "Wer Ihre erste Nachricht beantwortet, organisiert auch Ihre Reise. Niemand steht dazwischen."
+        "text": "Wer Ihre erste Nachricht beantwortet, organisiert auch Ihre Reise."
       },
       "group": {
         "title": "Privat oder in kleiner Gruppe",
@@ -87,7 +96,7 @@
       },
       "comfort": {
         "title": "Sie wählen den Komfort",
-        "text": "Budget, Standard, Mittelklasse oder Luxus. Sagen Sie uns, was zu Ihnen passt, und wir erstellen das Angebot dafür."
+        "text": "Budget, Standard, Mittelklasse oder Luxus. Sagen Sie uns, was passt, und wir bieten genau das an."
       }
     }
   },

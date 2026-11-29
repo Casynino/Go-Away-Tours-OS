@@ -41,6 +41,28 @@
     "reviews": "Ce que les voyageurs nous ont dit au retour",
     "about": "Qui nous sommes, comment nous travaillons",
     "team": "Celles et ceux qui organisent et guident",
-    "contact": "Joindre directement le bureau"
+    "contact": "Joindre directement le bureau",
+    "safaris": "Safaris dans les parcs nationaux",
+    "kilimanjaro": "Les voies du sommet, jour par jour",
+    "zanzibar": "Plages, Stone Town et récif",
+    "plan": "Quelques questions, puis votre itinéraire",
+    "requestQuote": "Des dates et un prix pour votre voyage",
+    "home": "Retour à l'accueil"
+  },
+  "panel": {
+    "tripsTrigger": "Safaris et voyages",
+    "open": "Ouvrir le menu",
+    "trips": "Voyages",
+    "explore": "Explorer",
+    "company": "L'agence",
+    "places": "Lieux",
+    "know": "Avant de partir",
+    "allDestinations": "Toutes les destinations",
+    "allDestinationsHint": "Chaque parc, sommet et île sur la carte",
+    "tripsKicker": "Sur mesure",
+    "tripsTitle": "Donnez-nous vos dates, nous dessinons l'itinéraire",
+    "placesKicker": "Sur la carte",
+    "placesTitle": "Voyez où se trouve chaque parc, sommet et île",
+    "language": "Langue"
   }
 }

@@ -42,44 +42,53 @@
         "cta": "Ver las excursiones"
       },
       "culture": {
+        "name": "Cultura",
         "text": "Caminatas con un guía local, tiempo en una aldea, un vuelo en globo sobre las llanuras al amanecer.",
         "cta": "Ver todos los viajes"
+      },
+      "plan": {
+        "text": "¿Aún no lo tienes claro? Dinos tus fechas y lo que más quieres ver, y trazamos una ruta contigo.",
+        "cta": "Empezar a planificar"
       }
     }
   },
   "featured": {
     "eyebrow": "Viajes destacados",
     "title": "Algunos viajes para empezar",
-    "intro": "Cada uno es un punto de partida. Cambia la duración, el ritmo o los lugares y te damos el precio.",
-    "viewAll": "Ver todos los viajes"
+    "intro": "Puntos de partida, no paquetes cerrados. Cada uno se adapta a tus fechas.",
+    "viewAll": "Ver todos"
+  },
+  "windows": {
+    "first": "La mañana en la sabana bien vale el madrugón.",
+    "second": "Pole pole. La montaña se sube despacio."
   },
   "map": {
     "title": "Oriéntate en Tanzania",
-    "intro": "Elige un lugar en el mapa para ver cómo es y luego abre su página para ver los viajes que pasan por allí.",
+    "intro": "Elige un lugar en el mapa para ver cómo es.",
     "note": "venga, elige uno"
   },
   "destinations": {
     "title": "Lugares que merecen el viaje",
-    "intro": "Parques, una montaña y una isla. Cada uno tiene su temporada y su propia razón para ir.",
-    "viewAll": "Todos los destinos"
+    "intro": "Parques, una montaña y una isla, cada uno con su temporada.",
+    "viewAll": "Ver todos"
   },
   "why": {
     "eyebrow": "Cómo trabajamos",
     "title": "Planificado en Moshi, muy cerca de la montaña",
     "intro": "Aquí no hay grandes promesas. Solo cómo se prepara un viaje con nosotros.",
-    "note": "pole pole, sin prisas",
+    "note": "pregúntanos lo que quieras",
     "items": {
       "moshi": {
         "title": "Con sede en Moshi",
-        "text": "Nuestra oficina está en Moshi, la ciudad al pie del Kilimanjaro. Desde aquí se planifica y se cuida tu viaje."
+        "text": "Nuestra oficina está en la ciudad al pie del Kilimanjaro. Desde aquí se planifica y se cuida tu viaje."
       },
       "order": {
         "title": "Cada viaje se planifica a medida",
-        "text": "Los itinerarios de esta web son puntos de partida. Ajustamos la ruta, la duración y el ritmo a tus fechas y a quienes viajan."
+        "text": "Los viajes de esta web son puntos de partida. Ruta, duración y ritmo se ajustan a ti."
       },
       "direct": {
         "title": "Tratas con el equipo que organiza tu viaje",
-        "text": "Quienes responden a tu primer mensaje son quienes organizan el viaje. No hay nadie en medio."
+        "text": "Quien responde a tu primer mensaje es quien organiza el viaje."
       },
       "group": {
         "title": "En privado o en grupo pequeño",
@@ -87,7 +96,7 @@
       },
       "comfort": {
         "title": "Tú eliges el nivel de comodidad",
-        "text": "Económico, estándar, gama media o lujo. Dinos cuál te va mejor y preparamos el presupuesto para eso."
+        "text": "Económico, estándar, gama media o lujo. Dinos cuál y presupuestamos eso."
       }
     }
   },

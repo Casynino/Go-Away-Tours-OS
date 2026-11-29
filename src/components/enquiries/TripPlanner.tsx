@@ -1,23 +1,24 @@
 'use client';
 
-// The custom trip planner: five steps (where, when and who, style, about you, review) with a progress line,
-// photo tiles to choose from and a summary that fills in as you go. Every field stays in the page between
-// steps, so nothing is lost going back. Before the page is interactive, or with JavaScript off, all the steps
-// are shown as one long form that posts normally.
+// The custom trip planner: five steps (where, when and who, style, about you, review), one per screen, with a
+// segmented progress bar, photo tiles and chips to choose from, a Back / Continue bar that stays at the foot of
+// the screen on phones, and a trip card beside the form (from tablets up) that fills in as you go. Every field
+// stays in the page between steps, so nothing is lost going back. Before the page is interactive, or with
+// JavaScript off, all the steps are shown as one long form that posts normally.
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, ArrowRight, Check, Pencil } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import type { AccommodationTier, Currency } from '@prisma/client';
-import { buttonClass } from '@/components/ui/Button';
 import { SubmitButton, useFormAction, type FormState } from '@/components/ui/form';
 import { Photo } from '@/components/media/Photo';
+import { Scrim } from '@/components/media/Scrim';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { formatDate, formatDateRange } from '@/lib/format';
 import { Confirmation } from './Confirmation';
 import { GuardFields } from './GuardFields';
-import { CheckField, Counter, Field, Notice, Select, TextArea, paperSubmitClass } from './fields';
+import { CheckField, Counter, Field, FieldNote, Notice, PlainNote, Select, TextArea, groupClass, paperSubmitClass } from './fields';
 import { INTEREST_TILES } from './interests';
 import { useEnhanced } from './useEnhanced';
 import styles from './enquiries.module.css';
@@ -131,7 +132,8 @@ function readSnapshot(form: HTMLFormElement): Snapshot {
   };
 }
 
-const legendClass = 'mb-3 block w-full text-[0.9375rem] font-semibold text-ink';
+const legendClass = 'mb-3 block w-full text-[0.9375rem] font-semibold leading-snug text-ink';
+const radioDot = 'grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] border-ink/30 bg-paper';
 const MONEY = /^\d{1,9}([.,]\d{1,2})?$/;
 
 export function TripPlanner({ locale, token, send, sendPlain, failure, destinations, initialDestinations = [], currencies, defaultCurrency, minDate, maxDate }: Props) {
@@ -142,6 +144,7 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
   const form = useFormAction(send);
 
   const formRef = useRef<HTMLFormElement>(null);
+  const progressRef = useRef<HTMLElement>(null);
   const headings = useRef<Array<HTMLHeadingElement | null>>([]);
   const shownStep = useRef(0);
 
@@ -166,18 +169,17 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
     }
   }
 
-  // Moving between steps: bring the new step's heading into view and give it the keyboard focus.
+  // Moving between steps: bring the progress bar and the new step's heading to the top, and give the heading
+  // the keyboard focus.
   useEffect(() => {
     if (shownStep.current === step) return;
     shownStep.current = step;
-    const heading = headings.current[step];
-    if (!heading) return;
-    heading.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    heading.focus({ preventScroll: true });
+    (progressRef.current ?? headings.current[step])?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    headings.current[step]?.focus({ preventScroll: true });
   }, [step]);
 
   if (form.state.ok && form.state.values?.reference) {
-    return <Confirmation kind="planner" reference={form.state.values.reference} focus className="mx-auto max-w-4xl" />;
+    return <Confirmation kind="planner" reference={form.state.values.reference} focus className="mx-auto max-w-3xl" />;
   }
 
   function go(to: number) {
@@ -320,76 +322,70 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
         hidden={enhanced && !active}
         data-dir={direction}
         aria-labelledby={`planner-step-${key}`}
-        className={cn(enhanced ? styles.step : index > 0 && 'mt-12 border-t border-ink/15 pt-12')}
+        className={cn(enhanced ? styles.step : index > 0 && 'mt-10 border-t border-ink/12 pt-10')}
       >
-        <p aria-hidden className="font-script text-[1.75rem] leading-none text-teal">
-          {String(index + 1).padStart(2, '0')}
-        </p>
         <h2
           id={`planner-step-${key}`}
           ref={(node) => {
             headings.current[index] = node;
           }}
           tabIndex={-1}
-          className="mt-2 scroll-mt-28 text-[clamp(1.75rem,3.6vw,2.6rem)] leading-[1.06] text-ink outline-none"
+          className="scroll-mt-28 text-[clamp(1.625rem,3.4vw,2.4rem)] leading-[1.08] text-ink outline-none"
         >
           {t(`steps.${key}.title`)}
         </h2>
-        <p className="mt-3 max-w-[56ch] text-[1.0625rem] leading-relaxed text-ink/70">{t(`steps.${key}.intro`)}</p>
-        <div className="mt-8 space-y-9">{children}</div>
+        <p className="mt-2 max-w-[54ch] text-base leading-relaxed text-ink/70 md:mt-3 md:text-[1.0625rem]">{t(`steps.${key}.intro`)}</p>
+        <div className="mt-6 space-y-7 md:mt-8 md:space-y-9">{children}</div>
       </section>
     );
   }
 
+  const optionCard = cn(styles.option, 'flex cursor-pointer items-start gap-3.5 rounded-[18px] border border-ink/12 bg-sand/35 p-4');
+
   return (
-    <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
-      <div className="min-w-0 lg:col-span-8">
-        {enhanced && (
-          <nav aria-label={t('progress.label')} className="mb-10">
-            <p className="text-sm text-ink/65 sm:hidden">
-              {t('progress.stepOf', { current: step + 1, total: STEPS.length })}
-              <span className="font-semibold text-ink"> · {t(`steps.${STEPS[step]}.name`)}</span>
-            </p>
-            <ol className="relative mt-3 grid grid-cols-5 sm:mt-0">
-              <li aria-hidden className="absolute left-[10%] right-[10%] top-[0.8125rem] h-px bg-ink/20" />
-              <li
-                aria-hidden
-                className={cn(styles.routeFill, 'absolute left-[10%] right-[10%] top-[0.75rem] h-[3px] rounded-full bg-teal')}
-                style={{ transform: `scaleX(${step / LAST})` }}
-              />
-              {STEPS.map((key, index) => {
-                const done = index < step;
-                const current = index === step;
-                return (
-                  <li key={key} className="relative flex justify-center">
-                    <button
-                      type="button"
-                      disabled={index > reached}
-                      onClick={() => go(index)}
-                      aria-current={current ? 'step' : undefined}
-                      className="group/step flex min-h-11 min-w-11 flex-col items-center gap-2 disabled:cursor-default"
+    <div className="grid gap-x-10 gap-y-10 md:grid-cols-12 xl:gap-x-14">
+      <div className="@container min-w-0 md:col-span-7 lg:col-span-8">
+        {/* Drawn in the first HTML as well, so nothing jumps when the page becomes interactive. */}
+        <noscript>
+          <style>{'[data-planner-progress]{display:none}'}</style>
+        </noscript>
+        <nav ref={progressRef} data-planner-progress aria-label={t('progress.label')} className="mb-6 scroll-mt-20 md:mb-9 md:scroll-mt-24">
+          <p className="flex items-baseline justify-between gap-4 text-sm sm:hidden">
+            <span className="font-semibold text-ink">{t('progress.stepOf', { current: step + 1, total: STEPS.length })}</span>
+            <span className="text-ink/60">{t(`steps.${STEPS[step]}.name`)}</span>
+          </p>
+          <ol className="mt-1 grid grid-cols-5 gap-1.5 sm:mt-0 sm:gap-2">
+            {STEPS.map((key, index) => {
+              const done = index < step;
+              const current = index === step;
+              return (
+                <li key={key}>
+                  <button
+                    type="button"
+                    disabled={!enhanced || index > reached}
+                    onClick={() => go(index)}
+                    aria-current={current ? 'step' : undefined}
+                    className="group/step flex min-h-9 w-full flex-col justify-center gap-2.5 text-left disabled:cursor-default sm:min-h-11 sm:justify-start"
+                  >
+                    <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
+                      <span className={cn(styles.routeFill, 'absolute inset-0 rounded-full bg-teal')} style={{ transform: `scaleX(${done || current ? 1 : 0})` }} />
+                    </span>
+                    <span
+                      className={cn(
+                        'hidden text-[0.8125rem] leading-tight sm:block lg:text-sm',
+                        current ? 'font-semibold text-ink' : done ? 'text-teal group-hover/step:text-forest' : 'text-ink/50',
+                        !current && index <= reached && 'group-hover/step:text-ink',
+                      )}
                     >
-                      <span
-                        className={cn(
-                          'grid size-[1.625rem] place-items-center rounded-full border-2 text-[0.75rem] font-semibold transition-colors duration-300',
-                          done && 'border-teal bg-teal text-paper',
-                          current && 'border-sun bg-sun text-night',
-                          !done && !current && 'border-ink/25 bg-paper text-ink/55',
-                        )}
-                      >
-                        {done ? <Check aria-hidden className="size-3.5" strokeWidth={3} /> : index + 1}
-                      </span>
-                      <span className={cn('hidden text-sm sm:block', current ? 'font-semibold text-ink' : 'text-ink/60 group-hover/step:text-ink')}>
-                        {t(`steps.${key}.name`)}
-                      </span>
-                      <span className="sr-only sm:hidden">{t(`steps.${key}.name`)}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        )}
+                      {t(`steps.${key}.name`)}
+                    </span>
+                    <span className="sr-only sm:hidden">{t(`steps.${key}.name`)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
         <form ref={formRef} action={sendPlain} onSubmit={onSubmit} onChange={onChange} noValidate className="relative">
           <GuardFields locale={locale} token={token} trapLabel={f('trap')} />
@@ -402,10 +398,10 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
                 {destinations.length === 0 ? (
                   <p className="text-ink/70">{t('destinations.empty')}</p>
                 ) : (
-                  <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+                  <ul className="grid grid-cols-2 gap-2.5 @lg:grid-cols-3 @lg:gap-3 @3xl:grid-cols-4">
                     {destinations.map((place) => (
-                      <li key={place.slug} className="w-[44%] shrink-0 snap-start sm:w-auto">
-                        <label className={cn(styles.tile, 'relative block aspect-[4/5] cursor-pointer overflow-hidden rounded-[14px] bg-deep')}>
+                      <li key={place.slug}>
+                        <label className={cn(styles.tile, 'relative block aspect-[5/4] cursor-pointer overflow-hidden rounded-[18px] bg-deep @lg:aspect-[4/5]')}>
                           <input type="checkbox" name="destinations" value={place.slug} defaultChecked={initialDestinations.includes(place.slug)} className="sr-only" />
                           {place.imageUrl ? (
                             <Photo
@@ -413,18 +409,18 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
                               alt=""
                               fill
                               quality={60}
-                              sizes="(min-width: 1280px) 14vw, (min-width: 640px) 22vw, 44vw"
+                              sizes="(min-width: 1280px) 15vw, (min-width: 768px) 24vw, 46vw"
                               className={styles.tilePhoto}
                             />
                           ) : (
                             <span aria-hidden className="contour-lines-light absolute inset-0" />
                           )}
-                          <span aria-hidden className="card-scrim absolute inset-0" />
-                          <span aria-hidden className={cn(styles.tileRing, 'absolute inset-0 rounded-[14px]')} />
-                          <span aria-hidden className={cn(styles.tick, 'absolute right-2.5 top-2.5 grid size-7 place-items-center rounded-full bg-sun text-night')}>
-                            <Check className="size-4" strokeWidth={3} />
+                          <Scrim kind="foot-soft" className="h-[70%]" />
+                          <span aria-hidden className={cn(styles.tileRing, 'absolute inset-0 rounded-[18px]')} />
+                          <span aria-hidden className={cn(styles.tick, 'absolute right-2 top-2 grid size-6 place-items-center rounded-full bg-sun text-night')}>
+                            <Check className="size-3.5" strokeWidth={3} />
                           </span>
-                          <span className="absolute inset-x-3 bottom-3 font-display text-[1.125rem] leading-[1.12] text-paper">{place.name}</span>
+                          <span className="absolute inset-x-3 bottom-2.5 font-display text-[1.0625rem] leading-[1.12] text-paper @lg:bottom-3 @lg:text-[1.125rem]">{place.name}</span>
                         </label>
                       </li>
                     ))}
@@ -443,18 +439,18 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
 
               <fieldset>
                 <legend className={legendClass}>{t('interests.legend')}</legend>
-                <ul className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+                <ul className="flex flex-wrap gap-2">
                   {INTEREST_TILES.map((tile) => (
                     <li key={tile.key}>
-                      <label className={cn(styles.option, 'relative flex h-full min-h-12 cursor-pointer items-center gap-2.5 rounded-[10px] border border-ink/20 py-1 pl-1 pr-3 sm:gap-3 sm:pr-4')}>
+                      <label className={cn(styles.pick, 'relative flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-ink/13 bg-paper py-1 pl-1 pr-3.5 text-[0.9375rem] font-medium leading-none text-ink')}>
                         <input type="checkbox" name="interests" value={tile.key} className="sr-only" />
-                        <span className="relative size-10 shrink-0 overflow-hidden rounded-[7px]">
-                          <Photo name={tile.photo} alt="" fill quality={45} sizes="40px" />
-                          <span aria-hidden className={cn(styles.dot, 'absolute inset-0 grid place-items-center bg-teal/85 text-paper')}>
+                        <span className="relative size-8 shrink-0 overflow-hidden rounded-full">
+                          <Photo name={tile.photo} alt="" fill quality={45} sizes="32px" />
+                          <span aria-hidden className={cn(styles.pickTick, 'absolute inset-0 grid place-items-center bg-paper text-teal')}>
                             <Check className="size-4" strokeWidth={3} />
                           </span>
                         </span>
-                        <span className="min-w-0 hyphens-auto break-words text-[0.9375rem] font-medium leading-tight text-ink">{t(`interests.${tile.key}`)}</span>
+                        {t(`interests.${tile.key}`)}
                       </label>
                     </li>
                   ))}
@@ -468,11 +464,11 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
             <>
               <fieldset>
                 <legend className={legendClass}>{t('when.datesLegend')}</legend>
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-2 gap-3 @lg:gap-5">
                   <Field label={f('fields.travelStart')} name="travelStart" type="date" min={minDate} max={maxDate} error={errors.travelStart} />
                   <Field label={f('fields.travelEnd')} name="travelEnd" type="date" min={minDate} max={maxDate} error={errors.travelEnd} />
                 </div>
-                <CheckField label={f('fields.datesFlexible')} name="datesFlexible" hint={f('fields.datesFlexibleHint')} className="mt-4" />
+                <CheckField label={f('fields.datesFlexible')} name="datesFlexible" hint={f('fields.datesFlexibleHint')} className="mt-3" />
                 <Field
                   label={t('when.windowLabel')}
                   name="travelWindow"
@@ -480,13 +476,13 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
                   placeholder={t('when.windowPlaceholder')}
                   optional={f('fields.optional')}
                   error={errors.travelWindow}
-                  className="mt-4"
+                  className="mt-5"
                 />
               </fieldset>
 
               <fieldset>
                 <legend className={legendClass}>{t('when.partyLegend')}</legend>
-                <div className="flex flex-wrap gap-x-10 gap-y-5">
+                <div className={cn(groupClass, 'divide-y divide-ink/8 @lg:max-w-md')}>
                   <Counter label={f('fields.adults')} name="adults" min={1} max={50} defaultValue={2} fewerLabel={f('fields.fewer')} moreLabel={f('fields.more')} error={errors.adults} />
                   <Counter
                     label={f('fields.children')}
@@ -509,40 +505,40 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
             <>
               <fieldset>
                 <legend className={legendClass}>{t('style.tierLegend')}</legend>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-2.5 @xl:grid-cols-2 @xl:gap-3">
                   {TIERS.map((value) => (
-                    <label key={value} className={cn(styles.option, 'flex cursor-pointer gap-3.5 rounded-[14px] border border-ink/20 p-4')}>
+                    <label key={value} className={optionCard}>
                       <input type="radio" name="accommodationTier" value={value} className="sr-only" />
-                      <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink/35">
+                      <span aria-hidden className={cn(radioDot, 'mt-0.5')}>
                         <span className={cn(styles.dot, 'size-2.5 rounded-full bg-teal')} />
                       </span>
                       <span>
-                        <span className="block font-semibold text-ink">{m(`enums.accommodationTier.${value}`)}</span>
-                        <span className="mt-1 block text-[0.9375rem] leading-relaxed text-ink/65">{t(`style.tiers.${value}`)}</span>
+                        <span className="block font-semibold leading-snug text-ink">{m(`enums.accommodationTier.${value}`)}</span>
+                        <span className="mt-1 block text-[0.9375rem] leading-snug text-ink/65">{t(`style.tiers.${value}`)}</span>
                       </span>
                     </label>
                   ))}
-                  <label className={cn(styles.option, 'flex cursor-pointer gap-3.5 rounded-[14px] border border-dashed border-ink/25 p-4 sm:col-span-2')}>
+                  <label className={cn(optionCard, '@xl:col-span-2')}>
                     <input type="radio" name="accommodationTier" value="" defaultChecked className="sr-only" />
-                    <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink/35">
+                    <span aria-hidden className={cn(radioDot, 'mt-0.5')}>
                       <span className={cn(styles.dot, 'size-2.5 rounded-full bg-teal')} />
                     </span>
                     <span>
-                      <span className="block font-semibold text-ink">{t('style.tierOpen')}</span>
-                      <span className="mt-1 block text-[0.9375rem] leading-relaxed text-ink/65">{t('style.tierOpenHint')}</span>
+                      <span className="block font-semibold leading-snug text-ink">{t('style.tierOpen')}</span>
+                      <span className="mt-1 block text-[0.9375rem] leading-snug text-ink/65">{t('style.tierOpenHint')}</span>
                     </span>
                   </label>
                 </div>
-                {errors.accommodationTier && <p className={cn('mt-2 text-sm font-medium', styles.error)}>{errors.accommodationTier}</p>}
+                <FieldNote id="f-accommodationTier" error={errors.accommodationTier} />
               </fieldset>
 
               <fieldset>
                 <legend className={cn(legendClass, '!mb-1')}>{t('style.budgetLegend')}</legend>
-                <p className="mb-4 text-sm text-ink/60">{t('style.budgetHint')}</p>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_1fr_9rem]">
+                <p className="mb-4 text-sm leading-snug text-ink/60">{t('style.budgetHint')}</p>
+                <div className="grid grid-cols-[1fr_1fr_6.5rem] gap-3 @lg:grid-cols-[1fr_1fr_9rem] @lg:gap-4">
                   <Field label={t('style.budgetMin')} name="budgetMin" inputMode="decimal" maxLength={12} autoComplete="off" error={errors.budgetMin} />
                   <Field label={t('style.budgetMax')} name="budgetMax" inputMode="decimal" maxLength={12} autoComplete="off" error={errors.budgetMax} />
-                  <Select label={t('style.budgetCurrency')} name="budgetCurrency" defaultValue={defaultCurrency} error={errors.budgetCurrency} className="col-span-2 sm:col-span-1">
+                  <Select label={t('style.budgetCurrency')} name="budgetCurrency" defaultValue={defaultCurrency} error={errors.budgetCurrency}>
                     {currencies.map((code) => (
                       <option key={code} value={code}>
                         {code}
@@ -555,7 +551,7 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
               <TextArea
                 label={t('style.requirements')}
                 name="specialRequirements"
-                rows={4}
+                rows={3}
                 maxLength={2000}
                 hint={t('style.requirementsHint')}
                 optional={f('fields.optional')}
@@ -567,7 +563,7 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
           {shell(
             3,
             <>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-5 @xl:grid-cols-2">
                 <Field label={f('fields.fullName')} name="fullName" autoComplete="name" required maxLength={120} error={errors.fullName} />
                 <Field label={f('fields.email')} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={200} error={errors.email} />
                 <Field
@@ -586,7 +582,7 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
               <TextArea
                 label={t('you.comments')}
                 name="comments"
-                rows={4}
+                rows={3}
                 maxLength={3000}
                 hint={t('you.commentsHint')}
                 optional={f('fields.optional')}
@@ -599,18 +595,21 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
             shell(
               4,
               <>
-                <dl className="border-t border-ink/15">
+                <dl className={cn(groupClass, 'divide-y divide-ink/8')}>
                   {reviewRows.map((row) => (
-                    <div key={row.key} className="grid grid-cols-[5.5rem_1fr_auto] items-baseline gap-x-3 border-b border-ink/15 py-3.5 sm:grid-cols-[8.5rem_1fr_auto]">
-                      <dt className="text-sm text-ink/60">{row.label}</dt>
-                      <dd className="min-w-0 break-words font-medium text-ink">{row.value || <span className="font-normal text-ink/45">{t('review.empty')}</span>}</dd>
-                      <dd>
+                    <div key={row.key} className="flex items-start gap-3 py-2.5 pl-4 pr-2 @lg:py-3 @lg:pl-5">
+                      <div className="min-w-0 flex-1 py-1 @lg:grid @lg:grid-cols-[8rem_1fr] @lg:items-baseline @lg:gap-x-4">
+                        <dt className="text-[0.8125rem] leading-snug text-ink/60 @lg:text-sm">{row.label}</dt>
+                        <dd className="mt-0.5 min-w-0 break-words font-medium leading-snug text-ink @lg:mt-0">
+                          {row.value || <span className="font-normal text-ink/45">{t('review.empty')}</span>}
+                        </dd>
+                      </div>
+                      <dd className="shrink-0">
                         <button
                           type="button"
                           onClick={() => go(row.step)}
-                          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal"
+                          className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-semibold text-teal transition-colors hover:bg-teal/10"
                         >
-                          <Pencil aria-hidden className="size-3.5" />
                           {t('review.edit')}
                           <span className="sr-only">: {row.label}</span>
                         </button>
@@ -618,78 +617,88 @@ export function TripPlanner({ locale, token, send, sendPlain, failure, destinati
                     </div>
                   ))}
                 </dl>
-                <p className="rounded-[10px] border-l-4 border-sun bg-sand px-4 py-3 text-[0.9375rem] leading-relaxed text-ink/85">{t('review.note')}</p>
+                <PlainNote>{t('review.note')}</PlainNote>
               </>,
             )}
 
           {enhanced ? (
-            <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 -mx-4 mt-10 border-t border-ink/15 bg-paper/95 px-4 py-3 backdrop-blur-sm md:static md:mx-0 md:bg-transparent md:px-0 md:pb-0 md:pt-6 md:backdrop-blur-none">
+            <div
+              data-action-bar
+              className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-ink/10 bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md md:static md:mx-0 md:mt-10 md:bg-transparent md:px-0 md:pb-0 md:pt-6 md:backdrop-blur-none"
+            >
               <Notice state={shownState} className="mb-3" />
-              <div className="flex items-center justify-between gap-3">
-                {step > 0 ? (
-                  <button type="button" onClick={() => go(step - 1)} className={buttonClass('ghost', 'md', '!text-ink hover:!bg-ink/5 !px-3')}>
+              <div className="flex items-center gap-2.5">
+                {step > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => go(step - 1)}
+                    className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-ink/15 px-4 text-[0.95rem] font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5 md:px-5"
+                  >
                     <ArrowLeft aria-hidden className="size-4" />
                     {t('nav.back')}
                   </button>
-                ) : (
-                  <span />
                 )}
                 {step < LAST ? (
-                  <button type="button" onClick={next} className={buttonClass('primary', 'md', paperSubmitClass)}>
+                  <button
+                    type="button"
+                    onClick={next}
+                    className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-teal px-7 text-[0.95rem] font-semibold text-paper transition-colors hover:bg-forest active:bg-deep md:ml-auto md:flex-none"
+                  >
                     {t('nav.next')}
                     <ArrowRight aria-hidden className="size-4" />
                   </button>
                 ) : (
-                  <SubmitButton pending={form.pending} className={paperSubmitClass}>
+                  <SubmitButton pending={form.pending} className={cn(paperSubmitClass, 'flex-1 md:ml-auto md:flex-none')}>
                     {form.pending ? f('sending') : t('nav.send')}
+                    {!form.pending && <ArrowRight aria-hidden className="size-4" />}
                   </SubmitButton>
                 )}
               </div>
             </div>
           ) : (
-            <div className="mt-12 border-t border-ink/15 pt-8">
-              <p className="mb-5 rounded-[10px] border-l-4 border-sun bg-sand px-4 py-3 text-[0.9375rem] leading-relaxed text-ink/85">{t('review.note')}</p>
+            <div className="mt-10 border-t border-ink/12 pt-8">
+              <PlainNote className="mb-5">{t('review.note')}</PlainNote>
               <Notice state={shownState} className="mb-4" />
-              <SubmitButton className={paperSubmitClass}>{t('nav.send')}</SubmitButton>
+              <SubmitButton className={cn(paperSubmitClass, 'w-full md:w-auto')}>{t('nav.send')}</SubmitButton>
             </div>
           )}
         </form>
       </div>
 
-      <aside aria-labelledby="planner-summary-heading" className="hidden lg:col-span-4 lg:block">
-        <div className="sticky top-28 overflow-hidden rounded-[14px] bg-deep text-sand">
-          <div className="relative aspect-[16/10] overflow-hidden">
+      {/* The trip so far, kept like a ticket beside the form. Phones see the same lines on the review step. */}
+      <aside aria-labelledby="planner-summary-heading" className="hidden md:col-span-5 md:block lg:col-span-4">
+        <div className="sticky top-24 overflow-hidden rounded-card border border-ink/8 bg-paper shadow-card">
+          <div className="relative aspect-[16/10] overflow-hidden bg-deep">
             {headPlace?.imageUrl ? (
-              <Photo key={headPlace.slug} src={headPlace.imageUrl} alt="" fill quality={60} sizes="30vw" className={styles.summaryLine} />
+              <Photo key={headPlace.slug} src={headPlace.imageUrl} alt="" fill quality={60} sizes="(min-width: 1024px) 30vw, 40vw" className={styles.summaryLine} />
             ) : (
-              <Photo name="giraffes-balloon" alt="" fill quality={60} sizes="30vw" />
+              <Photo name="giraffes-balloon" alt="" fill quality={60} sizes="(min-width: 1024px) 30vw, 40vw" />
             )}
-            <span aria-hidden className="card-scrim absolute inset-0" />
+            <Scrim kind="foot" className="h-[72%]" />
             <div className="absolute inset-x-5 bottom-4">
               <p aria-hidden className="-rotate-2 font-script text-[1.5rem] leading-none text-sun">
                 {t('summary.note')}
               </p>
-              <h2 id="planner-summary-heading" className="mt-1 text-[1.6rem] leading-tight text-paper">
+              <h2 id="planner-summary-heading" className="mt-1 text-[1.5rem] leading-tight text-paper">
                 {t('summary.title')}
               </h2>
             </div>
           </div>
-          <div className="relative isolate p-5 xl:p-6">
-            <div aria-hidden className="contour-lines-light pointer-events-none absolute inset-0 -z-10" />
-            {nothingChosen && <p className="mb-4 text-[0.9375rem] leading-relaxed text-mist">{t('summary.empty')}</p>}
+          <div className="px-5 pb-5 pt-4">
+            {nothingChosen && <p className="pb-1 text-[0.9375rem] leading-relaxed text-ink/65">{t('summary.empty')}</p>}
             <dl aria-live="polite">
               {rows
                 .filter((row) => row.value)
                 .map((row) => (
-                  <div key={row.key} className={cn(styles.summaryLine, 'grid grid-cols-[5rem_1fr] gap-x-3 border-t py-2.5 hairline first:border-t-0')}>
-                    <dt className="text-sm text-mist">{row.label}</dt>
-                    <dd className="min-w-0 break-words text-[0.9375rem] leading-snug text-paper">{row.value}</dd>
+                  <div key={row.key} className={cn(styles.summaryLine, 'grid grid-cols-[4.75rem_1fr] gap-x-3 border-t border-ink/10 py-2.5 first:border-t-0')}>
+                    <dt className="text-sm text-ink/55">{row.label}</dt>
+                    <dd className="min-w-0 break-words text-[0.9375rem] font-medium leading-snug text-ink">{row.value}</dd>
                   </div>
                 ))}
             </dl>
-            <p className="mt-4 border-t pt-4 text-sm text-mist hairline">
+            <p className="mt-3 border-t border-dashed border-ink/20 pt-4 text-sm leading-relaxed text-ink/65">
               {t('help.title')}{' '}
-              <Link href="/contact" className="font-semibold text-paper underline decoration-sun/60 underline-offset-4 hover:decoration-sun">
+              <Link href="/contact" className="font-semibold text-teal underline decoration-teal/35 underline-offset-4 hover:decoration-teal">
                 {t('help.link')}
               </Link>
             </p>

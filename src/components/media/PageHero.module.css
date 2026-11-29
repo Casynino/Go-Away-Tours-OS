@@ -1,0 +1,101 @@
+/* The framed hero: one large rounded picture that sits on the living backdrop like a big app card. */
+
+.frame {
+  /* Safari can let a moving photo or a video spill past rounded corners; its own layer keeps the clip exact. */
+  transform: translateZ(0);
+}
+
+/* The only darkening on the picture. `.shade` lies exactly behind the text block; `.shadeFade` is the soft
+   edge above it. Everything higher up is left clear. */
+.shade,
+.shadeFade {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.shade { inset-block: 0; }
+.shadeFade { bottom: 100%; }
+.shade {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 92%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 80%, transparent) 50%,
+    color-mix(in oklab, var(--color-night) 66%, transparent) 100%
+  );
+}
+.shadeFade {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 66%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 48%, transparent) 26%,
+    color-mix(in oklab, var(--color-night) 26%, transparent) 54%,
+    color-mix(in oklab, var(--color-night) 9%, transparent) 80%,
+    transparent 100%
+  );
+}
+/* Only the title sits on the picture (the rest is on the sheet, or there is nothing else): large type needs less. */
+.shade.light {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 78%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 68%, transparent) 55%,
+    color-mix(in oklab, var(--color-night) 56%, transparent) 100%
+  );
+}
+.shadeFade.light {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-night) 56%, transparent) 0%,
+    color-mix(in oklab, var(--color-night) 38%, transparent) 28%,
+    color-mix(in oklab, var(--color-night) 19%, transparent) 56%,
+    color-mix(in oklab, var(--color-night) 6%, transparent) 82%,
+    transparent 100%
+  );
+}
+/* From iPad landscape up the text keeps to the left, so the right of the picture is let through. */
+@media (min-width: 64rem) {
+  .shade,
+  .shadeFade {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 56%, rgb(0 0 0 / 0.26) 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 56%, rgb(0 0 0 / 0.26) 100%);
+  }
+}
+
+/* Breadcrumb as a small glass capsule on the picture: readable on any photo without darkening it. */
+.crumb {
+  display: inline-flex;
+  max-width: 100%;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-paper) 22%, transparent);
+  background: color-mix(in oklab, var(--color-night) 62%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.8125rem;
+}
+.crumb :global(ol) {
+  flex-wrap: nowrap;
+  min-width: 0;
+  font-size: inherit;
+  color: color-mix(in oklab, var(--color-paper) 88%, transparent);
+}
+.crumb :global(li) { flex-shrink: 0; }
+.crumb :global(li:last-child) { flex-shrink: 1; }
+.crumb :global(li > span[aria-hidden]) { color: color-mix(in oklab, var(--color-paper) 45%, transparent); }
+/* A video hero has its pause control at the top right: the breadcrumb stops short of it. The room to leave
+   (just the button, or the button and its ticks) is passed in from the component. */
+.crumbBesideControl { max-width: calc(100% - var(--crumb-gap-narrow, 4.5rem)); }
+@media (min-width: 48rem) {
+  .crumbBesideControl { max-width: calc(100% - var(--crumb-gap, 10.5rem)); }
+}
+/* From iPad landscape up the control moves to the bottom corner, unless a sheet sits there. */
+@media (min-width: 64rem) {
+  .crumbFreeWide { max-width: 100%; }
+}
+@media (pointer: fine) {
+  .crumb :global(a),
+  .crumb :global(li > span:not([aria-hidden])) { min-height: 2.25rem; }
+}
+
+/* The handwritten note sits where the shade is thin: a tight shadow keeps it readable on a bright sky. */
+.note { text-shadow: 0 1px 2px rgb(3 26 26 / 0.5); }

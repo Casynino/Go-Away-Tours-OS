@@ -11,12 +11,12 @@
       "DAY_TRIP": "Excursiones de un día"
     },
     "intros": {
-      "ALL": "Safaris, ascensiones al Kilimanjaro, días en Zanzíbar y salidas cortas desde Moshi. Cada uno es un punto de partida: las fechas, el ritmo y el alojamiento se deciden con usted.",
-      "SAFARI": "Safaris por los parques del norte y más allá, desde un fin de semana largo hasta una semana entera en la sabana. Cada ruta puede hacerse en privado, en sus fechas.",
-      "KILIMANJARO": "Las rutas de subida a la montaña y los días que requiere cada una. Más días significan más tiempo para acostumbrarse a la altitud.",
+      "ALL": "Safaris, ascensiones al Kilimanjaro, vacaciones en Zanzíbar y excursiones de un día, todo planeado desde Moshi.",
+      "SAFARI": "Safaris por los parques del norte y más allá, en privado y en sus fechas.",
+      "KILIMANJARO": "Las rutas de subida a la montaña y los días que requiere cada una.",
       "ZANZIBAR": "Días de playa, Stone Town y el arrecife, por sí solos o al terminar un safari.",
-      "CULTURAL_ADVENTURE": "Caminatas por aldeas, tiempo con la gente que vive junto a los parques y algunas formas de ver el país sin vehículo.",
-      "DAY_TRIP": "Salida por la mañana y regreso por la tarde. Ideal para un día libre antes de una ascensión o después de un safari."
+      "CULTURAL_ADVENTURE": "Caminatas por aldeas y tiempo con la gente que vive junto a los parques.",
+      "DAY_TRIP": "Salida por la mañana y regreso por la tarde."
     },
     "metaTitles": {
       "ALL": "Viajes y safaris en Tanzania",
@@ -40,6 +40,7 @@
     "filters": {
       "title": "Afinar la búsqueda",
       "toggle": "Filtros",
+      "close": "Cerrar los filtros",
       "activeCount": "{count, plural, one {# activo} other {# activos}}",
       "search": "Buscar",
       "searchPlaceholder": "Serengeti, Lemosho, luna de miel",
@@ -77,7 +78,8 @@
       "title": "Un viaje no tiene por qué estar en esta página",
       "body": "Más largo, más corto, otro parque, un día de descanso a mitad de camino. Díganoslo y lo preparamos a medida.",
       "cta": "Planee su viaje"
-    }
+    },
+    "window": "Aquí, cada viaje es un punto de partida."
   },
   "detail": {
     "nav": {
@@ -117,6 +119,7 @@
     "overview": {
       "eyebrow": "Resumen",
       "title": "Sobre este viaje",
+      "readMore": "Leer la descripción completa",
       "highlightsTitle": "Lo que destaca",
       "note": "en pocas palabras",
       "placesTitle": "Lugares de este viaje"
@@ -200,6 +203,7 @@
       "title": "Viajes parecidos a este",
       "viewAll": "Todos los viajes",
       "railLabel": "Viajes relacionados"
-    }
+    },
+    "window": "Cada día de este plan todavía se puede cambiar."
   }
 }

@@ -1,0 +1,72 @@
+/* Scrims for text over photographs and video. Each one darkens only the part of the picture the text sits on
+   and leaves the rest of the frame clear. Colour comes from the night token; nothing here is a flat wash. */
+
+.foot,
+.footSoft,
+.corner,
+.head {
+  --scrim: var(--color-night);
+  pointer-events: none;
+}
+
+/* Along the bottom edge: for a title and a few lines of text. Eased so the top of the fade has no visible line. */
+.foot {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--scrim) 90%, transparent) 0%,
+    color-mix(in oklab, var(--scrim) 84%, transparent) 30%,
+    color-mix(in oklab, var(--scrim) 68%, transparent) 52%,
+    color-mix(in oklab, var(--scrim) 40%, transparent) 72%,
+    color-mix(in oklab, var(--scrim) 14%, transparent) 88%,
+    transparent 100%
+  );
+}
+
+/* The same shape, lighter: for a card title on a small photo. */
+.footSoft {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--scrim) 86%, transparent) 0%,
+    color-mix(in oklab, var(--scrim) 72%, transparent) 34%,
+    color-mix(in oklab, var(--scrim) 38%, transparent) 64%,
+    color-mix(in oklab, var(--scrim) 10%, transparent) 86%,
+    transparent 100%
+  );
+}
+
+/* Bottom left corner: for a text block that sits low and to the left, with the right and the top left clear. */
+.corner {
+  background:
+    radial-gradient(
+      ellipse 85% 95% at 0% 100%,
+      color-mix(in oklab, var(--scrim) 88%, transparent) 0%,
+      color-mix(in oklab, var(--scrim) 74%, transparent) 34%,
+      color-mix(in oklab, var(--scrim) 40%, transparent) 62%,
+      transparent 100%
+    ),
+    linear-gradient(to top, color-mix(in oklab, var(--scrim) 46%, transparent) 0%, transparent 34%);
+}
+
+/* A light shade under the site header, so the logo and links read on a bright sky. */
+.head {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--scrim) 34%, transparent) 0%,
+    color-mix(in oklab, var(--scrim) 14%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* On phones the text block spans the full width, so the corner scrim becomes a plain foot. */
+@media (max-width: 47.99rem) {
+  .corner {
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--scrim) 90%, transparent) 0%,
+      color-mix(in oklab, var(--scrim) 80%, transparent) 34%,
+      color-mix(in oklab, var(--scrim) 48%, transparent) 58%,
+      color-mix(in oklab, var(--scrim) 12%, transparent) 78%,
+      transparent 92%
+    );
+  }
+}

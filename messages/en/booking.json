@@ -36,7 +36,11 @@
     "selected": "Selected trip",
     "view": "See the full itinerary",
     "results": "{count, plural, one {# trip} other {# trips}}",
-    "empty": "Our trips are being updated. Send the request anyway and tell us what you are looking for."
+    "empty": "Our trips are being updated. Send the request anyway and tell us what you are looking for.",
+    "all": "All",
+    "showAll": "Show all {count} trips",
+    "showFewer": "Show fewer",
+    "filter": "Filter trips by type"
   },
   "departure": {
     "legend": "Departure",
@@ -88,5 +92,24 @@
     "title": "Nothing here quite fits?",
     "body": "Plan your own route with us, step by step.",
     "link": "Open the trip planner"
-  }
+  },
+  "summary": {
+    "title": "Your request",
+    "note": "ask first",
+    "trip": "Trip",
+    "request": "Request",
+    "intent": {
+      "book": "Booking request",
+      "price": "Quotation"
+    },
+    "when": "When",
+    "who": "Who",
+    "style": "Preferences",
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "children": "{count, plural, one {# child} other {# children}}",
+    "from": "from {date}",
+    "flexible": "flexible",
+    "flexibleOnly": "Dates open"
+  },
+  "window": "Ask freely. Nothing is booked until you say so."
 }

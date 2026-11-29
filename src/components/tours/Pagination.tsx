@@ -21,7 +21,7 @@ function pageList(page: number, pageCount: number): Array<number | 'gap'> {
 }
 
 const STEP =
-  'inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-ink/20 px-4 text-[0.95rem] font-semibold text-ink transition-colors hover:border-ink/55 hover:bg-ink/5 focus-visible:outline-teal';
+  'inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 bg-paper px-4 text-[0.94rem] font-semibold text-ink transition-colors hover:border-ink/40 focus-visible:outline-teal';
 
 export function Pagination({ query, page, pageCount }: Props) {
   const t = useTranslations('packages.list.pagination');
@@ -29,19 +29,19 @@ export function Pagination({ query, page, pageCount }: Props) {
   if (pageCount <= 1) return null;
 
   return (
-    <nav aria-label={t('label')} className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-ink/15 pt-6">
-      <p className="text-sm text-ink/65 sm:order-2">{m('pageOf', { page, pageCount })}</p>
+    <nav aria-label={t('label')} className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/10 pt-5 md:mt-12 md:pt-6">
+      <p className="sr-only">{m('pageOf', { page, pageCount })}</p>
 
       {page > 1 ? (
-        <Link href={tourHref({ ...query, page: page - 1 })} rel="prev" className={cn(STEP, 'group sm:order-1')}>
-          <ArrowLeft aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
-          {t('previous')}
+        <Link href={tourHref({ ...query, page: page - 1 })} rel="prev" className={cn(STEP, 'group order-1 max-sm:w-11 max-sm:justify-center max-sm:px-0')}>
+          <ArrowLeft aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" strokeWidth={1.75} />
+          <span className="max-sm:sr-only">{t('previous')}</span>
         </Link>
       ) : (
-        <span className="hidden sm:order-1 sm:block sm:w-28" aria-hidden />
+        <span className="order-1 w-11 sm:w-28" aria-hidden />
       )}
 
-      <ol className="order-last flex w-full items-center justify-center gap-1 sm:order-2 sm:w-auto">
+      <ol className="order-2 flex items-center justify-center gap-1">
         {pageList(page, pageCount).map((item, i) =>
           item === 'gap' ? (
             <li key={`gap-${i}`} aria-hidden className="px-1 text-ink/45">
@@ -54,8 +54,8 @@ export function Pagination({ query, page, pageCount }: Props) {
                 aria-label={item === page ? t('current', { page: item }) : t('page', { page: item })}
                 aria-current={item === page ? 'page' : undefined}
                 className={cn(
-                  'grid size-11 place-items-center rounded-[10px] font-display text-lg transition-colors focus-visible:outline-teal',
-                  item === page ? 'bg-teal text-paper' : 'text-ink hover:bg-ink/8',
+                  'grid size-11 place-items-center rounded-full text-[0.95rem] font-semibold transition-colors focus-visible:outline-teal',
+                  item === page ? 'bg-teal text-paper' : 'text-ink/75 hover:bg-ink/6 hover:text-ink',
                 )}
               >
                 {item}
@@ -66,12 +66,12 @@ export function Pagination({ query, page, pageCount }: Props) {
       </ol>
 
       {page < pageCount ? (
-        <Link href={tourHref({ ...query, page: page + 1 })} rel="next" className={cn(STEP, 'group sm:order-3')}>
-          {t('next')}
-          <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+        <Link href={tourHref({ ...query, page: page + 1 })} rel="next" className={cn(STEP, 'group order-3 max-sm:w-11 max-sm:justify-center max-sm:px-0')}>
+          <span className="max-sm:sr-only">{t('next')}</span>
+          <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.75} />
         </Link>
       ) : (
-        <span className="hidden sm:order-3 sm:block sm:w-28" aria-hidden />
+        <span className="order-3 w-11 sm:w-28" aria-hidden />
       )}
     </nav>
   );

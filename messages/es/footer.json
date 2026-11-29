@@ -16,5 +16,7 @@
   "hours": "Horario",
   "follow": "Síguenos",
   "newTab": "se abre en una pestaña nueva",
-  "rights": "© {year} {name}. Todos los derechos reservados."
+  "rights": "© {year} {name}. Todos los derechos reservados.",
+  "newsletterTitle": "Cartas desde Moshi",
+  "newsletterIntro": "Un correo de vez en cuando sobre temporadas, rutas e ideas de viaje. Nada más."
 }

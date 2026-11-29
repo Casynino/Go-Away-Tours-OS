@@ -11,10 +11,11 @@
     "hero": {
       "eyebrow": "Safaris en Tanzanie",
       "title": "Des journées qui commencent avant le soleil",
-      "intro": "Un café dans le noir, le toit ouvert, et la plaine qui vire à l’or quand on prend la piste. Ici, un safari, ce sont des réveils matinaux et de longues vues sur le Serengeti, le cratère du Ngorongoro, Tarangire et tout le pays entre les deux. Nous les préparons depuis Moshi, selon vos dates.",
+      "intro": "Des safaris dans le Serengeti, le cratère du Ngorongoro et Tarangire, préparés depuis Moshi selon vos dates.",
       "note": "twende, on y va",
       "browse": "Voir les safaris"
     },
+    "window": "Un café dans le noir, le toit ouvert, et la plaine qui vire à l’or.",
     "styles": {
       "eyebrow": "Votre façon de voyager",
       "title": "Les mêmes parcs, à votre manière",
@@ -101,10 +102,11 @@
     "hero": {
       "eyebrow": "Ascension du Kilimandjaro",
       "title": "Le toit de l’Afrique, un pas lent après l’autre",
-      "intro": "Le pic Uhuru culmine à 5 895 m au-dessus de la mer, et on y monte à pied. Ni corde, ni technique d’escalade. Ce que la montagne demande, c’est du temps, de la patience et une voie qui vous convient. Nous préparons les ascensions depuis Moshi, la ville à son pied.",
+      "intro": "Le pic Uhuru culmine à 5 895 m et on y monte à pied : ni corde, ni escalade. Il demande du temps, de la patience et la bonne voie.",
       "note": "pole pole",
       "compare": "Comparer les voies"
     },
+    "window": "Sur cette montagne, personne ne se presse.",
     "explorer": {
       "eyebrow": "Explorateur de voies",
       "title": "Choisissez une voie, puis comptez les jours",
@@ -131,6 +133,8 @@
       "itinerary": "Voir l’itinéraire complet",
       "quote": "Demander des dates et un prix",
       "scroll": "Faites glisser le graphique pour suivre la voie.",
+      "previousDay": "Jour précédent",
+      "nextDay": "Jour suivant",
       "emptyTitle": "Nos itinéraires d’ascension sont en cours de rédaction",
       "emptyBody": "En attendant, dites-nous quand vous aimeriez monter et de combien de jours vous disposez. Nous vous proposerons une voie et le programme jour par jour."
     },
@@ -168,10 +172,11 @@
     "hero": {
       "eyebrow": "Séjours à Zanzibar",
       "title": "Après la poussière, la mer",
-      "intro": "Une eau tiède, du sable blanc, des boutres qui sortent au crépuscule et une vieille ville de pierre qui sent encore le clou de girofle. Venez quelques jours à la fin d’un safari, ou faites de l’île tout le voyage.",
+      "intro": "Une eau tiède, du sable blanc et une vieille ville de pierre qui sent encore le clou de girofle. Quelques jours après un safari, ou tout le voyage.",
       "note": "karibu Zanzibar",
       "browse": "Voir les séjours à Zanzibar"
     },
+    "window": "Les boutres sortent au crépuscule. Vous pouvez être à bord.",
     "ways": {
       "eyebrow": "Façons d’en profiter",
       "title": "Choisissez votre rythme sur l’île",
@@ -222,10 +227,11 @@
     "hero": {
       "eyebrow": "Excursions à la journée",
       "title": "Départ le matin, retour le soir",
-      "intro": "Une cascade et une plantation de café sur les pentes du Kilimandjaro, des sources chaudes en pays sec, un parc national à une heure de route. De courtes sorties pour la veille d’une ascension, le lendemain d’un safari ou une journée libre à Moshi. Les expériences culturelles et d’aventure sont ici aussi.",
+      "intro": "Cascades, plantations de café, sources chaudes et un parc national à une heure de route. De courtes sorties, des visites culturelles et de petites aventures pour une journée libre à Moshi.",
       "note": "prenez un maillot",
       "browse": "Voir les excursions"
     },
+    "window": "Une journée libre suffit pour une cascade et une plantation de café.",
     "filter": {
       "eyebrow": "Choisir une sortie",
       "title": "De courtes sorties, classées par durée",

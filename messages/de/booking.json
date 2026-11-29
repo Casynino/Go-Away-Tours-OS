@@ -36,7 +36,11 @@
     "selected": "Gewählte Reise",
     "view": "Ganzen Reiseverlauf ansehen",
     "results": "{count, plural, one {# Reise} other {# Reisen}}",
-    "empty": "Unsere Reisen werden gerade aktualisiert. Senden Sie die Anfrage trotzdem und schreiben Sie uns, was Sie suchen."
+    "empty": "Unsere Reisen werden gerade aktualisiert. Senden Sie die Anfrage trotzdem und schreiben Sie uns, was Sie suchen.",
+    "all": "Alle",
+    "showAll": "Alle {count} Reisen zeigen",
+    "showFewer": "Weniger zeigen",
+    "filter": "Reisen nach Art filtern"
   },
   "departure": {
     "legend": "Termin",
@@ -88,5 +92,24 @@
     "title": "Passt nichts so richtig?",
     "body": "Planen Sie Ihre eigene Route mit uns, Schritt für Schritt.",
     "link": "Reiseplaner öffnen"
-  }
+  },
+  "summary": {
+    "title": "Ihre Anfrage",
+    "note": "erst fragen",
+    "trip": "Reise",
+    "request": "Anfrage",
+    "intent": {
+      "book": "Buchungsanfrage",
+      "price": "Angebot"
+    },
+    "when": "Wann",
+    "who": "Wer",
+    "style": "Wünsche",
+    "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+    "children": "{count, plural, one {# Kind} other {# Kinder}}",
+    "from": "ab {date}",
+    "flexible": "flexibel",
+    "flexibleOnly": "Daten offen"
+  },
+  "window": "Fragen Sie ganz unverbindlich. Gebucht wird erst, wenn Sie zusagen."
 }

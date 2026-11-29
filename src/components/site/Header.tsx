@@ -1,60 +1,135 @@
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
-import { Logo } from '@/components/brand/Logo';
-import { PHOTOS } from '@/lib/media';
-import { getSettings } from '@/lib/settings';
-import { ButtonLink } from './ButtonLink';
-import { HeaderFrame } from './HeaderFrame';
-import { MoreMenu, NavLink, type MoreGroup } from './HeaderNav';
-import { LocaleSwitcher } from './LocaleSwitcher';
-import { MORE_GROUPS, PRIMARY_NAV, ROUTES } from './nav';
+import { listDestinations } from '@/lib/catalog';
+import { PHOTOS, type PhotoName } from '@/lib/media';
+import { getSettings, whatsappLink } from '@/lib/settings';
+import { ROUTES, type NavKey } from './nav';
+import { SiteMenu, type MenuGroup, type MenuRow } from './SiteMenu';
+
+/** The small photograph beside each page in the menus. */
+const THUMBS: Record<Exclude<NavKey, 'home'>, PhotoName> = {
+  safaris: 'lion-pride',
+  kilimanjaro: 'kili-peak',
+  zanzibar: 'zanzibar-beach-palms',
+  dayTrips: 'manyara-lake',
+  tours: 'safari-vehicle-grass',
+  destinations: 'ngorongoro-view',
+  travelGuide: 'kili-trail',
+  faq: 'zebras-plain',
+  reviews: 'elephants-river',
+  about: 'kili-forest',
+  team: 'safari-vehicle-road',
+  contact: 'dhow-sunset',
+  plan: 'serengeti-balloons',
+  requestQuote: 'giraffe-golden',
+};
+
+const TRIPS = ['safaris', 'kilimanjaro', 'zanzibar', 'dayTrips', 'tours'] as const satisfies readonly NavKey[];
+const EXPLORE = ['destinations', 'travelGuide', 'faq', 'reviews'] as const satisfies readonly NavKey[];
+const COMPANY = ['about', 'team', 'contact'] as const satisfies readonly NavKey[];
+const KNOW = ['travelGuide', 'faq', 'reviews'] as const satisfies readonly NavKey[];
 
 /**
- * Site header. Fixed, so every page should open with a hero (or its own top padding) underneath it.
- * Phones get the logo and the language control here; the rest of the navigation is the bottom tab bar.
+ * Site header. Fixed and see-through over a hero, a slim solid bar once the page moves, so every page should
+ * open with a hero (or its own top padding) underneath it.
+ *
+ * On laptops and wider: two wide panels ("Safaris & trips", "Destinations") with photo rows and a feature
+ * card, and plain links for the rest. Below that: the burger and a full-screen menu. This server part only
+ * gathers the words, the photos and the contact details; SiteMenu does the opening and closing.
  */
 export async function Header() {
-  const [t, settings] = await Promise.all([getTranslations('nav'), getSettings()]);
-  const photo = PHOTOS['dhow-sunset'];
+  const [t, common, settings, places] = await Promise.all([
+    getTranslations('nav'),
+    getTranslations('common'),
+    getSettings(),
+    listDestinations({ limit: 5 }),
+  ]);
+  const { company, site } = settings;
 
-  const groups: MoreGroup[] = MORE_GROUPS.map((group) => ({
-    title: t(`groups.${group.id}`),
-    items: [
-      ...group.items.map((key) => ({ href: ROUTES[key], label: t(key), hint: t(`hints.${key}`) })),
-      // Destinations leaves the bar on iPad portrait, so it is listed here at that width.
-      ...(group.id === 'trips'
-        ? [{ href: ROUTES.destinations, label: t('destinations'), hint: t('hints.destinations'), hideFromLg: true }]
-        : []),
-    ],
-  }));
+  const row = (key: Exclude<NavKey, 'home'>): MenuRow => ({
+    href: ROUTES[key],
+    label: t(key),
+    hint: t(`hints.${key}`),
+    image: PHOTOS[THUMBS[key]].src,
+  });
+  const rows = (keys: readonly Exclude<NavKey, 'home'>[]) => keys.map(row);
+
+  // Destinations come from the database; with none published yet the panel simply lists the pages.
+  const allPlaces: MenuRow = { ...row('destinations'), label: t('panel.allDestinations'), hint: t('panel.allDestinationsHint') };
+  const placeRows: MenuRow[] = [
+    ...places.map((place) => ({
+      href: `${ROUTES.destinations}/${place.slug}`,
+      label: place.name,
+      hint: place.region ?? '',
+      image: place.heroImageUrl ?? PHOTOS[THUMBS.destinations].src,
+    })),
+    allPlaces,
+  ];
+
+  const sheet: MenuGroup[] = [
+    { title: t('panel.trips'), items: rows([...TRIPS, 'requestQuote']) },
+    { title: t('panel.explore'), items: rows(EXPLORE) },
+    { title: t('panel.company'), items: rows(COMPANY) },
+  ];
 
   return (
-    <HeaderFrame>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-safe md:h-[4.75rem] md:gap-3 lg:gap-6 lg:px-10">
-        <Link href="/" aria-label={t('homeLink')} className="shrink-0 rounded-[6px]">
-          <Logo className="h-11 w-auto md:h-[3.25rem]" priority />
-        </Link>
-
-        <nav aria-label={t('primaryLabel')} className="hidden min-w-0 flex-1 justify-center md:flex">
-          <ul className="flex items-center lg:gap-1">
-            {PRIMARY_NAV.map((key) => (
-              <li key={key} className={key === 'destinations' ? 'hidden lg:block' : undefined}>
-                <NavLink href={ROUTES[key]} label={t(key)} />
-              </li>
-            ))}
-            <li>
-              <MoreMenu label={t('more')} groups={groups} note={t('moreNote')} photo={{ src: photo.src, alt: photo.alt }} />
-            </li>
-          </ul>
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0 md:gap-2 lg:gap-3">
-          <LocaleSwitcher enabled={settings.site.enabledLocales} />
-          <ButtonLink href={ROUTES.plan} size="sm" className="max-md:hidden md:min-h-11 lg:px-5 lg:text-[0.95rem]">
-            {t('plan')}
-          </ButtonLink>
-        </div>
-      </div>
-    </HeaderFrame>
+    <SiteMenu
+      labels={{
+        home: t('homeLink'),
+        primary: t('primaryLabel'),
+        menu: t('menu'),
+        open: t('panel.open'),
+        close: t('close'),
+        contact: t('contactLabel'),
+        language: t('panel.language'),
+      }}
+      panels={[
+        {
+          id: 'trips',
+          label: t('panel.tripsTrigger'),
+          match: [ROUTES.safaris, ROUTES.kilimanjaro, ROUTES.zanzibar, ROUTES.dayTrips, ROUTES.tours, ROUTES.requestQuote],
+          groups: [{ title: t('panel.trips'), items: rows([...TRIPS, 'requestQuote']), columns: 3 }],
+          feature: {
+            href: ROUTES.plan,
+            kicker: t('panel.tripsKicker'),
+            title: t('panel.tripsTitle'),
+            action: t('plan'),
+            image: PHOTOS['serengeti-balloons'].src,
+          },
+        },
+        {
+          id: 'places',
+          label: t('destinations'),
+          match: [ROUTES.destinations, ROUTES.faq, ROUTES.reviews],
+          groups: [
+            { title: t('panel.places'), items: placeRows, columns: 2 },
+            { title: t('panel.know'), items: rows(KNOW), columns: 1 },
+          ],
+          feature: {
+            href: ROUTES.destinations,
+            kicker: t('panel.placesKicker'),
+            title: t('panel.placesTitle'),
+            action: t('panel.allDestinations'),
+            image: PHOTOS['kili-giraffes'].src,
+          },
+        },
+      ]}
+      links={[
+        { href: ROUTES.travelGuide, label: t('travelGuide') },
+        { href: ROUTES.about, label: t('about') },
+        { href: ROUTES.contact, label: t('contact') },
+      ]}
+      sheet={sheet}
+      plan={{ href: ROUTES.plan, label: t('plan') }}
+      quote={{ href: ROUTES.requestQuote, label: t('requestQuote') }}
+      contact={[
+        company.phone ? { kind: 'phone' as const, href: `tel:${company.phone.replace(/[^\d+]/g, '')}`, label: t('call') } : null,
+        (() => {
+          const href = whatsappLink(settings, common('whatsapp.greeting', { name: company.name }));
+          return href ? { kind: 'whatsapp' as const, href, label: t('whatsapp') } : null;
+        })(),
+        company.email ? { kind: 'email' as const, href: `mailto:${company.email}`, label: t('email') } : null,
+      ].filter((item) => item !== null)}
+      enabledLocales={site.enabledLocales}
+    />
   );
 }

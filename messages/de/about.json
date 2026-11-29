@@ -15,7 +15,12 @@
     "p1": "Unser Büro liegt in Moshi. An klaren Morgen steht der Kilimandscharo direkt über den Dächern, und die Straße nach Westen führt nach Arusha und weiter zu den Safariparks im Norden.",
     "p2": "Jede Reise beginnt bei uns gleich: mit einer Nachricht von jemandem, der Löwen sehen, auf dem höchsten Punkt Afrikas stehen oder eine Woche lang am Strand gar nichts tun möchte. Wir lesen sie in Ruhe, fragen nach, was Ihnen wichtig ist, und bauen daraus die Route. Die Reisen auf dieser Website sind Ausgangspunkte. Die meisten lassen sich anpassen, und so soll es auch sein.",
     "p3": "Wir sagen Ihnen lieber offen, was eine Reise mit sich bringt, die langen Fahrten, die kalten Nächte hoch am Berg, die Regenmonate, als Ihnen ein Bild zu verkaufen. Tansania braucht keine Übertreibung.",
+    "more": "Weiterlesen",
     "teamLink": "Das Team kennenlernen"
+  },
+  "windows": {
+    "welcome": "Kommen Sie für die Löwen, für den Gipfel oder für eine Woche Nichtstun.",
+    "karibu": "Karibu heißt willkommen. Und so meinen wir es."
   },
   "places": {
     "label": "Orte, an die wir Reisende bringen"
@@ -172,6 +177,7 @@
       "body": "Stellen Sie eine Frage, prüfen Sie ein Datum oder sagen Sie einfach Hallo. Ein Mensch liest es, und ein Mensch antwortet.",
       "contactCta": "Kontakt aufnehmen",
       "aboutCta": "So arbeiten wir"
-    }
+    },
+    "window": "Sie sprechen mit den Menschen, die Ihre Reise durchführen."
   }
 }

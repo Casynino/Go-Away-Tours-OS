@@ -6,6 +6,7 @@ import { routing } from '@/i18n/routing';
 import { listTestimonials, type TestimonialData } from '@/lib/catalog';
 import { formatDate, isoDate } from '@/lib/format';
 import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
+import { cn } from '@/lib/cn';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
 import { Reveal } from '@/components/motion/Reveal';
@@ -85,14 +86,16 @@ export default async function TestimonialsPage({ params, searchParams }: Props) 
       />
 
       <PageHero
+        panel="sheet"
         photo="dhow-silhouette"
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={empty ? undefined : t('intro')}
         note={t('note')}
-        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('reviews') }]} />}
-      />
-      <JournalNav current="reviews" />
+        breadcrumb={<Breadcrumbs tone="night" items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('reviews') }]} />}
+      >
+        <JournalNav current="reviews" />
+      </PageHero>
 
       {empty ? (
         <EmptyJournal
@@ -122,49 +125,55 @@ export default async function TestimonialsPage({ params, searchParams }: Props) 
           </ButtonLink>
         </EmptyJournal>
       ) : (
-        <>
-          <Section tone="paper" labelledBy="reviews-list">
-            <h2 id="reviews-list" className="sr-only">
-              {t('listLabel')}
-            </h2>
+        <Section space="md" labelledBy="reviews-list">
+          <h2 id="reviews-list" className="sr-only">
+            {t('listLabel')}
+          </h2>
 
-            {lead && (
-              <Reveal className="mb-12 lg:mb-20 lg:pl-[8.333%]">
-                <TestimonialCard testimonial={lead} labels={labelsFor(lead)} variant="lead" />
-              </Reveal>
-            )}
+          {lead && (
+            <Reveal>
+              <TestimonialCard testimonial={lead} labels={labelsFor(lead)} variant="lead" />
+            </Reveal>
+          )}
 
-            {rest.length > 0 && (
-              // A swipe row on phones, staggered columns from tablet up.
-              <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:block md:columns-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:columns-3 [&::-webkit-scrollbar]:hidden">
-                {rest.map((item, i) => (
-                  <Reveal
-                    as="li"
-                    key={item.id}
-                    delay={Math.min(i, 5) * 70}
-                    className="w-[84%] shrink-0 snap-start sm:w-[58%] md:mb-6 md:w-auto md:break-inside-avoid"
-                  >
-                    <TestimonialCard testimonial={item} labels={labelsFor(item)} className="bg-sand" />
-                  </Reveal>
-                ))}
-              </ul>
-            )}
+          {rest.length > 0 && (
+            // A swipe row on phones, staggered columns from tablets up.
+            <ul
+              className={cn(
+                'rail-track -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:block md:columns-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:columns-3 lg:gap-6',
+                lead && 'mt-4 md:mt-6',
+              )}
+            >
+              {rest.map((item, i) => (
+                <Reveal
+                  as="li"
+                  key={item.id}
+                  delay={Math.min(i, 5) * 70}
+                  className={cn('shrink-0 snap-start md:mb-5 md:w-auto md:break-inside-avoid lg:mb-6', rest.length > 1 ? 'w-[84%] sm:w-[58%]' : 'w-full')}
+                >
+                  <TestimonialCard testimonial={item} labels={labelsFor(item)} />
+                </Reveal>
+              ))}
+            </ul>
+          )}
 
-            <p className="mt-10 max-w-[68ch] text-sm leading-relaxed text-ink/65">{t('disclosure')}</p>
+          <p className="mt-5 max-w-[68ch] text-[0.8125rem] leading-relaxed text-ink/60 md:mt-8 md:text-sm">{t('disclosure')}</p>
 
-            <Pagination
-              basePath={ROUTES.reviews}
-              page={page}
-              pageCount={pageCount}
-              label={t('pagination.label')}
-              previousLabel={t('pagination.previous')}
-              nextLabel={t('pagination.next')}
-              status={m('pageOf', { page, pageCount })}
-            />
-          </Section>
-          <QuoteBand photo="elephants-river" />
-        </>
+          <Pagination
+            basePath={ROUTES.reviews}
+            page={page}
+            pageCount={pageCount}
+            label={t('pagination.label')}
+            previousLabel={t('pagination.previous')}
+            nextLabel={t('pagination.next')}
+            status={m('pageOf', { page, pageCount })}
+          />
+        </Section>
       )}
+
+      <Section tone="window">{t('window')}</Section>
+
+      {!empty && <QuoteBand photo="elephants-river" />}
     </>
   );
 }

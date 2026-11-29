@@ -1,0 +1,88 @@
+/* Additions to the rail for the soft-card look. The scroll-snap track, edge fades and bleed are in globals.css. */
+
+/* The rail never widens its parent. Without this, a rail placed in a grid or flex cell that has no min-width: 0
+   pushes the cell (and the page) as wide as all of its cards in a row. */
+.root {
+  contain: inline-size;
+  min-width: 0;
+}
+
+/* Cards carry a soft shadow; a scrolling box would cut it off, so the track is given room and takes it back in margin. */
+.track {
+  padding-block: 0.75rem 2.25rem;
+  margin-block: -0.75rem -2.25rem;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+/* Not bleeding: a little side room too, so the first and last shadows are whole. */
+.inset {
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
+  scroll-padding-inline: 0.75rem;
+}
+
+/* Phones: the next card peeks in clearly instead of dissolving into a fade. */
+@media (max-width: 39.99rem) {
+  .track[data-start='false'] { --rail-fade-start: 0px; }
+  .track[data-end='false'] { --rail-fade-end: 0px; }
+  .inset[data-start='false'] { --rail-fade-start: 0.75rem; }
+  .inset[data-end='false'] { --rail-fade-end: 0.75rem; }
+}
+
+/* Slim position line. */
+.progress {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: left;
+  /* --rail-thumb is the visible share of the track, --rail-pos how far along it is (both 0 to 1). */
+  transform: translateX(calc(var(--rail-pos, 0) * (1 - var(--rail-thumb, 1)) * 100%)) scaleX(var(--rail-thumb, 1));
+}
+
+/* Small round ivory buttons over the edges of the track, for mouse and trackpad only. */
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgb(13 31 31 / 0.08), 0 10px 24px -10px rgb(13 31 31 / 0.35);
+  transition: opacity 0.25s, transform 0.35s var(--ease-out-soft), background-color 0.2s;
+}
+@media (pointer: fine) {
+  .arrow { display: grid; }
+}
+.arrow:hover { background: var(--color-sand); }
+.arrow:active { transform: scale(0.94); }
+.arrow:focus-visible { border-radius: 999px; }
+.arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+.prev { left: 0.5rem; }
+.next { right: 0.5rem; }
+@media (min-width: 80rem) {
+  .prev { left: -1.25rem; }
+  .next { right: -1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .arrow:active,
+  .arrow:disabled { transform: none; }
+}

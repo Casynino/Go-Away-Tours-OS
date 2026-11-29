@@ -11,13 +11,13 @@ export async function Testimonials({ items }: { items: TestimonialData[] }) {
   const c = await getTranslations('common');
 
   return (
-    <Section tone="paper" labelledBy="home-testimonials">
+    <Section tone="sheet-sand" labelledBy="home-testimonials">
       <SectionHeading
         id="home-testimonials"
-        tone="paper"
         align="split"
         title={t('title')}
-        intro={t('intro')}
+        // Phones get the title and the link only; the supporting line joins from tablets up.
+        intro={<span className="max-md:hidden">{t('intro')}</span>}
         action={{ href: ROUTES.reviews, label: t('viewAll') }}
       />
       <Rail
@@ -26,20 +26,21 @@ export async function Testimonials({ items }: { items: TestimonialData[] }) {
         nextLabel={c('carousel.next')}
         tone="paper"
         bleed
-        itemClassName="w-[86%] sm:w-[58%] lg:w-[38%]"
-        className="mt-10 lg:mt-14"
+        itemClassName="w-[84%] sm:w-[58%] lg:w-[38%]"
+        gapClassName="gap-3.5 md:gap-5"
+        className="mt-2 md:mt-8 lg:mt-12"
       >
         {items.map((item) => {
           const from = [item.country, item.tripLabel ?? item.package?.title].filter(Boolean).join(' · ');
           return (
-            <figure key={item.id} className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-sand/60 p-6 lg:p-8">
-              <span className="font-display text-[3.5rem] leading-[0.6] text-teal" aria-hidden="true">
+            <figure key={item.id} className="flex h-full flex-col rounded-[20px] border border-ink/8 bg-paper p-5 shadow-card sm:rounded-card md:p-7">
+              <span className="font-display text-[3rem] leading-[0.6] text-teal" aria-hidden="true">
                 “
               </span>
               <blockquote className="mt-2 flex-1 text-[1.0625rem] leading-relaxed text-ink/85">
                 <p className="line-clamp-[8]">{item.quote}</p>
               </blockquote>
-              <figcaption className="mt-6 border-t border-ink/12 pt-4">
+              <figcaption className="mt-6 border-t border-ink/10 pt-4">
                 <p className="font-display text-[1.3rem] leading-tight text-ink">{item.travelerName}</p>
                 {from && <p className="mt-1 text-sm text-ink/65">{from}</p>}
                 {item.rating !== null && <p className="mt-1 text-sm font-semibold text-teal">{t('rating', { rating: item.rating })}</p>}

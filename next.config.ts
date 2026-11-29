@@ -3,6 +3,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hides the round Next.js badge in the corner during local development (it is never shown on the live site).
+  devIndicators: false,
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [45, 60, 75],

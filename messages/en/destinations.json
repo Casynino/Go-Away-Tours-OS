@@ -4,8 +4,11 @@
     "metaDescription": "Explore Tanzania on a map. Each national park, mountain and island has its own page: what it is like, when to go and the trips that pass through.",
     "eyebrow": "Destinations",
     "title": "Tanzania, place by place",
-    "intro": "Pick a point on the map. Each place opens with what it is like, when to go, and the trips that pass through it.",
+    "intro": "Each place opens with what it is like, when to go and the trips that pass through it.",
     "note": "start anywhere",
+    "map": {
+      "title": "Pick a place on the map"
+    },
     "reel": {
       "title": "Most trips join two or three of these",
       "body": "The northern parks sit within a day's drive of each other, so they link up by road. The coast and the south are usually reached by a short flight. Tell us how long you have and we will work out what fits."
@@ -13,7 +16,6 @@
     "grid": {
       "eyebrow": "All destinations",
       "title": "Every place, side by side",
-      "intro": "Open any of them for the full picture: the landscape, what you are likely to see, and the best months to go.",
       "railLabel": "All destinations"
     },
     "empty": {
@@ -26,10 +28,20 @@
     "seeTours": "Tours that go here",
     "position": "Position",
     "visitedBy": "Visited on",
+    "nav": {
+      "label": "On this page",
+      "about": "Overview",
+      "sights": "What to see",
+      "photos": "Photos",
+      "tours": "Tours",
+      "nearby": "Nearby"
+    },
     "about": {
       "eyebrow": "The place",
       "title": "What it is like",
-      "empty": "We are still writing our notes on {name}. Ask us and we will tell you what we know."
+      "empty": "We are still writing our notes on {name}. Ask us and we will tell you what we know.",
+      "more": "Read more",
+      "less": "Show less"
     },
     "locator": {
       "eyebrow": "On the map",
@@ -51,17 +63,17 @@
       "note": "early and late light",
       "label": "Photographs: {name}"
     },
+    "window": "{name}, planned around your dates.",
     "tours": {
       "eyebrow": "Trips",
       "title": "Tours that visit {name}",
-      "intro": "Each of these can be moved, shortened or stretched to suit your dates.",
       "label": "Tours that visit {name}",
       "emptyTitle": "No set itinerary here yet",
       "emptyBody": "We have not published a ready-made trip through {name}, but every trip we run is planned to order. Tell us you want it in your route and we will build around it."
     },
     "nearby": {
       "eyebrow": "Nearby",
-      "title": "The closest places on the map",
+      "title": "Nearest places",
       "intro": "Measured in a straight line from {name}. Roads take longer, so ask us what combines well.",
       "all": "All destinations",
       "label": "Places near {name}",

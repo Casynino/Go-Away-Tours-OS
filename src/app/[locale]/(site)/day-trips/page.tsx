@@ -163,7 +163,7 @@ export default async function DayTripsPage({ params }: Props) {
               </div>
             </>
           ) : (
-            <EmptyTrips tone="paper" title={t('dayTrips.filter.emptyTitle')} body={t('dayTrips.filter.emptyBody')} actionLabel={t('shared.emptyAction')} />
+            <EmptyTrips title={t('dayTrips.filter.emptyTitle')} body={t('dayTrips.filter.emptyBody')} actionLabel={t('shared.emptyAction')} />
           )}
         </div>
       </Section>

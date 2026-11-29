@@ -41,6 +41,28 @@
     "reviews": "Was Reisende uns danach erzählt haben",
     "about": "Wer wir sind und wie wir arbeiten",
     "team": "Die Menschen, die planen und führen",
-    "contact": "Direkt ins Büro"
+    "contact": "Direkt ins Büro",
+    "safaris": "Pirschfahrten in den Nationalparks",
+    "kilimanjaro": "Die Routen zum Gipfel, Tag für Tag",
+    "zanzibar": "Strände, Stone Town und das Riff",
+    "plan": "Ein paar Fragen, dann Ihre Route",
+    "requestQuote": "Termine und Preis für Ihre Reise",
+    "home": "Zurück zur Startseite"
+  },
+  "panel": {
+    "tripsTrigger": "Safaris & Reisen",
+    "open": "Menü öffnen",
+    "trips": "Reisen",
+    "explore": "Entdecken",
+    "company": "Unternehmen",
+    "places": "Orte",
+    "know": "Vor der Reise",
+    "allDestinations": "Alle Reiseziele",
+    "allDestinationsHint": "Jeder Park, Gipfel und jede Insel auf der Karte",
+    "tripsKicker": "Nach Maß geplant",
+    "tripsTitle": "Nennen Sie uns Ihre Termine, wir entwerfen die Route",
+    "placesKicker": "Auf der Karte",
+    "placesTitle": "Sehen Sie, wo jeder Park, Gipfel und jede Insel liegt",
+    "language": "Sprache"
   }
 }

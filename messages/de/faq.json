@@ -7,6 +7,7 @@
   "note": "uliza tu",
   "topics": "Themen",
   "general": "Allgemeines",
+  "all": "Alle",
   "search": {
     "label": "Fragen durchsuchen",
     "placeholder": "Visum, Malaria, Trinkgeld…",
@@ -17,6 +18,7 @@
     "ask": "Frage stellen"
   },
   "disclaimer": "Einreisebestimmungen, Gebühren und Gesundheitshinweise ändern sich. Bitte prüfen Sie vor der Buchung die offiziellen Quellen für Ihre Staatsangehörigkeit.",
+  "window": "Uliza tu. Fragen Sie einfach.",
   "still": {
     "eyebrow": "Nicht dabei",
     "title": "Noch eine Frage offen?",

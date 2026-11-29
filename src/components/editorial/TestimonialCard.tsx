@@ -48,44 +48,45 @@ export function TestimonialCard({ testimonial, labels, variant = 'card', classNa
   return (
     <figure
       className={cn(
-        'relative',
-        lead ? 'pl-0' : 'rounded-[14px] border border-ink/10 bg-paper p-6 sm:p-7',
+        'relative rounded-[20px] md:rounded-card',
+        lead
+          ? 'grid gap-x-10 gap-y-6 bg-sand p-5 sm:p-8 lg:grid-cols-12 lg:items-end lg:p-12'
+          : 'flex h-full flex-col border border-ink/8 bg-paper p-5 shadow-card md:p-6',
         className,
       )}
     >
-      <span
-        aria-hidden
-        className={cn(
-          'block select-none font-display leading-none text-teal/30',
-          lead ? 'h-12 text-[6.5rem] lg:h-16 lg:text-[9rem]' : 'h-8 text-[4.25rem]',
-        )}
+      <div className={cn(lead ? 'lg:col-span-8' : 'grow')}>
+        <div className="flex items-start justify-between gap-4">
+          <span
+            aria-hidden
+            className={cn('block select-none font-display leading-none text-teal/30', lead ? 'h-10 text-[5.5rem] lg:h-14 lg:text-[8rem]' : 'h-7 text-[3.75rem]')}
+          >
+            “
+          </span>
+          {hasRating && testimonial.rating !== null && <Rating rating={testimonial.rating} label={labels.rating ?? ''} />}
+        </div>
+
+        <blockquote
+          className={cn(
+            'whitespace-pre-line',
+            lead
+              ? 'mt-3 max-w-[30ch] font-display text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.16] text-ink lg:mt-4'
+              : 'mt-2 leading-relaxed text-ink/80 md:text-[1.0625rem]',
+          )}
+        >
+          {testimonial.quote}
+        </blockquote>
+      </div>
+
+      <figcaption
+        className={cn('flex items-center gap-3.5', lead ? 'border-t border-ink/10 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pb-1 lg:pl-8 lg:pt-0' : 'mt-5 border-t border-ink/8 pt-4')}
       >
-        “
-      </span>
-
-      {hasRating && testimonial.rating !== null && (
-        <Rating rating={testimonial.rating} label={labels.rating ?? ''} className={lead ? 'mb-5 mt-3' : 'mb-3 mt-2'} />
-      )}
-
-      <blockquote
-        className={cn(
-          'whitespace-pre-line text-ink',
-          lead
-            ? 'max-w-[26ch] font-display text-[clamp(1.6rem,3.5vw,2.85rem)] leading-[1.14] sm:max-w-[30ch]'
-            : 'text-[1.0625rem] leading-relaxed text-ink/85',
-          !hasRating && (lead ? 'mt-3' : 'mt-2'),
-        )}
-      >
-        {testimonial.quote}
-      </blockquote>
-
-      <figcaption className={cn('flex items-center gap-4', lead ? 'mt-8' : 'mt-6 border-t border-ink/10 pt-5')}>
         {testimonial.photoUrl && (
           <span className={cn('relative block shrink-0 overflow-hidden rounded-full', lead ? 'size-14' : 'size-11')}>
             <Photo src={testimonial.photoUrl} alt="" fill sizes="56px" />
           </span>
         )}
-        <span className="min-w-0 text-sm leading-snug text-ink/65">
+        <span className="min-w-0 text-[0.875rem] leading-snug text-ink/65">
           <span className="block text-base font-semibold text-ink">
             {testimonial.travelerName}
             {testimonial.country && <span className="font-normal text-ink/65">, {testimonial.country}</span>}

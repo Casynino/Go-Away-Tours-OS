@@ -75,7 +75,7 @@ export function LocaleSwitcher({ enabled, variant = 'menu', className }: Props) 
         aria-controls={listId}
         aria-label={`${t('language')}: ${LOCALE_LABELS[current]}`}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-2.5 text-sm font-semibold text-paper/85 transition-colors hover:bg-paper/5 hover:text-paper"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold text-paper/90 transition-colors hover:bg-paper/10 hover:text-paper"
       >
         <Globe aria-hidden className="size-4" strokeWidth={1.75} />
         <span className="uppercase">{current}</span>
@@ -84,7 +84,7 @@ export function LocaleSwitcher({ enabled, variant = 'menu', className }: Props) 
       {open && (
         <ul
           id={listId}
-          className="absolute right-0 top-full mt-2 w-44 rounded-[14px] border border-mist/15 bg-night p-1.5 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.8)] motion-safe:animate-[rise-in_0.25s_var(--ease-out-soft)_both]"
+          className="absolute right-0 top-full mt-2 w-44 rounded-[18px] border border-paper/10 bg-night p-1.5 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.8)] motion-safe:animate-[rise-in_0.25s_var(--ease-out-soft)_both]"
         >
           {locales.map((l) => (
             <li key={l}>
@@ -95,7 +95,7 @@ export function LocaleSwitcher({ enabled, variant = 'menu', className }: Props) 
                 lang={l}
                 onClick={keepQuery(l)}
                 aria-current={l === current ? 'true' : undefined}
-                className="flex min-h-11 items-center justify-between rounded-[10px] px-3 text-[0.95rem] text-mist transition-colors hover:bg-paper/5 hover:text-paper aria-[current=true]:text-paper"
+                className="flex min-h-11 items-center justify-between rounded-[12px] px-3 text-[0.95rem] text-mist transition-colors hover:bg-paper/[0.07] hover:text-paper aria-[current=true]:text-paper"
               >
                 {LOCALE_LABELS[l]}
                 {l === current && <Check aria-hidden className="size-4 text-sun" />}

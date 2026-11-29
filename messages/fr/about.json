@@ -15,7 +15,12 @@
     "p1": "Notre bureau se trouve à Moshi. Par matin clair, le Kilimandjaro se dresse juste au-dessus des toits, et la route de l'ouest mène à Arusha, puis aux parcs de safari du nord.",
     "p2": "Chaque voyage commence de la même manière : un message de quelqu'un qui veut voir des lions, se tenir au point le plus haut d'Afrique, ou ne rien faire du tout sur une plage pendant une semaine. Nous le lisons vraiment, nous vous demandons ce qui compte pour vous, puis nous construisons l'itinéraire à partir de là. Les voyages présentés sur ce site sont des points de départ. La plupart peuvent être modifiés, et c'est très bien ainsi.",
     "p3": "Nous préférons vous dire simplement ce qu'un voyage implique, les longues routes, les nuits froides en altitude, les mois de pluie, plutôt que de vous vendre une image. La Tanzanie se passe très bien d'exagération.",
+    "more": "Lire la suite",
     "teamLink": "Rencontrer l'équipe"
+  },
+  "windows": {
+    "welcome": "Venez pour les lions, pour le sommet, ou pour une semaine à ne rien faire.",
+    "karibu": "Karibu veut dire bienvenue. Et nous le pensons."
   },
   "places": {
     "label": "Les lieux où nous emmenons nos voyageurs"
@@ -172,6 +177,7 @@
       "body": "Posez une question, vérifiez une date, ou dites simplement bonjour. Une personne vous lit et une personne vous répond.",
       "contactCta": "Nous contacter",
       "aboutCta": "Notre façon de travailler"
-    }
+    },
+    "window": "Vous parlez aux personnes qui organisent votre voyage."
   }
 }

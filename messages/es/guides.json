@@ -5,6 +5,7 @@
   "title": "Apuntes para el camino",
   "intro": "Cuándo venir, qué ruta elegir, cómo pasar de la sabana a la playa. Lo que más nos preguntan, explicado con calma.",
   "note": "safari njema",
+  "window": "Twende. Vamos.",
   "journal": {
     "label": "El cuaderno",
     "guideHint": "Temporadas, rutas y preparación",
@@ -54,7 +55,8 @@
     "signoff": "Safari njema.",
     "keepEyebrow": "Más del cuaderno",
     "keepTitle": "Sigue leyendo",
-    "railLabel": "Más guías de viaje"
+    "railLabel": "Más guías de viaje",
+    "window": "Pole pole. Despacio es como más se ve."
   },
   "empty": {
     "note": "pronto",

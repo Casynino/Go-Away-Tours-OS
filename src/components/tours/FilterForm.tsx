@@ -1,24 +1,25 @@
-// The catalogue filters, on a paper surface. Rendered twice by the page: in a row on wide screens and inside a
-// collapsible panel on phones (idPrefix keeps the label ids apart).
+// The catalogue filters, on a light surface. The page renders them twice: as one slim bar from tablets up
+// ("row") and inside the bottom sheet on phones ("stack"); idPrefix keeps the label ids apart.
 
 import { useTranslations } from 'next-intl';
 import { ChevronDown, Search } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import type { CategoryData, DestinationCardData } from '@/lib/catalog';
 import { DIFFICULTY_KEYS, SERVICE_LINE_KEYS, TRAVEL_STYLE_KEYS } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { FilterFormShell } from './FilterFormShell';
-import { DIFFICULTIES, SERVICE_LINES, TRAVEL_STYLES, tourPath, type TourQuery } from './query';
+import { DIFFICULTIES, SERVICE_LINES, TRAVEL_STYLES, countNarrowing, tourHref, tourPath, type TourQuery } from './query';
 
 const CONTROL =
-  'h-12 w-full rounded-[10px] border border-ink/20 bg-paper text-[0.95rem] text-ink transition-colors placeholder:text-ink/45 hover:border-ink/45 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25';
+  'h-11 w-full rounded-full border border-ink/12 bg-paper text-[0.94rem] text-ink transition-colors placeholder:text-ink/45 hover:border-ink/35 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25';
 
 type Option = { value: string; label: string };
 type OptionGroup = { label: string; options: Option[] };
 
-function Field({ id, label, children, className }: { id: string; label: string; children: React.ReactNode; className?: string }) {
+function Field({ id, label, hideLabel, children, className }: { id: string; label: string; hideLabel: boolean; children: React.ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-[0.8125rem] font-semibold text-ink/70">
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'mb-1.5 block text-[0.8125rem] font-semibold text-ink/70'}>
         {label}
       </label>
       {children}
@@ -43,7 +44,7 @@ function Select({
 }) {
   return (
     <div className="relative">
-      <select id={id} name={name} defaultValue={value} className={cn(CONTROL, 'appearance-none truncate pl-3.5 pr-9')}>
+      <select id={id} name={name} defaultValue={value} className={cn(CONTROL, 'appearance-none truncate pl-4 pr-9')}>
         <option value="">{anyLabel}</option>
         {options?.map((option) => (
           <option key={option.value} value={option.value}>
@@ -60,7 +61,7 @@ function Select({
           </optgroup>
         ))}
       </select>
-      <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink/55" />
+      <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/55" strokeWidth={1.75} />
     </div>
   );
 }
@@ -89,19 +90,27 @@ export function FilterForm({ idPrefix, action, query, categories, destinations, 
   const flatCategories = categoryGroups.length === 1 ? categoryGroups[0].options : undefined;
 
   const id = (name: string) => `${idPrefix}-${name}`;
+  // In the bar the search box takes the first line with the button until there is room for one line (xl).
+  const selectClass = row ? 'order-3 min-w-0 flex-1 basis-[22%] xl:order-2 xl:basis-0' : 'col-span-2';
+  const half = row ? selectClass : 'col-span-1';
+  const narrowing = countNarrowing(query);
 
   return (
     <FilterFormShell
       key={tourPath(query)}
       action={action}
       label={t('title')}
-      className={cn('grid gap-x-3 gap-y-4', row ? 'grid-cols-12 items-end' : 'grid-cols-2')}
+      className={cn(
+        row
+          ? 'flex flex-wrap items-center gap-2 rounded-[26px] border border-ink/8 bg-sand/60 p-2 xl:flex-nowrap xl:rounded-full'
+          : 'grid grid-cols-2 gap-x-3 gap-y-4',
+      )}
     >
       {query.type && <input type="hidden" name="type" value={query.type.toLowerCase()} />}
 
-      <Field id={id('q')} label={t('search')} className={row ? 'col-span-12 lg:col-span-3' : 'col-span-2'}>
+      <Field id={id('q')} label={t('search')} hideLabel={row} className={row ? 'order-1 min-w-0 flex-1 basis-[70%] xl:basis-0 xl:flex-[1.5]' : 'col-span-2'}>
         <div className="relative">
-          <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/50" />
+          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/50" strokeWidth={1.75} />
           <input
             id={id('q')}
             name="q"
@@ -110,13 +119,13 @@ export function FilterForm({ idPrefix, action, query, categories, destinations, 
             placeholder={t('searchPlaceholder')}
             maxLength={80}
             enterKeyHint="search"
-            className={cn(CONTROL, 'pl-10 pr-3.5')}
+            className={cn(CONTROL, 'pl-10 pr-4')}
           />
         </div>
       </Field>
 
       {destinations.length > 0 && (
-        <Field id={id('destination')} label={t('destination')} className={row ? 'col-span-3 lg:col-span-2' : 'col-span-2'}>
+        <Field id={id('destination')} label={t('destination')} hideLabel={row} className={selectClass}>
           <Select
             id={id('destination')}
             name="destination"
@@ -128,7 +137,7 @@ export function FilterForm({ idPrefix, action, query, categories, destinations, 
       )}
 
       {categoryGroups.length > 0 && (
-        <Field id={id('category')} label={t('category')} className={row ? 'col-span-3 lg:col-span-2' : 'col-span-2'}>
+        <Field id={id('category')} label={t('category')} hideLabel={row} className={selectClass}>
           <Select
             id={id('category')}
             name="category"
@@ -140,7 +149,7 @@ export function FilterForm({ idPrefix, action, query, categories, destinations, 
         </Field>
       )}
 
-      <Field id={id('difficulty')} label={t('difficulty')} className={row ? 'col-span-3 lg:col-span-2' : 'col-span-1'}>
+      <Field id={id('difficulty')} label={t('difficulty')} hideLabel={row} className={half}>
         <Select
           id={id('difficulty')}
           name="difficulty"
@@ -150,7 +159,7 @@ export function FilterForm({ idPrefix, action, query, categories, destinations, 
         />
       </Field>
 
-      <Field id={id('style')} label={t('style')} className={row ? 'col-span-3 lg:col-span-2' : 'col-span-1'}>
+      <Field id={id('style')} label={t('style')} hideLabel={row} className={half}>
         <Select
           id={id('style')}
           name="style"
@@ -160,19 +169,35 @@ export function FilterForm({ idPrefix, action, query, categories, destinations, 
         />
       </Field>
 
-      <div className={row ? 'col-span-12 lg:col-span-1' : 'col-span-2'}>
+      {row ? (
         <button
           id={id('apply')}
           type="submit"
-          className={cn(
-            'inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-teal px-4 text-[0.95rem] font-semibold text-paper transition-colors hover:bg-forest focus-visible:outline-teal',
-            row && 'lg:px-0',
-          )}
+          className="order-2 inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-teal px-5 text-[0.94rem] font-semibold text-paper transition-colors hover:bg-forest focus-visible:outline-teal xl:order-3"
         >
-          <Search aria-hidden className={cn('size-4', row ? 'hidden lg:block' : 'hidden')} />
-          <span className={cn(row && 'lg:sr-only')}>{t('apply')}</span>
+          {t('apply')}
         </button>
-      </div>
+      ) : (
+        // The sheet's own footer: it stays in reach while the fields scroll above it.
+        <div className="sticky bottom-0 col-span-2 -mx-4 mt-1 flex items-center gap-3 border-t border-ink/10 bg-paper px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
+          {narrowing > 0 && (
+            <Link
+              href={tourHref({ type: query.type })}
+              scroll={false}
+              className="inline-flex min-h-12 shrink-0 items-center px-2 text-[0.94rem] font-semibold text-ink/70 underline decoration-ink/25 underline-offset-4 hover:text-ink focus-visible:outline-teal"
+            >
+              {t('clearAll')}
+            </Link>
+          )}
+          <button
+            id={id('apply')}
+            type="submit"
+            className="inline-flex h-12 min-w-0 flex-1 items-center justify-center rounded-full bg-teal px-5 text-base font-semibold text-paper transition-colors hover:bg-forest focus-visible:outline-teal"
+          >
+            {t('apply')}
+          </button>
+        </div>
+      )}
     </FilterFormShell>
   );
 }

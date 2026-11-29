@@ -11,12 +11,12 @@
       "DAY_TRIP": "Excursions à la journée"
     },
     "intros": {
-      "ALL": "Safaris, ascensions du Kilimandjaro, journées à Zanzibar et courtes sorties au départ de Moshi. Chacun est un point de départ : les dates, le rythme et l'hébergement se décident avec vous.",
-      "SAFARI": "Des safaris dans les parcs du nord et au-delà, d'un long week-end à une semaine entière dans les plaines. Chaque itinéraire peut se faire en privé, à vos dates.",
-      "KILIMANJARO": "Les voies d'ascension, avec le nombre de jours que chacune demande. Plus de jours, c'est plus de temps pour s'habituer à l'altitude.",
+      "ALL": "Safaris, ascensions du Kilimandjaro, séjours à Zanzibar et sorties à la journée, tous préparés depuis Moshi.",
+      "SAFARI": "Des safaris dans les parcs du nord et au-delà, en privé et à vos dates.",
+      "KILIMANJARO": "Les voies d'ascension, et le nombre de jours que chacune demande.",
       "ZANZIBAR": "La plage, Stone Town et le récif, seuls ou à la fin d'un safari.",
-      "CULTURAL_ADVENTURE": "Marches dans les villages, moments avec ceux qui vivent au bord des parcs, et quelques façons de voir le pays sans véhicule.",
-      "DAY_TRIP": "Départ le matin, retour le soir. Idéal pour une journée libre avant une ascension ou après un safari."
+      "CULTURAL_ADVENTURE": "Marches dans les villages et moments avec ceux qui vivent au bord des parcs.",
+      "DAY_TRIP": "Départ le matin, retour le soir."
     },
     "metaTitles": {
       "ALL": "Voyages et safaris en Tanzanie",
@@ -40,6 +40,7 @@
     "filters": {
       "title": "Affiner",
       "toggle": "Filtres",
+      "close": "Fermer les filtres",
       "activeCount": "{count, plural, one {# actif} other {# actifs}}",
       "search": "Rechercher",
       "searchPlaceholder": "Serengeti, Lemosho, voyage de noces",
@@ -77,7 +78,8 @@
       "title": "Un voyage n'a pas besoin de figurer sur cette page",
       "body": "Plus long, plus court, un autre parc, une journée de repos au milieu. Dites-le-nous et nous le préparons sur mesure.",
       "cta": "Préparer votre voyage"
-    }
+    },
+    "window": "Ici, chaque voyage est un point de départ."
   },
   "detail": {
     "nav": {
@@ -117,6 +119,7 @@
     "overview": {
       "eyebrow": "Aperçu",
       "title": "À propos de ce voyage",
+      "readMore": "Lire la description complète",
       "highlightsTitle": "Ce qui le distingue",
       "note": "en bref",
       "placesTitle": "Les lieux de ce voyage"
@@ -200,6 +203,7 @@
       "title": "Des voyages proches de celui-ci",
       "viewAll": "Tous les voyages",
       "railLabel": "Voyages similaires"
-    }
+    },
+    "window": "Chaque journée de ce programme peut encore changer."
   }
 }

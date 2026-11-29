@@ -5,6 +5,7 @@
   "title": "Carnet de route",
   "intro": "Quand venir, quelle voie choisir, comment passer de la brousse à la plage. Les questions qu’on nous pose le plus souvent, traitées sérieusement.",
   "note": "safari njema",
+  "window": "Twende. Allons-y.",
   "journal": {
     "label": "Le carnet",
     "guideHint": "Saisons, itinéraires et préparation",
@@ -54,7 +55,8 @@
     "signoff": "Safari njema.",
     "keepEyebrow": "Dans le carnet",
     "keepTitle": "À lire ensuite",
-    "railLabel": "Autres guides de voyage"
+    "railLabel": "Autres guides de voyage",
+    "window": "Pole pole. C’est lentement que l’on voit le plus."
   },
   "empty": {
     "note": "bientôt",

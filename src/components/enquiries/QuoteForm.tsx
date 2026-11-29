@@ -1,20 +1,24 @@
 'use client';
 
-// Booking and quotation request. The visitor picks a trip from a searchable list (or "not sure yet"), says
-// whether they want to book or only want a price, and gives dates, travellers and contact details.
+// Booking and quotation request. The visitor picks a trip from photo cards (a swipe row on phones, a grid from
+// tablets up) or "not sure yet", says whether they want to book or only want a price, and gives dates,
+// travellers and contact details. A request card beside the form (from tablets up) fills in as they go; on
+// phones the send button stays at the foot of the screen.
 // It always creates a request for staff to answer: nothing here reserves a place.
 
-import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import { useTranslations } from 'next-intl';
-import { ArrowUpRight, Check, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Search } from 'lucide-react';
 import type { AccommodationTier, TravelStyle } from '@prisma/client';
 import { SubmitButton, useFormAction, type FormState } from '@/components/ui/form';
 import { Photo } from '@/components/media/Photo';
+import { Scrim } from '@/components/media/Scrim';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
+import { formatDate, formatDateRange } from '@/lib/format';
 import { Confirmation } from './Confirmation';
 import { GuardFields } from './GuardFields';
-import { CheckField, Counter, Field, FieldNote, Notice, Select, TextArea, controlClass, paperSubmitClass } from './fields';
+import { CheckField, Counter, Field, FieldNote, Notice, PlainNote, TextArea, controlClass, groupClass, paperSubmitClass } from './fields';
 import { useEnhanced } from './useEnhanced';
 import styles from './enquiries.module.css';
 
@@ -48,18 +52,31 @@ type Props = {
 
 const ALL_STYLES = ['PRIVATE', 'GROUP'] as const satisfies readonly TravelStyle[];
 const ALL_TIERS = ['BUDGET', 'STANDARD', 'MID_RANGE', 'LUXURY'] as const satisfies readonly AccommodationTier[];
-const INTENTS = ['book', 'price'] as const;
+const INTENTS = ['price', 'book'] as const;
 type Intent = (typeof INTENTS)[number];
 
-const legendClass = 'mb-4 flex w-full items-baseline gap-3 font-display text-[1.5rem] leading-tight text-ink';
+/** Trips shown in the grid before "Show all" (tablets up). Phones swipe through all of them. */
+const FIRST_TRIPS = 5;
 
-function Marker({ index }: { index: number }) {
-  return (
-    <span aria-hidden className="font-script text-[1.5rem] leading-none text-teal">
-      {String(index).padStart(2, '0')}
-    </span>
-  );
+type Snapshot = { travelStart: string; travelEnd: string; flexible: boolean; adults: string; children: string };
+const EMPTY: Snapshot = { travelStart: '', travelEnd: '', flexible: false, adults: '2', children: '0' };
+
+function readSnapshot(form: HTMLFormElement): Snapshot {
+  const data = new FormData(form);
+  const one = (name: string) => {
+    const value = data.get(name);
+    return typeof value === 'string' ? value.trim() : '';
+  };
+  return { travelStart: one('travelStart'), travelEnd: one('travelEnd'), flexible: data.has('datesFlexible'), adults: one('adults'), children: one('children') };
 }
+
+const legendClass = 'mb-4 block w-full font-display text-[1.375rem] leading-[1.15] text-ink md:mb-5 md:text-[1.5rem]';
+const subLabelClass = 'mb-2.5 block text-[0.9375rem] font-semibold leading-snug text-ink';
+const groupGap = 'border-t border-ink/10 pt-8 md:pt-10';
+const pillClass = cn(
+  styles.pick,
+  'relative flex min-h-10 cursor-pointer items-center rounded-full border border-ink/13 bg-paper px-4 text-[0.9375rem] font-medium leading-none text-ink',
+);
 
 function plain(text: string) {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -79,8 +96,20 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
   const [slug, setSlug] = useState(initialSlug ?? '');
   const [picking, setPicking] = useState(initialSlug === null);
   const [query, setQuery] = useState('');
+  const [line, setLine] = useState('');
+  const [showAll, setShowAll] = useState(false);
   const [intent, setIntent] = useState<Intent>('price');
   const [departure, setDeparture] = useState('');
+  const [travelStyle, setTravelStyle] = useState('');
+  const [tier, setTier] = useState('');
+  const [snap, setSnap] = useState<Snapshot>(EMPTY);
+  const [handled, setHandled] = useState<FormState>(state);
+
+  // A new answer from the server that refuses the trip: open the cards again so it can be changed.
+  if (state !== handled) {
+    setHandled(state);
+    if (state.errors?.tour) setPicking(true);
+  }
 
   // After the server refuses something, put the keyboard on the first field it marked.
   useEffect(() => {
@@ -91,42 +120,54 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
   }, [state]);
 
   if (state.ok && state.values?.reference) {
-    return <Confirmation kind="quote" reference={state.values.reference} focus className="mx-auto max-w-4xl" />;
+    return <Confirmation kind="quote" reference={state.values.reference} focus className="mx-auto max-w-3xl" />;
   }
 
   const selected = options.find((option) => option.slug === slug) ?? null;
+  const lines = [...new Set(options.map((option) => option.line))];
   const needle = plain(query.trim());
-  const matches = (option: QuoteOption) => needle === '' || plain(`${option.title} ${option.places} ${option.line}`).includes(needle);
+  const matches = (option: QuoteOption) =>
+    (line === '' || option.line === line) && (needle === '' || plain(`${option.title} ${option.places} ${option.line}`).includes(needle));
   const matchCount = options.filter(matches).length;
+  const filtering = needle !== '' || line !== '';
+  const canFold = options.length > FIRST_TRIPS + 1;
+  // From tablets up the grid starts with a first handful; phones swipe through the whole row.
+  const folded = enhanced && canFold && !showAll && !filtering;
+
   const styleChoices = selected && selected.styles.length > 0 ? ALL_STYLES.filter((value) => selected.styles.includes(value)) : ALL_STYLES;
   const tierChoices = selected && selected.tiers.length > 0 ? ALL_TIERS.filter((value) => selected.tiers.includes(value)) : ALL_TIERS;
   const departures = selected?.departures ?? [];
-  const fixedDeparture = departures.some((option) => option.id === departure);
-  // With JavaScript the list folds away once a trip is chosen; without it the list simply stays open.
+  const fixed = departures.find((option) => option.id === departure) ?? null;
+  // With JavaScript the cards fold away once a trip is chosen; without it they simply stay open.
   const listOpen = !enhanced || picking;
   const shown: FormState = state.message ? state : failure ? { ok: false, message: failure } : {};
 
   function pick(value: string) {
     setSlug(value);
     setDeparture('');
+    // A style or a level the new trip does not offer goes back to "no preference".
+    const next = options.find((option) => option.slug === value);
+    if (next && next.styles.length > 0 && !next.styles.some((item) => item === travelStyle)) setTravelStyle('');
+    if (next && next.tiers.length > 0 && !next.tiers.some((item) => item === tier)) setTier('');
   }
 
   function fold() {
     setPicking(false);
     setQuery('');
+    setLine('');
   }
 
-  /** A pointer click on a row chooses and folds the list. Arrow keys only move the choice; Enter folds. */
-  function onRowClick(event: MouseEvent<HTMLLabelElement>) {
+  /** A pointer click on a card chooses and folds the cards. Arrow keys only move the choice; Enter folds. */
+  function onCardClick(event: MouseEvent<HTMLLabelElement>) {
     if (!(event.target instanceof HTMLInputElement)) fold();
   }
 
-  /** Arrowing through the trips keeps the focused row inside the scrolling list, not clipped below it. */
-  function onRowFocus(event: FocusEvent<HTMLInputElement>) {
-    event.currentTarget.closest('label')?.scrollIntoView({ block: 'nearest' });
+  /** Arrowing through the trips keeps the focused card in view, in the swipe row as well. */
+  function onCardFocus(event: FocusEvent<HTMLInputElement>) {
+    event.currentTarget.closest('label')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
-  function onRowKey(event: KeyboardEvent<HTMLInputElement>) {
+  function onCardKey(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key !== 'Enter') return;
     event.preventDefault();
     fold();
@@ -134,310 +175,460 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
 
   function reopen() {
     setPicking(true);
-    requestAnimationFrame(() => searchRef.current?.focus());
+    requestAnimationFrame(() => (searchRef.current ?? formRef.current?.querySelector<HTMLElement>('[data-trip-card] input:checked'))?.focus());
   }
 
   function onSearchKey(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
-    // Enter must not send the whole form from the search box: move into the list instead.
+    // Enter must not send the whole form from the search box: move into the cards instead.
     event.preventDefault();
-    formRef.current?.querySelector<HTMLElement>('[data-trip-row]:not([hidden]) input')?.focus();
+    formRef.current?.querySelector<HTMLElement>('[data-trip-card]:not([hidden]) input')?.focus();
   }
 
-  const rowClass = cn(styles.option, 'relative flex min-h-14 cursor-pointer items-center gap-3.5 border-b border-ink/10 px-3.5 py-2.5 last:border-b-0');
+  function onChange(event: ChangeEvent<HTMLFormElement>) {
+    setSnap(readSnapshot(event.currentTarget));
+  }
+
+  // ── What the request card and the phone bar show ──
+  const adults = Number.parseInt(snap.adults, 10);
+  const children = Number.parseInt(snap.children, 10);
+  const whoText = [
+    Number.isFinite(adults) && adults > 0 ? t('summary.adults', { count: adults }) : '',
+    Number.isFinite(children) && children > 0 ? t('summary.children', { count: children }) : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+  const dateText = fixed
+    ? fixed.label
+    : snap.travelStart
+      ? snap.travelEnd
+        ? formatDateRange(snap.travelStart, snap.travelEnd, locale)
+        : t('summary.from', { date: formatDate(snap.travelStart, locale) })
+      : '';
+  const whenText = [dateText || (snap.flexible ? t('summary.flexibleOnly') : ''), dateText && !fixed && snap.flexible ? t('summary.flexible') : '']
+    .filter(Boolean)
+    .join(' · ');
+  const styleValue = ALL_STYLES.find((value) => value === travelStyle);
+  const tierValue = ALL_TIERS.find((value) => value === tier);
+  const styleText = [styleValue ? m(`enums.travelStyle.${styleValue}`) : '', tierValue ? m(`enums.accommodationTier.${tierValue}`) : '']
+    .filter(Boolean)
+    .join(' · ');
+  const tripText = selected?.title ?? t('trip.undecided');
+
+  const rows = [
+    { key: 'trip', label: t('summary.trip'), value: tripText },
+    { key: 'request', label: t('summary.request'), value: t(`summary.intent.${intent}`) },
+    { key: 'when', label: t('summary.when'), value: whenText },
+    { key: 'who', label: t('summary.who'), value: whoText },
+    { key: 'style', label: t('summary.style'), value: styleText },
+  ];
+
+  const tick = (
+    <span aria-hidden className={cn(styles.tick, 'absolute right-2.5 top-2.5 grid size-6 place-items-center rounded-full bg-teal text-paper')}>
+      <Check className="size-3.5" strokeWidth={3} />
+    </span>
+  );
   const radioDot = (
-    <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink/35">
+    <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] border-ink/30 bg-paper">
       <span className={cn(styles.dot, 'size-2.5 rounded-full bg-teal')} />
     </span>
   );
+  const cardClass = cn(
+    styles.tile,
+    styles.trip,
+    'relative flex w-[62%] min-w-[13rem] max-w-[16rem] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-[18px] border md:w-auto md:min-w-0 md:max-w-none',
+  );
+  const optionCard = cn(styles.option, 'flex cursor-pointer items-start gap-3.5 rounded-[18px] border border-ink/12 bg-sand/35 p-4');
+  const rowClass = cn(styles.option, 'flex min-h-14 cursor-pointer items-center gap-3.5 border-b border-ink/8 px-4 py-3 last:border-b-0');
 
   return (
-    <form ref={formRef} action={sendPlain} onSubmit={form.onSubmit} noValidate className="relative space-y-11">
-      <GuardFields locale={locale} token={token} trapLabel={f('trap')} />
+    <div className="grid gap-x-10 gap-y-10 md:grid-cols-12 xl:gap-x-14">
+      <div className="@container min-w-0 md:col-span-7 lg:col-span-8">
+        <form ref={formRef} action={sendPlain} onSubmit={form.onSubmit} onChange={onChange} noValidate className="relative space-y-8 md:space-y-10">
+          <GuardFields locale={locale} token={token} trapLabel={f('trap')} />
 
-      {/* 1. The trip */}
-      <fieldset className="min-w-0">
-        <legend className={legendClass}>
-          <Marker index={1} />
-          {t('trip.legend')}
-        </legend>
+          {/* 1. The trip */}
+          <fieldset className="min-w-0">
+            <legend className={legendClass}>{t('trip.legend')}</legend>
 
-        {selected && !listOpen && (
-          <div className={cn(styles.summaryLine, 'flex gap-4 rounded-[14px] border border-ink/12 bg-sand/60 p-3')}>
-            <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-[10px] bg-deep sm:w-32">
-              {selected.imageUrl ? (
-                <Photo src={selected.imageUrl} alt={selected.imageAlt ?? ''} fill quality={60} sizes="128px" />
-              ) : (
-                <span aria-hidden className="contour-lines-light absolute inset-0" />
+            {selected && !listOpen && (
+              <div className={cn(styles.summaryLine, 'flex gap-3.5 rounded-[20px] border border-ink/10 bg-sand/45 p-2.5 @lg:gap-5 @lg:p-3')}>
+                <div className="relative min-h-28 w-[6.5rem] shrink-0 overflow-hidden rounded-[14px] bg-deep @lg:w-44">
+                  {selected.imageUrl ? (
+                    <Photo src={selected.imageUrl} alt={selected.imageAlt ?? ''} fill quality={60} sizes="(min-width: 768px) 176px, 104px" />
+                  ) : (
+                    <span aria-hidden className="contour-lines-light absolute inset-0" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1 py-1 pr-1">
+                  <p className="sr-only">{t('trip.selected')}</p>
+                  <p className="truncate text-[0.8125rem] leading-snug text-ink/60">
+                    {selected.line} · {selected.duration}
+                  </p>
+                  <p className="mt-1 font-display text-[1.1875rem] leading-[1.15] text-ink @lg:text-[1.375rem]">{selected.title}</p>
+                  {selected.places && <p className="mt-1 truncate text-[0.875rem] text-ink/65">{selected.places}</p>}
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <button type="button" onClick={reopen} className="chip">
+                      {t('trip.change')}
+                    </button>
+                    <Link
+                      href={`/tours/${selected.slug}`}
+                      target="_blank"
+                      className="inline-flex min-h-11 items-center gap-1 text-[0.875rem] font-semibold text-teal transition-colors hover:text-forest"
+                    >
+                      {t('trip.view')}
+                      <ArrowUpRight aria-hidden className="size-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {!selected && !listOpen && (
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[20px] border border-dashed border-ink/25 px-4 py-3.5">
+                <div className="min-w-0 flex-1 basis-56">
+                  <p className="font-semibold leading-snug text-ink">{t('trip.undecided')}</p>
+                  <p className="mt-0.5 text-[0.9375rem] leading-snug text-ink/65">{t('trip.undecidedHint')}</p>
+                </div>
+                <button type="button" onClick={reopen} className="chip">
+                  {t('trip.label')}
+                </button>
+              </div>
+            )}
+
+            {/* The cards stay in the page when folded, so the chosen trip is still sent with the form. */}
+            <div hidden={!listOpen}>
+              {enhanced && options.length > 8 && (
+                <div className="relative mb-3">
+                  <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-[1.125rem] -translate-y-1/2 text-ink/45" />
+                  <input
+                    ref={searchRef}
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    onKeyDown={onSearchKey}
+                    aria-label={t('trip.placeholder')}
+                    aria-controls="trip-list"
+                    placeholder={t('trip.placeholder')}
+                    autoComplete="off"
+                    className={cn(controlClass, '!rounded-full pl-11')}
+                  />
+                  <p className="sr-only" role="status">
+                    {filtering ? t('trip.results', { count: matchCount }) : ''}
+                  </p>
+                </div>
+              )}
+              {enhanced && lines.length > 1 && (
+                <div
+                  role="group"
+                  aria-label={t('trip.filter')}
+                  className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
+                >
+                  <button type="button" aria-pressed={line === ''} onClick={() => setLine('')} className={cn('chip shrink-0', line === '' && 'chip-active')}>
+                    {t('trip.all')}
+                  </button>
+                  {lines.map((name) => (
+                    <button key={name} type="button" aria-pressed={line === name} onClick={() => setLine(name)} className={cn('chip shrink-0', line === name && 'chip-active')}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {options.length === 0 && <p className="mb-3 text-ink/70">{t('trip.empty')}</p>}
+
+              <div
+                id="trip-list"
+                role="radiogroup"
+                aria-label={t('trip.label')}
+                className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 pt-0.5 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:p-0 @2xl:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+              >
+                <label data-trip-card hidden={filtering} onClick={onCardClick} className={cn(cardClass, 'justify-end border-dashed border-ink/25 bg-sand/40 p-4 md:min-h-40')}>
+                  <input type="radio" name="tour" value="" checked={slug === ''} onChange={() => pick('')} onKeyDown={onCardKey} onFocus={onCardFocus} className="sr-only" />
+                  {tick}
+                  <span className="block font-display text-[1.1875rem] leading-[1.15] text-ink">{t('trip.undecided')}</span>
+                  <span className="mt-1.5 block text-[0.875rem] leading-snug text-ink/65">{t('trip.undecidedHint')}</span>
+                </label>
+                {options.map((option, index) => (
+                  <label
+                    key={option.slug}
+                    data-trip-card
+                    hidden={!matches(option)}
+                    onClick={onCardClick}
+                    className={cn(cardClass, 'border-ink/10 bg-paper', folded && index >= FIRST_TRIPS && option.slug !== slug && 'md:hidden')}
+                  >
+                    <input
+                      type="radio"
+                      name="tour"
+                      value={option.slug}
+                      checked={slug === option.slug}
+                      onChange={() => pick(option.slug)}
+                      onKeyDown={onCardKey}
+                      onFocus={onCardFocus}
+                      className="sr-only"
+                    />
+                    <span className="relative block aspect-[4/3] overflow-hidden bg-deep">
+                      {option.imageUrl ? (
+                        <Photo
+                          src={option.imageUrl}
+                          alt=""
+                          fill
+                          quality={60}
+                          sizes="(min-width: 1280px) 260px, (min-width: 768px) 30vw, 62vw"
+                          className={styles.tilePhoto}
+                        />
+                      ) : (
+                        <span aria-hidden className="contour-lines-light absolute inset-0" />
+                      )}
+                      <span className="absolute left-2.5 top-2.5 rounded-full bg-paper/95 px-2.5 py-1 text-[0.75rem] font-semibold leading-none text-ink">{option.line}</span>
+                      {tick}
+                    </span>
+                    <span className="flex grow flex-col px-3.5 pb-3.5 pt-3">
+                      <span className="block font-display text-[1.0625rem] leading-[1.18] text-ink">{option.title}</span>
+                      <span className="mt-1.5 block truncate text-[0.8125rem] leading-snug text-ink/60">
+                        {option.duration}
+                        {option.places && ` · ${option.places}`}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {filtering && matchCount === 0 && <p className="rounded-[18px] bg-sand/50 px-4 py-4 text-[0.9375rem] leading-relaxed text-ink/75">{t('trip.noMatch')}</p>}
+              {enhanced && canFold && !filtering && (
+                <button type="button" onClick={() => setShowAll((open) => !open)} aria-expanded={showAll} aria-controls="trip-list" className="chip mt-4 max-md:hidden">
+                  {showAll ? t('trip.showFewer') : t('trip.showAll', { count: options.length })}
+                </button>
               )}
             </div>
-            <div className="min-w-0 py-1">
-              <p className="sr-only">{t('trip.selected')}</p>
-              <p className="text-sm text-ink/60">
-                {selected.line} · {selected.duration}
-              </p>
-              <p className="mt-1 font-display text-[1.3rem] leading-tight text-ink">{selected.title}</p>
-              {selected.places && <p className="mt-1 truncate text-[0.9375rem] text-ink/65">{selected.places}</p>}
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                <button
-                  type="button"
-                  onClick={reopen}
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal"
-                >
-                  {t('trip.change')}
-                </button>
-                <Link
-                  href={`/tours/${selected.slug}`}
-                  target="_blank"
-                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink/70 underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ink/60"
-                >
-                  {t('trip.view')}
-                  <ArrowUpRight aria-hidden className="size-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
+            <FieldNote id="f-tour" error={errors.tour} />
+          </fieldset>
 
-        {!selected && !listOpen && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-dashed border-ink/25 px-4 py-3">
-            <div>
-              <p className="font-semibold text-ink">{t('trip.undecided')}</p>
-              <p className="mt-0.5 text-[0.9375rem] text-ink/65">{t('trip.undecidedHint')}</p>
-            </div>
-            <button
-              type="button"
-              onClick={reopen}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal"
-            >
-              {t('trip.label')}
-            </button>
-          </div>
-        )}
-
-        {/* The list stays in the page when folded, so the chosen trip is still sent with the form. */}
-        <div hidden={!listOpen}>
-          {enhanced && options.length > 5 && (
-            <div className="relative mb-3">
-              <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-[1.125rem] -translate-y-1/2 text-ink/45" />
-              <input
-                ref={searchRef}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={onSearchKey}
-                aria-label={t('trip.placeholder')}
-                aria-controls="trip-list"
-                placeholder={t('trip.placeholder')}
-                autoComplete="off"
-                className={cn(controlClass, 'pl-11')}
-              />
-              <p className="sr-only" role="status">
-                {needle ? t('trip.results', { count: matchCount }) : ''}
-              </p>
-            </div>
-          )}
-          {options.length === 0 && <p className="mb-3 text-ink/70">{t('trip.empty')}</p>}
-          <div
-            id="trip-list"
-            role="radiogroup"
-            aria-label={t('trip.label')}
-            className="max-h-[23rem] overflow-y-auto overscroll-contain rounded-[14px] border border-ink/15 bg-paper"
-          >
-            <label data-trip-row hidden={needle !== ''} onClick={onRowClick} className={rowClass}>
-              <input type="radio" name="tour" value="" checked={slug === ''} onChange={() => pick('')} onKeyDown={onRowKey} onFocus={onRowFocus} className="sr-only" />
-              {radioDot}
-              <span>
-                <span className="block font-semibold text-ink">{t('trip.undecided')}</span>
-                <span className="block text-sm text-ink/60">{t('trip.undecidedHint')}</span>
-              </span>
-            </label>
-            {options.map((option) => (
-              <label key={option.slug} data-trip-row hidden={!matches(option)} onClick={onRowClick} className={rowClass}>
-                <input
-                  type="radio"
-                  name="tour"
-                  value={option.slug}
-                  checked={slug === option.slug}
-                  onChange={() => pick(option.slug)}
-                  onKeyDown={onRowKey}
-                  onFocus={onRowFocus}
-                  className="sr-only"
-                />
-                {radioDot}
-                <span className="min-w-0">
-                  <span className="block font-semibold leading-snug text-ink">{option.title}</span>
-                  <span className="block truncate text-sm text-ink/60">
-                    {option.line} · {option.duration}
-                    {option.places && ` · ${option.places}`}
-                  </span>
-                </span>
-              </label>
-            ))}
-            {needle !== '' && matchCount === 0 && <p className="px-4 py-5 text-[0.9375rem] text-ink/70">{t('trip.noMatch')}</p>}
-          </div>
-        </div>
-        <FieldNote id="f-tour" error={errors.tour} />
-      </fieldset>
-
-      {/* 2. Book or price */}
-      <fieldset>
-        <legend className={legendClass}>
-          <Marker index={2} />
-          {t('intent.legend')}
-        </legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {INTENTS.map((value) => (
-            <label key={value} className={cn(styles.option, 'flex cursor-pointer gap-3.5 rounded-[14px] border border-ink/20 p-4')}>
-              <input type="radio" name="intent" value={value} checked={intent === value} onChange={() => setIntent(value)} className="sr-only" />
-              <span className="mt-0.5">{radioDot}</span>
-              <span>
-                <span className="block font-semibold text-ink">{t(`intent.${value}.title`)}</span>
-                <span className="mt-1 block text-[0.9375rem] leading-relaxed text-ink/65">{t(`intent.${value}.body`)}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-        <FieldNote id="f-intent" error={errors.intent} />
-      </fieldset>
-
-      {/* 3. When and who */}
-      <fieldset>
-        <legend className={legendClass}>
-          <Marker index={3} />
-          {t('dates.legend')}
-        </legend>
-
-        {departures.length > 0 && (
-          <div key={slug} className="mb-6" role="radiogroup" aria-label={t('departure.legend')}>
-            <p className="mb-2 text-[0.9375rem] font-semibold text-ink">{t('departure.legend')}</p>
-            <div className="overflow-hidden rounded-[14px] border border-ink/15 bg-paper">
-              {departures.map((option) => (
-                <label key={option.id} className={rowClass}>
-                  <input
-                    type="radio"
-                    name="availabilityId"
-                    value={option.id}
-                    checked={departure === option.id}
-                    onChange={() => setDeparture(option.id)}
-                    className="sr-only"
-                  />
+          {/* 2. Book or price */}
+          <fieldset className={groupGap}>
+            <legend className={legendClass}>{t('intent.legend')}</legend>
+            <div className="grid gap-2.5 @xl:grid-cols-2 @xl:gap-3">
+              {INTENTS.map((value) => (
+                <label key={value} className={optionCard}>
+                  <input type="radio" name="intent" value={value} checked={intent === value} onChange={() => setIntent(value)} className="sr-only" />
                   {radioDot}
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-ink">{option.label}</span>
-                    {option.note && <span className="block text-sm text-ink/60">{option.note}</span>}
+                  <span>
+                    <span className="block font-semibold leading-snug text-ink">{t(`intent.${value}.title`)}</span>
+                    <span className="mt-1 block text-[0.9375rem] leading-snug text-ink/65">{t(`intent.${value}.body`)}</span>
                   </span>
-                  {option.spotsLeft !== null && <span className="shrink-0 text-sm text-ink/60">{t('departure.spots', { count: option.spotsLeft })}</span>}
                 </label>
               ))}
-              <label className={rowClass}>
-                <input type="radio" name="availabilityId" value="" checked={!fixedDeparture} onChange={() => setDeparture('')} className="sr-only" />
-                {radioDot}
-                <span className="font-semibold text-ink">{t('departure.own')}</span>
-              </label>
             </div>
-            <FieldNote id="f-availabilityId" error={errors.availabilityId} />
+            <FieldNote id="f-intent" error={errors.intent} />
+          </fieldset>
+
+          {/* 3. When and who */}
+          <fieldset className={groupGap}>
+            <legend className={legendClass}>{t('dates.legend')}</legend>
+
+            {departures.length > 0 && (
+              <div key={slug} className="mb-5" role="radiogroup" aria-labelledby="quote-departure-label">
+                <p id="quote-departure-label" className={subLabelClass}>
+                  {t('departure.legend')}
+                </p>
+                <div className={cn(groupClass, 'overflow-hidden')}>
+                  {departures.map((option) => (
+                    <label key={option.id} className={rowClass}>
+                      <input
+                        type="radio"
+                        name="availabilityId"
+                        value={option.id}
+                        checked={departure === option.id}
+                        onChange={() => setDeparture(option.id)}
+                        className="sr-only"
+                      />
+                      {radioDot}
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold leading-snug text-ink">{option.label}</span>
+                        {option.note && <span className="mt-0.5 block text-sm leading-snug text-ink/60">{option.note}</span>}
+                      </span>
+                      {option.spotsLeft !== null && <span className="shrink-0 text-sm text-ink/60">{t('departure.spots', { count: option.spotsLeft })}</span>}
+                    </label>
+                  ))}
+                  <label className={rowClass}>
+                    <input type="radio" name="availabilityId" value="" checked={!fixed} onChange={() => setDeparture('')} className="sr-only" />
+                    {radioDot}
+                    <span className="font-semibold leading-snug text-ink">{t('departure.own')}</span>
+                  </label>
+                </div>
+                <FieldNote id="f-availabilityId" error={errors.availabilityId} />
+              </div>
+            )}
+
+            <div hidden={Boolean(fixed)}>
+              <div className="grid grid-cols-2 gap-3 @lg:gap-5">
+                <Field label={f('fields.travelStart')} name="travelStart" type="date" min={minDate} max={maxDate} error={errors.travelStart} />
+                <Field label={f('fields.travelEnd')} name="travelEnd" type="date" min={minDate} max={maxDate} error={errors.travelEnd} />
+              </div>
+              <CheckField label={f('fields.datesFlexible')} name="datesFlexible" hint={f('fields.datesFlexibleHint')} className="mt-3" />
+            </div>
+
+            <p className={cn(subLabelClass, 'mt-7')}>{t('party.legend')}</p>
+            <div className={cn(groupClass, 'divide-y divide-ink/8 @lg:max-w-md')}>
+              <Counter label={f('fields.adults')} name="adults" min={1} max={50} defaultValue={2} fewerLabel={f('fields.fewer')} moreLabel={f('fields.more')} error={errors.adults} />
+              <Counter
+                label={f('fields.children')}
+                name="children"
+                min={0}
+                max={30}
+                defaultValue={0}
+                fewerLabel={f('fields.fewer')}
+                moreLabel={f('fields.more')}
+                hint={f('fields.childrenHint')}
+                error={errors.children}
+              />
+            </div>
+          </fieldset>
+
+          {/* 4. Style */}
+          <fieldset className={groupGap}>
+            <legend className={legendClass}>{t('style.legend')}</legend>
+
+            <div role="radiogroup" aria-labelledby="quote-style-label">
+              <p id="quote-style-label" className={subLabelClass}>
+                {t('style.travelStyle')}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <label className={pillClass}>
+                  <input type="radio" name="travelStyle" value="" checked={travelStyle === ''} onChange={() => setTravelStyle('')} className="sr-only" />
+                  {t('style.any')}
+                </label>
+                {styleChoices.map((value) => (
+                  <label key={value} className={pillClass}>
+                    <input type="radio" name="travelStyle" value={value} checked={travelStyle === value} onChange={() => setTravelStyle(value)} className="sr-only" />
+                    {m(`enums.travelStyle.${value}`)}
+                  </label>
+                ))}
+              </div>
+              <FieldNote id="f-travelStyle" error={errors.travelStyle} />
+            </div>
+
+            <div role="radiogroup" aria-labelledby="quote-tier-label" className="mt-6">
+              <p id="quote-tier-label" className={subLabelClass}>
+                {t('style.accommodation')}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <label className={pillClass}>
+                  <input type="radio" name="accommodationTier" value="" checked={tier === ''} onChange={() => setTier('')} className="sr-only" />
+                  {t('style.any')}
+                </label>
+                {tierChoices.map((value) => (
+                  <label key={value} className={pillClass}>
+                    <input type="radio" name="accommodationTier" value={value} checked={tier === value} onChange={() => setTier(value)} className="sr-only" />
+                    {m(`enums.accommodationTier.${value}`)}
+                  </label>
+                ))}
+              </div>
+              <FieldNote id="f-accommodationTier" error={errors.accommodationTier} />
+            </div>
+
+            <TextArea
+              label={t('requirements.label')}
+              name="requirements"
+              rows={3}
+              maxLength={3000}
+              hint={t('requirements.hint')}
+              optional={f('fields.optional')}
+              error={errors.requirements}
+              className="mt-6"
+            />
+          </fieldset>
+
+          {/* 5. Contact details */}
+          <fieldset className={groupGap}>
+            <legend className={legendClass}>{t('person.legend')}</legend>
+            <div className="grid gap-5 @xl:grid-cols-2">
+              <Field label={f('fields.fullName')} name="fullName" autoComplete="name" required maxLength={120} error={errors.fullName} />
+              <Field label={f('fields.email')} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={200} error={errors.email} />
+              <Field
+                label={f('fields.phone')}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                maxLength={32}
+                optional={f('fields.optional')}
+                hint={f('fields.phoneHint')}
+                error={errors.phone}
+              />
+              <Field label={f('fields.country')} name="country" autoComplete="country-name" maxLength={80} optional={f('fields.optional')} error={errors.country} />
+            </div>
+          </fieldset>
+
+          <div>
+            <PlainNote>{t('note')}</PlainNote>
+            <p className="mt-3 px-1 text-sm leading-relaxed text-ink/60">{f('privacy')}</p>
           </div>
-        )}
 
-        <div hidden={fixedDeparture}>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label={f('fields.travelStart')} name="travelStart" type="date" min={minDate} max={maxDate} error={errors.travelStart} />
-            <Field label={f('fields.travelEnd')} name="travelEnd" type="date" min={minDate} max={maxDate} optional={f('fields.optional')} error={errors.travelEnd} />
+          {/* The send bar: at the foot of the screen on phones, a plain row from tablets up. */}
+          <div
+            data-action-bar
+            className="sticky bottom-0 z-20 -mx-4 border-t border-ink/10 bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none"
+          >
+            <Notice state={shown} className="mb-3 md:mb-4" />
+            <div className="flex items-center gap-4">
+              <div className="min-w-0 flex-1 md:hidden">
+                <p className="truncate text-[0.8125rem] leading-snug text-ink/60">{[t(`summary.intent.${intent}`), whoText].filter(Boolean).join(' · ')}</p>
+                <p className="truncate font-semibold leading-snug text-ink">{tripText}</p>
+              </div>
+              <SubmitButton pending={form.pending} className={cn(paperSubmitClass, 'shrink-0')}>
+                {form.pending ? f('sending') : t(`send.${intent}`)}
+                {!form.pending && <ArrowRight aria-hidden className="size-4" />}
+              </SubmitButton>
+            </div>
           </div>
-          <CheckField label={f('fields.datesFlexible')} name="datesFlexible" hint={f('fields.datesFlexibleHint')} className="mt-4" />
-        </div>
+        </form>
 
-        <p className="mb-3 mt-7 text-[0.9375rem] font-semibold text-ink">{t('party.legend')}</p>
-        <div className="flex flex-wrap gap-x-10 gap-y-5">
-          <Counter label={f('fields.adults')} name="adults" min={1} max={50} defaultValue={2} fewerLabel={f('fields.fewer')} moreLabel={f('fields.more')} error={errors.adults} />
-          <Counter
-            label={f('fields.children')}
-            name="children"
-            min={0}
-            max={30}
-            defaultValue={0}
-            fewerLabel={f('fields.fewer')}
-            moreLabel={f('fields.more')}
-            hint={f('fields.childrenHint')}
-            error={errors.children}
-          />
-        </div>
-      </fieldset>
-
-      {/* 4. Style */}
-      <fieldset>
-        <legend className={legendClass}>
-          <Marker index={4} />
-          {t('style.legend')}
-        </legend>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Select label={t('style.travelStyle')} name="travelStyle" defaultValue="" error={errors.travelStyle}>
-            <option value="">{t('style.any')}</option>
-            {styleChoices.map((value) => (
-              <option key={value} value={value}>
-                {m(`enums.travelStyle.${value}`)}
-              </option>
-            ))}
-          </Select>
-          <Select label={t('style.accommodation')} name="accommodationTier" defaultValue="" error={errors.accommodationTier}>
-            <option value="">{t('style.any')}</option>
-            {tierChoices.map((value) => (
-              <option key={value} value={value}>
-                {m(`enums.accommodationTier.${value}`)}
-              </option>
-            ))}
-          </Select>
-        </div>
-        <TextArea
-          label={t('requirements.label')}
-          name="requirements"
-          rows={4}
-          maxLength={3000}
-          hint={t('requirements.hint')}
-          optional={f('fields.optional')}
-          error={errors.requirements}
-          className="mt-5"
-        />
-      </fieldset>
-
-      {/* 5. Contact details */}
-      <fieldset>
-        <legend className={legendClass}>
-          <Marker index={5} />
-          {t('person.legend')}
-        </legend>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label={f('fields.fullName')} name="fullName" autoComplete="name" required maxLength={120} error={errors.fullName} />
-          <Field label={f('fields.email')} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={200} error={errors.email} />
-          <Field
-            label={f('fields.phone')}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            maxLength={32}
-            optional={f('fields.optional')}
-            hint={f('fields.phoneHint')}
-            error={errors.phone}
-          />
-          <Field label={f('fields.country')} name="country" autoComplete="country-name" maxLength={80} optional={f('fields.optional')} error={errors.country} />
-        </div>
-      </fieldset>
-
-      <div>
-        <p className="flex gap-3 rounded-[10px] border-l-4 border-sun bg-sand px-4 py-3 text-[0.9375rem] leading-relaxed text-ink/85">
-          <Check aria-hidden className="mt-0.5 size-[1.125rem] shrink-0 text-teal" />
-          {t('note')}
+        <p className="mt-7 text-[0.9375rem] leading-relaxed text-ink/70 md:hidden">
+          {t('help.title')}{' '}
+          <Link href="/plan-your-trip" className="font-semibold text-teal underline decoration-teal/35 underline-offset-4">
+            {t('help.link')}
+          </Link>
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <SubmitButton pending={form.pending} className={paperSubmitClass}>
-            {form.pending ? f('sending') : t(`send.${intent}`)}
-          </SubmitButton>
-          <p className="max-w-[36ch] text-sm leading-relaxed text-ink/60">{f('privacy')}</p>
-        </div>
-        <Notice state={shown} className="mt-4" />
       </div>
-    </form>
+
+      {/* The request so far, kept like a ticket beside the form. Phones see the gist in the send bar. */}
+      <aside aria-labelledby="quote-summary-heading" className="hidden md:col-span-5 md:block lg:col-span-4">
+        <div className="sticky top-24 overflow-hidden rounded-card border border-ink/8 bg-paper shadow-card">
+          <div className="relative aspect-[16/10] overflow-hidden bg-deep">
+            {selected?.imageUrl ? (
+              <Photo key={selected.slug} src={selected.imageUrl} alt="" fill quality={60} sizes="(min-width: 1024px) 30vw, 40vw" className={styles.summaryLine} />
+            ) : (
+              <Photo name="safari-vehicle-road" alt="" fill quality={60} sizes="(min-width: 1024px) 30vw, 40vw" />
+            )}
+            <Scrim kind="foot" className="h-[72%]" />
+            <div className="absolute inset-x-5 bottom-4">
+              <p aria-hidden className="-rotate-2 font-script text-[1.5rem] leading-none text-sun">
+                {t('summary.note')}
+              </p>
+              <h2 id="quote-summary-heading" className="mt-1 text-[1.5rem] leading-tight text-paper">
+                {t('summary.title')}
+              </h2>
+            </div>
+          </div>
+          <div className="px-5 pb-5 pt-3">
+            <dl aria-live="polite">
+              {rows
+                .filter((row) => row.value)
+                .map((row) => (
+                  <div key={row.key} className={cn(styles.summaryLine, 'grid grid-cols-[5.5rem_1fr] gap-x-3 border-t border-ink/10 py-2.5 first:border-t-0')}>
+                    <dt className="text-sm text-ink/55">{row.label}</dt>
+                    <dd className="min-w-0 break-words text-[0.9375rem] font-medium leading-snug text-ink">{row.value}</dd>
+                  </div>
+                ))}
+            </dl>
+            <p className="mt-2 border-t border-dashed border-ink/20 pt-4 text-sm leading-relaxed text-ink/65">
+              {t('help.title')}{' '}
+              <Link href="/plan-your-trip" className="font-semibold text-teal underline decoration-teal/35 underline-offset-4 hover:decoration-teal">
+                {t('help.link')}
+              </Link>
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
   );
 }

@@ -1,20 +1,23 @@
 'use client';
-// Sticky "on this page" bar for the tour page (tablet and up). Plain anchor links; the script only marks
-// which section is on screen.
+// The chips that jump between the parts of a tour page. They float as one pill just under the site header
+// and stay there while the page scrolls. Plain anchor links; the script only marks the part on screen and
+// keeps its chip in view when the row is wider than a phone.
 
-import { useEffect, useState, type ReactNode } from 'react';
-import { observe } from '@/components/motion/observe';
+import { useEffect, useRef, useState } from 'react';
+import { observe, prefersReducedMotion } from '@/components/motion/observe';
 import { cn } from '@/lib/cn';
+import styles from './tours.module.css';
 
 export type SectionNavItem = { id: string; label: string };
 
-type Props = { items: SectionNavItem[]; label: string; children?: ReactNode };
+type Props = { items: SectionNavItem[]; label: string; className?: string };
 
-export function SectionNav({ items, label, children }: Props) {
+export function SectionNav({ items, label, className }: Props) {
   const [active, setActive] = useState<string | null>(null);
+  const track = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    // A thin band just above the middle of the screen: whichever section crosses it is the current one.
+    // A thin band just above the middle of the screen: whichever part crosses it is the current one.
     const stops = items.flatMap((item) => {
       const el = document.getElementById(item.id);
       if (!el) return [];
@@ -31,29 +34,49 @@ export function SectionNav({ items, label, children }: Props) {
     return () => stops.forEach((stop) => stop());
   }, [items]);
 
+  useEffect(() => {
+    const list = track.current;
+    if (!list || !active || list.scrollWidth <= list.clientWidth) return;
+    const chip = list.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    if (!chip) return;
+    // Only the row moves sideways; the page itself is left alone.
+    list.scrollTo({ left: chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [active]);
+
   return (
-    <div className="sticky top-[calc(4.75rem+env(safe-area-inset-top,0px))] z-30 hidden border-b border-ink/12 bg-paper/95 text-ink backdrop-blur-md md:block">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-safe lg:px-10">
-        <nav aria-label={label}>
-          <ul className="flex items-center gap-x-6 lg:gap-x-8">
-            {items.map((item) => (
-              <li key={item.id}>
+    <div
+      className={cn(
+        'pointer-events-none sticky top-[calc(3.5rem+env(safe-area-inset-top,0px)+0.5rem)] z-30 md:top-[calc(4rem+env(safe-area-inset-top,0px)+0.625rem)] lg:top-[calc(4.25rem+env(safe-area-inset-top,0px)+0.75rem)]',
+        className,
+      )}
+    >
+      <nav
+        aria-label={label}
+        className="pointer-events-auto inline-flex max-w-full overflow-hidden rounded-full border border-ink/8 bg-paper/95 p-1 shadow-card backdrop-blur-md"
+      >
+        <ul ref={track} className={cn(styles.fadeEndNarrow, 'rail-track relative flex items-center gap-0.5 overflow-x-auto')}>
+          {items.map((item) => {
+            const current = active === item.id;
+            return (
+              <li key={item.id} className="shrink-0">
                 <a
                   href={`#${item.id}`}
-                  aria-current={active === item.id ? 'true' : undefined}
+                  data-id={item.id}
+                  aria-current={current ? 'true' : undefined}
                   className={cn(
-                    'inline-flex min-h-14 items-center border-b-2 text-[0.95rem] font-semibold transition-colors focus-visible:outline-teal',
-                    active === item.id ? 'border-teal text-ink' : 'border-transparent text-ink/60 hover:text-ink',
+                    'inline-flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[0.9rem] font-semibold transition-colors focus-visible:outline-teal md:px-4',
+                    current ? 'bg-teal text-paper' : 'text-ink/70 hover:bg-ink/5 hover:text-ink',
                   )}
                 >
                   {item.label}
                 </a>
               </li>
-            ))}
-          </ul>
-        </nav>
-        {children && <div className="flex shrink-0 items-center gap-5">{children}</div>}
-      </div>
+            );
+          })}
+          {/* Room for the last chip to come clear of the fade. */}
+          <li aria-hidden className="w-3 shrink-0 md:hidden" />
+        </ul>
+      </nav>
     </div>
   );
 }

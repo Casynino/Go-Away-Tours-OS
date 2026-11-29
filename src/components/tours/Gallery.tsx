@@ -1,5 +1,5 @@
 'use client';
-// Photo gallery for a tour: a mosaic on wide screens, a swipe row on phones, and a full-screen viewer built on
+// Photo gallery for a tour: a mosaic from tablets up, a swipe row of rounded photos on phones, and a full-screen viewer built on
 // the native <dialog> (focus stays inside, Escape closes, focus returns to the photo that opened it).
 
 import { useRef, useState } from 'react';
@@ -35,7 +35,7 @@ const MOSAIC: Record<number, string[]> = {
 };
 
 const ROUND_BUTTON =
-  'grid size-12 place-items-center rounded-full border border-paper/30 bg-night/60 text-paper transition-colors hover:border-paper hover:bg-night';
+  'grid size-11 place-items-center rounded-full border border-paper/30 bg-night/60 text-paper transition-colors hover:border-paper hover:bg-night';
 
 export function Gallery({ images, fallbackAlt, labels }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -59,8 +59,8 @@ export function Gallery({ images, fallbackAlt, labels }: Props) {
     <>
       <ul
         className={cn(
-          'rail-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-12 md:grid-rows-2 md:gap-4 md:overflow-visible md:px-0',
-          tiles.length === 1 ? 'md:h-[30rem]' : 'md:h-[34rem] lg:h-[38rem]',
+          'rail-track -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-12 md:grid-rows-2 md:gap-3 md:overflow-visible md:px-0',
+          tiles.length === 1 ? 'md:h-[24rem] lg:h-[28rem]' : 'md:h-[27rem] lg:h-[31rem]',
         )}
       >
         {tiles.map((image, i) => {
@@ -68,13 +68,13 @@ export function Gallery({ images, fallbackAlt, labels }: Props) {
           return (
             <li
               key={`${image.url}-${i}`}
-              className={cn('aspect-[4/3] shrink-0 snap-start md:aspect-auto md:w-auto', tiles.length === 1 ? 'w-full' : 'w-[84%] sm:w-[60%]', spans[i])}
+              className={cn('aspect-[4/3] shrink-0 snap-start md:aspect-auto md:w-auto', tiles.length === 1 ? 'w-full' : 'w-[80%] sm:w-[56%]', spans[i])}
             >
               <button
                 type="button"
                 onClick={() => show(i)}
                 aria-label={labels.open[i]}
-                className="group relative block size-full overflow-hidden rounded-[14px] bg-deep focus-visible:outline-teal"
+                className="group relative block size-full overflow-hidden rounded-[18px] bg-sand focus-visible:outline-teal md:rounded-[20px]"
               >
                 <Photo
                   src={image.url}
@@ -85,7 +85,7 @@ export function Gallery({ images, fallbackAlt, labels }: Props) {
                   className="transition-transform duration-[1100ms] ease-out-soft group-hover:scale-[1.04]"
                 />
                 {hiddenCount > 0 && (
-                  <span className="absolute inset-0 grid place-items-center bg-night/55 font-display text-[1.6rem] text-paper">{labels.more}</span>
+                  <span className="absolute bottom-3 right-3 rounded-full bg-paper/95 px-3.5 py-1.5 text-[0.875rem] font-semibold text-ink shadow-card">{labels.more}</span>
                 )}
               </button>
             </li>

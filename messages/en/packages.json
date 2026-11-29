@@ -11,12 +11,12 @@
       "DAY_TRIP": "Day trips"
     },
     "intros": {
-      "ALL": "Safaris, Kilimanjaro climbs, days on Zanzibar and short outings from Moshi. Each one is a starting point: the dates, the pace and where you sleep are settled with you.",
-      "SAFARI": "Game drives in the northern parks and beyond, from a long weekend to a full week on the plains. Every route can be run privately on your own dates.",
-      "KILIMANJARO": "The routes up the mountain, with the number of days each one takes. More days means more time to get used to the altitude.",
+      "ALL": "Safaris, Kilimanjaro climbs, Zanzibar holidays and day trips, all planned from Moshi.",
+      "SAFARI": "Game drives in the northern parks and beyond, run privately on your own dates.",
+      "KILIMANJARO": "The routes up the mountain, and how many days each one takes.",
       "ZANZIBAR": "Beach days, Stone Town and the reef, on their own or at the end of a safari.",
-      "CULTURAL_ADVENTURE": "Village walks, time with the people who live beside the parks, and a few ways of seeing the country that do not involve a vehicle.",
-      "DAY_TRIP": "Out in the morning and back by evening. Good for a spare day before a climb or after a safari."
+      "CULTURAL_ADVENTURE": "Village walks and time with the people who live beside the parks.",
+      "DAY_TRIP": "Out in the morning, back by evening."
     },
     "metaTitles": {
       "ALL": "Tanzania tours and safari packages",
@@ -40,6 +40,7 @@
     "filters": {
       "title": "Narrow it down",
       "toggle": "Filters",
+      "close": "Close filters",
       "activeCount": "{count} active",
       "search": "Search",
       "searchPlaceholder": "Serengeti, Lemosho, honeymoon",
@@ -77,7 +78,8 @@
       "title": "A trip does not have to be on this page",
       "body": "Longer, shorter, a different park, a rest day in the middle. Tell us and we plan it to order.",
       "cta": "Plan your trip"
-    }
+    },
+    "window": "Every trip here is a starting point."
   },
   "detail": {
     "nav": {
@@ -117,6 +119,7 @@
     "overview": {
       "eyebrow": "Overview",
       "title": "About this trip",
+      "readMore": "Read the full description",
       "highlightsTitle": "What stands out",
       "note": "the short version",
       "placesTitle": "Places on this trip"
@@ -200,6 +203,7 @@
       "title": "Trips close to this one",
       "viewAll": "All trips",
       "railLabel": "Related trips"
-    }
+    },
+    "window": "Every day of this plan can still change."
   }
 }

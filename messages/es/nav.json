@@ -41,6 +41,28 @@
     "reviews": "Lo que nos contaron los viajeros a la vuelta",
     "about": "Quiénes somos y cómo trabajamos",
     "team": "Las personas que organizan y guían",
-    "contact": "Escribe o llama a la oficina"
+    "contact": "Escribe o llama a la oficina",
+    "safaris": "Safaris en los parques nacionales",
+    "kilimanjaro": "Las rutas a la cima, día a día",
+    "zanzibar": "Playas, Stone Town y el arrecife",
+    "plan": "Unas preguntas y trazamos tu ruta",
+    "requestQuote": "Fechas y precio para tu viaje",
+    "home": "Volver al inicio"
+  },
+  "panel": {
+    "tripsTrigger": "Safaris y viajes",
+    "open": "Abrir el menú",
+    "trips": "Viajes",
+    "explore": "Explorar",
+    "company": "La empresa",
+    "places": "Lugares",
+    "know": "Antes de salir",
+    "allDestinations": "Todos los destinos",
+    "allDestinationsHint": "Cada parque, cumbre e isla en el mapa",
+    "tripsKicker": "A medida",
+    "tripsTitle": "Dinos tus fechas y trazamos la ruta",
+    "placesKicker": "En el mapa",
+    "placesTitle": "Mira dónde está cada parque, cumbre e isla",
+    "language": "Idioma"
   }
 }

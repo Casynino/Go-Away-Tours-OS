@@ -1,5 +1,7 @@
 // A small drawn locator: the outline of Tanzania with one pin on Moshi. Uses the same geometry and projection as
-// TanzaniaMap, so the pin sits where the town really is. Place it on a dark (deep/night) surface.
+// TanzaniaMap, so the pin sits where the town really is. tone="paper" (default) is ink on warm paper for a sheet;
+// tone="night" is the pale-on-teal version for a dark surface. The svg fills its parent and keeps the north-east
+// (where Moshi is) in view when the box is wider than it is tall.
 import {
   ISLAND_PATHS,
   LAKE_NYASA_PATH,
@@ -15,40 +17,67 @@ import { cn } from '@/lib/cn';
 // Moshi town centre.
 const MOSHI = project(37.34, -3.35);
 
-type Props = { label: string; townLabel: string; note: string; className?: string };
+const INK = {
+  paper: {
+    water: 'fill-[color-mix(in_oklab,var(--color-mist)_62%,var(--color-paper))]',
+    land: 'fill-[color-mix(in_oklab,var(--color-sand)_86%,var(--color-sun))] stroke-teal/75',
+    island: 'fill-[color-mix(in_oklab,var(--color-sand)_86%,var(--color-sun))] stroke-teal/60',
+    note: 'fill-teal stroke-teal',
+    ring: 'stroke-paper',
+    town: 'fill-ink',
+  },
+  night: {
+    water: 'fill-lagoon/30',
+    land: 'fill-forest stroke-mist/70',
+    island: 'fill-forest stroke-mist/60',
+    note: 'fill-sun stroke-sun',
+    ring: 'stroke-night',
+    town: 'fill-paper',
+  },
+} as const;
 
-export function MoshiLocator({ label, townLabel, note, className }: Props) {
+type Props = { label: string; townLabel: string; note: string; tone?: keyof typeof INK; className?: string };
+
+export function MoshiLocator({ label, townLabel, note, tone = 'paper', className }: Props) {
   const { x, y } = MOSHI;
+  const ink = INK[tone];
   return (
-    <svg viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`} role="img" aria-label={label} className={cn('block h-auto w-full', className)}>
-      <g className="fill-lagoon/25">
+    <svg
+      viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
+      preserveAspectRatio="xMaxYMin slice"
+      role="img"
+      aria-label={label}
+      className={cn('block size-full', className)}
+    >
+      <g className={ink.water}>
         <path d={LAKE_VICTORIA_PATH} />
         <path d={LAKE_TANGANYIKA_PATH} />
         <path d={LAKE_NYASA_PATH} />
       </g>
-      <path d={LAND_PATH} className="fill-forest stroke-mist/70" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d={LAND_PATH} className={ink.land} strokeWidth="1.5" strokeLinejoin="round" />
       {SMALL_LAKE_PATHS.map((d) => (
-        <path key={d} d={d} className="fill-lagoon/35" />
+        <path key={d} d={d} className={ink.water} />
       ))}
       {ISLAND_PATHS.map((d) => (
-        <path key={d} d={d} className="fill-forest stroke-mist/60" strokeWidth="1.1" />
+        <path key={d} d={d} className={ink.island} strokeWidth="1.1" />
       ))}
 
       {/* The handwritten note and its arrow sit north-east of the pin, outside the border. */}
-      <g aria-hidden="true">
+      <g aria-hidden="true" className={ink.note}>
         <text
           x={x + 62}
           y={y - 84}
           textAnchor="middle"
           transform={`rotate(-5 ${x + 62} ${y - 84})`}
-          className="fill-sun font-script"
+          className="font-script"
+          stroke="none"
           fontSize="38"
         >
           {note}
         </text>
         <path
           d={`M${x + 70} ${y - 68}c4 22-12 40-46 52m0 0 15-1m-15 1 7-13`}
-          className="fill-none stroke-sun"
+          fill="none"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -60,8 +89,8 @@ export function MoshiLocator({ label, townLabel, note, className }: Props) {
           r="8"
           className="fill-sun [transform-box:fill-box] [transform-origin:center] motion-safe:animate-[tz-pulse_3.6s_ease-out_infinite]"
         />
-        <circle r="7" className="fill-sun stroke-night" strokeWidth="2.5" />
-        <text x="-18" y="8" textAnchor="end" className="fill-paper font-sans font-semibold" fontSize="24">
+        <circle r="7.5" className={cn('fill-sun', ink.ring)} strokeWidth="3" />
+        <text x="-18" y="8" textAnchor="end" className={cn('font-sans font-semibold', ink.town)} fontSize="24">
           {townLabel}
         </text>
       </g>

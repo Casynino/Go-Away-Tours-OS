@@ -95,6 +95,7 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
       />
 
       <PageHero
+        panel="sheet"
         clips={['savannah-aerial', 'giraffe', 'zebras']}
         portraitClip="elephant-portrait"
         pauseLabel={c('video.pause')}
@@ -103,9 +104,10 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
         title={t('title')}
         intro={t('intro')}
         note={t('note')}
-        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('travelGuide') }]} />}
-      />
-      <JournalNav current="travelGuide" />
+        breadcrumb={<Breadcrumbs tone="night" items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('travelGuide') }]} />}
+      >
+        <JournalNav current="travelGuide" />
+      </PageHero>
 
       {items.length === 0 ? (
         <EmptyJournal
@@ -123,7 +125,7 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
           </ButtonLink>
         </EmptyJournal>
       ) : (
-        <Section tone="paper" labelledBy={rest.length > 0 ? 'guides-list' : undefined}>
+        <Section space="md" labelledBy={rest.length > 0 ? 'guides-list' : undefined} innerClassName={lead ? 'max-lg:!px-2.5' : undefined}>
           {lead && (
             <GuideLead
               guide={lead}
@@ -135,14 +137,9 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
           )}
 
           {rest.length > 0 && (
-            <div className={lead ? 'mt-16 lg:mt-24' : undefined}>
-              <SectionHeading
-                id="guides-list"
-                tone="paper"
-                eyebrow={lead ? t('list.eyebrow') : t('eyebrow')}
-                title={lead ? t('list.title') : t('list.earlier')}
-              />
-              <ol className="mt-8 border-b border-ink/15 lg:mt-10">
+            <div className={lead ? 'mt-9 max-lg:px-1.5 md:mt-14 lg:mt-20' : undefined}>
+              <SectionHeading id="guides-list" eyebrow={lead ? t('list.eyebrow') : t('eyebrow')} title={lead ? t('list.title') : t('list.earlier')} />
+              <ol className="mt-4 border-b border-ink/10 md:mt-8">
                 {rest.map((guide, i) => (
                   <Reveal as="li" key={guide.slug} delay={Math.min(i, 4) * 70}>
                     <GuideRow guide={guide} index={(page - 1) * PER_PAGE + i + (lead ? 2 : 1)} {...when(guide.publishedAt)} />
@@ -164,16 +161,25 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
         </Section>
       )}
 
-      {/* A small Swahili phrasebook, set out like a page of vocabulary. */}
-      <Section tone="deep" space="md" labelledBy="guides-words">
+      <Section tone="window">{t('window')}</Section>
+
+      {/* A small Swahili phrasebook: a swipe row of cards on phones, a page of vocabulary from tablets up. */}
+      <Section tone="sheet-sand" space="md" labelledBy="guides-words">
         <SectionHeading id="guides-words" align="split" eyebrow={t('words.eyebrow')} title={t('words.title')} intro={t('words.intro')} />
-        <dl aria-label={t('words.label')} className="mt-9 grid grid-cols-2 border-t hairline md:grid-cols-4 lg:mt-12">
+        <dl
+          aria-label={t('words.label')}
+          className="rail-track -mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-10 md:grid md:grid-cols-4 md:gap-x-10 md:gap-y-0 md:overflow-visible md:border-t md:border-ink/10 md:px-0 md:pb-0 lg:mt-12"
+        >
           {WORDS.map(([key, word], i) => (
-            <Reveal key={key} delay={(i % 4) * 70} className="border-b py-5 pr-4 hairline md:py-7">
-              <dt lang="sw" className="font-display text-[1.6rem] leading-none text-paper lg:text-[2.25rem]">
+            <Reveal
+              key={key}
+              delay={(i % 4) * 70}
+              className="w-[46%] shrink-0 snap-start rounded-[18px] border border-ink/8 bg-paper px-4 py-3.5 shadow-card sm:w-[30%] md:w-auto md:rounded-none md:border-0 md:border-b md:border-ink/10 md:bg-transparent md:px-0 md:py-6 md:shadow-none lg:py-7"
+            >
+              <dt lang="sw" className="font-display text-[1.3rem] leading-tight text-ink md:text-[1.6rem] lg:text-[2rem]">
                 {word}
               </dt>
-              <dd className="mt-2 text-[0.95rem] leading-snug text-mist">{t(`words.items.${key}`)}</dd>
+              <dd className="mt-1 text-[0.9rem] leading-snug text-ink/65 md:mt-2 md:text-[0.95rem]">{t(`words.items.${key}`)}</dd>
             </Reveal>
           ))}
         </dl>

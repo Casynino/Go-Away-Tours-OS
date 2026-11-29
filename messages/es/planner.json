@@ -7,7 +7,7 @@
     "crumb": "Planificar su viaje",
     "eyebrow": "Viaje a medida",
     "title": "Diseñe el viaje que tiene en mente",
-    "intro": "Cinco pasos breves. Elija los lugares que le atraen, díganos cuándo y con quién, y nosotros trazamos una ruta a su medida y le enviamos un precio.",
+    "intro": "Cinco pasos breves. Díganos dónde, cuándo y con quién: trazamos una ruta a su medida y le enviamos un precio.",
     "note": "basta con una idea aproximada"
   },
   "progress": {
@@ -18,7 +18,7 @@
     "where": {
       "name": "Dónde",
       "title": "¿Adónde le gustaría ir?",
-      "intro": "Elija tantos como quiera. ¿Aún no lo sabe? Sáltese los lugares y cuéntenos qué le gustaría ver."
+      "intro": "Elija tantos como quiera, o sáltelos y cuéntenos qué le gustaría ver."
     },
     "when": {
       "name": "Cuándo y quién",
@@ -122,5 +122,6 @@
   "help": {
     "title": "¿Prefiere comentarlo antes?",
     "link": "Contacte con nosotros"
-  }
+  },
+  "window": "Usted trae la idea. Nosotros trazamos la ruta."
 }

@@ -7,7 +7,7 @@
     "crumb": "Plan your trip",
     "eyebrow": "Custom trip planner",
     "title": "Build the trip you have in mind",
-    "intro": "Five short steps. Pick the places that pull you, tell us when and who, and we shape a route around it and send you a price.",
+    "intro": "Five short steps. Tell us where, when and who, and we shape a route around it and send you a price.",
     "note": "a rough idea is enough"
   },
   "progress": {
@@ -18,7 +18,7 @@
     "where": {
       "name": "Where",
       "title": "Where would you like to go?",
-      "intro": "Choose as many as you like. Not sure yet? Skip the places and tell us what you want to see instead."
+      "intro": "Choose as many as you like, or skip them and tell us what you want to see."
     },
     "when": {
       "name": "When and who",
@@ -122,5 +122,6 @@
   "help": {
     "title": "Rather talk it through?",
     "link": "Contact us"
-  }
+  },
+  "window": "You bring the idea. We draw the route."
 }

@@ -20,21 +20,21 @@ type Props = {
   clips?: readonly VideoName[];
   pauseLabel?: string;
   playLabel?: string;
-  /** Buttons and links. */
+  /** Buttons and links (write them for an ivory surface). */
   children: ReactNode;
   /** Optional second block under the actions (for example "travelled with us?"). */
   footer?: ReactNode;
 };
 
-const MEDIA = 'aspect-[4/3] rounded-[14px] sm:aspect-[16/10] lg:col-span-8 lg:col-start-1 lg:row-start-1';
+const MEDIA = 'aspect-[4/3] rounded-[20px] sm:aspect-[16/10] md:rounded-card lg:col-span-8 lg:col-start-1 lg:row-start-1';
 
 export function EmptyJournal({ headingId, title, text, note, photo, clips, pauseLabel, playLabel, children, footer }: Props) {
   return (
-    <Section tone="paper" labelledBy={headingId}>
+    <Section labelledBy={headingId} space="md" innerClassName="max-lg:!px-2.5">
       <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-end">
         {clips && clips.length > 0 ? (
           <div className={`relative isolate overflow-hidden bg-night ${MEDIA}`}>
-            <VideoReel clips={clips} pauseLabel={pauseLabel} playLabel={playLabel} controlClassName="left-4 top-4" />
+            <VideoReel clips={clips} pauseLabel={pauseLabel} playLabel={playLabel} controlClassName="left-3 top-3 md:left-4 md:top-4" />
           </div>
         ) : (
           <RevealImage from="left" className={MEDIA}>
@@ -44,19 +44,19 @@ export function EmptyJournal({ headingId, title, text, note, photo, clips, pause
 
         <Reveal
           delay={140}
-          className="relative z-10 mx-3 -mt-14 rounded-[14px] border border-ink/10 bg-sand p-6 sm:mx-8 sm:p-8 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mb-10 lg:mt-0 lg:p-11"
+          className="relative z-10 mx-2.5 -mt-12 rounded-[20px] border border-ink/8 bg-paper p-5 shadow-card-lg sm:mx-8 sm:-mt-16 sm:p-8 md:rounded-card lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mb-10 lg:mt-0 lg:p-10"
         >
           {note && (
-            <p aria-hidden className="mb-3 inline-block -rotate-2 font-script text-[1.8rem] leading-none text-teal">
+            <p aria-hidden className="mb-2 inline-block -rotate-2 font-script text-[1.6rem] leading-none text-teal md:mb-3 md:text-[1.8rem]">
               {note}
             </p>
           )}
-          <h2 id={headingId} className="text-[clamp(1.8rem,3.6vw,2.9rem)] leading-[1.05] text-ink">
+          <h2 id={headingId} className="text-[clamp(1.6rem,3.4vw,2.7rem)] leading-[1.06] text-ink">
             {title}
           </h2>
-          <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink/75">{text}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">{children}</div>
-          {footer && <div className="mt-8 border-t border-ink/15 pt-6">{footer}</div>}
+          <p className="mt-3 max-w-[52ch] leading-relaxed text-ink/75 md:mt-4 md:text-[1.0625rem]">{text}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7">{children}</div>
+          {footer && <div className="mt-6 border-t border-ink/10 pt-5 md:mt-8 md:pt-6">{footer}</div>}
         </Reveal>
       </div>
     </Section>

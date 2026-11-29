@@ -1,7 +1,8 @@
 'use client';
 // Crossfading silent video loops over an instant poster. Plays only while on screen; stays on the poster for
 // reduced motion or data saver. Usage: <VideoReel clips={['savannah-aerial', 'zebras']} portraitClip="elephant-portrait" priority />
-// Put it inside a relative, overflow-hidden box; it fills that box.
+// Put it inside a relative, overflow-hidden box; it fills that box and follows its rounded corners.
+// For text over the footage pass scrim="foot" or scrim="corner": they darken only where the text sits.
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getImageProps } from 'next/image';
@@ -9,6 +10,8 @@ import { Pause, Play } from 'lucide-react';
 import { VIDEOS, type VideoName } from '@/lib/media';
 import { cn } from '@/lib/cn';
 import { observe, prefersReducedMotion } from '@/components/motion/observe';
+import { Scrim, type ScrimKind } from './Scrim';
+import styles from './VideoReel.module.css';
 
 export type VideoReelProps = {
   /** Clips in play order. The first one's poster is what loads with the page. */
@@ -24,7 +27,13 @@ export type VideoReelProps = {
   pauseLabel?: string;
   playLabel?: string;
   className?: string;
-  /** Classes for a scrim drawn above the footage and below the control (e.g. "hero-scrim"). */
+  /**
+   * A built-in scrim above the footage and below the control, darkening only where text sits:
+   * 'foot' along the bottom, 'foot-soft' the same but lighter, 'corner' for a block at the bottom left.
+   * Leave it out for clear footage.
+   */
+  scrim?: Exclude<ScrimKind, 'head'>;
+  /** Your own scrim classes instead (the older "hero-scrim" still works but is a heavier, full wash). */
   overlayClassName?: string;
   /** Position of the pause/play control (and ticks). Defaults to the bottom right corner. */
   controlClassName?: string;
@@ -49,6 +58,7 @@ export function VideoReel({
   pauseLabel = 'Pause video',
   playLabel = 'Play video',
   className,
+  scrim,
   overlayClassName,
   controlClassName,
 }: VideoReelProps) {
@@ -123,7 +133,7 @@ export function VideoReel({
   const mounted = list ? [...new Set([under, shown, current])].filter((index): index is number => index !== null) : [];
 
   return (
-    <div ref={rootRef} className={cn('absolute inset-0 overflow-hidden bg-deep', className)}>
+    <div ref={rootRef} className={cn('absolute inset-0 overflow-hidden rounded-[inherit] bg-deep', className)}>
       {/* One poster, art-directed: the tall still on upright phones, the wide one everywhere else. */}
       <picture>
         {portraitSrcSet && <source media={NARROW_PORTRAIT} srcSet={portraitSrcSet} sizes="100vw" />}
@@ -155,25 +165,25 @@ export function VideoReel({
           );
         })}
 
+      {scrim && <Scrim kind={scrim} className="z-[5]" />}
       {overlayClassName && <div className={cn('pointer-events-none absolute inset-0 z-[5]', overlayClassName)} aria-hidden="true" />}
 
       {list && (
-        <div className={cn('absolute z-10 flex items-center gap-3', controlClassName ?? 'bottom-4 right-4 lg:bottom-6 lg:right-10')}>
+        <div className={cn(styles.control, 'absolute z-10', controlClassName ?? 'bottom-3 right-3 md:bottom-5 md:right-5')}>
           {ticks && list.length > 1 && (
-            <div className="flex gap-1.5" aria-hidden="true">
+            <div className={styles.ticks} aria-hidden="true">
               {list.map((name, index) => (
-                <span key={name} className="reel-tick" data-state={index === current ? (playing && shown === current ? 'run' : 'hold') : 'idle'}>
+                <span
+                  key={name}
+                  className={styles.tick}
+                  data-state={index < current ? 'done' : index === current ? (playing && shown === current ? 'run' : 'hold') : 'idle'}
+                >
                   <span style={{ '--reel-hold': `${hold}s` } as CSSProperties} />
                 </span>
               ))}
             </div>
           )}
-          <button
-            type="button"
-            onClick={() => setUserPaused((paused) => !paused)}
-            aria-label={userPaused ? playLabel : pauseLabel}
-            className="grid size-11 place-items-center rounded-full border border-paper/30 bg-night/40 text-paper transition-colors hover:border-paper/60 hover:bg-night/60"
-          >
+          <button type="button" onClick={() => setUserPaused((paused) => !paused)} aria-label={userPaused ? playLabel : pauseLabel} className={styles.button}>
             {userPaused ? <Play className="size-4 translate-x-px" strokeWidth={1.75} /> : <Pause className="size-4" strokeWidth={1.75} />}
           </button>
         </div>

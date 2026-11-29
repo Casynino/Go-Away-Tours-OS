@@ -7,7 +7,7 @@
     "crumb": "Préparer votre voyage",
     "eyebrow": "Voyage sur mesure",
     "title": "Composez le voyage que vous imaginez",
-    "intro": "Cinq étapes courtes. Choisissez les lieux qui vous attirent, dites-nous quand et avec qui, et nous dessinons un itinéraire autour de vos envies avant de vous envoyer un prix.",
+    "intro": "Cinq étapes courtes. Dites-nous où, quand et avec qui : nous dessinons un itinéraire autour de vos envies et vous envoyons un prix.",
     "note": "une idée suffit pour commencer"
   },
   "progress": {
@@ -18,7 +18,7 @@
     "where": {
       "name": "Où",
       "title": "Où aimeriez-vous aller ?",
-      "intro": "Choisissez-en autant que vous voulez. Pas encore d’idée ? Passez les lieux et dites-nous plutôt ce que vous avez envie de voir."
+      "intro": "Choisissez-en autant que vous voulez, ou passez et dites-nous ce que vous avez envie de voir."
     },
     "when": {
       "name": "Quand et qui",
@@ -122,5 +122,6 @@
   "help": {
     "title": "Vous préférez en parler ?",
     "link": "Contactez-nous"
-  }
+  },
+  "window": "Vous apportez l’idée. Nous traçons la route."
 }

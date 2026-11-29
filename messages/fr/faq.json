@@ -7,6 +7,7 @@
   "note": "uliza tu",
   "topics": "Thèmes",
   "general": "Général",
+  "all": "Toutes",
   "search": {
     "label": "Chercher dans les questions",
     "placeholder": "Visa, paludisme, pourboire…",
@@ -17,6 +18,7 @@
     "ask": "Nous écrire"
   },
   "disclaimer": "Les conditions d’entrée, les tarifs et les recommandations de santé évoluent. Vérifiez les sources officielles pour votre nationalité avant de réserver.",
+  "window": "Uliza tu. Demandez, tout simplement.",
   "still": {
     "eyebrow": "Pas dans la liste",
     "title": "Encore une question ?",

@@ -36,7 +36,11 @@
     "selected": "Viaje elegido",
     "view": "Ver el itinerario completo",
     "results": "{count, plural, one {# viaje} other {# viajes}}",
-    "empty": "Estamos actualizando nuestros viajes. Envíe la solicitud de todos modos y cuéntenos qué busca."
+    "empty": "Estamos actualizando nuestros viajes. Envíe la solicitud de todos modos y cuéntenos qué busca.",
+    "all": "Todos",
+    "showAll": "Ver los {count} viajes",
+    "showFewer": "Ver menos",
+    "filter": "Filtrar los viajes por tipo"
   },
   "departure": {
     "legend": "Salida",
@@ -88,5 +92,24 @@
     "title": "¿Nada le encaja del todo?",
     "body": "Diseñe su propia ruta con nosotros, paso a paso.",
     "link": "Abrir el planificador de viajes"
-  }
+  },
+  "summary": {
+    "title": "Su solicitud",
+    "note": "pregunte primero",
+    "trip": "Viaje",
+    "request": "Solicitud",
+    "intent": {
+      "book": "Solicitud de reserva",
+      "price": "Presupuesto"
+    },
+    "when": "Cuándo",
+    "who": "Quién",
+    "style": "Preferencias",
+    "adults": "{count, plural, one {# adulto} other {# adultos}}",
+    "children": "{count, plural, one {# niño} other {# niños}}",
+    "from": "desde el {date}",
+    "flexible": "fechas flexibles",
+    "flexibleOnly": "Fechas abiertas"
+  },
+  "window": "Pregunte sin compromiso. Nada se reserva hasta que usted lo confirme."
 }
