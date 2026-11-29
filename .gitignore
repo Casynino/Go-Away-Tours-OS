@@ -10,3 +10,8 @@ next-env.d.ts
 .vercel
 brand-src
 public/__frame.html
+
+# Guide and films: sources and exports stay on this computer
+/guide/
+/video/
+/marketing/
