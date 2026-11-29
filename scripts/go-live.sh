@@ -24,18 +24,29 @@ if [[ "$HOST" == *.neon.tech* && "$HOST" != *-pooler.* ]]; then
   POOLED="${URL/@$FIRST./@$FIRST-pooler.}"
 fi
 echo "   Database server: ${HOST/-pooler./.}"
-read -rp "   Set up this database? Type yes: " OK
-[[ "$OK" == yes ]] || stop "Stopped."
+# A wrong answer asks again instead of ending the setup.
+while true; do
+  read -rp "   Set up this database? Type yes (or no to stop): " OK
+  [[ "$OK" == yes || "$OK" == y ]] && break
+  [[ "$OK" == no || "$OK" == n ]] && stop "Stopped."
+  echo "   Type only the word yes."
+done
 
 echo
 echo "Your first staff account (Super Admin):"
-read -rp "2) Email you will log in with: " ADMIN_EMAIL
+while true; do
+  read -rp "2) Email you will log in with: " ADMIN_EMAIL
+  [[ "$ADMIN_EMAIL" == *@*.* ]] && break
+  echo "   That email does not look right. Try again."
+done
 read -rp "3) Your name: " ADMIN_NAME
-read -rsp "4) Choose a password, 10 characters or more: " PASS; echo
-read -rsp "   Type it again: " AGAIN; echo
-[[ "$ADMIN_EMAIL" == *@*.* ]] || stop "That email does not look right."
-[[ "$PASS" == "$AGAIN" ]] || stop "The two passwords are not the same."
-[[ ${#PASS} -ge 10 ]] || stop "The password is too short."
+while true; do
+  read -rsp "4) Choose a password, 10 characters or more (it stays hidden): " PASS; echo
+  if [[ ${#PASS} -lt 10 ]]; then echo "   Too short. Use 10 characters or more."; continue; fi
+  read -rsp "   Type the same password again: " AGAIN; echo
+  [[ "$PASS" == "$AGAIN" ]] && break
+  echo "   The two did not match. Try again."
+done
 echo
 read -rp "5) Show the starter trips and pages on the website now? Type yes, or no to keep them as drafts: " PUBLISH
 [[ "$PUBLISH" == yes ]] && PUBLISH=1 || PUBLISH=0
