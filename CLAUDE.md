@@ -42,7 +42,8 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 
 ## Build phases
 All five phases are built (foundation, public site, booking and payments, customer accounts, admin dashboard).
-Online setup: `bash scripts/go-live.sh` (the owner types the database address and admin password; it migrates, adds
+Vercel runs `scripts/prepare-database.mjs` before each production build (`vercel-build`): migrations, and on the first
+run the admin, starter content and practice records. Terminal alternative: `bash scripts/go-live.sh` (the owner types the database address and admin password; it migrates, adds
 the first admin, starter content into an empty database only). Hosting region `fra1` next to the Neon database.
 Practice records (asked for by the owner, 29 Nov 2026): `bash scripts/sample-data.sh add|remove`, all marked "(Demo)",
 never public; remove them before real customers arrive.
