@@ -4,7 +4,7 @@
   "private": true,
   "description": "Go Away Tours & Travel: tourism website and business management platform.",
   "engines": {
-    "node": ">=20.9"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "next dev",
