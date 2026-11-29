@@ -36,8 +36,9 @@ export async function WhatsAppButton({ variant = 'floating', message, label, cla
   }
 
   const quick = QUICK.map((key) => ({
-    text: t(`whatsapp.quick.${key}.show`),
-    href: whatsappLink(settings, t(`whatsapp.quick.${key}.send`))!,
+    // The greeting names the company as it is saved in Settings.
+    text: t(`whatsapp.quick.${key}.show`, { name: settings.company.name }),
+    href: whatsappLink(settings, t(`whatsapp.quick.${key}.send`, { name: settings.company.name }))!,
   }));
   return <ChatButton label={label ?? t('whatsapp.open')} title={t('whatsapp.title')} closeLabel={t('whatsapp.close')} quick={quick} className={className} />;
 }

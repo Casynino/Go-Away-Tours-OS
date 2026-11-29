@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/cn';
@@ -19,7 +19,7 @@ const SOCIAL_LABELS = {
 } as const;
 
 const FOOTER_LINK = 'inline-flex min-h-9 items-center text-[0.84rem] text-sand transition-colors hover:text-sun md:min-h-8 md:text-[0.875rem]';
-// Phones run links along the line with a thin stroke between them; wider screens stack them.
+// On phones the small links under the line sit side by side with a thin stroke between them.
 const INLINE_ITEM = "flex items-center after:mx-2 after:text-paper/20 after:content-['|'] last:after:hidden md:after:hidden";
 const SMALL = 'inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper';
 
@@ -64,15 +64,15 @@ export async function Footer({ children }: { children?: ReactNode }) {
               <Logo className="h-11 w-auto md:h-14" />
             </Link>
             {lines.length > 0 && (
-              // Phones: the two numbers side by side, each under its name, then email and address across.
-              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[0.875rem] md:flex md:flex-col md:gap-y-1.5 md:pointer-coarse:gap-y-0">
+              // Phones: the two numbers side by side, then email and address across. The icon says which is which.
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5 text-[0.84rem] md:flex md:flex-col md:gap-y-1.5 md:text-[0.875rem] md:pointer-coarse:gap-y-0">
                 {lines.map(({ label, value, href, icon: Icon, external, wide }) => (
-                  <div key={label} className={cn('min-w-0 md:order-none md:flex md:items-start md:gap-2.5 md:pointer-coarse:py-0.5', wide ? 'order-2 col-span-2' : 'order-1')}>
-                    <Icon aria-hidden className="mt-[0.2rem] hidden size-3.5 shrink-0 text-sun md:block md:pointer-coarse:mt-[0.7rem]" strokeWidth={1.75} />
-                    <dt className="text-[0.72rem] leading-tight text-mist/60 md:sr-only">{label}</dt>
-                    <dd className="min-w-0 break-words leading-snug text-sand">
+                  <div key={label} className={cn('flex min-w-0 items-start gap-2 md:order-none md:gap-2.5 md:pointer-coarse:py-0.5', wide ? 'order-2 col-span-2' : 'order-1')}>
+                    <Icon aria-hidden className="mt-[0.55rem] size-3.5 shrink-0 text-sun md:mt-[0.2rem] md:pointer-coarse:mt-[0.7rem]" strokeWidth={1.75} />
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="min-w-0 break-words py-1.5 leading-snug text-sand md:py-0">
                       {href ? (
-                        <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-block py-1 transition-colors hover:text-sun md:py-0 md:pointer-coarse:py-2 md:pointer-coarse:leading-5">
+                        <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="transition-colors hover:text-sun md:pointer-coarse:inline-block md:pointer-coarse:py-2 md:pointer-coarse:leading-5">
                           {value}
                         </a>
                       ) : (
@@ -85,13 +85,34 @@ export async function Footer({ children }: { children?: ReactNode }) {
             )}
           </div>
 
-          <nav aria-label={t('linksLabel')} className="grid gap-y-2.5 border-t border-paper/10 pt-4 md:grid-cols-3 md:gap-x-5 md:border-t-0 md:pt-0">
+          {/* Phones: each group is one line that opens when tapped. */}
+          <nav aria-label={t('linksLabel')} className="divide-y divide-paper/10 border-y border-paper/10 md:hidden">
+            {FOOTER_GROUPS.map((group) => (
+              <details key={group.id} className="group/links">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-[0.875rem] font-medium text-paper [&::-webkit-details-marker]:hidden">
+                  {t(`groups.${group.id}`)}
+                  <ChevronDown aria-hidden className="size-4 text-mist transition-transform group-open/links:rotate-180" />
+                </summary>
+                <ul className="grid grid-cols-2 gap-x-4 pb-2">
+                  {group.items.map((key) => (
+                    <li key={key} className="min-w-0">
+                      <Link href={ROUTES[key]} className={FOOTER_LINK}>
+                        {nav(key)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </nav>
+
+          <nav aria-label={t('linksLabel')} className="hidden grid-cols-3 gap-x-5 md:grid">
             {FOOTER_GROUPS.map((group) => (
               <div key={group.id}>
-                <p className="text-[0.72rem] font-medium text-mist/60">{t(`groups.${group.id}`)}</p>
-                <ul className="flex flex-wrap md:mt-1.5 md:block">
+                <p className="text-[0.75rem] font-medium text-mist/60">{t(`groups.${group.id}`)}</p>
+                <ul className="mt-1.5">
                   {group.items.map((key) => (
-                    <li key={key} className={INLINE_ITEM}>
+                    <li key={key}>
                       <Link href={ROUTES[key]} className={FOOTER_LINK}>
                         {nav(key)}
                       </Link>
@@ -102,7 +123,8 @@ export async function Footer({ children }: { children?: ReactNode }) {
             ))}
           </nav>
 
-          <div className="border-t border-paper/10 pt-4 md:col-span-2 md:border-t-0 md:pt-0 lg:col-span-1">
+          {/* On phones the sign-up comes first, between the page above and the logo. */}
+          <div className="order-first border-b border-paper/10 pb-4 md:order-none md:col-span-2 md:border-b-0 md:pb-0 lg:col-span-1">
             {children && (
               <>
                 <p className="font-display text-[1.05rem] leading-tight text-paper md:text-[1.15rem]">{t('newsletterTitle')}</p>

@@ -10,8 +10,8 @@
     "close": "Schließen",
     "quick": {
       "hello": {
-        "show": "Hallo, ich melde mich bei Ihnen",
-        "send": "Hallo, ich melde mich bei Ihnen. Ich möchte mehr über Ihre Reisen erfahren."
+        "show": "Hallo {name}",
+        "send": "Hallo {name}"
       },
       "safari": {
         "show": "Ich möchte eine Safari planen",

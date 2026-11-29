@@ -10,8 +10,8 @@
     "close": "Cerrar",
     "quick": {
       "hello": {
-        "show": "Hola, les escribo",
-        "send": "Hola, les escribo porque me gustaría saber más sobre sus viajes."
+        "show": "Hola {name}",
+        "send": "Hola {name}"
       },
       "safari": {
         "show": "Quiero organizar un safari",

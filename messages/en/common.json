@@ -10,8 +10,8 @@
     "close": "Close",
     "quick": {
       "hello": {
-        "show": "Hello, I’m reaching out",
-        "send": "Hello, I am reaching out. I would like to know more about your trips."
+        "show": "Hello {name}",
+        "send": "Hello {name}"
       },
       "safari": {
         "show": "I want to arrange a safari",
