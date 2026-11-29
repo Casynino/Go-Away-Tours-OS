@@ -2,7 +2,6 @@
 // no ratings, review counts or prices are ever added unless they exist in the database.
 import type { Metadata } from 'next';
 import { routing, type AppLocale } from '@/i18n/routing';
-import { PHOTOS } from '@/lib/media';
 import type { Settings } from '@/lib/settings';
 
 export const SITE_NAME = 'Go Away Tours & Travel';
@@ -22,7 +21,20 @@ function resolveSiteUrl(): string {
 }
 
 const OG_LOCALES: Record<AppLocale, string> = { en: 'en_GB', fr: 'fr_FR', de: 'de_DE', es: 'es_ES' };
-const DEFAULT_IMAGE = PHOTOS['serengeti-acacia-sunset'];
+// The picture shown when a link is shared: drawn at the size WhatsApp and social sites show large (1200 x 630),
+// with the logo and the tagline in the middle so a small square crop still reads.
+const SHARE_CARD = {
+  url: '/brand/share-card.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Go Away Tours & Travel. Go where you feel most alive. Safaris, Kilimanjaro and Zanzibar.',
+};
+
+/** A page's own photograph for sharing: our own files are sent 1200 pixels wide, so they stay light enough to show. */
+function shareImage(src: string): string {
+  return src.startsWith('/media/') ? assetUrl(`/_next/image?url=${encodeURIComponent(src)}&w=1200&q=75`) : assetUrl(src);
+}
 
 function cleanPath(path: string): string {
   const withSlash = path.startsWith('/') ? path : `/${path}`;
@@ -92,11 +104,13 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
   const description = trimDescription(input.description);
   const untranslated = input.contentLocale !== undefined;
   const url = absoluteUrl(input.contentLocale ?? locale, path);
-  const image = assetUrl(input.image || DEFAULT_IMAGE.src);
-  const imageAlt = input.imageAlt || (input.image ? title : DEFAULT_IMAGE.alt);
+  const card = input.image
+    ? { url: shareImage(input.image), alt: input.imageAlt || title }
+    : { ...SHARE_CARD, url: assetUrl(SHARE_CARD.url) };
   const ogLocale = OG_LOCALES[locale as AppLocale] ?? OG_LOCALES.en;
   const isHome = cleanPath(path) === '';
-  const socialTitle = isHome || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  // A shared link to the front page carries just the company name, so nothing is cut off.
+  const socialTitle = isHome ? SITE_NAME : title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 
   return {
     // The home page uses its full title as written; inner pages go through the layout template.
@@ -113,11 +127,11 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
       description,
       locale: ogLocale,
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALES[l]),
-      images: [{ url: image, alt: imageAlt }],
+      images: [card],
       ...(type === 'article' && input.publishedTime ? { publishedTime: input.publishedTime } : {}),
       ...(type === 'article' && input.modifiedTime ? { modifiedTime: input.modifiedTime } : {}),
     },
-    twitter: { card: 'summary_large_image', title: socialTitle, description, images: [image] },
+    twitter: { card: 'summary_large_image', title: socialTitle, description, images: [card.url] },
   };
 }
 
@@ -149,7 +163,7 @@ export function organizationLd(settings: Settings): JsonLdData {
     slogan: company.tagline,
     url: siteUrl,
     logo: assetUrl('/brand/icon-512.png'),
-    image: assetUrl(DEFAULT_IMAGE.src),
+    image: assetUrl(SHARE_CARD.url),
     telephone: company.phone,
     email: company.email,
     address: company.address
