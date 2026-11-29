@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
 import '../globals.css';
+import { siteUrl } from '@/lib/seo';
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 
@@ -21,14 +22,12 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL(siteUrl),
     title: { default: t('title'), template: '%s | Go Away Tours & Travel' },
     description: t('description'),
   };

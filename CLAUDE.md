@@ -42,5 +42,10 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 
 ## Build phases
 All five phases are built (foundation, public site, booking and payments, customer accounts, admin dashboard).
+Online setup: `bash scripts/go-live.sh` (the owner types the database address and admin password; it migrates, adds
+the first admin, starter content into an empty database only). Hosting region `fra1` next to the Neon database.
+Practice records (asked for by the owner, 29 Nov 2026): `bash scripts/sample-data.sh add|remove`, all marked "(Demo)",
+never public; remove them before real customers arrive.
+The GitHub repository `Casynino/Go-Away-Tours-OS` is **public**: never commit secrets or personal details.
 Not live yet. Needs: email service (`RESEND_API_KEY`, `EMAIL_FROM`), photo storage (`BLOB_READ_WRITE_TOKEN`), the
 production database and hosting, real prices and owner-checked content.
