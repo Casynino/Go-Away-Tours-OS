@@ -305,7 +305,7 @@ export function TanzaniaMap({
             <Link
               key={active.slug}
               href={`/destinations/${active.slug}`}
-              className="rise-in group relative isolate flex aspect-[16/9] w-full flex-col justify-end overflow-hidden rounded-[14px] p-4 text-paper ring-1 ring-white/10 sm:p-5"
+              className={cn('rise-in group relative isolate flex aspect-[16/9] w-full flex-col justify-end overflow-hidden rounded-[14px] p-4 text-paper ring-1 ring-white/10 sm:p-5', guide && 'md:aspect-[16/8]')}
             >
               {active.heroImageUrl ? (
                 <Photo
@@ -331,37 +331,39 @@ export function TanzaniaMap({
             </Link>
           </div>
 
+          {/* Every place takes exactly the same room, with three trips or none, so nothing moves when one is tapped. */}
           {guide && (
             <div className="mt-3">
-              {here && here.attractions.length > 0 && <p className="line-clamp-3 text-sm leading-relaxed text-paper/85">{here.attractions.slice(0, 5).join(' · ')}</p>}
-              {here && here.trips.length > 0 ? (
-                <>
-                  <p className="mt-3 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-sun">{guide.labels.trips}</p>
-                  <ul className="mt-1 divide-y divide-white/12">
-                    {here.trips.slice(0, 4).map((trip) => (
-                      <li key={trip.href}>
-                        <Link href={trip.href} className="group flex min-h-13 items-center gap-3 py-2">
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-[0.9375rem] font-semibold leading-snug text-paper">{trip.title}</span>
-                            <span className="block text-xs text-mist">{trip.duration}</span>
-                          </span>
-                          <ArrowRight className="size-4 shrink-0 text-sun transition-transform group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  {here.trips.length > 4 && (
-                    <Link href={`/destinations/${active.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-sun">
-                      {guide.labels.see}
+              <p className="line-clamp-2 h-[2.8rem] text-sm leading-[1.4rem] text-paper/85">{here?.attractions.slice(0, 5).join(' · ')}</p>
+              <p className="mt-3 text-[0.75rem] font-semibold uppercase leading-5 tracking-[0.12em] text-sun">{guide.labels.trips}</p>
+              <ul className="mt-1 h-[10.5rem] overflow-hidden">
+                {here?.trips.slice(0, 3).map((trip) => (
+                  <li key={trip.href} className="h-14 border-b border-white/12">
+                    <Link href={trip.href} className="group flex h-full items-center gap-3">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[0.9375rem] font-semibold leading-snug text-paper">{trip.title}</span>
+                        <span className="block truncate text-xs text-mist">{trip.duration}</span>
+                      </span>
+                      <ArrowRight className="size-4 shrink-0 text-sun transition-transform group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
                     </Link>
-                  )}
-                </>
-              ) : (
-                <Link href={ROUTES.plan} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sun">
-                  {guide.labels.ask}
-                  <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
-                </Link>
-              )}
+                  </li>
+                ))}
+                {(here?.trips.length ?? 0) < 3 && (
+                  <li className="h-14">
+                    <Link href={ROUTES.plan} className="group flex h-full items-center gap-3 text-sm font-semibold text-sun">
+                      <span className="min-w-0 flex-1">{guide.labels.ask}</span>
+                      <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
+                  </li>
+                )}
+              </ul>
+              <div className="h-11">
+                {here && here.trips.length > 3 && (
+                  <Link href={`/destinations/${active.slug}`} className="inline-flex h-full items-center text-sm font-semibold text-sun">
+                    {guide.labels.see}
+                  </Link>
+                )}
+              </div>
             </div>
           )}
 

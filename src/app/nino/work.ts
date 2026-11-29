@@ -1,0 +1,71 @@
+// The maker's work, shown on /nino. Taken from the owner's own portfolio list and updated on 29 Nov 2026 to what
+// answers online. Pictures: public/media/work/<key>.webp (each site's home page, 800x500).
+
+export type LiveSite = { key: string; name: string; kind: string; url: string; about: string; tags: string[]; here?: boolean };
+
+export const LIVE: LiveSite[] = [
+  { key: 'goaway', name: 'Go Away Tours & Travel', kind: 'Tourism website & booking system', url: 'https://go-away-tours.vercel.app', here: true,
+    about: 'A Moshi tour operator in four languages: trip planning, quotations, bookings, payments and a staff dashboard.', tags: ['Bookings', 'Dashboard', 'Four languages'] },
+  { key: 'zelab', name: 'ZELab', kind: 'Stock, settlement & commission system', url: 'https://www.zelab.site',
+    about: 'Every box that leaves is on the system: who took it, what came back, what is still owed and what each rep has earned.', tags: ['Stock control', 'Settlements', 'Reports'] },
+  { key: 'superdrive', name: 'Super Drive Oil', kind: 'Oil distribution · sales, stock & credit', url: 'https://super-drive-os.vercel.app',
+    about: 'Counter sales, the warehouse and pickup notes, cash and daily closing, and credit, each recorded against the person who made it.', tags: ['Point of sale', 'Pickups', 'Daily closing'] },
+  { key: 'jadel', name: 'JADEL', kind: 'Football academy · website & shop', url: 'https://jadel-os.vercel.app',
+    about: 'The website of a football academy for young players, with its programmes, registration and sportswear shop.', tags: ['Academy', 'Online shop'] },
+  { key: 'target', name: 'Target Express Air Cargo', kind: 'Air cargo · China → Tanzania', url: 'https://targetexpressaircargo.com',
+    about: 'Air freight from Guangzhou and Hong Kong to Dar es Salaam, followed from the China warehouse to collection.', tags: ['Tracking', 'Bookings'] },
+  { key: 'swiftcargo', name: 'Swift Cargo', kind: 'Sea freight · China → Tanzania', url: 'https://www.swiftcargotz.com',
+    about: 'Loose cargo and full containers from Guangzhou to Dar es Salaam: track a shipment, work out the CBM and see the price.', tags: ['Tracking', 'Price calculator'] },
+  { key: 'aitransit', name: 'AiTransit Cargo', kind: 'Air cargo · China → Zambia', url: 'https://ai-transit-rouge.vercel.app',
+    about: 'Air cargo to Lusaka with duty included, supplier payments in RMB and money exchange.', tags: ['Tracking', 'Payments'] },
+  { key: 'bluewave', name: 'BlueWave Cargo', kind: 'Sourcing & cargo · China → Tanzania', url: 'https://bluewave-cargo.vercel.app',
+    about: 'Explore China’s markets and factories, source products, plan a business visit and ship home from the Foshan warehouse.', tags: ['Sourcing', 'Shipping'] },
+  { key: 'eatradelink', name: 'EA Trade Link SIS', kind: 'Education & business · China ↔ Tanzania', url: 'https://eatradelink.com',
+    about: 'Scholarships, visas, sourcing, factory visits and currency exchange on one platform.', tags: ['Platform', 'Accounts'] },
+  { key: 'haodeals', name: 'Hǎodeals', kind: 'Online store', url: 'https://www.haodealtz.com',
+    about: 'Limited deals, in stock and delivered fast: browse by category, shop and check out.', tags: ['E-commerce', 'Checkout'] },
+  { key: 'ecosphere', name: 'Ecosphere Solutions', kind: 'Environmental consultancy', url: 'https://www.ecospheresolutionstz.com',
+    about: 'An environmental consultancy in Tanzania: its services, sectors, projects and leadership.', tags: ['Company site'] },
+  { key: 'hagroup', name: 'HA GROUP', kind: 'Engineering company', url: 'https://hag-mancom.vercel.app',
+    about: 'Turnkey electrical and electro-mechanical projects for mining, manufacturing and commercial clients across Africa.', tags: ['Company site'] },
+  { key: 'kotes', name: 'KOTES (T) Limited', kind: 'ICT infrastructure', url: 'https://kotes.vercel.app',
+    about: 'Fibre networks, systems integration and managed support for government and enterprise in Tanzania.', tags: ['Company site'] },
+  { key: 'ora', name: 'ORA Pads', kind: 'Social-impact brand & operations', url: 'https://www.ora.co.tz',
+    about: 'Menstrual health, education and period dignity across Tanzania, with the system behind its stock and sales.', tags: ['Brand site', 'Stock'] },
+  { key: 'reckless', name: 'Reckless Lab', kind: 'Fashion label & store', url: 'https://www.recklesslab.shop',
+    about: 'A laboratory where fashion rules are broken to make something alive.', tags: ['Store', 'Brand'] },
+];
+
+export type OtherWork = { name: string; kind: string; about: string; /** Shown instead of a link. */ note?: string; code?: string };
+
+export const MORE_WORK: OtherWork[] = [
+  { name: 'Vegas Luxury Hotel', kind: 'Hotel website & operations system', note: 'Offline for now',
+    about: 'Website, online booking and mobile-money payments, with the staff system behind it: reception, restaurant, finance, stock and reports.' },
+  { name: 'St Anne Marie Schools OS', kind: 'School management system', note: 'Private project', about: 'Students, payments, marks, attendance and reports for the day-to-day running of a school.' },
+  { name: 'IPATE', kind: 'School app', note: 'Private project', about: 'Parents follow their children’s progress, attendance, homework and notices, and meet teachers.' },
+  { name: 'Ora Pads TZ store', kind: 'E-commerce & inventory', note: 'Private project', about: 'Retail and wholesale buying, checkout and order tracking, with an admin dashboard.' },
+  { name: 'Civlily', kind: 'Stock management', note: 'Private project', about: 'A stock management web app with its own API and sign-in.' },
+  { name: 'Inino', kind: 'Mobile app', note: 'Private project', about: 'A mobile app for an Apple devices supplier, with its own back end.' },
+  { name: 'Nexlume', kind: 'Studio website', note: 'Private project', about: 'A studio site for web development, graphics and UX design work.' },
+  { name: 'Budgeta', kind: 'Personal & business finance', code: 'https://github.com/Casynino/Budgeta-App', about: 'Income, expenses, budgets, savings and debts in one place, with a financial health score.' },
+  { name: 'Power Popote', kind: 'Powerbank rental platform', code: 'https://github.com/Casynino/PowerPopote', about: 'Rent and return by scanning a QR code, with mobile-money payments, automatic fees and an admin dashboard.' },
+  { name: 'OBTC', kind: 'Procurement & logistics', code: 'https://github.com/Casynino/OBTC-site', about: 'End-to-end sourcing, procurement and shipping for businesses in Africa.' },
+];
+
+export const SKILLS = ['iOS & Android apps', 'Web platforms', 'UI/UX design', 'Admin dashboards', 'API integrations', 'Online payments', 'Maps & location', 'AI integration', 'Cloud & databases', 'Systems analysis', 'Business strategy'];
+
+export const BUILT_WITH = [
+  ['Mobile', 'React Native · Flutter · Swift'],
+  ['Web', 'Next.js · React · TypeScript'],
+  ['Backend & data', 'Node.js · PostgreSQL · Supabase · Firebase'],
+  ['Payments & maps', 'Stripe · Mobile money · Google Maps'],
+] as const;
+
+/** The contact details the maker publishes on their own portfolio. */
+export const CONTACT = {
+  email: 'casmiry21@icloud.com',
+  whatsapp: [
+    { place: 'Tanzania', shown: '+255 752 828 082', digits: '255752828082' },
+    { place: 'China', shown: '+86 155 2761 0603', digits: '8615527610603' },
+  ],
+} as const;

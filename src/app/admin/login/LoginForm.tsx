@@ -95,14 +95,14 @@ export function LoginForm({ login, canReveal }: { login: Login; canReveal: boole
 }
 
 /**
- * The page over the film: the logo and the way back at the top, and only the words "Log in" with the
- * nudging double arrow at the foot. Pressing it opens the form at the foot too (a sheet on a phone, a small card on wider screens),
+ * The page over the film: the logo and the way back at the top, and the words "Log in" with the nudging
+ * double arrow at the foot, over the small line saying who built it. Pressing it opens the form at the foot too (a sheet on a phone, a small card on wider screens),
  * with the film still showing.
  * Focus moves into the form on opening and back to the action on closing; Escape, the cross or a
  * press outside closes it. Without script the action is a plain link to #sign-in, which shows the
  * form through :target, and a failed attempt comes back with the form already open.
  */
-export function SignInGate({ logo, exit }: { logo: ReactNode; exit: ReactNode }) {
+export function SignInGate({ logo, exit, credit }: { logo: ReactNode; exit: ReactNode; credit: ReactNode }) {
   const hydrated = useSyncExternalStore(
     noop,
     () => true,
@@ -161,6 +161,7 @@ export function SignInGate({ logo, exit }: { logo: ReactNode; exit: ReactNode })
           Log in
           <NudgeArrow />
         </a>
+        {credit}
       </div>
 
       {/* A press anywhere outside the form closes it. Not in the tab order: the cross does the same job. */}

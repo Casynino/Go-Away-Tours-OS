@@ -17,6 +17,8 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 - Staff overview: rows from `src/lib/dashboard.ts` (role scoped), counting in `src/lib/dashboard-figures.ts` (tested).
   Lists use `components/admin/DataTable.tsx`. The sidebar starts folded (owner's choice).
 - "How we work" pages (`/how-we-work/<topic>`): topics in `components/how/topics.ts`, text in `messages/*/how.json`.
+- `/nino` (src/app/nino) is the owner's project list, behind the "by Nino" credit. Edit `work.ts` to add a project;
+  its contacts are only the ones the owner already publishes.
 
 ## Rules
 - Every server action re-checks permission with `requireStaff(...)`; UI hiding is never the only guard.

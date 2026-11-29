@@ -4,7 +4,9 @@ import { getTranslations } from 'next-intl/server';
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/brand/Logo';
+import { cn } from '@/lib/cn';
 import { getSettings, whatsappLink } from '@/lib/settings';
+import { Credit } from './Credit';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { FOOTER_GROUPS, ROUTES } from './nav';
 
@@ -17,9 +19,12 @@ const SOCIAL_LABELS = {
   tripadvisor: 'Tripadvisor',
 } as const;
 
-const FOOTER_LINK = 'inline-flex min-h-9 items-center text-[0.875rem] text-sand transition-colors hover:text-sun md:min-h-8';
+const FOOTER_LINK = 'inline-flex min-h-9 items-center text-[0.84rem] text-sand transition-colors hover:text-sun md:min-h-8 md:text-[0.875rem]';
+// Phones run links along the line with a thin stroke between them; wider screens stack them.
+const INLINE_ITEM = "flex items-center after:mx-2 after:text-paper/20 after:content-['|'] last:after:hidden md:after:hidden";
+const SMALL = 'inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper';
 
-type ContactLine = { label: string; value: string; href?: string; icon: LucideIcon; external?: boolean };
+type ContactLine = { label: string; value: string; href?: string; icon: LucideIcon; external?: boolean; /** Takes the whole width on phones, after the two numbers. */ wide?: boolean };
 
 /**
  * Site footer: one compact night band with the company and its contact details, the page links and the
@@ -36,12 +41,12 @@ export async function Footer({ children }: { children?: ReactNode }) {
   const wa = whatsappLink(settings, common('whatsapp.greeting', { name: company.name }));
 
   const lines: ContactLine[] = [];
-  if (company.address) lines.push({ label: t('address'), value: company.address, icon: MapPin });
+  if (company.address) lines.push({ label: t('address'), value: company.address, icon: MapPin, wide: true });
   if (company.phone)
     lines.push({ label: t('phone'), value: company.phone, href: `tel:${company.phone.replace(/[^\d+]/g, '')}`, icon: Phone });
   if (wa) lines.push({ label: t('whatsapp'), value: `+${company.whatsapp}`.replace(/^(\+255)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), href: wa, icon: MessageCircle, external: true });
-  if (company.email) lines.push({ label: t('email'), value: company.email, href: `mailto:${company.email}`, icon: Mail });
-  if (company.openingHours) lines.push({ label: t('hours'), value: company.openingHours, icon: Clock });
+  if (company.email) lines.push({ label: t('email'), value: company.email, href: `mailto:${company.email}`, icon: Mail, wide: true });
+  if (company.openingHours) lines.push({ label: t('hours'), value: company.openingHours, icon: Clock, wide: true });
 
   const socials = (Object.keys(SOCIAL_LABELS) as (keyof typeof SOCIAL_LABELS)[])
     .map((key) => ({ key, href: social[key], label: SOCIAL_LABELS[key] }))
@@ -50,24 +55,25 @@ export async function Footer({ children }: { children?: ReactNode }) {
   return (
     <footer data-site-footer className="relative isolate text-sand">
       {/* The world fades into night before the footer starts. */}
-      <div aria-hidden className="h-20 bg-linear-to-b from-transparent to-night" />
+      <div aria-hidden className="h-10 bg-linear-to-b from-transparent to-night md:h-16" />
 
       <div className="bg-night">
         {/* One compact band: who we are and how to reach us, the page links, and the newsletter. */}
-        <div className="column grid gap-x-10 gap-y-7 pb-7 pt-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.5fr)_minmax(0,1.15fr)]">
+        <div className="column grid gap-x-10 gap-y-5 pb-5 pt-1 md:grid-cols-2 md:gap-y-7 md:pb-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.5fr)_minmax(0,1.15fr)]">
           <div>
             <Link href="/" aria-label={nav('homeLink')} className="inline-block rounded-[8px]">
-              <Logo className="h-14 w-auto" />
+              <Logo className="h-11 w-auto md:h-14" />
             </Link>
             {lines.length > 0 && (
-              <dl className="mt-3 space-y-1.5 text-[0.875rem] pointer-coarse:space-y-0">
-                {lines.map(({ label, value, href, icon: Icon, external }) => (
-                  <div key={label} className="flex items-start gap-2.5 pointer-coarse:py-0.5">
-                    <Icon aria-hidden className="mt-[0.2rem] size-3.5 shrink-0 text-sun pointer-coarse:mt-[0.7rem]" strokeWidth={1.75} />
-                    <dt className="sr-only">{label}</dt>
+              // Phones: the two numbers side by side, each under its name, then email and address across.
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[0.875rem] md:flex md:flex-col md:gap-y-1.5 md:pointer-coarse:gap-y-0">
+                {lines.map(({ label, value, href, icon: Icon, external, wide }) => (
+                  <div key={label} className={cn('min-w-0 md:order-none md:flex md:items-start md:gap-2.5 md:pointer-coarse:py-0.5', wide ? 'order-2 col-span-2' : 'order-1')}>
+                    <Icon aria-hidden className="mt-[0.2rem] hidden size-3.5 shrink-0 text-sun md:block md:pointer-coarse:mt-[0.7rem]" strokeWidth={1.75} />
+                    <dt className="text-[0.72rem] leading-tight text-mist/60 md:sr-only">{label}</dt>
                     <dd className="min-w-0 break-words leading-snug text-sand">
                       {href ? (
-                        <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="transition-colors hover:text-sun pointer-coarse:inline-block pointer-coarse:py-2 pointer-coarse:leading-5">
+                        <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-block py-1 transition-colors hover:text-sun md:py-0 md:pointer-coarse:py-2 md:pointer-coarse:leading-5">
                           {value}
                         </a>
                       ) : (
@@ -80,14 +86,13 @@ export async function Footer({ children }: { children?: ReactNode }) {
             )}
           </div>
 
-          {/* Phones: each group in two even columns, one group under another. Wider: three columns side by side. */}
-          <nav aria-label={t('linksLabel')} className="grid gap-y-3 md:grid-cols-3 md:gap-x-5">
+          <nav aria-label={t('linksLabel')} className="grid gap-y-2.5 border-t border-paper/10 pt-4 md:grid-cols-3 md:gap-x-5 md:border-t-0 md:pt-0">
             {FOOTER_GROUPS.map((group) => (
-              <div key={group.id} className="border-t border-paper/10 pt-3 md:border-t-0 md:pt-0">
-                <p className="text-[0.75rem] font-medium text-mist/60">{t(`groups.${group.id}`)}</p>
-                <ul className="mt-1 grid grid-cols-2 gap-x-4 md:grid-cols-1">
+              <div key={group.id}>
+                <p className="text-[0.72rem] font-medium text-mist/60">{t(`groups.${group.id}`)}</p>
+                <ul className="flex flex-wrap md:mt-1.5 md:block">
                   {group.items.map((key) => (
-                    <li key={key} className="min-w-0">
+                    <li key={key} className={INLINE_ITEM}>
                       <Link href={ROUTES[key]} className={FOOTER_LINK}>
                         {nav(key)}
                       </Link>
@@ -98,15 +103,15 @@ export async function Footer({ children }: { children?: ReactNode }) {
             ))}
           </nav>
 
-          <div className="md:col-span-2 lg:col-span-1">
+          <div className="border-t border-paper/10 pt-4 md:col-span-2 md:border-t-0 md:pt-0 lg:col-span-1">
             {children && (
               <>
-                <p className="font-display text-[1.15rem] leading-tight text-paper">{t('newsletterTitle')}</p>
-                <div className="footer-newsletter mt-2.5">{children}</div>
+                <p className="font-display text-[1.05rem] leading-tight text-paper md:text-[1.15rem]">{t('newsletterTitle')}</p>
+                <div className="footer-newsletter mt-2">{children}</div>
               </>
             )}
             {socials.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.875rem]">
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.875rem]">
                 {socials.map(({ key, href, label }) => (
                   <li key={key}>
                     <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 text-sand transition-colors hover:text-sun">
@@ -121,25 +126,27 @@ export async function Footer({ children }: { children?: ReactNode }) {
           </div>
         </div>
 
-        {/* The small print: centred and short on phones, one line from tablets up. */}
+        {/* The small print: short lines from the left on phones, one line from tablets up. The last lines are short,
+            so the floating WhatsApp button never covers words. */}
         <div className="border-t border-paper/10">
-          <div className="column flex flex-col items-center gap-x-6 gap-y-1 pt-3 text-center text-[0.8125rem] text-mist/70 md:flex-row md:flex-wrap md:text-left">
-            <p className="order-3 md:order-none md:mr-auto">{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
-            <LocaleSwitcher enabled={site.enabledLocales} variant="list" className="order-1 md:order-none" />
-            <div className="order-2 flex gap-x-6 md:order-none">
-              <Link href="/account" prefetch={false} className="inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper">
-                {common('myTrips')}
-              </Link>
+          <div className="column flex flex-col items-start gap-x-6 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-2 text-[0.78rem] text-mist/70 md:flex-row md:flex-wrap md:items-center md:text-[0.8125rem]">
+            <LocaleSwitcher enabled={site.enabledLocales} variant="list" />
+            <p className="py-1 md:order-first md:mr-auto">{t('rights', { year: new Date().getFullYear(), name: company.name })}</p>
+            <ul className="flex md:gap-x-6">
+              <li className={INLINE_ITEM}>
+                <Link href="/account" prefetch={false} className={SMALL}>
+                  {common('myTrips')}
+                </Link>
+              </li>
               {/* The staff area is not localized, so this one link must not carry a language prefix. */}
-              <NextLink href="/admin/login" prefetch={false} className="inline-flex min-h-9 items-center text-mist/70 transition-colors hover:text-paper">
-                {common('staffSignIn')}
-              </NextLink>
-            </div>
+              <li className={INLINE_ITEM}>
+                <NextLink href="/admin/login" prefetch={false} className={SMALL}>
+                  {common('staffSignIn')}
+                </NextLink>
+              </li>
+            </ul>
+            <Credit label={t('developedBy')} className="md:w-full md:justify-center md:border-t md:border-paper/10" />
           </div>
-          {/* Room underneath on phones, so the floating WhatsApp button never covers a line. */}
-          <p className="column pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] pt-2 text-center text-xs text-mist/60 md:pb-4">
-            {t('developedBy')} <span className="font-semibold text-paper">Nino</span>
-          </p>
         </div>
       </div>
     </footer>

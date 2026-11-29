@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
+import { Credit } from '@/components/site/Credit';
 import { getCurrentUser } from '@/lib/auth';
 import { isStaffRole } from '@/lib/permissions';
 import { LoginFilm } from './LoginFilm';
@@ -34,6 +35,7 @@ export default async function StaffLoginPage() {
             Back to the website
           </Link>
         }
+        credit={<Credit label="Go Away Tours by" className="mt-3" />}
       />
     </main>
   );
