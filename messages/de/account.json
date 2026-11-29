@@ -94,5 +94,10 @@
     "AWAITING_CUSTOMER": "Wartet auf Ihre Antwort",
     "CONVERTED": "Jetzt eine Buchung",
     "CLOSED": "Geschlossen"
+  },
+  "video": {
+    "watch": "So melden Sie sich an (30 s)",
+    "title": "So melden Sie sich an",
+    "close": "Schließen"
   }
 }

@@ -17,9 +17,10 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 - Staff overview: rows from `src/lib/dashboard.ts` (role scoped), counting in `src/lib/dashboard-figures.ts` (tested).
   Lists use `components/admin/DataTable.tsx`. The sidebar starts folded (owner's choice).
 - "How we work" pages (`/how-we-work/<topic>`): topics in `components/how/topics.ts`, text in `messages/*/how.json`.
-- `/nino` (src/app/nino) is the owner's project list, behind the "by Nino" credit. Edit `work.ts` to add a project;
-  its contacts are only the ones the owner already publishes.
-  It has its own look and live background (`TechWorld.tsx`); a project with `views` uses `<key>-view<n>.webp`.
+- The "by Nino" credit (`components/site/Credit.tsx`) opens https://www.casynino.com/ (the owner's own site, a
+  separate project; the old `/nino` page was removed 29 Nov 2026 and redirects there).
+- Both log-in pages offer a 30-second film (`components/site/HowToVideo.tsx`, `public/media/video/how-to-log-in*`).
+  Its sources and the client guide are in `guide/`, `video/`, `marketing/` (gitignored, this computer only).
 
 ## Rules
 - Every server action re-checks permission with `requireStaff(...)`; UI hiding is never the only guard.

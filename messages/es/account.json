@@ -94,5 +94,10 @@
     "AWAITING_CUSTOMER": "Esperando su respuesta",
     "CONVERTED": "Ya es una reserva",
     "CLOSED": "Cerrada"
+  },
+  "video": {
+    "watch": "Vea cómo iniciar sesión (30 s)",
+    "title": "Cómo iniciar sesión",
+    "close": "Cerrar"
   }
 }

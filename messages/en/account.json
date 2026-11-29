@@ -94,5 +94,10 @@
     "AWAITING_CUSTOMER": "Waiting for your answer",
     "CONVERTED": "Now a booking",
     "CLOSED": "Closed"
+  },
+  "video": {
+    "watch": "Watch how to log in (30 s)",
+    "title": "How to log in",
+    "close": "Close"
   }
 }

@@ -102,7 +102,7 @@ export function LoginForm({ login, canReveal }: { login: Login; canReveal: boole
  * press outside closes it. Without script the action is a plain link to #sign-in, which shows the
  * form through :target, and a failed attempt comes back with the form already open.
  */
-export function SignInGate({ logo, exit, credit }: { logo: ReactNode; exit: ReactNode; credit: ReactNode }) {
+export function SignInGate({ logo, exit, help, credit }: { logo: ReactNode; exit: ReactNode; help: ReactNode; credit: ReactNode }) {
   const hydrated = useSyncExternalStore(
     noop,
     () => true,
@@ -161,6 +161,7 @@ export function SignInGate({ logo, exit, credit }: { logo: ReactNode; exit: Reac
           Log in
           <NudgeArrow />
         </a>
+        {help}
         {credit}
       </div>
 

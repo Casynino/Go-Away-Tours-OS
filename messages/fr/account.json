@@ -94,5 +94,10 @@
     "AWAITING_CUSTOMER": "En attente de votre réponse",
     "CONVERTED": "Devenue une réservation",
     "CLOSED": "Clos"
+  },
+  "video": {
+    "watch": "Voir comment se connecter (30 s)",
+    "title": "Comment se connecter",
+    "close": "Fermer"
   }
 }
