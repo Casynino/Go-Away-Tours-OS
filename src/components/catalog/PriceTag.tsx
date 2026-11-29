@@ -11,7 +11,7 @@ export type PriceTagProps = {
   fromLabel: string;
   quoteLabel: string;
   locale?: string;
-  /** Surface it sits on. */
+  /** Kept for older calls; everything sits on the dark world now. */
   tone?: 'night' | 'paper';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -23,12 +23,12 @@ const AMOUNT: Record<NonNullable<PriceTagProps['size']>, string> = {
   lg: 'text-[2rem]',
 };
 
-export function PriceTag({ price, currency, fromLabel, quoteLabel, locale = 'en', tone = 'night', size = 'md', className }: PriceTagProps) {
+export function PriceTag({ price, currency, fromLabel, quoteLabel, locale = 'en', size = 'md', className }: PriceTagProps) {
   const amount = price !== null && currency && Number(price) > 0 ? formatPrice(price, currency, locale) : null;
 
   if (!amount) {
     return (
-      <span className={cn('font-semibold', size === 'sm' ? 'text-sm' : 'text-[0.95rem]', tone === 'night' ? 'text-sun' : 'text-teal', className)}>
+      <span className={cn('font-semibold', size === 'sm' ? 'text-sm' : 'text-[0.95rem]', 'text-sun', className)}>
         {quoteLabel}
       </span>
     );
@@ -36,8 +36,8 @@ export function PriceTag({ price, currency, fromLabel, quoteLabel, locale = 'en'
 
   return (
     <span className={cn('inline-flex items-baseline gap-1.5', className)}>
-      <span className={cn('text-[0.8rem]', tone === 'night' ? 'text-mist' : 'text-ink/65')}>{fromLabel}</span>
-      <span className={cn('font-display leading-none', AMOUNT[size], tone === 'night' ? 'text-paper' : 'text-ink')}>{amount}</span>
+      <span className={cn('text-[0.8rem]', 'text-mist')}>{fromLabel}</span>
+      <span className={cn('font-display leading-none', AMOUNT[size], 'text-paper')}>{amount}</span>
     </span>
   );
 }

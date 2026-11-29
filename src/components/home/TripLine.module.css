@@ -1,0 +1,14 @@
+/* The featured trips drifting sideways (TripLine.tsx). The row runs from one edge of the screen to the other, so
+   cards slide in and out at the screen edge instead of being cut off inside the page column. Plain cards: no line, no tilt. */
+.wrap { position: relative; }
+.track {
+  display: flex;
+  gap: 0.625rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.track::-webkit-scrollbar { display: none; }
+.tag { flex: none; width: 13.5rem; }
+@media (min-width: 640px) { .tag { width: 14.75rem; } .track { gap: 0.75rem; } }
+@media (min-width: 1280px) { .tag { width: 16.5rem; } }

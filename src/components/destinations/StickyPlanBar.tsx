@@ -1,13 +1,13 @@
 'use client';
-// Phone-only action bar fixed to the bottom edge of a destination page: the place on the left, the main button on the right.
+// Phone-only action bar fixed to the bottom edge of a destination page: a slim dark strip with the place on the left
+// and the one small button on the right.
 // Usage: <StickyPlanBar afterId="destination-hero" untilId="destination-close" title={name} label={t('sticky.label')} action={t('sticky.action')} href="/plan-your-trip" />
 // It appears once the hero has scrolled away and steps aside again when the closing band (which has the same links) is on screen.
 
 import { useEffect, useState, type ComponentProps } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
-import { buttonClass } from '@/components/ui/Button';
+import { NudgeArrow } from '@/components/site/NudgeArrow';
 
 type Props = {
   /** id of the element that must have left the screen before the bar shows. */
@@ -61,19 +61,22 @@ export function StickyPlanBar({ afterId, untilId, label, title, action, href }: 
     <div
       data-action-bar
       className={cn(
-        'fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-paper/95 text-ink shadow-[0_-10px_30px_-18px_rgb(13_31_31/0.35)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-out-soft md:hidden',
+        'fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-night/85 text-paper backdrop-blur-md transition-[transform,opacity] duration-500 ease-out-soft md:hidden',
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0',
       )}
       inert={!shown}
     >
-      <div className="flex items-center justify-between gap-4 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-2.5">
+      <div className="flex items-center justify-between gap-4 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-2">
         <p className="min-w-0">
-          <span className="block text-[0.78rem] leading-tight text-ink/65">{label}</span>
-          <span className="mt-0.5 block truncate font-display text-[1.1rem] leading-tight">{title}</span>
+          <span className="block text-xs leading-tight text-mist">{label}</span>
+          <span className="mt-0.5 block truncate font-display text-[1.0625rem] leading-tight text-paper">{title}</span>
         </p>
-        <Link href={href} className={buttonClass('primary', 'md', 'shrink-0 gap-1.5 !rounded-full')}>
+        <Link
+          href={href}
+          className="cta shrink-0"
+        >
           {action}
-          <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+          <NudgeArrow />
         </Link>
       </div>
     </div>

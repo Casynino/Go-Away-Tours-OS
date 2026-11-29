@@ -1,7 +1,6 @@
 // A drawn sketch of the country around Moshi: the mountain, the town, the airport and the road from Arusha.
 // Points are placed from real coordinates with one simple projection, so distances read true; it is an
-// illustration, not a navigation map. tone="paper" (default) is teal ink for an ivory board; tone="night" is
-// pale ink for a deep or night surface.
+// illustration, not a navigation map. Drawn in pale ink for a glass panel on the dark world.
 
 import { cn } from '@/lib/cn';
 import styles from './enquiries.module.css';
@@ -35,43 +34,27 @@ export type AreaSketchLabels = {
   note: string;
 };
 
-type Tone = 'paper' | 'night';
+// Pale ink for the dark world: mist lines, paper names, sun for the road and the pin.
+const INK = {
+  ring: 'stroke-mist/30',
+  summit: 'fill-paper',
+  minor: 'fill-mist',
+  major: 'fill-paper',
+  label: 'fill-mist',
+  road: 'stroke-sun/80',
+  dot: 'fill-night stroke-mist',
+  pin: 'fill-sun stroke-night',
+  town: 'fill-paper',
+  noteFill: 'fill-sun',
+  noteStroke: 'stroke-sun',
+} as const;
 
-const INK: Record<Tone, { ring: string; summit: string; minor: string; major: string; label: string; road: string; dot: string; pin: string; town: string; noteFill: string; noteStroke: string }> = {
-  paper: {
-    ring: 'stroke-teal/25',
-    summit: 'fill-teal',
-    minor: 'fill-lagoon',
-    major: 'fill-ink',
-    label: 'fill-ink/65',
-    road: 'stroke-ember/80',
-    dot: 'fill-paper stroke-teal/70',
-    pin: 'fill-sun stroke-paper',
-    town: 'fill-ink',
-    noteFill: 'fill-teal',
-    noteStroke: 'stroke-teal',
-  },
-  night: {
-    ring: 'stroke-mist/30',
-    summit: 'fill-paper',
-    minor: 'fill-mist',
-    major: 'fill-paper',
-    label: 'fill-mist',
-    road: 'stroke-sun/80',
-    dot: 'fill-night stroke-mist',
-    pin: 'fill-sun stroke-night',
-    town: 'fill-paper',
-    noteFill: 'fill-sun',
-    noteStroke: 'stroke-sun',
-  },
-};
-
-export function AreaSketch({ labels, tone = 'paper', className }: { labels: AreaSketchLabels; tone?: Tone; className?: string }) {
-  const ink = INK[tone];
+export function AreaSketch({ labels, className }: { labels: AreaSketchLabels; className?: string }) {
+  const ink = INK;
   const road = `M${ARUSHA.x} ${ARUSHA.y} C${ARUSHA.x + 70} ${ARUSHA.y + 26} ${AIRPORT.x - 60} ${AIRPORT.y - 18} ${AIRPORT.x} ${AIRPORT.y - 14} S${MOSHI.x - 60} ${MOSHI.y + 22} ${MOSHI.x} ${MOSHI.y}`;
 
   return (
-    <svg viewBox="0 0 580 360" role="img" aria-label={labels.label} className={cn('block h-auto w-full', className)}>
+    <svg viewBox="40 28 530 284" role="img" aria-label={labels.label} className={cn('block h-auto w-full', className)}>
       {/* Contour rings for the two mountains. */}
       <g fill="none" className={ink.ring} strokeWidth="1">
         {RINGS.map((s, i) => (
@@ -88,17 +71,17 @@ export function AreaSketch({ labels, tone = 'paper', className }: { labels: Area
         <path d={`M${MAWENZI.x - 6} ${MAWENZI.y + 5}l6-10 6 10z`} className={ink.minor} />
         <path d={`M${MERU.x - 6} ${MERU.y + 5}l6-10 6 10z`} className={ink.minor} />
       </g>
-      <text x={KIBO.x - 18} y={KIBO.y - 22} textAnchor="end" className={cn(ink.major, 'font-display')} fontSize="25">
+      <text x={KIBO.x - 18} y={KIBO.y - 22} textAnchor="end" className={cn(ink.major, 'font-display')} fontSize="27">
         {labels.mountain}
       </text>
-      <text x={MERU.x} y={MERU.y - 14} textAnchor="middle" className={cn(ink.label, 'font-sans')} fontSize="16">
+      <text x={MERU.x} y={MERU.y - 14} textAnchor="middle" className={cn(ink.label, 'font-sans')} fontSize="19">
         {labels.meru}
       </text>
 
       {/* The road from Arusha past the airport to Moshi. */}
       <path d={road} fill="none" className={cn(ink.road, styles.road)} strokeWidth="2" strokeLinecap="round" />
 
-      <g className="font-sans" fontSize="17">
+      <g className="font-sans" fontSize="19">
         <circle cx={ARUSHA.x} cy={ARUSHA.y} r="5" className={ink.dot} strokeWidth="2" />
         <text x={ARUSHA.x} y={ARUSHA.y + 27} textAnchor="middle" className={ink.label}>
           {labels.arusha}
@@ -113,7 +96,7 @@ export function AreaSketch({ labels, tone = 'paper', className }: { labels: Area
       <g transform={`translate(${MOSHI.x} ${MOSHI.y})`}>
         <circle r="8" className="fill-sun [transform-box:fill-box] [transform-origin:center] motion-safe:animate-[tz-pulse_3.6s_ease-out_infinite]" />
         <circle r="7.5" className={ink.pin} strokeWidth="2.5" />
-        <text x="16" y="7" className={cn(ink.town, 'font-sans font-semibold')} fontSize="21">
+        <text x="16" y="7" className={cn(ink.town, 'font-sans font-semibold')} fontSize="23">
           {labels.town}
         </text>
       </g>

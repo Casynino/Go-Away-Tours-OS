@@ -3,32 +3,32 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { ArrowLeft, Clock, MapPin } from 'lucide-react';
+import { ArrowRight, Clock, MapPin } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { getFeaturedPackages, getGuideBySlug, listDestinations, listGuides, listPackages, type GuideCardData, type PackageCardData } from '@/lib/catalog';
-import { formatDate, isoDate } from '@/lib/format';
+import { DIFFICULTY_KEYS, SERVICE_LINE_KEYS, formatDate, formatDuration, isoDate } from '@/lib/format';
 import { absoluteUrl, articleLd, breadcrumbLd, buildMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PackageCard } from '@/components/catalog/PackageCard';
 import { PageHero } from '@/components/media/PageHero';
 import { Rail } from '@/components/motion/Rail';
-import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { ButtonLink } from '@/components/site/ButtonLink';
 import { QuoteBand } from '@/components/site/QuoteBand';
-import { Section } from '@/components/site/Section';
-import { SectionHeading } from '@/components/site/SectionHeading';
-import { WhatsAppButton } from '@/components/site/WhatsAppButton';
 import { ROUTES } from '@/components/site/nav';
-import { GuideCard } from '@/components/editorial/GuideCard';
+import { GuideRow } from '@/components/editorial/GuideRow';
 import { ReadingProgress } from '@/components/editorial/ReadingProgress';
+import { WhatsAppLink } from '@/components/editorial/WhatsAppLink';
 import { readingMinutes, toBlocks } from '@/components/editorial/reading';
 import { mentionedDestinations } from '@/components/editorial/related';
-import { TripRail } from '@/components/services/shared';
+import { CHIP, CHIP_HIT, H2, H3, MORE } from '@/components/editorial/ui';
 import { tourHref } from '@/components/tours/query';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 const BODY_ID = 'guide-body';
+// The reading measure: about 68 characters a line at the body size.
+const MEASURE = 'mx-auto max-w-[35rem] lg:mx-0';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -110,6 +110,39 @@ export default async function GuidePage({ params }: Props) {
     guide.publishedAt && isoDate(guide.updatedAt) > isoDate(guide.publishedAt) ? formatDate(guide.updatedAt, locale, 'long') : '';
   const firstParagraph = blocks.findIndex((block) => block.type === 'paragraph');
 
+  // The trips this guide leads to: under the article on most screens, in the side column on very wide ones.
+  const tripsTitle = onePlace ? td('detail.tours.title', { name: onePlace.name }) : th('title');
+  const tripsLink = (
+    <Link href={onePlace ? tourHref({ destination: onePlace.slug }) : ROUTES.tours} className={MORE}>
+      {tp('viewAll')}
+      <ArrowRight aria-hidden className="size-4 transition-transform group-hover/more:translate-x-0.5" />
+    </Link>
+  );
+  const tripRail = (className: string) => (
+    <Rail
+      label={tp('railLabel')}
+      prevLabel={c('carousel.previous')}
+      nextLabel={c('carousel.next')}
+      tone="night"
+      itemClassName="w-[13.5rem] sm:w-[14.75rem] xl:w-[16.5rem] 2xl:w-[15rem]"
+      gapClassName="gap-2.5 sm:gap-3"
+      className={className}
+    >
+      {trips.map((pkg) => (
+        <PackageCard
+          key={pkg.id}
+          package={pkg}
+          durationLabel={formatDuration(pkg.durationDays, pkg.durationNights, locale)}
+          typeLabel={pkg.categoryName ?? m(SERVICE_LINE_KEYS[pkg.serviceLine])}
+          difficultyLabel={pkg.difficulty ? m(DIFFICULTY_KEYS[pkg.difficulty]) : undefined}
+          fromLabel={m('from')}
+          quoteLabel={m('requestQuote')}
+          locale={locale}
+        />
+      ))}
+    </Rail>
+  );
+
   return (
     <>
       <JsonLd
@@ -125,7 +158,6 @@ export default async function GuidePage({ params }: Props) {
       <ReadingProgress targetId={BODY_ID} />
 
       <PageHero
-        panel="sheet"
         imageUrl={guide.coverImageUrl}
         imageAlt={guide.coverImageAlt}
         eyebrow={guide.category ?? t('eyebrow')}
@@ -133,7 +165,6 @@ export default async function GuidePage({ params }: Props) {
         intro={guide.excerpt ?? undefined}
         breadcrumb={
           <Breadcrumbs
-            tone="night"
             items={[
               { label: m('breadcrumbHome'), href: '/' },
               { label: nav('travelGuide'), href: ROUTES.travelGuide },
@@ -142,141 +173,130 @@ export default async function GuidePage({ params }: Props) {
           />
         }
       >
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9rem] text-ink/65">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-mist on-world">
           {published && <time dateTime={isoDate(guide.publishedAt ?? '')}>{t('published', { date: published })}</time>}
-          <span className="flex items-center gap-2 font-semibold text-teal">
+          <span className="flex items-center gap-1.5 font-semibold text-sun">
             <Clock aria-hidden className="size-4" strokeWidth={1.75} />
             {t('readingTime', { minutes })}
           </span>
         </p>
       </PageHero>
 
-      <Section space="md">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-9 lg:grid-cols-12">
-          <article id={BODY_ID} className="min-w-0 lg:col-span-7 lg:col-start-5 lg:row-start-1">
+      {/* The article in one glass panel at a reading measure, and a side column that takes the rest of the width. */}
+      <div className="column pb-4 pt-1 md:pt-2">
+        <div className="grid gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_18.5rem] xl:grid-cols-[minmax(0,40.5rem)_minmax(0,1fr)]">
+          <article id={BODY_ID} className="glass min-w-0 px-4 py-5 sm:px-8 sm:py-8 lg:px-10">
             {blocks.map((block, i) =>
               block.type === 'heading' ? (
-                <Reveal as="h2" key={i} y={12} className="mb-3 mt-9 max-w-[30ch] text-[clamp(1.4rem,2.4vw,1.9rem)] leading-tight text-ink md:mb-4 md:mt-12">
+                <h2 key={i} className={`mb-2.5 mt-8 font-display text-[1.35rem] leading-tight text-paper first:mt-0 sm:text-[1.5rem] ${MEASURE}`}>
                   {block.text}
-                </Reveal>
-              ) : i === firstParagraph ? (
-                // The opening paragraph carries the drop cap. It is on screen at load, so it does not animate.
+                </h2>
+              ) : (
                 <p
                   key={i}
-                  className="mb-5 max-w-[66ch] whitespace-pre-line text-[1.0625rem] leading-[1.7] text-ink first-letter:float-left first-letter:pr-2.5 first-letter:pt-1 first-letter:font-display first-letter:text-[3.9rem] first-letter:leading-[0.8] first-letter:text-teal md:mb-6 md:text-[1.1875rem] md:first-letter:text-[4.4rem]"
+                  className={`mb-4 whitespace-pre-line last:mb-0 ${MEASURE} ${
+                    // The opening paragraph is the standfirst of the article: a touch larger and brighter.
+                    i === firstParagraph ? 'text-[1.125rem] leading-[1.65] text-paper' : 'text-[1.0625rem] leading-[1.75] text-sand/90'
+                  }`}
                 >
                   {block.text}
                 </p>
-              ) : (
-                <Reveal as="p" key={i} y={12} className="mb-5 max-w-[66ch] whitespace-pre-line text-[1.0625rem] leading-[1.7] text-ink/80 md:mb-6 md:text-[1.125rem] md:leading-[1.75]">
-                  {block.text}
-                </Reveal>
               ),
             )}
 
-            <footer className="mt-8 max-w-[66ch] md:mt-10">
-              <svg aria-hidden viewBox="0 0 150 14" className="h-3 w-32 text-teal/60" fill="none">
-                <path d="M2 9c18-6 34 5 52-1s30-6 46-1 30 3 48-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-              <p lang="sw" className="mt-3 inline-block -rotate-2 font-script text-[1.9rem] leading-none text-teal">
+            <footer className={`mt-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-white/10 pt-4 ${MEASURE}`}>
+              <p lang="sw" className="font-script text-[1.5rem] leading-none text-sun">
                 {t('article.signoff')}
               </p>
-              {updated && <p className="mt-4 text-sm text-ink/60">{t('updated', { date: updated })}</p>}
+              {updated && <p className="text-[0.8125rem] text-mist">{t('updated', { date: updated })}</p>}
             </footer>
           </article>
 
-          <aside className="lg:sticky lg:top-24 lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-start">
-            <Link
-              href={ROUTES.travelGuide}
-              className="group/back mb-5 hidden min-h-11 items-center gap-2 font-semibold text-teal transition-colors hover:text-forest lg:inline-flex"
-            >
-              <ArrowLeft aria-hidden className="size-4 transition-transform duration-300 group-hover/back:-translate-x-1" />
-              {t('article.back')}
-            </Link>
+          {/* It stays in view beside the article when the window is tall enough to show all of it. */}
+          <aside className="grid min-w-0 content-start gap-4 lg:self-start lg:[@media(min-height:800px)]:sticky lg:[@media(min-height:800px)]:top-24 2xl:grid-cols-2">
+            {more.length > 0 && (
+              <section aria-labelledby="guide-more" className="2xl:col-span-2">
+                <div className="flex items-center justify-between gap-4">
+                  <h2 id="guide-more" className={H3}>
+                    {t('article.keepTitle')}
+                  </h2>
+                  <Link href={ROUTES.travelGuide} className={MORE}>
+                    {t('article.back')}
+                    <ArrowRight aria-hidden className="size-4 transition-transform group-hover/more:translate-x-0.5" />
+                  </Link>
+                </div>
+                <ul aria-label={t('article.railLabel')} className="mt-1 grid gap-2.5 sm:max-lg:grid-cols-2 2xl:grid-cols-2">
+                  {more.map((item) => (
+                    <li key={item.slug}>
+                      <GuideRow
+                        guide={item}
+                        compact
+                        date={item.publishedAt ? formatDate(item.publishedAt, locale, 'medium') : ''}
+                        dateTime={item.publishedAt ? isoDate(item.publishedAt) : ''}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-            <div className="rounded-[20px] border border-ink/8 bg-sand p-5 md:rounded-card md:p-6">
-              <h2 className="text-[1.35rem] leading-tight text-ink md:text-[1.5rem]">{t('article.askTitle')}</h2>
-              <p className="mt-2 leading-relaxed text-ink/75">{t('article.askText')}</p>
-              <div className="mt-5 flex flex-wrap gap-3 lg:flex-col lg:items-stretch">
-                <ButtonLink href={ROUTES.contact} tone="paper" fullOnPhone>
-                  {t('article.askCta')}
-                </ButtonLink>
-                <WhatsAppButton variant="inline" tone="paper" className="max-md:w-full" />
+            <section aria-labelledby="guide-ask" className="glass p-4 sm:p-5">
+              <h2 id="guide-ask" className="font-display text-[1.25rem] leading-tight text-paper">
+                {t('article.askTitle')}
+              </h2>
+              <p className="mt-1.5 text-[0.875rem] leading-relaxed text-mist">{t('article.askText')}</p>
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                <ButtonLink href={ROUTES.contact}>{t('article.askCta')}</ButtonLink>
+                <WhatsAppLink />
               </div>
-            </div>
+            </section>
 
-            <Link
-              href={ROUTES.travelGuide}
-              className="group/back mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-teal transition-colors hover:text-forest lg:hidden"
-            >
-              <ArrowLeft aria-hidden className="size-4 transition-transform duration-300 group-hover/back:-translate-x-1" />
-              {t('article.back')}
-            </Link>
+            {placeLinks.length > 0 && (
+              <section aria-labelledby="guide-places" className="glass p-4 sm:p-5">
+                <h2 id="guide-places" className="font-display text-[1.25rem] leading-tight text-paper">
+                  {td('index.eyebrow')}
+                </h2>
+                <ul className="mt-1.5 flex flex-wrap gap-x-2">
+                  {placeLinks.map((place) => (
+                    <li key={place.slug}>
+                      <Link href={`${ROUTES.destinations}/${place.slug}`} className={CHIP_HIT}>
+                        <span className={CHIP}>
+                          <MapPin aria-hidden className="size-3.5 text-sun" strokeWidth={1.75} />
+                          {place.name}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {trips.length > 0 && (
+              <section aria-labelledby="guide-trips-side" className="min-w-0 max-2xl:hidden 2xl:col-span-2">
+                <div className="flex items-center justify-between gap-4">
+                  <h2 id="guide-trips-side" className={H3}>
+                    {tripsTitle}
+                  </h2>
+                  {tripsLink}
+                </div>
+                {tripRail('mt-1')}
+              </section>
+            )}
           </aside>
         </div>
-      </Section>
+      </div>
 
-      <Section tone="window">{t('article.window')}</Section>
-
-      {/* From the journal into the catalogue: trips and places this guide leads to. */}
-      {(trips.length > 0 || placeLinks.length > 0) && (
-        <Section tone="sheet-sand" space="md" labelledBy="guide-trips">
-          <SectionHeading
-            id="guide-trips"
-            eyebrow={td('detail.tours.eyebrow')}
-            title={onePlace ? td('detail.tours.title', { name: onePlace.name }) : th('title')}
-            action={{ href: onePlace ? tourHref({ destination: onePlace.slug }) : '/tours', label: tp('viewAll') }}
-          />
-          {trips.length > 0 && (
-            <div className="mt-5 md:mt-9 lg:mt-10">
-              <TripRail packages={trips} locale={locale} label={tp('railLabel')} itemClassName="w-[80%] sm:w-[46%] lg:w-[31%]" />
-            </div>
-          )}
-          {placeLinks.length > 0 && (
-            <div className="mt-6 flex flex-col gap-x-8 gap-y-2.5 border-t border-ink/10 pt-5 sm:flex-row sm:items-center md:mt-9">
-              <p className="shrink-0 font-display text-[1.2rem] leading-none text-ink md:text-[1.35rem]">{td('index.eyebrow')}</p>
-              <ul className="flex flex-wrap gap-2">
-                {placeLinks.map((place) => (
-                  <li key={place.slug}>
-                    <Link href={`/destinations/${place.slug}`} className="chip">
-                      <MapPin aria-hidden className="size-3.5 text-teal" strokeWidth={1.75} />
-                      {place.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </Section>
-      )}
-
-      {more.length > 0 && (
-        <Section space="md" labelledBy="guide-more">
-          <SectionHeading
-            id="guide-more"
-            eyebrow={t('article.keepEyebrow')}
-            title={t('article.keepTitle')}
-            action={{ href: ROUTES.travelGuide, label: t('article.back') }}
-          />
-          <Rail
-            label={t('article.railLabel')}
-            prevLabel={c('carousel.previous')}
-            nextLabel={c('carousel.next')}
-            tone="paper"
-            bleed
-            itemClassName="w-[80%] sm:w-[46%] lg:w-[31%]"
-            className="mt-5 md:mt-9 lg:mt-10"
-          >
-            {more.map((item) => (
-              <GuideCard
-                key={item.slug}
-                guide={item}
-                date={item.publishedAt ? formatDate(item.publishedAt, locale, 'medium') : ''}
-                dateTime={item.publishedAt ? isoDate(item.publishedAt) : ''}
-              />
-            ))}
-          </Rail>
-        </Section>
+      {/* From the journal into the catalogue. Very wide screens show these trips in the side column instead. */}
+      {trips.length > 0 && (
+        <section aria-labelledby="guide-trips" className="column pt-7 md:pt-9 2xl:hidden">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="guide-trips" className={H2}>
+              {tripsTitle}
+            </h2>
+            {tripsLink}
+          </div>
+          {tripRail('mt-4')}
+        </section>
       )}
 
       <QuoteBand photo="serengeti-balloons" />

@@ -235,7 +235,7 @@
     "filter": {
       "eyebrow": "Choisir une sortie",
       "title": "De courtes sorties, classées par durée",
-      "intro": "Filtrez selon le genre de journée que vous voulez. Le grand chiffre indique le nombre de jours.",
+      "intro": "Filtrez selon le genre de journée que vous voulez. Les sorties sont regroupées par durée.",
       "group": "Filtrer les excursions",
       "all": "Tout",
       "oneTitle": "Une journée",

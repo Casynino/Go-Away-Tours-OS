@@ -36,11 +36,11 @@ export function ActionBar({ endId, children }: Props) {
       inert={done}
       className={cn(
         styles.actionBar,
-        'fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-paper/95 text-ink shadow-[0_-12px_32px_-20px_rgb(13_31_31/0.4)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-out-soft xl:hidden',
+        'fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-night/90 text-sand backdrop-blur-md transition-[transform,opacity] duration-500 ease-out-soft lg:hidden',
         done ? 'pointer-events-none translate-y-full opacity-0' : 'translate-y-0 opacity-100',
       )}
     >
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-2.5 md:px-6">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-2">
         {children}
       </div>
     </div>

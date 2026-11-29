@@ -1,18 +1,42 @@
 {
   "language": "Language",
   "skipToContent": "Skip to content",
-  "staffSignIn": "Staff sign in",
+  "staffSignIn": "Log in",
   "breadcrumbs": "Breadcrumb",
   "whatsapp": {
-    "label": "Chat on WhatsApp",
-    "greeting": "Hello {name}, I would like to plan a trip to Tanzania."
+    "label": "Chat",
+    "greeting": "Hello {name}, I would like to plan a trip to Tanzania.",
+    "title": "Send us a message",
+    "close": "Close",
+    "quick": {
+      "safari": {
+        "show": "I want to arrange a safari",
+        "send": "Hello, I want to arrange a safari."
+      },
+      "climb": {
+        "show": "I want to climb Kilimanjaro",
+        "send": "Hello, I want to climb Kilimanjaro."
+      },
+      "zanzibar": {
+        "show": "I want to visit Zanzibar",
+        "send": "Hello, I want to visit Zanzibar."
+      },
+      "price": {
+        "show": "How much is a trip?",
+        "send": "Hello, how much is a trip?"
+      },
+      "question": {
+        "show": "I have a question",
+        "send": "Hello, I have a question."
+      }
+    }
   },
   "quoteBand": {
     "eyebrow": "Start here",
     "title": "Tell us what you have in mind",
     "intro": "Your dates, who is travelling, what you most want to see. We come back with a route that fits and a price for it.",
     "note": "a rough idea is enough",
-    "planTitle": "Plan your trip",
+    "planTitle": "Plan with us",
     "planHint": "A few questions, then we shape the route with you.",
     "quoteTitle": "Request a quote",
     "quoteHint": "Already chosen a trip? Ask for dates and a price."
@@ -36,5 +60,7 @@
     "zanzibar": "Zanzibar",
     "pemba": "Pemba",
     "mafia": "Mafia"
-  }
+  },
+  "myTrips": "My trips",
+  "back": "Back"
 }

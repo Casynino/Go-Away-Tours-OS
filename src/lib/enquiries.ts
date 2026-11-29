@@ -13,6 +13,7 @@ import { db } from './db';
 import { notifyNewEnquiry, type NewEnquiry } from './notify';
 import { clientIp, rateLimit } from './rate-limit';
 import { REFERENCE_PREFIXES, withUniqueReference } from './references';
+import { translate } from './translate';
 import { PERSON_NAME } from './validation';
 
 // The three public forms that create leads: the contact form, the custom trip planner and the booking or
@@ -698,12 +699,13 @@ export type QuotePackage = {
 };
 
 /** Every trip a visitor may send a request for, in one query. Departures are open, in the future and not full. */
-export async function listRequestablePackages(): Promise<QuotePackage[]> {
-  const rows = await db.tourPackage.findMany({
+export async function listRequestablePackages(locale = 'en'): Promise<QuotePackage[]> {
+  const found = await db.tourPackage.findMany({
     where: { status: 'PUBLISHED', isBookable: true },
     orderBy: [{ serviceLine: 'asc' }, { durationDays: 'asc' }, { title: 'asc' }],
     take: 300,
     select: {
+      id: true,
       slug: true,
       title: true,
       serviceLine: true,
@@ -726,6 +728,8 @@ export async function listRequestablePackages(): Promise<QuotePackage[]> {
       },
     },
   });
+
+  const rows = await translate(locale, 'tourPackage', found);
 
   return rows.map((row) => ({
     slug: row.slug,

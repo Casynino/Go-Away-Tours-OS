@@ -6,7 +6,7 @@
     "line2": "l'on se sent",
     "line3": "le plus vivant",
     "note": "karibu Tanzania",
-    "intro": "Safaris, ascensions du Kilimandjaro et journées tranquilles à Zanzibar : chaque voyage se prépare avec vous, depuis notre bureau de Moshi.",
+    "intro": "Safaris, ascensions du Kilimandjaro et journées au calme à Zanzibar, chacun préparé selon vos envies.",
     "explore": "Découvrir les safaris",
     "cue": "Commencer la visite",
     "place": "Écrit depuis Moshi, Tanzanie",
@@ -17,7 +17,8 @@
       "giraffe": "Une girafe devant un acacia",
       "coast": "Une côte bordée de palmiers, vue du ciel",
       "elephant": "Un éléphant sous de grands nuages"
-    }
+    },
+    "scroll": "Faites défiler pour explorer"
   },
   "ways": {
     "title": "Trois portes d'entrée, et quelques chemins de traverse",
@@ -118,5 +119,30 @@
     "invalid": "Cela ne ressemble pas à une adresse e-mail. Merci de vérifier.",
     "rateLimited": "Trop d'essais depuis cette connexion. Patientez un peu, puis réessayez.",
     "error": "Impossible d'enregistrer pour l'instant. Réessayez dans un instant."
+  },
+  "facts": {
+    "trips": "voyages pour commencer",
+    "places": "parcs, sommets et îles",
+    "peakValue": "5 895 m",
+    "peak": "Uhuru Peak, le sommet du Kilimandjaro",
+    "officeValue": "Moshi",
+    "office": "où chaque voyage est préparé"
+  },
+  "route": {
+    "a": "De la montagne",
+    "b": "à la mer."
+  },
+  "trips": {
+    "a": "Quelques voyages",
+    "b": "pour commencer."
+  },
+  "mapTitle": {
+    "a": "Repérez-vous",
+    "b": "en Tanzanie."
+  },
+  "how": {
+    "a": "Dites-nous ce que vous voulez voir.",
+    "b": "Nous le préparons avec vous.",
+    "whatsapp": "WhatsApp"
   }
 }

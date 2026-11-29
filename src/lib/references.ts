@@ -10,6 +10,7 @@ export const REFERENCE_PREFIXES = {
   booking: 'GA-B',
   inquiry: 'GA-Q',
   quotation: 'GA-QT',
+  payment: 'GA-R',
 } as const;
 
 export type ReferencePrefix = (typeof REFERENCE_PREFIXES)[keyof typeof REFERENCE_PREFIXES];

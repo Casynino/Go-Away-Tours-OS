@@ -1,4 +1,5 @@
-// Day Trips & Excursions, and the home of cultural and adventure experiences: filter chips, trips grouped by length.
+// Day Trips & Excursions, and the home of cultural and adventure experiences: filter chips, trips grouped by length,
+// ideas planned to order, how a day trip works. Everything sits on the live world in small glass cards (docs/DESIGN.md, REVISION 3).
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -10,19 +11,15 @@ import { listCategories, listPackages } from '@/lib/catalog';
 import { SERVICE_LINE_KEYS } from '@/lib/format';
 import { PHOTOS, type PhotoName } from '@/lib/media';
 import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
+import { cn } from '@/lib/cn';
 import { PageHero } from '@/components/media/PageHero';
 import { Photo } from '@/components/media/Photo';
-import { Reveal } from '@/components/motion/Reveal';
-import { RevealImage } from '@/components/motion/RevealImage';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
-import { ButtonLink } from '@/components/site/ButtonLink';
 import { QuoteBand } from '@/components/site/QuoteBand';
-import { Section } from '@/components/site/Section';
-import { SectionHeading } from '@/components/site/SectionHeading';
-import { buttonClass } from '@/components/ui/Button';
 import { TripFilter, type FilterChip } from '@/components/services/TripFilter';
-import { ArrowLink, CategoryPhoto, EmptyTrips, ServiceMotion, TripCard, noteItems, toursHref } from '@/components/services/shared';
+import { ArrowLink, CategoryPhoto, EmptyTrips, Head, HeroActions, PhotoTile, ServiceMotion, TripCard, TwoTone, noteItems, toursHref } from '@/components/services/shared';
+import { H2, SWIPE_TO_GRID, tileCols } from '@/components/services/ui';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -81,7 +78,7 @@ export default async function DayTripsPage({ params }: Props) {
   const toCard = (pkg: (typeof packages)[number]) => ({
     id: pkg.id,
     tags: [pkg.serviceLine, pkg.categorySlug].filter((tag): tag is string => Boolean(tag)),
-    node: <TripCard pkg={pkg} locale={locale} heading="h4" showType sizes="(min-width: 1280px) 22vw, (min-width: 640px) 44vw, 78vw" />,
+    node: <TripCard pkg={pkg} locale={locale} heading="h4" showType />,
   });
   const groups = [
     { key: 'one', mark: '1', title: t('dayTrips.filter.oneTitle'), hint: t('dayTrips.filter.oneHint'), cards: packages.filter((pkg) => pkg.durationDays <= 1).map(toCard) },
@@ -104,133 +101,101 @@ export default async function DayTripsPage({ params }: Props) {
       <PageHero
         size="tall"
         clips={['giraffe', 'zebras']}
-        pauseLabel={c('video.pause')}
-        playLabel={c('video.play')}
         eyebrow={t('dayTrips.hero.eyebrow')}
         title={t('dayTrips.hero.title')}
         intro={t('dayTrips.hero.intro')}
         note={t('dayTrips.hero.note')}
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('dayTrips') }]} />}
-        actions={
-          <>
-            <a href="#trips" className={buttonClass('primary', 'md')}>
-              {t('dayTrips.hero.browse')}
-            </a>
-            <ButtonLink href="/plan-your-trip" variant="secondary">
-              {nav('plan')}
-            </ButtonLink>
-          </>
-        }
+        actions={<HeroActions anchor="#trips" anchorLabel={t('dayTrips.hero.browse')} planLabel={nav('plan')} />}
       />
 
-      {/* Trips with filter chips */}
-      <Section tone="paper" id="trips" labelledBy="trips-heading" className="scroll-mt-20">
-        <SectionHeading
-          id="trips-heading"
-          tone="paper"
-          align="split"
-          eyebrow={t('dayTrips.filter.eyebrow')}
-          title={t('dayTrips.filter.title')}
-          intro={t('dayTrips.filter.intro')}
-        />
-        <div className="mt-9 lg:mt-12">
-          {groups.length > 0 ? (
-            <>
-              <TripFilter
-                chips={chips}
-                groups={groups}
-                labels={{
-                  group: t('dayTrips.filter.group'),
-                  all: t('dayTrips.filter.all'),
-                  noneTitle: t('dayTrips.filter.noneTitle'),
-                  noneBody: t('dayTrips.filter.noneBody'),
-                  noneAction: t('dayTrips.filter.noneAction'),
-                  previous: c('carousel.previous'),
-                  next: c('carousel.next'),
-                }}
-              />
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-1 border-t border-ink/15 pt-5">
-                {dayTrips.total > 0 && (
-                  <ArrowLink href={toursHref('DAY_TRIP')} tone="paper">
-                    {t('dayTrips.filter.allDay')}
-                  </ArrowLink>
-                )}
-                {culture.total > 0 && (
-                  <ArrowLink href={toursHref('CULTURAL_ADVENTURE')} tone="paper">
-                    {t('dayTrips.filter.allCulture')}
-                  </ArrowLink>
-                )}
-              </div>
-            </>
-          ) : (
-            <EmptyTrips title={t('dayTrips.filter.emptyTitle')} body={t('dayTrips.filter.emptyBody')} actionLabel={t('shared.emptyAction')} />
-          )}
-        </div>
-      </Section>
-
-      {/* Experiences planned on request: photo tiles, a swipe row on phones and a stepped grid from tablets up. */}
-      {onRequest.length > 0 && (
-        <Section tone="deep" labelledBy="order-heading">
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-28">
-                <SectionHeading id="order-heading" eyebrow={t('dayTrips.toOrder.eyebrow')} title={t('dayTrips.toOrder.title')} intro={t('dayTrips.toOrder.intro')} />
-              </div>
-            </div>
-            <ul className="rail-track -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:col-span-8 sm:[&>li:nth-child(even)]:mt-10">
-              {onRequest.map((category, i) => (
-                <Reveal
-                  as="li"
-                  key={category.slug}
-                  delay={(i % 2) * 110}
-                  className="group/tile relative isolate aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-[14px] bg-night sm:w-auto"
-                >
-                  <CategoryPhoto
-                    category={category}
-                    fallback={ORDER_PHOTOS[i % ORDER_PHOTOS.length]}
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 78vw"
-                    className="-z-20 transition-transform duration-700 ease-out-soft group-hover/tile:scale-[1.04] motion-reduce:transition-none"
-                  />
-                  <div aria-hidden className="card-scrim absolute inset-0 -z-10" />
-                  <div className="absolute inset-0 flex flex-col justify-end p-5 lg:p-6">
-                    <h3 className="text-[1.6rem] leading-tight text-paper">{category.name}</h3>
-                    {category.description && <p className="mt-2 line-clamp-4 max-w-[40ch] text-[0.95rem] leading-snug text-sand/90">{category.description}</p>}
-                    <ArrowLink href="/plan-your-trip" className="mt-2 self-start text-[0.95rem]">
-                      {t('dayTrips.toOrder.action')}
+      <div className="space-y-12 pb-2 pt-4 sm:space-y-14 md:pt-6">
+        {/* Trips with filter chips */}
+        <section id="trips" aria-labelledby="trips-heading" className="column scroll-mt-24">
+          <Head id="trips-heading" title={t('dayTrips.filter.title')} intro={t('dayTrips.filter.intro')} introFromTablet />
+          <div className="mt-2 sm:mt-3">
+            {groups.length > 0 ? (
+              <>
+                <TripFilter
+                  chips={chips}
+                  groups={groups}
+                  labels={{
+                    group: t('dayTrips.filter.group'),
+                    all: t('dayTrips.filter.all'),
+                    noneTitle: t('dayTrips.filter.noneTitle'),
+                    noneBody: t('dayTrips.filter.noneBody'),
+                    noneAction: t('dayTrips.filter.noneAction'),
+                    previous: c('carousel.previous'),
+                    next: c('carousel.next'),
+                  }}
+                />
+                <div className="mt-2 flex flex-wrap gap-x-6">
+                  {dayTrips.total > 0 && (
+                    <ArrowLink href={toursHref('DAY_TRIP')} className="on-world">
+                      {t('dayTrips.filter.allDay')}
                     </ArrowLink>
-                  </div>
-                </Reveal>
+                  )}
+                  {culture.total > 0 && (
+                    <ArrowLink href={toursHref('CULTURAL_ADVENTURE')} className="on-world">
+                      {t('dayTrips.filter.allCulture')}
+                    </ArrowLink>
+                  )}
+                </div>
+              </>
+            ) : (
+              <EmptyTrips title={t('dayTrips.filter.emptyTitle')} body={t('dayTrips.filter.emptyBody')} actionLabel={t('shared.emptyAction')} />
+            )}
+          </div>
+        </section>
+
+        {/* Experiences planned on request: compact photo cards, a swipe row on phones and a grid from tablets up. */}
+        {onRequest.length > 0 && (
+          <section aria-labelledby="order-heading" className="column">
+            <Head id="order-heading" title={t('dayTrips.toOrder.title')} intro={t('dayTrips.toOrder.intro')} introFromTablet />
+            <ul className={cn(SWIPE_TO_GRID, tileCols(onRequest.length), 'mt-4')}>
+              {onRequest.map((category, i) => (
+                <li key={category.slug} className="w-[15rem] shrink-0 snap-start sm:w-auto">
+                  <PhotoTile
+                    href="/plan-your-trip"
+                    photo={<CategoryPhoto category={category} fallback={ORDER_PHOTOS[i % ORDER_PHOTOS.length]} sizes="(min-width: 1280px) 22rem, (min-width: 640px) 46vw, 15rem" />}
+                    label={t('dayTrips.toOrder.action')}
+                    title={category.name}
+                    text={category.description}
+                  />
+                </li>
               ))}
             </ul>
-          </div>
-        </Section>
-      )}
+          </section>
+        )}
 
-      {/* How a day trip works */}
-      <Section tone="sand" labelledBy="practical-heading">
-        <SectionHeading
-          id="practical-heading"
-          tone="paper"
-          eyebrow={t('dayTrips.practical.eyebrow')}
-          title={t('dayTrips.practical.title')}
-          note={t('dayTrips.practical.note')}
-        />
-        <RevealImage from="left" className="mt-9 aspect-[4/3] rounded-[14px] sm:aspect-[21/9]">
-          <Photo name="manyara-lake" fill sizes="(min-width: 1280px) 1200px, 92vw" quality={60} />
-        </RevealImage>
-        {/* The notes sit on a card that overlaps the photograph. */}
-        <ol className="relative mx-3 -mt-12 grid gap-x-10 gap-y-6 rounded-[14px] bg-paper p-6 sm:mx-8 sm:-mt-16 sm:p-9 md:grid-cols-3 lg:mx-16">
-          {practical.map((item, i) => (
-            <Reveal as="li" key={item.title} delay={i * 100}>
-              <h3 className="flex items-center gap-3 text-[1.35rem] leading-tight text-ink">
-                <span aria-hidden className="h-px w-6 bg-sun" />
-                {item.title}
-              </h3>
-              <p className="mt-2 leading-relaxed text-ink/75">{item.body}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
+        {/* How a day trip works: a photograph and three short notes in one glass panel. */}
+        <section aria-labelledby="practical-heading" className="column">
+          <div className="glass grid gap-4 p-4 sm:gap-6 sm:p-5 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.38fr)]">
+            <div className="relative min-h-36 overflow-hidden rounded-[10px] sm:min-h-44">
+              <Photo name="manyara-lake" fill sizes="(min-width: 1024px) 28vw, 92vw" quality={60} />
+            </div>
+            <div className="min-w-0 self-center">
+              <p className="text-[0.8125rem] font-medium text-sun">{t('dayTrips.practical.eyebrow')}</p>
+              <h2 id="practical-heading" className={`${H2} mt-1`}>
+                <TwoTone text={t('dayTrips.practical.title')} />
+              </h2>
+              <ol className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-3">
+                {practical.map((item, i) => (
+                  <li key={item.title} className="border-t border-white/10 pt-3">
+                    <h3 className="flex items-center gap-2.5 font-display text-[1.0625rem] leading-tight text-paper">
+                      <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-sun font-sans text-[0.75rem] font-bold text-night">
+                        {i + 1}
+                      </span>
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[0.875rem] leading-relaxed text-sand/85">{item.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <QuoteBand photo="serengeti-balloons" title={t('dayTrips.band.title')} intro={t('dayTrips.band.intro')} />
     </>

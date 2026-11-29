@@ -1,7 +1,7 @@
 'use client';
-// The chips that jump between the parts of a tour page. They float as one pill just under the site header
-// and stay there while the page scrolls. Plain anchor links; the script only marks the part on screen and
-// keeps its chip in view when the row is wider than a phone.
+// The chips that jump between the parts of a tour page: one slim dark strip of 8px chips that stays just
+// under the site header while the page scrolls. Plain anchor links; the script only marks the part on screen
+// and keeps its chip in view when the row is wider than a phone.
 
 import { useEffect, useRef, useState } from 'react';
 import { observe, prefersReducedMotion } from '@/components/motion/observe';
@@ -46,14 +46,11 @@ export function SectionNav({ items, label, className }: Props) {
   return (
     <div
       className={cn(
-        'pointer-events-none sticky top-[calc(3.5rem+env(safe-area-inset-top,0px)+0.5rem)] z-30 md:top-[calc(4rem+env(safe-area-inset-top,0px)+0.625rem)] lg:top-[calc(4.25rem+env(safe-area-inset-top,0px)+0.75rem)]',
+        'pointer-events-none sticky top-[calc(3.5rem+env(safe-area-inset-top,0px)+0.5rem)] z-20 md:top-[calc(4rem+env(safe-area-inset-top,0px)+0.5rem)] lg:top-20',
         className,
       )}
     >
-      <nav
-        aria-label={label}
-        className="pointer-events-auto inline-flex max-w-full overflow-hidden rounded-full border border-ink/8 bg-paper/95 p-1 shadow-card backdrop-blur-md"
-      >
+      <nav aria-label={label} className="pointer-events-auto inline-flex max-w-full overflow-hidden rounded-[10px] border border-white/10 bg-night/85 p-1 backdrop-blur-md">
         <ul ref={track} className={cn(styles.fadeEndNarrow, 'rail-track relative flex items-center gap-0.5 overflow-x-auto')}>
           {items.map((item) => {
             const current = active === item.id;
@@ -64,8 +61,8 @@ export function SectionNav({ items, label, className }: Props) {
                   data-id={item.id}
                   aria-current={current ? 'true' : undefined}
                   className={cn(
-                    'inline-flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[0.9rem] font-semibold transition-colors focus-visible:outline-teal md:px-4',
-                    current ? 'bg-teal text-paper' : 'text-ink/70 hover:bg-ink/5 hover:text-ink',
+                    'relative inline-flex h-8 items-center whitespace-nowrap rounded-[8px] px-3 text-[0.8125rem] font-semibold transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5',
+                    current ? 'bg-sun text-night' : 'text-sand hover:bg-mist/10 hover:text-paper',
                   )}
                 >
                   {item.label}

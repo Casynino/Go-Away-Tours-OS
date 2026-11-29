@@ -8,24 +8,24 @@ type Tone = 'auto' | 'night' | 'paper';
 
 const INK: Record<'title' | 'accent' | 'intro' | 'action', Record<Tone, string>> = {
   title: {
-    auto: 'text-paper group-data-[surface=light]/section:text-ink',
+    auto: 'text-paper',
     night: 'text-paper',
-    paper: 'text-ink',
+    paper: 'text-paper',
   },
   accent: {
-    auto: 'text-sun group-data-[surface=light]/section:text-teal',
+    auto: 'text-sun',
     night: 'text-sun',
-    paper: 'text-teal',
+    paper: 'text-sun',
   },
   intro: {
-    auto: 'text-mist group-data-[surface=light]/section:text-ink/75',
-    night: 'text-mist',
-    paper: 'text-ink/75',
+    auto: 'text-paper/85',
+    night: 'text-paper/85',
+    paper: 'text-paper/85',
   },
   action: {
-    auto: 'text-paper hover:text-sun group-data-[surface=light]/section:text-teal group-data-[surface=light]/section:hover:text-forest',
+    auto: 'text-paper hover:text-sun',
     night: 'text-paper hover:text-sun',
-    paper: 'text-teal hover:text-forest',
+    paper: 'text-paper hover:text-sun',
   },
 };
 
@@ -84,11 +84,11 @@ export function SectionHeading({
       <div className={cn(split && 'lg:col-span-7', !center && Boolean(action) && 'flex items-baseline justify-between gap-4')}>
         <div className={cn('min-w-0', !center && !split && 'max-w-3xl')}>
           {eyebrow && <p className={cn('mb-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] md:mb-3', !center && 'max-md:hidden', INK.accent[tone])}>{eyebrow}</p>}
-          <Heading id={id} className={cn('text-[clamp(1.625rem,3.7vw,3rem)] leading-[1.08]', INK.title[tone])}>
+          <Heading id={id} className={cn('text-[1.75rem] leading-[1.08] on-world sm:text-[2.15rem]', INK.title[tone])}>
             {title}
           </Heading>
           {note && (
-            <p className={cn('mt-2.5 hidden -rotate-2 font-script text-[1.6rem] leading-none md:inline-block', INK.accent[tone])}>{note}</p>
+            <p className={cn('mt-2 hidden font-script text-[1.35rem] leading-none md:inline-block', INK.accent[tone])}>{note}</p>
           )}
         </div>
         {/* With "split" the link moves under the intro on wide screens. */}
@@ -96,7 +96,7 @@ export function SectionHeading({
       </div>
       {(intro || (center && action)) && (
         <div className={cn(split ? 'lg:col-span-4 lg:col-start-9 lg:pb-1.5' : 'mt-2.5 md:mt-4', center ? 'mx-auto max-w-2xl' : !split && 'max-w-2xl')}>
-          {intro && <p className={cn('text-base leading-relaxed md:text-[1.0625rem]', INK.intro[tone])}>{intro}</p>}
+          {intro && <p className={cn('text-[0.9375rem] leading-relaxed on-world', INK.intro[tone])}>{intro}</p>}
           {center && action && <div className={cn(Boolean(intro) && 'mt-3')}>{actionLink()}</div>}
           {split && intro && action && <div className="mt-2 max-lg:hidden">{actionLink()}</div>}
         </div>

@@ -1,61 +1,36 @@
-// "What we believe" on the About page: a pinned heading on the left and a rail of photo cards that runs off the
-// right edge of the sheet. On phones it is a plain swipe row with the next card peeking in.
-// Usage: <BeliefQuotes headingId="beliefs-heading" heading={<SectionHeading … />} beliefs={[{ key, title, body, photo }]} labels={…} />
+// "What we believe" on the About page: four small glass cards, each with a strip of photograph, a title and a
+// few lines. A swipe row on phones with the next card peeking in, two across on tablets, four across on wide screens.
+// Usage: <BeliefQuotes label={t('beliefs.title')} beliefs={[{ key, title, body, photo }]} />
 
-import type { ReactNode } from 'react';
 import type { PhotoName } from '@/lib/media';
 import { Photo } from '@/components/media/Photo';
-import { Rail } from '@/components/motion/Rail';
-import { Section } from '@/components/site/Section';
 
 export type Belief = { key: string; title: string; body: string; photo: PhotoName };
 
-type Props = {
-  headingId: string;
-  heading: ReactNode;
-  beliefs: Belief[];
-  labels: { list: string; previous: string; next: string };
-};
+type Props = { label: string; beliefs: Belief[]; className?: string };
 
-const two = (n: number) => String(n).padStart(2, '0');
-
-export function BeliefQuotes({ headingId, heading, beliefs, labels }: Props) {
+export function BeliefQuotes({ label, beliefs, className }: Props) {
   return (
-    <Section tone="sheet-sand" labelledBy={headingId}>
-      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:gap-y-8">
-        <div className="lg:col-span-4 lg:pt-2">{heading}</div>
-
-        <div className="min-w-0 lg:col-span-8">
-          <Rail
-            label={labels.list}
-            prevLabel={labels.previous}
-            nextLabel={labels.next}
-            tone="paper"
-            bleed
-            progress
-            itemClassName="flex w-[80%] sm:w-[46%] lg:w-[46%] xl:w-[42%]"
-            gapClassName="gap-3.5 lg:gap-5"
-          >
-            {beliefs.map((belief, i) => (
-              <article key={belief.key} className="flex w-full flex-col overflow-hidden rounded-[20px] border border-ink/8 bg-paper shadow-card md:rounded-card">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Photo name={belief.photo} alt="" fill quality={60} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 78vw" />
-                  <p
-                    aria-hidden
-                    className="absolute left-3 top-3 rounded-full bg-paper/92 px-2.5 py-1 text-[0.75rem] font-semibold tabular-nums leading-none text-ink"
-                  >
-                    {two(i + 1)} <span className="text-ink/45">/ {two(beliefs.length)}</span>
-                  </p>
-                </div>
-                <div className="flex grow flex-col p-5 lg:p-6">
-                  <h3 className="text-[1.45rem] leading-[1.12] text-ink lg:text-[1.7rem]">{belief.title}</h3>
-                  <p className="mt-2.5 text-[0.97rem] leading-relaxed text-ink/75 lg:mt-3 lg:text-base">{belief.body}</p>
-                </div>
-              </article>
-            ))}
-          </Rail>
-        </div>
-      </div>
-    </Section>
+    <ul
+      aria-label={label}
+      className={`rail-track -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 xl:grid-cols-4 ${className ?? ''}`}
+    >
+      {beliefs.map((belief, i) => (
+        <li key={belief.key} className="w-[78%] shrink-0 snap-start sm:w-auto">
+          <article className="glass flex h-full flex-col overflow-hidden">
+            <div className="relative aspect-[16/7] shrink-0 overflow-hidden">
+              <Photo name={belief.photo} alt="" fill quality={60} sizes="(min-width: 1280px) 22vw, (min-width: 640px) 46vw, 78vw" className="object-cover" />
+            </div>
+            <div className="px-4 pb-4 pt-3.5">
+              <p aria-hidden className="text-[0.6875rem] font-semibold tabular-nums text-sun">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-0.5 font-display text-[1.1875rem] leading-tight text-paper">{belief.title}</h3>
+              <p className="mt-2 text-[0.875rem] leading-relaxed text-sand/90">{belief.body}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
   );
 }

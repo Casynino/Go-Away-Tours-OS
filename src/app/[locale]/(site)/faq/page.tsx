@@ -7,18 +7,16 @@ import { listFaqs } from '@/lib/catalog';
 import { absoluteUrl, breadcrumbLd, buildMetadata, faqPageLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
-import { Photo } from '@/components/media/Photo';
-import { RevealImage } from '@/components/motion/RevealImage';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { ButtonLink } from '@/components/site/ButtonLink';
-import { Section } from '@/components/site/Section';
-import { SectionHeading } from '@/components/site/SectionHeading';
-import { WhatsAppButton } from '@/components/site/WhatsAppButton';
+import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/components/site/nav';
 import { EmptyJournal } from '@/components/editorial/EmptyJournal';
 import { FaqExplorer, type FaqExplorerGroup } from '@/components/editorial/FaqExplorer';
 import { JournalNav } from '@/components/editorial/JournalNav';
+import { WhatsAppLink } from '@/components/editorial/WhatsAppLink';
 import { splitParagraphs } from '@/components/editorial/reading';
+import { QUIET } from '@/components/editorial/ui';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -65,28 +63,24 @@ export default async function FaqPage({ params }: Props) {
       />
 
       <PageHero
-        panel="sheet"
         photo="safari-vehicle-road"
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        note={t('note')}
-        breadcrumb={<Breadcrumbs tone="night" items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('faq') }]} />}
+        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('faq') }]} />}
       >
         <JournalNav current="faq" />
       </PageHero>
 
       {total === 0 ? (
         <EmptyJournal headingId="faq-empty" photo="kili-trail" note={t('empty.note')} title={t('empty.title')} text={t('empty.text')}>
-          <ButtonLink href={ROUTES.contact} tone="paper">
-            {t('empty.contact')}
-          </ButtonLink>
-          <ButtonLink href={ROUTES.travelGuide} tone="paper" variant="secondary">
+          <ButtonLink href={ROUTES.contact}>{t('empty.contact')}</ButtonLink>
+          <Link href={ROUTES.travelGuide} className={QUIET}>
             {t('empty.guide')}
-          </ButtonLink>
+          </Link>
         </EmptyJournal>
       ) : (
-        <Section tone="sheet-sand" space="md">
+        <div className="column pb-10 pt-1 md:pb-14 md:pt-2">
           <FaqExplorer
             groups={groups}
             footnote={t('disclaimer')}
@@ -101,35 +95,23 @@ export default async function FaqPage({ params }: Props) {
               none: t('search.none', { query: '{query}' }),
               noneHint: t('search.noneHint'),
             }}
-            askLink={
-              <ButtonLink href={ROUTES.contact} tone="paper">
-                {t('search.ask')}
-              </ButtonLink>
+            askLink={<ButtonLink href={ROUTES.contact}>{t('search.ask')}</ButtonLink>}
+            // Not on the list: the way to ask, kept small beside the answers.
+            aside={
+              <section aria-labelledby="faq-still" className="glass p-4 sm:p-5">
+                <p className="text-[0.8125rem] font-medium text-sun">{t('still.eyebrow')}</p>
+                <h2 id="faq-still" className="mt-1 font-display text-[1.25rem] leading-tight text-paper">
+                  {t('still.title')}
+                </h2>
+                <p className="mt-1.5 text-[0.875rem] leading-relaxed text-mist">{t('still.text')}</p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1">
+                  <ButtonLink href={ROUTES.contact}>{t('still.contact')}</ButtonLink>
+                  <WhatsAppLink />
+                </div>
+              </section>
             }
           />
-        </Section>
-      )}
-
-      <Section tone="window">{t('window')}</Section>
-
-      {/* Not on the list: a picture of the trail beside the way to ask. */}
-      {total > 0 && (
-        <Section labelledBy="faq-still" space="md">
-          <div className="grid gap-x-12 gap-y-5 md:grid-cols-12 md:items-center">
-            <RevealImage from="left" className="aspect-[16/9] rounded-[20px] md:col-span-6 md:aspect-[4/3] md:rounded-card lg:col-span-7 lg:aspect-[16/9]">
-              <Photo name="kili-forest" fill sizes="(min-width: 1024px) 56vw, (min-width: 768px) 48vw, 92vw" />
-            </RevealImage>
-            <div className="md:col-span-6 lg:col-span-4 lg:col-start-9">
-              <SectionHeading id="faq-still" eyebrow={t('still.eyebrow')} title={t('still.title')} intro={t('still.text')} />
-              <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7">
-                <ButtonLink href={ROUTES.contact} tone="paper" fullOnPhone>
-                  {t('still.contact')}
-                </ButtonLink>
-                <WhatsAppButton variant="inline" tone="paper" className="max-md:w-full" />
-              </div>
-            </div>
-          </div>
-        </Section>
+        </div>
       )}
     </>
   );

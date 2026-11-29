@@ -1,6 +1,11 @@
 /* Styles for the tour catalogue and tour page that Tailwind classes cannot express:
    the phone filter sheet, the no-script fallback, and a few details of the tour page. */
 
+/* ── Price table: on phones each rule is a short stack of label and value, flush with its glass card ── */
+@media (max-width: 767.98px) {
+  .rules.rules tr { padding-inline: 0; }
+}
+
 /* ── Filter sheet (phones): a native <dialog> that rises from the bottom edge ── */
 .sheet[open] { animation: sheet-up 0.38s var(--ease-out-soft) both; }
 .sheet::backdrop {
@@ -30,9 +35,8 @@
     flex-basis: 100%;
     max-height: none;
     margin-top: 0.5rem;
-    border-radius: 20px;
-    border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
-    box-shadow: none;
+    border-radius: 14px;
+    border: 1px solid rgb(255 255 255 / 0.1);
   }
   .sheetClose,
   .sheetGrip { display: none !important; }
@@ -44,12 +48,6 @@
   mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
-/* ── Price table on a light sheet: the stacked phone rows take ink labels (the shared rule is written for night) ── */
-.rules.rules td::before { color: color-mix(in oklab, var(--color-ink) 62%, transparent); }
-@media (max-width: 767.98px) {
-  .rules.rules tr { padding-inline: 0; }
-}
-
 /* ── Itinerary: the body of a day eases open ── */
 .dayBody { animation: day-open 0.45s var(--ease-out-soft) both; }
 @keyframes day-open {
@@ -57,82 +55,12 @@
   to { opacity: 1; transform: none; }
 }
 
-/* ── Tour hero: one large rounded photograph, framed like the hero of every other page ── */
-/* Its own layer keeps the moving photo clipped to the rounded corners in Safari. */
-.frame { transform: translateZ(0); }
-
-/* The only darkening: a foot shade under the title. The top two fifths of the photograph stay clear. */
-.heroShade {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 74%;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    color-mix(in oklab, var(--color-night) 84%, transparent) 0%,
-    color-mix(in oklab, var(--color-night) 72%, transparent) 26%,
-    color-mix(in oklab, var(--color-night) 48%, transparent) 52%,
-    color-mix(in oklab, var(--color-night) 18%, transparent) 78%,
-    transparent 100%
-  );
-}
-/* On wide screens the words keep to the left, so the right of the photograph is let through. */
-@media (min-width: 64rem) {
-  .heroShade {
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 46%, rgb(0 0 0 / 0.22) 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 46%, rgb(0 0 0 / 0.22) 100%);
-  }
-}
-
-/* Breadcrumb as a small glass capsule on the photograph (the same look as the shared page hero). */
-.crumb {
-  display: inline-flex;
-  max-width: 100%;
-  padding-inline: 0.9rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--color-paper) 22%, transparent);
-  background: color-mix(in oklab, var(--color-night) 62%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font-size: 0.8125rem;
-}
-.crumb :global(ol) {
-  flex-wrap: nowrap;
-  min-width: 0;
-  font-size: inherit;
-  color: color-mix(in oklab, var(--color-paper) 88%, transparent);
-}
-.crumb :global(li) { flex-shrink: 0; }
-.crumb :global(li:last-child) { flex-shrink: 1; }
-.crumb :global(li > span[aria-hidden]) { color: color-mix(in oklab, var(--color-paper) 45%, transparent); }
-@media (pointer: fine) {
-  .crumb :global(a),
-  .crumb :global(li > span:not([aria-hidden])) { min-height: 2.25rem; }
-}
-
-/* The small paper label on the photograph: trip type and category. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  min-height: 1.75rem;
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--color-paper) 94%, transparent);
-  color: var(--color-ink);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.2;
-  box-shadow: 0 1px 2px rgb(13 31 31 / 0.12);
-}
-
 /* ── "Read the full description" on phones: a checkbox opens the rest, so it works without JavaScript ── */
 @media (max-width: 47.98rem) {
   .more:not(:checked) ~ .rest { display: none; }
   .more:checked ~ .moreLabel { display: none; }
 }
-.more:focus-visible ~ .moreLabel { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+.more:focus-visible ~ .moreLabel { outline: 2px solid var(--color-sun); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .sheet[open],
@@ -150,6 +78,6 @@
 
 /* ── Action bar (tablets): the floating WhatsApp button steps above it, as the shared rule does on phones ── */
 .actionBar { isolation: isolate; }
-@media (min-width: 48rem) and (max-width: 79.98rem) {
+@media (min-width: 48rem) and (max-width: 63.98rem) {
   :global(body):has(.actionBar) :global(.wa-float) { transform: translate3d(0, -4.25rem, 0); }
 }

@@ -55,7 +55,7 @@ export function TextField({ label, name, hint, error, className, id, ...rest }: 
   );
 }
 
-export function SubmitButton({ children, className, variant, size, pending: pendingProp }: { children: ReactNode; pending?: boolean; className?: string; variant?: 'primary' | 'secondary' | 'danger' | 'ghost'; size?: 'md' | 'sm' }) {
+export function SubmitButton({ children, className, variant, size, pending: pendingProp }: { children: ReactNode; pending?: boolean; className?: string; variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'link'; size?: 'md' | 'sm' }) {
   const status = useFormStatus();
   const pending = pendingProp ?? status.pending;
   return (

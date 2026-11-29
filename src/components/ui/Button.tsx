@@ -1,7 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+/** "link" is the public site's look (words with a line under them, class "cta"); the rest are for the staff dashboard. */
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'link';
 type Size = 'md' | 'sm';
 
 const VARIANTS: Record<Variant, string> = {
@@ -9,6 +10,7 @@ const VARIANTS: Record<Variant, string> = {
   secondary: 'border border-mist/30 text-paper hover:border-mist/60 hover:bg-paper/5',
   ghost: 'text-mist hover:text-paper hover:bg-paper/5',
   danger: 'border border-danger/40 text-danger-soft hover:bg-danger/10',
+  link: '',
 };
 const SIZES: Record<Size, string> = {
   md: 'min-h-11 px-5 text-[0.95rem]',
@@ -16,6 +18,7 @@ const SIZES: Record<Size, string> = {
 };
 
 export function buttonClass(variant: Variant = 'primary', size: Size = 'md', className?: string) {
+  if (variant === 'link') return cn('cta', className);
   return cn(
     'inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition-colors',
     'disabled:cursor-not-allowed disabled:opacity-55',

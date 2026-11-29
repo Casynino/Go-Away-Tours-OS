@@ -9,13 +9,9 @@ import { getSettings } from '@/lib/settings';
 import { routing } from '@/i18n/routing';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
-import { Photo } from '@/components/media/Photo';
-import { Reveal } from '@/components/motion/Reveal';
-import { RevealImage } from '@/components/motion/RevealImage';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { QuoteBand } from '@/components/site/QuoteBand';
 import { Section } from '@/components/site/Section';
-import { SectionHeading } from '@/components/site/SectionHeading';
 import { AreaSketch } from '@/components/enquiries/AreaSketch';
 import { Confirmation } from '@/components/enquiries/Confirmation';
 import { ContactForm } from '@/components/enquiries/ContactForm';
@@ -25,6 +21,7 @@ import { sendContact, sendContactPlain } from './actions';
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 const NEARBY = ['airport', 'arusha', 'gates'] as const;
+const PANEL_TITLE = 'font-display text-[1.25rem] leading-[1.15] text-paper sm:text-[1.375rem]';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -62,119 +59,103 @@ export default async function ContactPage({ params, searchParams }: Props) {
         ])}
       />
 
-      {/* The office details ride on an ivory sheet over the foot of the photograph. */}
+      {/* On phones the header is words only, so the form is on the first screen. */}
       <PageHero
         photo="kili-peak"
         imageClassName="object-[50%_42%]"
-        panel="sheet"
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         intro={t('hero.intro')}
         note={t('hero.note')}
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: t('hero.crumb') }]} />}
-      >
-        <h2 className="font-sans text-[0.8125rem] font-semibold tracking-normal text-teal">{t('panel.title')}</h2>
-        <ContactPanel
-          className="mt-2.5"
-          settings={settings}
-          mapsHref={mapsHref}
-          whatsappMessage={c('whatsapp.greeting', { name: company.name })}
-          labels={{
-            address: t('panel.address'),
-            phone: t('panel.phone'),
-            whatsapp: t('panel.whatsapp'),
-            whatsappAction: t('panel.whatsappAction'),
-            email: t('panel.email'),
-            hours: t('panel.hours'),
-            empty: t('panel.empty'),
-          }}
-        />
-        <p className="mt-3.5 text-sm leading-relaxed text-ink/60">{t('panel.timeNote')}</p>
-      </PageHero>
+        className="max-md:pb-4 max-md:[&>div>div:nth-child(2)]:hidden"
+      />
 
-      <Section space="md" labelledBy="contact-form-heading">
-        <div className="grid gap-x-10 gap-y-10 md:grid-cols-12 lg:gap-x-16">
-          <div className="min-w-0 md:col-span-7">
-            <SectionHeading
-              id="contact-form-heading"
-              eyebrow={t('form.eyebrow')}
-              title={t('form.title')}
-              intro={t('form.intro')}
-              action={{ href: '/request-quote', label: m('requestQuote') }}
-            />
-            <div className="mt-6 scroll-mt-24 md:mt-9" id="form">
-              {sent ? (
-                <Confirmation kind="contact" reference={sent} />
-              ) : (
-                <ContactForm
-                  locale={locale}
-                  token={issueFormToken('contact')}
-                  send={sendContact}
-                  sendPlain={sendContactPlain}
-                  failure={failed ? f(`status.${failed}`) : undefined}
-                />
-              )}
-            </div>
+      {/* Form, office details and the area sketch: stacked on a phone, side by side as the screen widens. */}
+      <Section space="none" className="pb-6 md:pb-8">
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-4">
+          <div id="form" className="min-w-0 scroll-mt-24">
+            {sent ? (
+              <Confirmation kind="contact" reference={sent} />
+            ) : (
+              <ContactForm
+                locale={locale}
+                token={issueFormToken('contact')}
+                send={sendContact}
+                sendPlain={sendContactPlain}
+                failure={failed ? f(`status.${failed}`) : undefined}
+                quoteLabel={m('requestQuote')}
+                className="h-full"
+              />
+            )}
           </div>
 
-          {/* A tall photograph keeps the form company from tablets up; its caption card overlaps the corner. */}
-          <aside className="hidden md:col-span-5 md:block">
-            <figure className="sticky top-24">
-              <RevealImage from="right" className="aspect-[4/5] rounded-card shadow-card lg:aspect-[5/6]">
-                <Photo name="safari-vehicle-road" fill sizes="(min-width: 1280px) 30rem, 40vw" />
-              </RevealImage>
-              <figcaption className="relative z-10 -mt-14 ml-4 mr-8 rounded-[18px] border border-ink/8 bg-paper px-4 py-3.5 shadow-card lg:-ml-8 lg:mr-16 lg:px-5 lg:py-4">
-                <span className="block -rotate-1 font-script text-[1.5rem] leading-none text-teal">{t('panel.photoNote')}</span>
-                <span className="mt-1.5 block text-[0.9375rem] leading-snug text-ink/70">{t('panel.photoCaption')}</span>
-              </figcaption>
-            </figure>
-          </aside>
-        </div>
-      </Section>
-
-      <Section tone="window">{t('window')}</Section>
-
-      <Section tone="sheet-sand" space="md" labelledBy="contact-where-heading">
-        <div className="grid items-center gap-x-10 gap-y-7 md:grid-cols-12 lg:gap-x-16">
-          <div className="md:col-span-5 md:col-start-8 md:row-start-1">
-            <SectionHeading id="contact-where-heading" eyebrow={t('where.eyebrow')} title={t('where.title')} intro={t('where.body')} />
-          </div>
-          <Reveal className="md:col-span-7 md:col-start-1 md:row-span-2 md:row-start-1">
-            <div className="rounded-card border border-ink/8 bg-paper p-2.5 shadow-card sm:p-5 lg:p-7">
-              <AreaSketch
+          <div className="flex min-w-0 flex-col gap-3 lg:gap-4">
+            <aside aria-labelledby="contact-office-heading" className="glass min-w-0 p-4 sm:p-6">
+              <h2 id="contact-office-heading" className={PANEL_TITLE}>
+                {t('panel.title')}
+              </h2>
+              <ContactPanel
+                className="mt-3.5"
+                settings={settings}
+                mapsHref={mapsHref}
+                whatsappMessage={c('whatsapp.greeting', { name: company.name })}
                 labels={{
-                  label: t('where.sketchLabel'),
-                  mountain: t('where.mountain'),
-                  town: t('where.town'),
-                  airport: t('where.airport'),
-                  arusha: t('where.arushaName'),
-                  meru: t('where.meru'),
-                  note: t('where.note'),
+                  address: t('panel.address'),
+                  phone: t('panel.phone'),
+                  whatsapp: t('panel.whatsapp'),
+                  whatsappAction: t('panel.whatsappAction'),
+                  email: t('panel.email'),
+                  bookingEmail: t('panel.bookingEmail'),
+                  hours: t('panel.hours'),
+                  empty: t('panel.empty'),
                 }}
               />
-            </div>
-          </Reveal>
-          <div className="md:col-span-5 md:col-start-8 md:row-start-2 md:self-start">
-            <ul className="border-t border-ink/12">
-              {NEARBY.map((key, i) => (
-                <Reveal as="li" key={key} delay={i * 90} className="flex items-baseline justify-between gap-5 border-b border-ink/12 py-3">
-                  <span className="font-medium leading-snug text-ink">{t(`where.nearby.${key}.name`)}</span>
-                  <span className="shrink-0 text-right text-[0.9375rem] text-ink/65">{t(`where.nearby.${key}.distance`)}</span>
-                </Reveal>
-              ))}
-            </ul>
-            {company.address && <p className="mt-5 leading-relaxed text-ink/75">{company.address}</p>}
-            {mapsHref && (
-              <a
-                href={mapsHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/map mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-teal transition-colors hover:text-forest"
-              >
-                {t('where.openMaps')}
-                <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover/map:-translate-y-0.5 group-hover/map:translate-x-0.5" />
-              </a>
-            )}
+              <p className="mt-3 text-[0.8125rem] leading-relaxed text-mist">{t('panel.timeNote')}</p>
+            </aside>
+
+            <section aria-labelledby="contact-where-heading" className="glass @container flex min-w-0 grow flex-col justify-center p-4 sm:p-6">
+              <div className="grid items-center gap-x-6 gap-y-4 @xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+                <div className="min-w-0 @xl:order-2">
+                  <h2 id="contact-where-heading" className={PANEL_TITLE}>
+                    {t('where.title')}
+                  </h2>
+                  <p className="mt-2 text-[0.875rem] leading-relaxed text-sand/90">{t('where.body')}</p>
+                  <ul className="mt-3.5 divide-y divide-white/10 border-y border-white/10">
+                    {NEARBY.map((key) => (
+                      <li key={key} className="flex items-baseline justify-between gap-4 py-2">
+                        <span className="text-[0.875rem] font-medium leading-snug text-paper">{t(`where.nearby.${key}.name`)}</span>
+                        <span className="shrink-0 text-right text-[0.8125rem] text-mist">{t(`where.nearby.${key}.distance`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {mapsHref && (
+                    <a
+                      href={mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/map mt-1.5 inline-flex min-h-10 items-center gap-1.5 text-[0.8125rem] font-semibold text-paper underline decoration-paper/35 underline-offset-[5px] transition-colors hover:decoration-sun"
+                    >
+                      {t('where.openMaps')}
+                      <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover/map:-translate-y-0.5 group-hover/map:translate-x-0.5" />
+                    </a>
+                  )}
+                </div>
+                <div className="min-w-0 rounded-[10px] border border-white/10 bg-night/35 p-2 @xl:order-1">
+                  <AreaSketch
+                    labels={{
+                      label: t('where.sketchLabel'),
+                      mountain: t('where.mountain'),
+                      town: t('where.town'),
+                      airport: t('where.airport'),
+                      arusha: t('where.arushaName'),
+                      meru: t('where.meru'),
+                      note: t('where.note'),
+                    }}
+                  />
+                </div>
+              </div>
+            </section>
           </div>
         </div>
       </Section>

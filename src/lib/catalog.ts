@@ -1,5 +1,6 @@
 import 'server-only';
 import { unstable_cache } from 'next/cache';
+import { getLocale } from 'next-intl/server';
 import type {
   AccommodationTier,
   Currency,
@@ -10,11 +11,13 @@ import type {
   TravelStyle,
 } from '@prisma/client';
 import { db } from './db';
+import { translate } from './translate';
 
 // Every public read of the catalog and editorial content goes through this file.
 //  - Only PUBLISHED packages, destinations and guides, and published testimonials, FAQs and team members.
 //  - Money leaves as a string in its own currency (never a Decimal, never converted).
 //  - Dates leave as ISO strings, because cached results are stored as JSON.
+//  - Text comes back in the visitor's language where staff have checked a translation, else in English.
 //  - Results are cached. After an admin change call `updateTag(CATALOG_TAG)` or `updateTag(CONTENT_TAG)`.
 
 /** Packages, categories, destinations. */
@@ -224,6 +227,12 @@ export type PublishedSlugs = { packages: SlugEntry[]; destinations: SlugEntry[];
 const PUBLISHED = 'PUBLISHED' as const;
 
 const iso = (d: Date) => d.toISOString();
+/** Ids are read to find translations; some public shapes do not carry them. */
+function withoutId<T extends { id: string }>(row: T): Omit<T, 'id'> {
+  const copy: Omit<T, 'id'> & { id?: string } = { ...row };
+  delete copy.id;
+  return copy;
+}
 const isoOrNull = (d: Date | null) => (d ? d.toISOString() : null);
 
 function paging(page?: number, perPage?: number) {
@@ -328,25 +337,34 @@ function todayDate(): Date {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
 }
 
+/** The language of the page being built; English outside a page (the sitemap). */
+async function currentLocale(): Promise<string> {
+  try {
+    return await getLocale();
+  } catch {
+    return 'en';
+  }
+}
+
 // ───────────────────────── Packages ─────────────────────────
 
 const featuredPackages = unstable_cache(
-  async (limit: number): Promise<PackageCardData[]> => {
+  async (locale: string, limit: number): Promise<PackageCardData[]> => {
     const rows = await db.tourPackage.findMany({
       where: { status: PUBLISHED, isFeatured: true },
       orderBy: [{ publishedAt: 'desc' }, { title: 'asc' }],
       take: limit,
       select: cardSelect,
     });
-    return rows.map(toCard);
+    return (await translate(locale, 'tourPackage', rows)).map(toCard);
   },
   ['catalog:featured-packages'],
   catalogCache,
 );
 
 /** Published packages marked as featured, newest first. */
-export function getFeaturedPackages(limit = 6): Promise<PackageCardData[]> {
-  return featuredPackages(Math.min(Math.max(Math.trunc(limit) || 6, 1), MAX_PER_PAGE));
+export async function getFeaturedPackages(limit = 6): Promise<PackageCardData[]> {
+  return featuredPackages(await currentLocale(), Math.min(Math.max(Math.trunc(limit) || 6, 1), MAX_PER_PAGE));
 }
 
 export type PackageFilters = {
@@ -372,7 +390,7 @@ type NormalFilters = {
   perPage: number;
 };
 
-async function queryPackages(f: NormalFilters): Promise<Paginated<PackageCardData>> {
+async function queryPackages(locale: string, f: NormalFilters): Promise<Paginated<PackageCardData>> {
   const where: Prisma.TourPackageWhereInput = { status: PUBLISHED };
   if (f.serviceLine) where.serviceLine = f.serviceLine;
   if (f.categorySlug) where.category = { slug: f.categorySlug, isActive: true };
@@ -395,13 +413,13 @@ async function queryPackages(f: NormalFilters): Promise<Paginated<PackageCardDat
     db.tourPackage.findMany({ where, orderBy: cardOrder, skip, take: f.perPage, select: cardSelect }),
     db.tourPackage.count({ where }),
   ]);
-  return paginated(rows.map(toCard), total, f.page, f.perPage);
+  return paginated((await translate(locale, 'tourPackage', rows)).map(toCard), total, f.page, f.perPage);
 }
 
 const cachedPackages = unstable_cache(queryPackages, ['catalog:packages'], catalogCache);
 
 /** Published packages, filtered and paginated (12 per page unless told otherwise). */
-export function listPackages(filters: PackageFilters = {}): Promise<Paginated<PackageCardData>> {
+export async function listPackages(filters: PackageFilters = {}): Promise<Paginated<PackageCardData>> {
   const { size, current } = paging(filters.page, filters.perPage);
   const q = filters.q?.trim().slice(0, 80) || null;
   // A fixed key order keeps the cache key stable whatever order the caller used.
@@ -416,12 +434,13 @@ export function listPackages(filters: PackageFilters = {}): Promise<Paginated<Pa
     perPage: size,
   };
   // Free-text searches are not cached: visitors can type anything, which would fill the cache.
-  return q ? queryPackages(normal) : cachedPackages(normal);
+  const locale = await currentLocale();
+  return q ? queryPackages(locale, normal) : cachedPackages(locale, normal);
 }
 
 const packageBySlug = unstable_cache(
-  async (slug: string): Promise<PackageDetail | null> => {
-    const row = await db.tourPackage.findFirst({
+  async (locale: string, slug: string): Promise<PackageDetail | null> => {
+    const found = await db.tourPackage.findFirst({
       where: { slug, status: PUBLISHED },
       select: {
         ...cardSelect,
@@ -444,6 +463,7 @@ const packageBySlug = unstable_cache(
         itinerary: {
           orderBy: { dayNumber: 'asc' },
           select: {
+            id: true,
             dayNumber: true,
             title: true,
             description: true,
@@ -463,6 +483,7 @@ const packageBySlug = unstable_cache(
           select: {
             destination: {
               select: {
+                id: true,
                 name: true,
                 slug: true,
                 region: true,
@@ -507,7 +528,13 @@ const packageBySlug = unstable_cache(
         },
       },
     });
-    if (!row) return null;
+    if (!found) return null;
+    const [row] = await translate(locale, 'tourPackage', [found]);
+    const [itinerary, places, extras] = await Promise.all([
+      translate(locale, 'itineraryDay', row.itinerary),
+      translate(locale, 'destination', row.destinations.map((d) => d.destination)),
+      translate(locale, 'packageOptionalActivity', row.optionalActivities),
+    ]);
 
     return {
       ...toCard(row),
@@ -527,10 +554,10 @@ const packageBySlug = unstable_cache(
       seoDescription: row.seoDescription,
       publishedAt: isoOrNull(row.publishedAt),
       updatedAt: iso(row.updatedAt),
-      itinerary: row.itinerary,
+      itinerary: itinerary.map(withoutId),
       images: row.images,
-      destinations: row.destinations.map((d) => d.destination),
-      optionalActivities: row.optionalActivities.map((a) => ({
+      destinations: places.map(withoutId),
+      optionalActivities: extras.map((a) => ({
         id: a.id,
         name: a.name,
         description: a.description,
@@ -575,11 +602,11 @@ const packageBySlug = unstable_cache(
  * active price rules and open future departures. Null when it does not exist or is not published.
  */
 export async function getPackageBySlug(slug: string): Promise<PackageDetail | null> {
-  return (await isPublishedSlug('packages', slug)) ? packageBySlug(slug) : null;
+  return (await isPublishedSlug('packages', slug)) ? packageBySlug(await currentLocale(), slug) : null;
 }
 
 const relatedPackages = unstable_cache(
-  async (id: string, serviceLine: ServiceLine, destinationSlugs: string[], limit: number): Promise<PackageCardData[]> => {
+  async (locale: string, id: string, serviceLine: ServiceLine, destinationSlugs: string[], limit: number): Promise<PackageCardData[]> => {
     const or: Prisma.TourPackageWhereInput[] = [{ serviceLine }];
     if (destinationSlugs.length > 0) {
       or.push({ destinations: { some: { destination: { slug: { in: destinationSlugs }, status: PUBLISHED } } } });
@@ -593,19 +620,19 @@ const relatedPackages = unstable_cache(
     });
     const same = rows.filter((r) => r.serviceLine === serviceLine);
     const other = rows.filter((r) => r.serviceLine !== serviceLine);
-    return [...same, ...other].slice(0, limit).map(toCard);
+    return (await translate(locale, 'tourPackage', [...same, ...other].slice(0, limit))).map(toCard);
   },
   ['catalog:related-packages'],
   catalogCache,
 );
 
 /** Other published packages of the same kind first, then ones that share a destination. */
-export function getRelatedPackages(
+export async function getRelatedPackages(
   pkg: Pick<PackageDetail, 'id' | 'serviceLine'> & { destinations?: Array<{ slug: string }> },
   limit = 3,
 ): Promise<PackageCardData[]> {
   const slugs = (pkg.destinations ?? []).map((d) => d.slug).sort();
-  return relatedPackages(pkg.id, pkg.serviceLine, slugs, Math.min(Math.max(Math.trunc(limit) || 3, 1), 12));
+  return relatedPackages(await currentLocale(), pkg.id, pkg.serviceLine, slugs, Math.min(Math.max(Math.trunc(limit) || 3, 1), 12));
 }
 
 const categories = unstable_cache(
@@ -636,30 +663,31 @@ export function listCategories(serviceLine?: ServiceLine): Promise<CategoryData[
 // ───────────────────────── Destinations ─────────────────────────
 
 const destinations = unstable_cache(
-  async (featuredOnly: boolean, limit: number | null): Promise<DestinationCardData[]> => {
+  async (locale: string, featuredOnly: boolean, limit: number | null): Promise<DestinationCardData[]> => {
     const rows = await db.destination.findMany({
       where: { status: PUBLISHED, ...(featuredOnly ? { isFeatured: true } : {}) },
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
       ...(limit ? { take: limit } : {}),
-      select: destinationCardSelect,
+      select: { id: true, ...destinationCardSelect },
     });
-    return rows.map(toDestinationCard);
+    return (await translate(locale, 'destination', rows)).map(toDestinationCard);
   },
   ['catalog:destinations'],
   catalogCache,
 );
 
 /** Published destinations in their set order. With coordinates where staff entered them (for the map). */
-export function listDestinations(options: { featuredOnly?: boolean; limit?: number } = {}): Promise<DestinationCardData[]> {
+export async function listDestinations(options: { featuredOnly?: boolean; limit?: number } = {}): Promise<DestinationCardData[]> {
   const limit = options.limit ? Math.min(Math.max(Math.trunc(options.limit), 1), 100) : null;
-  return destinations(Boolean(options.featuredOnly), limit);
+  return destinations(await currentLocale(), Boolean(options.featuredOnly), limit);
 }
 
 const destinationBySlug = unstable_cache(
-  async (slug: string): Promise<DestinationDetail | null> => {
-    const row = await db.destination.findFirst({
+  async (locale: string, slug: string): Promise<DestinationDetail | null> => {
+    const found = await db.destination.findFirst({
       where: { slug, status: PUBLISHED },
       select: {
+        id: true,
         ...destinationCardSelect,
         description: true,
         attractions: true,
@@ -674,9 +702,10 @@ const destinationBySlug = unstable_cache(
         },
       },
     });
-    if (!row) return null;
-    const packages = row.packages
-      .map((p) => toCard(p.package))
+    if (!found) return null;
+    const [row] = await translate(locale, 'destination', [found]);
+    const packages = (await translate(locale, 'tourPackage', row.packages.map((p) => p.package)))
+      .map(toCard)
       .sort(
         (a, b) =>
           Number(b.isFeatured) - Number(a.isFeatured) || a.durationDays - b.durationDays || a.title.localeCompare(b.title),
@@ -699,7 +728,7 @@ const destinationBySlug = unstable_cache(
 
 /** One published destination with its gallery and the published packages that visit it. */
 export async function getDestinationBySlug(slug: string): Promise<DestinationDetail | null> {
-  return (await isPublishedSlug('destinations', slug)) ? destinationBySlug(slug) : null;
+  return (await isPublishedSlug('destinations', slug)) ? destinationBySlug(await currentLocale(), slug) : null;
 }
 
 // ───────────────────────── Testimonials, FAQs, guides, team ─────────────────────────
@@ -749,7 +778,7 @@ export function listTestimonials(
 }
 
 const faqs = unstable_cache(
-  async (): Promise<FaqGroup[]> => {
+  async (locale: string): Promise<FaqGroup[]> => {
     const rows = await db.faq.findMany({
       where: { isPublished: true },
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
@@ -757,7 +786,7 @@ const faqs = unstable_cache(
     });
     // Groups appear in the order of their first question, so staff control it with sortOrder.
     const groups = new Map<string, FaqData[]>();
-    for (const { category, ...faq } of rows) {
+    for (const { category, ...faq } of await translate(locale, 'faq', rows)) {
       const key = category?.trim() ?? '';
       const list = groups.get(key);
       if (list) list.push(faq);
@@ -770,8 +799,8 @@ const faqs = unstable_cache(
 );
 
 /** Published FAQs grouped by category. */
-export function listFaqs(): Promise<FaqGroup[]> {
-  return faqs();
+export async function listFaqs(): Promise<FaqGroup[]> {
+  return faqs(await currentLocale());
 }
 
 const guideCardSelect = {
@@ -785,7 +814,7 @@ const guideCardSelect = {
 } satisfies Prisma.TravelGuideSelect;
 
 const guides = unstable_cache(
-  async (page: number, perPage: number): Promise<Paginated<GuideCardData>> => {
+  async (locale: string, page: number, perPage: number): Promise<Paginated<GuideCardData>> => {
     const where: Prisma.TravelGuideWhereInput = { status: PUBLISHED };
     const [rows, total] = await db.$transaction([
       db.travelGuide.findMany({
@@ -793,11 +822,11 @@ const guides = unstable_cache(
         orderBy: [{ publishedAt: 'desc' }, { title: 'asc' }],
         skip: (page - 1) * perPage,
         take: perPage,
-        select: guideCardSelect,
+        select: { id: true, ...guideCardSelect },
       }),
       db.travelGuide.count({ where }),
     ]);
-    const items = rows.map((g) => ({ ...g, publishedAt: isoOrNull(g.publishedAt) }));
+    const items = (await translate(locale, 'travelGuide', rows)).map(withoutId).map((g) => ({ ...g, publishedAt: isoOrNull(g.publishedAt) }));
     return paginated(items, total, page, perPage);
   },
   ['content:guides'],
@@ -805,18 +834,19 @@ const guides = unstable_cache(
 );
 
 /** Published travel guides, newest first. */
-export function listGuides(options: { page?: number; perPage?: number } = {}): Promise<Paginated<GuideCardData>> {
+export async function listGuides(options: { page?: number; perPage?: number } = {}): Promise<Paginated<GuideCardData>> {
   const { size, current } = paging(options.page, options.perPage);
-  return guides(current, size);
+  return guides(await currentLocale(), current, size);
 }
 
 const guideBySlug = unstable_cache(
-  async (slug: string): Promise<GuideDetail | null> => {
-    const row = await db.travelGuide.findFirst({
+  async (locale: string, slug: string): Promise<GuideDetail | null> => {
+    const found = await db.travelGuide.findFirst({
       where: { slug, status: PUBLISHED },
-      select: { ...guideCardSelect, body: true, seoTitle: true, seoDescription: true, updatedAt: true },
+      select: { id: true, ...guideCardSelect, body: true, seoTitle: true, seoDescription: true, updatedAt: true },
     });
-    if (!row) return null;
+    if (!found) return null;
+    const row = withoutId((await translate(locale, 'travelGuide', [found]))[0]);
     return { ...row, publishedAt: isoOrNull(row.publishedAt), updatedAt: iso(row.updatedAt) };
   },
   ['content:guide'],
@@ -824,23 +854,27 @@ const guideBySlug = unstable_cache(
 );
 
 export async function getGuideBySlug(slug: string): Promise<GuideDetail | null> {
-  return (await isPublishedSlug('guides', slug)) ? guideBySlug(slug) : null;
+  return (await isPublishedSlug('guides', slug)) ? guideBySlug(await currentLocale(), slug) : null;
 }
 
 const team = unstable_cache(
-  async (): Promise<TeamMemberData[]> =>
-    db.teamMember.findMany({
-      where: { isPublished: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
-      select: { id: true, name: true, roleTitle: true, bio: true, photoUrl: true },
-    }),
+  async (locale: string): Promise<TeamMemberData[]> =>
+    translate(
+      locale,
+      'teamMember',
+      await db.teamMember.findMany({
+        where: { isPublished: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+        select: { id: true, name: true, roleTitle: true, bio: true, photoUrl: true },
+      }),
+    ),
   ['content:team'],
   contentCache,
 );
 
 /** Published team members. Real people only, added by staff in the admin. */
-export function listTeam(): Promise<TeamMemberData[]> {
-  return team();
+export async function listTeam(): Promise<TeamMemberData[]> {
+  return team(await currentLocale());
 }
 
 // ───────────────────────── Content blocks ─────────────────────────

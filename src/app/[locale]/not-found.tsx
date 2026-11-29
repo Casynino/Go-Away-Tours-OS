@@ -5,7 +5,6 @@ import { Scene } from '@/components/brand/Scene';
 import { buttonClass } from '@/components/ui/Button';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
-import { TabBar } from '@/components/site/TabBar';
 import { ROUTES, type NavKey } from '@/components/site/nav';
 
 // Where a lost visitor most likely wants to go next.
@@ -38,7 +37,7 @@ export default async function NotFound() {
               <p className="rise-in mt-4 max-w-md text-[1.0625rem] leading-relaxed text-sand/90" style={{ animationDelay: '160ms' }}>
                 {t('body')}
               </p>
-              <Link href="/" className={buttonClass('primary', 'md', 'rise-in mt-7')} style={{ animationDelay: '240ms' }}>
+              <Link href="/" className={buttonClass('link', 'md', 'rise-in mt-7')} style={{ animationDelay: '240ms' }}>
                 {t('home')}
               </Link>
             </div>
@@ -62,7 +61,6 @@ export default async function NotFound() {
         </main>
         <Footer />
       </div>
-      <TabBar />
     </>
   );
 }

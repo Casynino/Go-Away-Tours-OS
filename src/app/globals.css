@@ -660,13 +660,16 @@
 @utility rounded-card { border-radius: 22px; }
 @utility rounded-sheet { border-radius: 28px; }
 
-/* ── Photo backdrop (src/components/site/LivingBackdrop.tsx): the slow drift on the photograph behind the page ── */
-@keyframes backdrop-drift {
-  from { transform: scale(1.03) translate3d(-0.6%, 0.4%, 0); }
-  to { transform: scale(1.1) translate3d(0.8%, -0.8%, 0); }
+/* ── The world behind the public site (src/components/site/WorldScene.tsx) ──
+   Fixed behind every public page. lvh, not dvh: the picture must not jump when a phone's address bar slides away. */
+.world {
+  position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none;
+  /* Shown before the picture arrives and where WebGL is missing: a calm dusk, dark enough for light text. */
+  background: linear-gradient(180deg, #06262a 0%, #103a3b 38%, #4a3a2a 56%, #1c2416 58%, #0a1512 100%);
 }
-.backdrop-drift { animation: backdrop-drift 38s ease-in-out infinite alternate; will-change: transform; }
-@media (prefers-reduced-motion: reduce) { .backdrop-drift { animation: none; } }
+.world-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.world-canvas.is-live { opacity: 1; }
+@media print { .world { display: none; } }
 
 /* ════════════════════════════════════════════════════════════════════
    DAYLIGHT SHELL  (appended block, revision 2)
@@ -728,25 +731,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.25rem;
-  padding: 0 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--chip-line, color-mix(in oklab, var(--color-ink) 13%, transparent));
-  background-color: var(--chip-bg, var(--color-paper));
-  color: var(--chip-ink, var(--color-ink));
-  font-size: 0.9rem;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--chip-line, rgb(255 255 255 / 0.15));
+  background-color: var(--chip-bg, transparent);
+  color: var(--chip-ink, var(--color-sand));
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   &::after { content: ''; position: absolute; inset: -4px 0; }
-  &:hover { border-color: var(--chip-line-hover, color-mix(in oklab, var(--color-ink) 32%, transparent)); }
+  &:hover { border-color: var(--chip-line-hover, rgb(255 255 255 / 0.4)); }
 }
 @utility chip-active {
-  --chip-bg: var(--color-teal);
-  --chip-line: var(--color-teal);
-  --chip-line-hover: var(--color-teal);
-  --chip-ink: var(--color-paper);
+  --chip-bg: var(--color-sun);
+  --chip-line: var(--color-sun);
+  --chip-line-hover: var(--color-sun);
+  --chip-ink: var(--color-night);
 }
 
 @layer components {
@@ -786,11 +789,118 @@
   }
 }
 /* The newsletter form in the footer takes the site's rounded controls (unlayered, so it wins over `field`). */
-[data-site-footer] form .field { border-radius: 999px; padding-inline: 1.1rem; }
-[data-site-footer] form button[type='submit'] { border-radius: 999px; }
 
 @keyframes site-menu-in {
   from { opacity: 0; transform: translate3d(0, -10px, 0); }
   to { opacity: 1; transform: none; }
 }
 /* ═══ end of daylight shell block ═══ */
+
+/* ── Content on the world (public site): small dark glass cards, like the stadium site ── */
+@utility glass {
+  background: linear-gradient(160deg, rgb(6 43 43 / 0.72), rgb(3 26 26 / 0.62));
+  border: 1px solid rgb(255 255 255 / 0.10);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 22px 50px -26px rgb(0 0 0 / 0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+/* The page column on the world. It grows with the screen so a wide monitor is used, not left empty at the sides:
+   64rem on a laptop, up to 92rem on a large display. Phones get a 20px gutter. */
+@utility column {
+  width: 100%;
+  max-width: clamp(64rem, 86vw, 92rem);
+  margin-inline: auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+/* Soft shadow under light text that sits straight on the picture. */
+@utility on-world { text-shadow: 0 1px 18px rgb(3 26 26 / 0.55), 0 1px 2px rgb(3 26 26 / 0.35); }
+
+/* The newsletter form inside the footer: just a field and a button. The label stays for screen readers,
+   and the privacy line is left out here (it is shown where the form stands on its own). */
+.footer-newsletter label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.footer-newsletter .field { min-height: 2.5rem; padding-block: 0.4rem; font-size: 0.875rem; border-radius: 8px; }
+.footer-newsletter button[type='submit'] { min-height: 2.5rem; padding-inline: 0.25rem; font-size: 0.875rem; margin-top: 0; }
+.footer-newsletter form > p:last-child { display: none; }
+
+/* ── Public actions are words, not boxes (owner, 29 Nov 2026: "I don't want those shapes around"). ──
+   Every call to action on the public site uses this. The staff dashboard keeps its filled buttons. */
+.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 2.75rem; padding: 0; border: 0; border-radius: 4px; background: none;
+  color: var(--color-sun); font-size: 0.9375rem; font-weight: 700; line-height: 1.3; text-align: center; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px;
+  text-decoration-color: color-mix(in oklab, var(--color-sun) 45%, transparent);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.cta:hover { text-decoration-color: var(--color-sun); color: #f6bd62; }
+.cta:disabled { opacity: 0.55; cursor: not-allowed; }
+.cta svg { transition: transform 0.3s var(--ease-out-soft); }
+.cta:hover svg:last-child:not(:first-child) { transform: translateX(3px); }
+
+/* The double arrow that nudges sideways now and then to say "press here" (the ZELab wallet's swipe arrow).
+   It rests when motion is switched off. */
+@keyframes nudge-go {
+  0%, 55%, 100% { transform: translateX(0); opacity: 0.6; }
+  70% { transform: translateX(8px); opacity: 1; }
+  82% { transform: translateX(0); opacity: 0.85; }
+  91% { transform: translateX(5px); opacity: 1; }
+}
+.nudge-go { animation: nudge-go 1.9s ease-in-out infinite; }
+a:hover > .nudge-go { animation-duration: 1s; }
+@media (prefers-reduced-motion: reduce) { .nudge-go { animation: none; opacity: 1; } }
+
+/* ── The staff app ──────────────────────────────────────────────────────────
+   Plain, readable type; soft glass cards; the ZELab style panel in Go Away's colours. Every colour made with
+   color-mix has a solid one before it, for older Android and Huawei browsers. */
+.admin-app h1, .admin-app h2, .admin-app h3 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.015em; }
+.admin-app h2 { font-size: 1.05rem !important; line-height: 1.35; }
+.admin-bg {
+  background-color: #03191a;
+  background-image:
+    radial-gradient(70% 45% at 8% 0%, rgba(1, 110, 111, 0.38), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgba(232, 162, 60, 0.10), transparent 70%);
+}
+.admin-app .panel {
+  border-radius: 16px;
+  background-color: #0a2b2c;
+  background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008));
+  border-color: rgba(169, 207, 201, 0.16);
+  box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.admin-app a.panel:hover { border-color: rgba(169, 207, 201, 0.42); }
+.nav-panel {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background:
+    radial-gradient(120% 40% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    radial-gradient(120% 45% at 50% 100%, rgba(232, 162, 60, 0.16), transparent 75%),
+    #08292a;
+  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.nav-bar { border-radius: 1rem; border: 1px solid rgba(255, 255, 255, 0.12); background: #0a2f30; }
+.nav-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 1.15rem;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: var(--color-sun);
+}
+.nav-tree { border-left: 1px solid rgba(255, 255, 255, 0.14); }
+.drawer-in { animation: drawer-in 0.2s ease-out both; }
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+/* A row of tabs swipes sideways on a phone and wraps from tablets up. */
+.tab-row { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.tab-row::-webkit-scrollbar { display: none; }
+.tab-row > * { flex: 0 0 auto; }
+@media (min-width: 640px) { .tab-row { flex-wrap: wrap; overflow-x: visible; } }

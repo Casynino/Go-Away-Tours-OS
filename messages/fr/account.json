@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "account": "Mes voyages",
+    "login": "Se connecter à mes voyages",
+    "register": "Créer un compte",
+    "forgot": "Mot de passe oublié",
+    "reset": "Choisir un nouveau mot de passe"
+  },
+  "intro": {
+    "login": "Consultez vos demandes, devis et paiements.",
+    "register": "Les demandes envoyées en étant connecté sont conservées ici.",
+    "forgot": "Nous vous enverrons un lien pour en choisir un nouveau.",
+    "reset": "Au moins 10 caractères."
+  },
+  "field": {
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "country": "Pays",
+    "password": "Mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe"
+  },
+  "action": {
+    "login": "Se connecter",
+    "register": "Créer le compte",
+    "forgot": "Envoyer le lien",
+    "reset": "Enregistrer le mot de passe",
+    "save": "Enregistrer",
+    "logout": "Se déconnecter"
+  },
+  "link": {
+    "register": "Créer un compte",
+    "login": "J’ai déjà un compte",
+    "forgot": "Mot de passe oublié ?"
+  },
+  "error": {
+    "invalid": "Veuillez vérifier les champs signalés.",
+    "name": "Saisissez votre nom complet",
+    "email": "Saisissez une adresse e-mail valide",
+    "password": "Au moins 10 caractères",
+    "phone": "Saisissez un numéro valide",
+    "required": "Champ obligatoire",
+    "credentials": "Cet e-mail et ce mot de passe ne correspondent à aucun compte.",
+    "exists": "Impossible de créer ce compte. Si vous en avez déjà un, connectez-vous ou réinitialisez le mot de passe.",
+    "current": "Le mot de passe actuel est incorrect.",
+    "link": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.",
+    "rateLimited": "Trop de tentatives. Patientez un peu et réessayez.",
+    "noEmail": "L’envoi d’e-mails de réinitialisation n’est pas encore possible. Contactez-nous."
+  },
+  "done": {
+    "forgot": "Si un compte existe pour cet e-mail, un lien vient d’être envoyé.",
+    "saved": "Enregistré.",
+    "password": "Mot de passe modifié. Reconnectez-vous."
+  },
+  "reset": {
+    "mailSubject": "Choisissez un nouveau mot de passe",
+    "mailBody": "Utilisez ce lien dans l’heure pour choisir un nouveau mot de passe. Si vous n’avez rien demandé, ignorez cet e-mail."
+  },
+  "page": {
+    "hello": "Bonjour {name}",
+    "bookings": "Réservations et demandes de prix",
+    "inquiries": "Messages et projets de voyage",
+    "noBookings": "Aucune demande de réservation.",
+    "noInquiries": "Rien pour le moment.",
+    "explore": "Découvrir les voyages",
+    "profile": "Mes coordonnées",
+    "password": "Changer le mot de passe",
+    "travellers": "{adults} adultes, {children} enfants",
+    "noDates": "Dates à définir",
+    "agreed": "Prix convenu",
+    "paid": "Payé",
+    "owed": "Reste à payer",
+    "quotation": "Devis {ref}",
+    "validUntil": "Valable jusqu’au {date}",
+    "refund": "Remboursement",
+    "payment": "Paiement"
+  },
+  "booking": {
+    "NEW_INQUIRY": "Reçue",
+    "QUOTATION_REQUESTED": "Prix en préparation",
+    "QUOTATION_SENT": "Devis envoyé",
+    "AWAITING_CONFIRMATION": "En attente de confirmation",
+    "CONFIRMED": "Confirmée",
+    "DEPOSIT_PAID": "Acompte payé",
+    "FULLY_PAID": "Entièrement payée",
+    "COMPLETED": "Terminée",
+    "CANCELLED": "Annulée"
+  },
+  "inquiry": {
+    "NEW": "Reçu",
+    "IN_PROGRESS": "En cours",
+    "QUOTED": "Prix envoyé",
+    "AWAITING_CUSTOMER": "En attente de votre réponse",
+    "CONVERTED": "Devenue une réservation",
+    "CLOSED": "Clos"
+  }
+}

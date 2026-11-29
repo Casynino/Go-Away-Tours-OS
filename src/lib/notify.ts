@@ -324,7 +324,8 @@ ${referenceBlock(copy.referenceLabel, enquiry.reference, copy.referenceHint)}
     html: layout({ lang: enquiry.locale, title: subject, companyName, body, footer }),
     text,
     template: `enquiry.${enquiry.kind}.customer`,
-    replyTo: settings.company.email || undefined,
+    // Answers about a trip go to the booking address, other answers to the general one.
+    replyTo: (enquiry.kind === 'contact' ? '' : settings.company.bookingEmail) || settings.company.email || undefined,
   };
 }
 
@@ -368,10 +369,68 @@ ${table}
 
   return {
     subject,
-    html: layout({ lang: 'en', title: subject, companyName: settings.company.name, body, footer: 'Sent by the website to the addresses listed in Settings.' }),
+    html: layout({ lang: 'en', title: subject, companyName: settings.company.name, body, footer: 'Sent by the website to the booking, company and notification addresses in Settings.' }),
     text,
     template: `enquiry.${enquiry.kind}.staff`,
     replyTo: enquiry.email,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Quotation, sent by staff to a customer. What staff wrote is shown as they wrote it, escaped.
+// ---------------------------------------------------------------------------------------------------------
+
+const QUOTE_COPY = {
+  en: { subject: 'Your quotation ({ref})', intro: 'Here is the price for your trip.', price: 'Total price', validUntil: 'Valid until', reply: 'Reply to this email to accept it or to ask us anything.', notConfirmed: 'Nothing is booked until we confirm it with you in writing.' },
+  fr: { subject: 'Votre devis ({ref})', intro: 'Voici le prix de votre voyage.', price: 'Prix total', validUntil: 'Valable jusqu’au', reply: 'Répondez à cet e-mail pour l’accepter ou pour nous poser vos questions.', notConfirmed: 'Rien n’est réservé tant que nous ne l’avons pas confirmé avec vous par écrit.' },
+  de: { subject: 'Ihr Angebot ({ref})', intro: 'Hier ist der Preis für Ihre Reise.', price: 'Gesamtpreis', validUntil: 'Gültig bis', reply: 'Antworten Sie auf diese E-Mail, um anzunehmen oder Fragen zu stellen.', notConfirmed: 'Gebucht ist erst, wenn wir es Ihnen schriftlich bestätigt haben.' },
+  es: { subject: 'Su presupuesto ({ref})', intro: 'Este es el precio de su viaje.', price: 'Precio total', validUntil: 'Válido hasta', reply: 'Responda a este correo para aceptarlo o para preguntarnos lo que quiera.', notConfirmed: 'No hay nada reservado hasta que se lo confirmemos por escrito.' },
+} as const;
+
+export type QuotationMail = {
+  locale: string;
+  fullName: string;
+  bookingReference: string;
+  quotationReference: string;
+  trip: string;
+  /** Already formatted in the quotation's own currency. */
+  price: string;
+  validUntil: string | null;
+  details: string | null;
+};
+
+export function quotationEmail(quote: QuotationMail, settings: Settings): Omit<SendEmailInput, 'to'> {
+  const locale = quote.locale === 'fr' || quote.locale === 'de' || quote.locale === 'es' ? quote.locale : 'en';
+  const words = QUOTE_COPY[locale];
+  const base = copyFor(locale);
+  const companyName = settings.company.name;
+  const subject = fill(words.subject, { ref: quote.quotationReference });
+  const greeting = fill(base.greeting, { name: quote.fullName.trim().split(/\s+/)[0] ?? '' });
+  const rows: Array<readonly [string, string]> = [
+    [base.tripLabel, quote.trip],
+    [words.price, quote.price],
+    ...(quote.validUntil ? ([[words.validUntil, quote.validUntil]] as const) : []),
+  ];
+  const paragraph = (value: string) => `<p style="margin:0 0 14px;">${escapeHtml(value).replace(/\n/g, '<br>')}</p>`;
+  const body = [
+    paragraph(greeting),
+    paragraph(words.intro),
+    ...rows.map(([label, value]) => `<p style="margin:0 0 6px;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</p>`),
+    quote.details ? paragraph(quote.details) : '',
+    referenceBlock(base.referenceLabel, quote.bookingReference),
+    paragraph(words.reply),
+    paragraph(words.notConfirmed),
+    paragraph(`${base.signoff}\n${companyName}`),
+  ].join('\n');
+  const lines = companyLines(settings);
+  const text = [greeting, '', words.intro, '', ...rows.map(([label, value]) => `${label}: ${value}`), ...(quote.details ? ['', quote.details] : []), '', `${base.referenceLabel}: ${quote.bookingReference}`, '', words.reply, words.notConfirmed, '', base.signoff, companyName, '', ...lines].join('\n');
+
+  return {
+    subject,
+    html: layout({ lang: locale, title: subject, companyName, body, footer: lines.map(escapeHtml).join('<br>') }),
+    text,
+    template: 'quotation.customer',
+    replyTo: settings.company.bookingEmail || settings.company.email || undefined,
   };
 }
 
@@ -385,6 +444,13 @@ const AUDIENCE: Record<EnquiryKind, Permission> = {
   bookingRequest: 'bookings.manage',
   quoteRequest: 'bookings.manage',
 };
+
+/** Booking and trip requests go to the booking address, messages to the general one, plus anyone listed in Settings. */
+export function staffRecipients(kind: EnquiryKind, settings: Settings): string[] {
+  const { email, bookingEmail } = settings.company;
+  const main = kind === 'contact' ? email : bookingEmail || email;
+  return [...new Set([main, ...settings.site.notifyEmails].map((address) => address.toLowerCase()).filter(Boolean))];
+}
 
 export type NotifyResult = { notification: boolean; customerEmail: EmailStatus | null; staffEmails: EmailStatus[] };
 
@@ -417,7 +483,7 @@ export async function notifyNewEnquiry(enquiry: NewEnquiry, settings?: Settings)
     const site = settings ?? (await getSettings());
     const [customer, ...staff] = await Promise.all([
       sendEmail({ ...customerEmail(enquiry, site), to: enquiry.email }),
-      ...site.site.notifyEmails.map((to) => sendEmail({ ...staffEmail(enquiry, site), to })),
+      ...staffRecipients(enquiry.kind, site).map((to) => sendEmail({ ...staffEmail(enquiry, site), to })),
     ]);
     result.customerEmail = customer ?? null;
     result.staffEmails = staff;

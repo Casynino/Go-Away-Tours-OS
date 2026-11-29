@@ -10,7 +10,7 @@ function Section({ id, title, intro, action, children }: { id: string; title: st
   const { state, onSubmit, pending } = useFormAction(action);
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="panel scroll-mt-24 p-5 sm:p-7">
-      <h2 id={`${id}-title`} className="text-2xl text-paper">
+      <h2 id={`${id}-title`} className="text-paper">
         {title}
       </h2>
       <p className="mt-1.5 max-w-2xl text-sm text-mist">{intro}</p>
@@ -35,7 +35,7 @@ function Check({ name, value, label, defaultChecked, locked }: { name: string; v
   );
 }
 
-export type CompanyValues = { name: string; tagline: string; phone: string; whatsapp: string; email: string; address: string; openingHours: string };
+export type CompanyValues = { name: string; tagline: string; phone: string; whatsapp: string; email: string; bookingEmail: string; address: string; openingHours: string };
 
 export function CompanyForm({ values }: { values: CompanyValues }) {
   return (
@@ -46,7 +46,8 @@ export function CompanyForm({ values }: { values: CompanyValues }) {
           <TextField label="Tagline" name="tagline" defaultValue={values.tagline} error={state.errors?.tagline} />
           <TextField label="Phone number" name="phone" type="tel" defaultValue={values.phone} placeholder="+255 …" autoComplete="off" error={state.errors?.phone} />
           <TextField label="WhatsApp number" name="whatsapp" inputMode="numeric" defaultValue={values.whatsapp} placeholder="2557…" hint="Country code first, digits only." autoComplete="off" error={state.errors?.whatsapp} />
-          <TextField label="Email address" name="email" type="email" defaultValue={values.email} autoComplete="off" error={state.errors?.email} />
+          <TextField label="Email address" name="email" type="email" defaultValue={values.email} hint="General questions. Shown on the website." autoComplete="off" error={state.errors?.email} />
+          <TextField label="Booking email" name="bookingEmail" type="email" defaultValue={values.bookingEmail} hint="Gets booking, price and trip plan requests." autoComplete="off" error={state.errors?.bookingEmail} />
           <TextField label="Opening hours" name="openingHours" defaultValue={values.openingHours} placeholder="Mon to Sat, 08:00 to 18:00" error={state.errors?.openingHours} />
           <TextField className="sm:col-span-2" label="Office address" name="address" defaultValue={values.address} error={state.errors?.address} />
         </div>
@@ -111,7 +112,7 @@ export function CommerceForm({ values, currencies }: { values: { defaultCurrency
 
 export function SiteForm({ values, locales }: { values: { enabledLocales: string[]; notifyEmails: string[] }; locales: Array<{ code: string; label: string }> }) {
   return (
-    <Section id="site" title="Languages and notifications" intro="Choose the languages shown in the language menu, and who is emailed when a new inquiry or booking request arrives." action={saveSite}>
+    <Section id="site" title="Languages and notifications" intro="Choose the languages shown in the language menu, and any extra people to email when a new request arrives." action={saveSite}>
       {(state) => (
         <div className="grid gap-5">
           <fieldset>
@@ -124,7 +125,7 @@ export function SiteForm({ values, locales }: { values: { enabledLocales: string
           </fieldset>
           <div>
             <label htmlFor="notifyEmails" className="mb-1.5 block text-sm font-medium text-sand">
-              Notification emails
+              Also email these people
             </label>
             <textarea id="notifyEmails" name="notifyEmails" rows={3} defaultValue={values.notifyEmails.join('\n')} className="field" placeholder="one address per line" aria-invalid={state.errors?.notifyEmails ? true : undefined} />
             <p className="mt-1.5 text-sm text-mist/80">Up to 10 addresses, one per line.</p>

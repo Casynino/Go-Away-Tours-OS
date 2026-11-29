@@ -6,7 +6,7 @@
     "line2": "sich am lebendigsten",
     "line3": "fühlen",
     "note": "karibu Tanzania",
-    "intro": "Safaris, Kilimandscharo-Besteigungen und ruhige Tage auf Sansibar. Jede Reise planen wir gemeinsam mit Ihnen, von unserem Büro in Moshi aus.",
+    "intro": "Safaris, Kilimandscharo-Besteigungen und ruhige Tage auf Sansibar, jede Reise ganz nach Ihren Wünschen geplant.",
     "explore": "Safaris entdecken",
     "cue": "Jetzt umsehen",
     "place": "Geschrieben in Moshi, Tansania",
@@ -17,7 +17,8 @@
       "giraffe": "Eine Giraffe an einer Akazie",
       "coast": "Eine Palmenküste aus der Luft",
       "elephant": "Ein Elefant unter großen Wolken"
-    }
+    },
+    "scroll": "Scrollen und entdecken"
   },
   "ways": {
     "title": "Drei Wege hinein und ein paar Seitentüren",
@@ -118,5 +119,30 @@
     "invalid": "Das sieht nicht nach einer E-Mail-Adresse aus. Bitte prüfen Sie die Eingabe.",
     "rateLimited": "Zu viele Versuche über diese Verbindung. Bitte warten Sie einen Moment und versuchen Sie es dann erneut.",
     "error": "Das konnten wir gerade nicht speichern. Bitte versuchen Sie es gleich noch einmal."
+  },
+  "facts": {
+    "trips": "Reisen als Ausgangspunkt",
+    "places": "Parks, Gipfel und Inseln",
+    "peakValue": "5.895 m",
+    "peak": "Uhuru Peak, der Gipfel des Kilimandscharo",
+    "officeValue": "Moshi",
+    "office": "wo jede Reise geplant wird"
+  },
+  "route": {
+    "a": "Vom Berg",
+    "b": "bis ans Meer."
+  },
+  "trips": {
+    "a": "Ein paar Reisen",
+    "b": "für den Anfang."
+  },
+  "mapTitle": {
+    "a": "Finden Sie sich",
+    "b": "in Tansania zurecht."
+  },
+  "how": {
+    "a": "Sagen Sie uns, was Sie sehen möchten.",
+    "b": "Wir planen es mit Ihnen.",
+    "whatsapp": "WhatsApp"
   }
 }

@@ -235,7 +235,7 @@
     "filter": {
       "eyebrow": "Einen Ausflug wählen",
       "title": "Kurze Ausflüge, nach Dauer geordnet",
-      "intro": "Filtern Sie nach der Art von Tag, die Sie sich wünschen. Die große Zahl zeigt, wie viele Tage es dauert.",
+      "intro": "Filtern Sie nach der Art von Tag, die Sie sich wünschen. Die Ausflüge sind nach Dauer gruppiert.",
       "group": "Ausflüge filtern",
       "all": "Alles",
       "oneTitle": "Ein Tag",

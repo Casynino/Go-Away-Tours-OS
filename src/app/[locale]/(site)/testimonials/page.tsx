@@ -9,16 +9,17 @@ import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
 import { cn } from '@/lib/cn';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
-import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { ButtonLink } from '@/components/site/ButtonLink';
+import { Link } from '@/i18n/navigation';
 import { QuoteBand } from '@/components/site/QuoteBand';
-import { Section } from '@/components/site/Section';
 import { ROUTES } from '@/components/site/nav';
 import { EmptyJournal } from '@/components/editorial/EmptyJournal';
 import { JournalNav } from '@/components/editorial/JournalNav';
 import { Pagination, parsePage } from '@/components/editorial/Pagination';
 import { TestimonialCard, type TestimonialLabels } from '@/components/editorial/TestimonialCard';
+import { QUIET } from '@/components/editorial/ui';
+import { NudgeArrow } from '@/components/site/NudgeArrow';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -26,7 +27,7 @@ type Props = {
 };
 
 const PER_PAGE = 9;
-// A quote longer than this is not set in the large opening type.
+// A quote longer than this is not set in the larger opening type.
 const LEAD_MAX_LENGTH = 240;
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
@@ -54,10 +55,9 @@ export default async function TestimonialsPage({ params, searchParams }: Props) 
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, m, c, nav, result] = await Promise.all([
+  const [t, m, nav, result] = await Promise.all([
     getTranslations('testimonials'),
     getTranslations('meta'),
-    getTranslations('common'),
     getTranslations('nav'),
     listTestimonials({ page: parsePage(sp.page), perPage: PER_PAGE }),
   ]);
@@ -76,6 +76,17 @@ export default async function TestimonialsPage({ params, searchParams }: Props) 
   const lead = page === 1 ? items.find((item) => item.quote.length <= LEAD_MAX_LENGTH) : undefined;
   const rest = lead ? items.filter((item) => item.id !== lead.id) : items;
 
+  // "Travelled with us?": the way for a traveller to send their own words. Shown with or without reviews.
+  const share = (
+    <>
+      <h3 className="font-display text-[1.25rem] leading-tight text-paper">{t('empty.shareTitle')}</h3>
+      <p className="mt-1.5 text-[0.875rem] leading-relaxed text-mist">{t('empty.shareText')}</p>
+      <Link href={ROUTES.contact} className={cn(QUIET, 'mt-2 self-start')}>
+        {t('empty.shareCta')}
+      </Link>
+    </>
+  );
+
   return (
     <>
       <JsonLd
@@ -86,78 +97,58 @@ export default async function TestimonialsPage({ params, searchParams }: Props) 
       />
 
       <PageHero
-        panel="sheet"
         photo="dhow-silhouette"
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={empty ? undefined : t('intro')}
-        note={t('note')}
-        breadcrumb={<Breadcrumbs tone="night" items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('reviews') }]} />}
+        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('reviews') }]} />}
       >
         <JournalNav current="reviews" />
       </PageHero>
 
       {empty ? (
-        <EmptyJournal
-          headingId="reviews-empty"
-          photo="giraffe-golden"
-          clips={['zanzibar-coast', 'lioness-walk']}
-          pauseLabel={c('video.pause')}
-          playLabel={c('video.play')}
-          note={t('empty.note')}
-          title={t('empty.title')}
-          text={t('empty.text')}
-          footer={
-            <>
-              <h3 className="font-sans text-base font-semibold tracking-normal text-ink">{t('empty.shareTitle')}</h3>
-              <p className="mt-1 leading-relaxed text-ink/75">{t('empty.shareText')}</p>
-              <ButtonLink href={ROUTES.contact} tone="paper" variant="ghost" className="-ml-5 mt-2">
-                {t('empty.shareCta')}
-              </ButtonLink>
-            </>
-          }
-        >
-          <ButtonLink href={ROUTES.plan} tone="paper">
+        <EmptyJournal headingId="reviews-empty" photo="giraffe-golden" note={t('empty.note')} title={t('empty.title')} text={t('empty.text')} footer={share}>
+          <ButtonLink href={ROUTES.plan}>
             {nav('plan')}
+            <NudgeArrow />
           </ButtonLink>
-          <ButtonLink href={ROUTES.contact} tone="paper" variant="secondary">
+          <Link href={ROUTES.contact} className={QUIET}>
             {t('empty.contact')}
-          </ButtonLink>
+          </Link>
         </EmptyJournal>
       ) : (
-        <Section space="md" labelledBy="reviews-list">
+        <section aria-labelledby="reviews-list" className="column pb-2 pt-1 md:pt-2">
           <h2 id="reviews-list" className="sr-only">
             {t('listLabel')}
           </h2>
 
-          {lead && (
-            <Reveal>
-              <TestimonialCard testimonial={lead} labels={labelsFor(lead)} variant="lead" />
-            </Reveal>
-          )}
+          <div className={cn('grid gap-3 lg:gap-4', lead && rest.length > 0 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start')}>
+            {/* The opening review and the way to send one stay in view beside the rest on wide screens. */}
+            {lead && (
+              <div className={cn('grid gap-3 lg:gap-4', rest.length > 0 ? 'lg:sticky lg:top-24' : 'lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]')}>
+                <TestimonialCard testimonial={lead} labels={labelsFor(lead)} variant="lead" />
+                <div className="glass flex flex-col justify-center p-4 max-lg:hidden sm:p-5">{share}</div>
+              </div>
+            )}
 
-          {rest.length > 0 && (
-            // A swipe row on phones, staggered columns from tablets up.
-            <ul
-              className={cn(
-                'rail-track -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:block md:columns-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:columns-3 lg:gap-6',
-                lead && 'mt-4 md:mt-6',
-              )}
-            >
-              {rest.map((item, i) => (
-                <Reveal
-                  as="li"
-                  key={item.id}
-                  delay={Math.min(i, 5) * 70}
-                  className={cn('shrink-0 snap-start md:mb-5 md:w-auto md:break-inside-avoid lg:mb-6', rest.length > 1 ? 'w-[84%] sm:w-[58%]' : 'w-full')}
-                >
-                  <TestimonialCard testimonial={item} labels={labelsFor(item)} />
-                </Reveal>
-              ))}
-            </ul>
-          )}
+            {rest.length > 0 && (
+              // A swipe row on phones, staggered columns from tablets up.
+              <ul
+                className={cn(
+                  'rail-track -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto px-5 md:mx-0 md:block md:gap-4 md:overflow-visible md:px-0',
+                  lead ? 'md:columns-2 2xl:columns-3' : 'md:columns-2 lg:columns-3 2xl:columns-4',
+                )}
+              >
+                {rest.map((item) => (
+                  <li key={item.id} className={cn('shrink-0 snap-start md:mb-4 md:w-auto md:break-inside-avoid', rest.length > 1 ? 'w-[84%] sm:w-[58%]' : 'w-full')}>
+                    <TestimonialCard testimonial={item} labels={labelsFor(item)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-          <p className="mt-5 max-w-[68ch] text-[0.8125rem] leading-relaxed text-ink/60 md:mt-8 md:text-sm">{t('disclosure')}</p>
+          <p className="mt-3 max-w-[68ch] text-xs leading-relaxed text-mist on-world">{t('disclosure')}</p>
 
           <Pagination
             basePath={ROUTES.reviews}
@@ -168,10 +159,11 @@ export default async function TestimonialsPage({ params, searchParams }: Props) 
             nextLabel={t('pagination.next')}
             status={m('pageOf', { page, pageCount })}
           />
-        </Section>
-      )}
 
-      <Section tone="window">{t('window')}</Section>
+          {/* On phones, and on later pages, the way to send a review comes after the list. */}
+          <div className={cn('glass mt-4 flex max-w-[34rem] flex-col p-4 sm:p-5', lead && 'lg:hidden')}>{share}</div>
+        </section>
+      )}
 
       {!empty && <QuoteBand photo="elephants-river" />}
     </>

@@ -23,9 +23,24 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 - No plain backgrounds; no sparkle icons; photos are free-licensed stock or the client's own (never copied from other tour sites).
 - Do not push or deploy unless Nino says so. Commit locally.
 
+## Staff and customer rules (server enforced; keep the tests passing)
+- `src/lib/requests.ts` scopes every request: managers see all, Booking Staff only their own, Content Managers none.
+- Money (`src/lib/money.ts`): only `payments.record` (Manager, Super Admin) records it; no currency conversion;
+  payment rows are never edited or deleted, only voided with a reason; "Deposit paid"/"Fully paid" need recorded money.
+- Confirming needs a published, bookable trip and the staff tick that the customer agreed; departure seats are taken
+  and released with the status.
+- Staff can add a booking by hand (Bookings > Add booking): phone or email required, starts unconfirmed; Booking
+  Staff keep the ones they add.
+- Website content is edited through `src/lib/content/` (fields in `entities.ts`, rules in `engine.ts`). A trip is
+  published only with days 1..N in its plan. Trips and destinations are archived, not deleted.
+- Customers see only records linked to their account; earlier requests link only after a password-reset email proves the address.
+- Translations (`src/lib/translate.ts`) show only when ticked as checked.
+- Contacts (given 29 Nov 2026, editable in Settings): WhatsApp 0626 530 037, info@goawaytours.com, booking@goawaytours.com.
+
 ## Commands
-`npm run dev` · `npm run typecheck` · `npm run lint` · `npm run db:migrate` · `npm run db:seed` (first Super Admin + company contacts, safe to re-run)
+`npm run dev` · `npm run typecheck` · `npm run lint` · `npm test` (local database only) · `npm run db:migrate` · `npm run db:seed` (first Super Admin + company contacts, safe to re-run)
 
 ## Build phases
-1. Foundation (done): schema, design system, staff auth and roles, Settings, Staff accounts.
-2. Public site (18 pages, SEO). 3. Booking engine and emails. 4. Customer accounts. 5. Full admin dashboard and testing.
+All five phases are built (foundation, public site, booking and payments, customer accounts, admin dashboard).
+Not live yet. Needs: email service (`RESEND_API_KEY`, `EMAIL_FROM`), photo storage (`BLOB_READ_WRITE_TOKEN`), the
+production database and hosting, real prices and owner-checked content.

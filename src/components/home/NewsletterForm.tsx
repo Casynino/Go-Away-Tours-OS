@@ -46,7 +46,7 @@ export function NewsletterForm({ className }: { className?: string }) {
           error={form.state.errors?.email}
         />
         {/* The top margin equals the label's height, so the button lines up with the input. */}
-        <SubmitButton pending={form.pending} className="sm:mt-[1.625rem]">
+        <SubmitButton variant="link" pending={form.pending} className="sm:mt-[1.625rem]">
           {t('submit')}
         </SubmitButton>
       </div>

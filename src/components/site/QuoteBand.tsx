@@ -1,10 +1,11 @@
-import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { PHOTOS, type PhotoName } from '@/lib/media';
+import type { PhotoName } from '@/lib/media';
 import { cn } from '@/lib/cn';
+import { Photo } from '@/components/media/Photo';
 import { ROUTES } from './nav';
+import { NudgeArrow } from '@/components/site/NudgeArrow';
 
 type Props = {
   photo?: PhotoName;
@@ -12,19 +13,16 @@ type Props = {
   eyebrow?: string;
   title?: string;
   intro?: string;
+  /** Kept for older calls. */
   note?: string;
   /** Opens the quote form for one tour: /request-quote?tour=<slug>. */
   tourSlug?: string;
   className?: string;
 };
 
-/**
- * The closing call to action of a page: one large rounded photograph, framed like the hero, with the two
- * ways to start a trip on an ivory card. The picture is darkened only where the words stand.
- */
-export async function QuoteBand({ photo = 'giraffe-golden', eyebrow, title, intro, note, tourSlug, className }: Props) {
+/** The closing call to action of a page: one small glass panel with a photograph and the two ways to start a trip. */
+export async function QuoteBand({ photo = 'giraffe-golden', eyebrow, title, intro, tourSlug, className }: Props) {
   const t = await getTranslations('common.quoteBand');
-  const image = PHOTOS[photo];
 
   const actions = [
     { href: ROUTES.plan as string, title: t('planTitle'), hint: t('planHint'), primary: true },
@@ -37,48 +35,34 @@ export async function QuoteBand({ photo = 'giraffe-golden', eyebrow, title, intr
   ];
 
   return (
-    <section data-surface="dark" className={cn('group/section gutter-x gutter-t', className)}>
-      <div className="relative isolate mx-auto max-w-[110rem] overflow-hidden rounded-[24px] bg-deep text-paper shadow-card-lg [transform:translateZ(0)] md:rounded-sheet lg:rounded-[32px]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="100vw"
-          quality={60}
-          className="-z-20 object-cover motion-safe:animate-[site-slow-zoom_30s_ease-in-out_infinite_alternate]"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-night/90 via-night/45 via-[52%] to-transparent" />
-        <div aria-hidden className="absolute inset-0 -z-10 hidden bg-linear-to-r from-night/45 to-transparent to-[60%] lg:block" />
-
-        <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-6 px-4 pb-4 pt-40 md:pb-6 md:pt-52 lg:grid-cols-12 lg:items-end lg:px-10 lg:pb-10 lg:pt-56">
-          <div className="lg:col-span-6 lg:pb-2">
-            <p className="eyebrow mb-3 !text-paper/90">{eyebrow ?? t('eyebrow')}</p>
-            <h2 className="max-w-[16ch] text-[clamp(1.9rem,4.6vw,3.6rem)] leading-[1.04]">{title ?? t('title')}</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-paper/90 md:mt-4 md:text-[1.0625rem]">{intro ?? t('intro')}</p>
-            <p className="mt-3 hidden -rotate-2 font-script text-[1.6rem] leading-none text-sun md:inline-block">{note ?? t('note')}</p>
+    <section data-surface="dark" className={cn('group/section py-9 md:py-12', className)}>
+      <div className="column">
+        <div className="glass grid gap-5 p-4 sm:p-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-7">
+          <div className="relative min-h-40 overflow-hidden rounded-[10px] md:min-h-56">
+            <Photo name={photo} fill sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
           </div>
-
-          <ul className="overflow-hidden rounded-[20px] bg-paper text-ink shadow-card lg:col-span-5 lg:col-start-8">
-            {actions.map((action) => (
-              <li key={action.href} className="border-b border-ink/10 last:border-b-0">
-                <Link href={action.href} className="group/row flex min-h-[4.5rem] items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-sand/70 md:px-5 md:py-4">
-                  <span className="min-w-0">
-                    <span className="block text-[1.05rem] font-semibold leading-snug">{action.title}</span>
-                    <span className="mt-0.5 block text-[0.92rem] leading-snug text-ink/70">{action.hint}</span>
-                  </span>
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'grid size-9 shrink-0 place-items-center rounded-full transition-colors',
-                      action.primary ? 'bg-sun text-night' : 'border border-ink/20 text-ink group-hover/row:border-ink/45',
+          <div className="flex flex-col justify-center">
+            <p className="text-[0.8125rem] font-medium text-sun">{eyebrow ?? t('eyebrow')}</p>
+            <h2 className="mt-1.5 font-display text-[1.6rem] leading-[1.1] text-paper sm:text-[1.9rem]">{title ?? t('title')}</h2>
+            <p className="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-mist">{intro ?? t('intro')}</p>
+            <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+              {actions.map((action) => (
+                <li key={action.href}>
+                  <Link href={action.href} className="group/row flex min-h-14 items-center justify-between gap-4 py-2.5">
+                    <span className="min-w-0">
+                      <span className={cn('block text-[0.9375rem] font-semibold leading-snug', action.primary ? 'text-sun' : 'text-paper')}>{action.title}</span>
+                      <span className="mt-0.5 block text-[0.8125rem] leading-snug text-mist">{action.hint}</span>
+                    </span>
+                    {action.primary ? (
+                      <NudgeArrow className="text-sun" />
+                    ) : (
+                      <ArrowRight aria-hidden className="size-4 shrink-0 text-paper transition-transform duration-300 group-hover/row:translate-x-1" />
                     )}
-                  >
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover/row:translate-x-0.5" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

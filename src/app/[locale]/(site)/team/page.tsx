@@ -1,26 +1,28 @@
+// Team: the people from the database as small glass cards, or an honest empty state while none are published;
+// then who a traveller deals with (roles, never invented names) and how to reach the office.
+// Everything sits straight on the live world. Contact details come from Settings; missing ones are not shown.
+
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ArrowRight, MessageCircle } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import { listTeam } from '@/lib/catalog';
 import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
-import { getSettings } from '@/lib/settings';
-import { cn } from '@/lib/cn';
+import { getSettings, whatsappLink } from '@/lib/settings';
 import { routing } from '@/i18n/routing';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
 import { Photo } from '@/components/media/Photo';
 import { Reveal } from '@/components/motion/Reveal';
-import { RevealImage } from '@/components/motion/RevealImage';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { ButtonLink } from '@/components/site/ButtonLink';
 import { QuoteBand } from '@/components/site/QuoteBand';
-import { Section } from '@/components/site/Section';
-import { SectionHeading } from '@/components/site/SectionHeading';
-import { WhatsAppButton } from '@/components/site/WhatsAppButton';
 import { ROUTES } from '@/components/site/nav';
 import { ContactList } from '@/components/about/ContactList';
 import { TeamMemberCard } from '@/components/about/TeamMemberCard';
+import { H2, LABEL, QUIET, TwoTone } from '@/components/destinations/world';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -39,14 +41,16 @@ export default async function TeamPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, w, m, nav, settings, members] = await Promise.all([
+  const [t, w, m, nav, c, settings, members] = await Promise.all([
     getTranslations('about.team'),
     getTranslations('about.where'),
     getTranslations('meta'),
     getTranslations('nav'),
+    getTranslations('common'),
     getSettings(),
     listTeam(),
   ]);
+  const whatsapp = whatsappLink(settings, c('whatsapp.greeting', { name: settings.company.name }));
 
   return (
     <>
@@ -59,102 +63,104 @@ export default async function TeamPage({ params }: Props) {
       />
 
       <PageHero
-        panel="sheet"
         photo="jeep-buffalo-herd"
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         intro={t('hero.intro')}
-        note={t('hero.note')}
-        breadcrumb={
-          <Breadcrumbs
-            tone="night"
-            items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('about'), href: ROUTES.about }, { label: nav('team') }]}
-          />
-        }
+        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('about'), href: ROUTES.about }, { label: nav('team') }]} />}
       />
 
-      {members.length > 0 ? (
-        <Section labelledBy="team-heading">
-          <SectionHeading id="team-heading" eyebrow={t('grid.eyebrow')} title={t('grid.title')} />
-          <ul aria-label={t('grid.label')} className="mt-5 grid gap-x-5 gap-y-5 sm:grid-cols-2 sm:gap-y-10 md:mt-10 lg:mt-12 lg:grid-cols-3 lg:gap-x-8">
-            {members.map((member, i) => (
-              // The middle column sits lower on wide screens, so the grid reads as a wall of portraits, not a table.
-              <Reveal as="li" key={member.id} delay={(i % 3) * 90} className={cn(i % 3 === 1 && 'lg:mt-14')}>
-                <TeamMemberCard member={member} photoAlt={t('grid.photoAlt', { name: member.name })} />
-              </Reveal>
-            ))}
-          </ul>
-        </Section>
-      ) : (
-        <Section labelledBy="team-heading">
-          <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-center">
-            <div className="relative lg:order-last lg:col-span-5 lg:col-start-8">
-              <RevealImage from="right" className="aspect-[16/10] rounded-[20px] md:rounded-card lg:aspect-[4/5]">
-                <Photo name="kili-zebras" fill sizes="(min-width: 1024px) 38vw, 92vw" />
-              </RevealImage>
-              <p className="absolute -bottom-3 left-4 -rotate-3 rounded-full bg-paper px-4 py-1.5 font-script text-[1.35rem] leading-none text-teal shadow-card md:text-[1.6rem] lg:-left-8 lg:bottom-8">
-                {t('empty.note')}
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <SectionHeading id="team-heading" eyebrow={t('empty.eyebrow')} title={t('empty.title')} intro={t('empty.body')} />
-              <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
-                <ButtonLink href={ROUTES.contact} tone="paper">
-                  {t('reach.contactCta')}
-                </ButtonLink>
-                <ButtonLink href={ROUTES.about} variant="secondary" tone="paper">
-                  {t('reach.aboutCta')}
-                </ButtonLink>
+      <div className="space-y-11 pb-2 pt-3 sm:space-y-14 md:pt-5">
+        {members.length > 0 ? (
+          <section aria-labelledby="team-heading" className="column">
+            <h2 id="team-heading" className={H2}>
+              <TwoTone text={t('grid.title')} />
+            </h2>
+            <ul aria-label={t('grid.label')} className="mt-4 grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
+              {members.map((member, i) => (
+                <Reveal as="li" key={member.id} delay={(i % 4) * 60}>
+                  <TeamMemberCard member={member} photoAlt={t('grid.photoAlt', { name: member.name })} />
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          // No portraits published yet: say so plainly, in one small panel.
+          <section aria-labelledby="team-heading" className="column">
+            <div className="glass grid gap-x-7 gap-y-4 p-3 sm:p-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+              <div className="flex min-w-0 flex-col justify-center px-1 pt-1 md:py-3 md:pl-3">
+                <p className={LABEL}>{t('empty.eyebrow')}</p>
+                <h2 id="team-heading" className="mt-1.5 font-display text-[1.6rem] leading-[1.1] text-paper sm:text-[1.9rem]">
+                  <TwoTone text={t('empty.title')} />
+                </h2>
+                <p className="mt-2 max-w-[62ch] text-[0.9063rem] leading-relaxed text-sand/90">{t('empty.body')}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+                  <ButtonLink href={ROUTES.contact}>
+                    {t('reach.contactCta')}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </ButtonLink>
+                  <Link href={ROUTES.about} className={QUIET}>
+                    {t('reach.aboutCta')}
+                  </Link>
+                </div>
+              </div>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[10px] md:aspect-auto md:min-h-[15rem]">
+                <Photo name="kili-zebras" fill sizes="(min-width: 768px) 36vw, 92vw" className="object-cover" />
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/80 to-transparent" />
+                <p className="absolute bottom-3 left-3.5 font-script text-[1.35rem] leading-none text-sun">{t('empty.note')}</p>
               </div>
             </div>
-          </div>
-        </Section>
-      )}
+          </section>
+        )}
 
-      <Section tone="window">{t('window')}</Section>
-
-      {/* Who you will deal with: true whether or not portraits are published. */}
-      <Section tone="sheet-sand" labelledBy="roles-heading">
-        <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12">
-          <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-            <SectionHeading id="roles-heading" eyebrow={t('roles.eyebrow')} title={t('roles.title')} intro={t('roles.intro')} />
+        {/* Who you will deal with: true whether or not portraits are published. */}
+        <section aria-labelledby="roles-heading" className="column">
+          <div className="grid gap-x-10 gap-y-1.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
+            <h2 id="roles-heading" className={H2}>
+              <TwoTone text={t('roles.title')} />
+            </h2>
+            <p className="text-[0.9375rem] leading-relaxed text-paper/85 on-world md:justify-self-end md:text-right">{t('roles.intro')}</p>
           </div>
-          <ol className="grid min-w-0 gap-x-10 border-t border-ink/10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+          <ol className="mt-4 grid gap-2.5 sm:grid-cols-2 sm:gap-3 xl:grid-cols-4">
             {ROLES.map((role, i) => (
-              <Reveal as="li" key={role} delay={(i % 2) * 90} className="flex gap-4 border-b border-ink/10 py-5 md:py-7">
-                <span aria-hidden className="w-6 shrink-0 pt-1 font-display text-[1.05rem] tabular-nums leading-none text-teal/60">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-[1.3rem] leading-tight text-ink md:text-[1.5rem]">{t(`roles.items.${role}.title`)}</h3>
-                  <p className="mt-1.5 leading-relaxed text-ink/75 md:mt-2">{t(`roles.items.${role}.body`)}</p>
+              <Reveal as="li" key={role} delay={(i % 4) * 60}>
+                <div className="glass h-full px-4 pb-4 pt-3.5">
+                  <p aria-hidden className="text-[0.6875rem] font-semibold tabular-nums text-sun">
+                    {String(i + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="mt-0.5 font-display text-[1.1875rem] leading-tight text-paper">{t(`roles.items.${role}.title`)}</h3>
+                  <p className="mt-2 text-[0.875rem] leading-relaxed text-sand/90">{t(`roles.items.${role}.body`)}</p>
                 </div>
               </Reveal>
             ))}
           </ol>
-        </div>
-      </Section>
+        </section>
 
-      <Section labelledBy="reach-heading" space="md">
-        <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <SectionHeading id="reach-heading" eyebrow={t('reach.eyebrow')} title={t('reach.title')} intro={t('reach.body')} />
-            <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7">
-              <ButtonLink href={ROUTES.contact} tone="paper">
-                {t('reach.contactCta')}
-              </ButtonLink>
-              <WhatsAppButton variant="inline" tone="paper" />
+        {/* How to reach the office today. */}
+        <section aria-labelledby="reach-heading" className="column">
+          <div className="glass grid gap-x-10 gap-y-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center">
+            <div className="min-w-0">
+              <p className={LABEL}>{t('reach.eyebrow')}</p>
+              <h2 id="reach-heading" className="mt-1.5 font-display text-[1.6rem] leading-[1.1] text-paper sm:text-[1.9rem]">
+                <TwoTone text={t('reach.title')} />
+              </h2>
+              <p className="mt-2 max-w-[52ch] text-[0.9063rem] leading-relaxed text-sand/90">{t('reach.body')}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+                <ButtonLink href={ROUTES.contact}>{t('reach.contactCta')}</ButtonLink>
+                {whatsapp && (
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={QUIET}>
+                    <MessageCircle className="size-4" aria-hidden />
+                    {c('whatsapp.label')}
+                  </a>
+                )}
+              </div>
             </div>
+            <ContactList company={settings.company} labels={{ address: w('address'), hours: w('hours'), phone: w('phone'), email: w('email') }} />
           </div>
-          <ContactList
-            company={settings.company}
-            className="lg:col-span-6 lg:col-start-7"
-            labels={{ address: w('address'), hours: w('hours'), phone: w('phone'), email: w('email') }}
-          />
-        </div>
-      </Section>
+        </section>
+      </div>
 
-      <QuoteBand photo="giraffes-balloon" />
+      <QuoteBand photo="giraffes-balloon" title={t('window')} />
     </>
   );
 }

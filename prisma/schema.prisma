@@ -86,6 +86,19 @@ enum BookingKind {
   QUOTATION_REQUEST
 }
 
+enum PaymentKind {
+  PAYMENT
+  REFUND
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  MOBILE_MONEY
+  CARD
+  OTHER
+}
+
 enum InquiryType {
   CUSTOM_TRIP
   QUOTATION
@@ -155,34 +168,36 @@ model User {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  profile            CustomerProfile?
-  resetTokens        PasswordResetToken[]
-  bookings           Booking[]            @relation("BookingCustomer")
-  assignedBookings   Booking[]            @relation("BookingAssignee")
-  inquiries          Inquiry[]            @relation("InquiryCustomer")
-  assignedInquiries  Inquiry[]            @relation("InquiryAssignee")
-  quotationsCreated  Quotation[]
-  communications     CommunicationLog[]   @relation("CommAuthor")
-  customerComms      CommunicationLog[]   @relation("CommCustomer")
-  statusChanges      BookingStatusHistory[]
-  notifications      Notification[]
-  auditLogs          AuditLog[]
+  profile           CustomerProfile?
+  resetTokens       PasswordResetToken[]
+  bookings          Booking[]              @relation("BookingCustomer")
+  assignedBookings  Booking[]              @relation("BookingAssignee")
+  inquiries         Inquiry[]              @relation("InquiryCustomer")
+  assignedInquiries Inquiry[]              @relation("InquiryAssignee")
+  quotationsCreated Quotation[]
+  paymentsRecorded  Payment[]              @relation("PaymentRecorder")
+  paymentsVoided    Payment[]              @relation("PaymentVoider")
+  communications    CommunicationLog[]     @relation("CommAuthor")
+  customerComms     CommunicationLog[]     @relation("CommCustomer")
+  statusChanges     BookingStatusHistory[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
 
   @@index([role, isActive])
 }
 
 model CustomerProfile {
-  id                String    @id @default(cuid())
-  userId            String    @unique
-  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   phone             String?
   country           String?
-  preferredLocale   String    @default("en")
-  preferredCurrency Currency  @default(USD)
+  preferredLocale   String   @default("en")
+  preferredCurrency Currency @default(USD)
   // Free-form travel preferences the customer edits (interests, style, diet…).
   travelPreferences Json?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }
 
 model PasswordResetToken {
@@ -232,26 +247,26 @@ model TourCategory {
 }
 
 model Destination {
-  id             String        @id @default(cuid())
-  slug           String        @unique
-  name           String
-  region         String?
-  summary        String?
-  description    String?
-  attractions    String[]
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  name            String
+  region          String?
+  summary         String?
+  description     String?
+  attractions     String[]
   bestTimeToVisit String?
   // Position on the Tanzania map explorer (decimal degrees). Optional.
-  latitude       Float?
-  longitude      Float?
-  heroImageUrl   String?
-  heroImageAlt   String?
-  isFeatured     Boolean       @default(false)
-  status         PublishStatus @default(DRAFT)
-  sortOrder      Int           @default(0)
-  seoTitle       String?
-  seoDescription String?
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  latitude        Float?
+  longitude       Float?
+  heroImageUrl    String?
+  heroImageAlt    String?
+  isFeatured      Boolean       @default(false)
+  status          PublishStatus @default(DRAFT)
+  sortOrder       Int           @default(0)
+  seoTitle        String?
+  seoDescription  String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   images   DestinationImage[]
   packages PackageDestination[]
@@ -434,46 +449,48 @@ model ExchangeRate {
 // ───────────────────────── Sales ─────────────────────────
 
 model Booking {
-  id                String             @id @default(cuid())
-  reference         String             @unique
-  kind              BookingKind        @default(BOOKING_REQUEST)
+  id                String               @id @default(cuid())
+  reference         String               @unique
+  kind              BookingKind          @default(BOOKING_REQUEST)
   // A submitted form is only ever an inquiry. Staff move it forward by hand.
-  status            BookingStatus      @default(NEW_INQUIRY)
+  status            BookingStatus        @default(NEW_INQUIRY)
   userId            String?
-  user              User?              @relation("BookingCustomer", fields: [userId], references: [id], onDelete: SetNull)
+  user              User?                @relation("BookingCustomer", fields: [userId], references: [id], onDelete: SetNull)
   packageId         String?
-  package           TourPackage?       @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  package           TourPackage?         @relation(fields: [packageId], references: [id], onDelete: SetNull)
   // Kept so the record still reads correctly if the package is renamed or removed.
   packageTitle      String
   availabilityId    String?
   availability      PackageAvailability? @relation(fields: [availabilityId], references: [id], onDelete: SetNull)
   fullName          String
-  email             String
+  // Empty only for a booking staff added by hand for someone who gave a phone number and no email.
+  email             String?
   phone             String?
   country           String?
-  adults            Int                @default(1)
-  children          Int                @default(0)
-  travelStart       DateTime?          @db.Date
-  travelEnd         DateTime?          @db.Date
-  datesFlexible     Boolean            @default(false)
+  adults            Int                  @default(1)
+  children          Int                  @default(0)
+  travelStart       DateTime?            @db.Date
+  travelEnd         DateTime?            @db.Date
+  datesFlexible     Boolean              @default(false)
   travelStyle       TravelStyle?
   accommodationTier AccommodationTier?
   requirements      String?
   // Agreed price, entered by staff. Never derived from the form.
-  agreedAmount      Decimal?           @db.Decimal(12, 2)
+  agreedAmount      Decimal?             @db.Decimal(12, 2)
   agreedCurrency    Currency?
-  amountPaid        Decimal            @default(0) @db.Decimal(12, 2)
+  amountPaid        Decimal              @default(0) @db.Decimal(12, 2)
   assignedToId      String?
-  assignedTo        User?              @relation("BookingAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
-  locale            String             @default("en")
+  assignedTo        User?                @relation("BookingAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  locale            String               @default("en")
   confirmedAt       DateTime?
   cancelledAt       DateTime?
   cancelReason      String?
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
 
   travelers      BookingTraveler[]
   statusHistory  BookingStatusHistory[]
+  payments       Payment[]
   quotations     Quotation[]
   communications CommunicationLog[]
   sourceInquiry  Inquiry?
@@ -483,6 +500,36 @@ model Booking {
   @@index([email])
   @@index([assignedToId, status])
   @@index([travelStart])
+}
+
+// Money actually received from, or returned to, a customer. Rows are never edited or deleted: a mistake is
+// voided with a reason. Booking.amountPaid is the sum of the rows that are not voided.
+model Payment {
+  id           String        @id @default(cuid())
+  // Receipt number.
+  reference    String        @unique
+  // Sent by the form, so pressing the button twice records the money once.
+  requestKey   String        @unique
+  bookingId    String
+  booking      Booking       @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  kind         PaymentKind   @default(PAYMENT)
+  amount       Decimal       @db.Decimal(12, 2)
+  currency     Currency
+  method       PaymentMethod
+  paidOn       DateTime      @db.Date
+  // Bank or mobile money transaction number.
+  externalRef  String?
+  note         String?
+  recordedById String?
+  recordedBy   User?         @relation("PaymentRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+  voidedAt     DateTime?
+  voidedById   String?
+  voidedBy     User?         @relation("PaymentVoider", fields: [voidedById], references: [id], onDelete: SetNull)
+  voidReason   String?
+  createdAt    DateTime      @default(now())
+
+  @@index([bookingId, createdAt])
+  @@index([paidOn])
 }
 
 model BookingTraveler {

@@ -1,8 +1,8 @@
 'use client';
 
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
-import { ArrowRight, Eye, EyeOff, X } from 'lucide-react';
-import { buttonClass } from '@/components/ui/Button';
+import { Eye, EyeOff, X } from 'lucide-react';
+import { NudgeArrow } from '@/components/site/NudgeArrow';
 import { FormMessage, SubmitButton, TextField, useFormAction, type FormState } from '@/components/ui/form';
 import { cn } from '@/lib/cn';
 import { staffLogin } from './actions';
@@ -87,16 +87,17 @@ export function LoginForm({ login, canReveal }: { login: Login; canReveal: boole
       />
       <PasswordField error={shown.errors?.password} canReveal={canReveal} />
       <FormMessage state={shown} />
-      <SubmitButton className={styles.submit} pending={pending}>
-        Sign in
+      <SubmitButton variant="link" className={styles.submit} pending={pending}>
+        Log in
       </SubmitButton>
     </form>
   );
 }
 
 /**
- * The page over the film: the logo, a welcome, and one "Sign in" action. Pressing it opens the form
- * as a card on a computer and as a sheet from the foot on a phone, with the film still showing.
+ * The page over the film: the logo and the way back at the top, and only the words "Log in" with the
+ * nudging double arrow at the foot. Pressing it opens the form at the foot too (a sheet on a phone, a small card on wider screens),
+ * with the film still showing.
  * Focus moves into the form on opening and back to the action on closing; Escape, the cross or a
  * press outside closes it. Without script the action is a plain link to #sign-in, which shows the
  * form through :target, and a failed attempt comes back with the form already open.
@@ -149,19 +150,17 @@ export function SignInGate({ logo, exit }: { logo: ReactNode; exit: ReactNode })
 
   return (
     <div className={cn(styles.gate, styles.frame)} data-open={open} data-js={hydrated ? '' : undefined} onKeyDown={onKeyDown}>
-      {logo}
-
-      <div className={styles.intro}>
-        <p className={styles.script}>Karibu tena</p>
-        <h1 className={styles.tagline}>The office behind every journey.</h1>
-      </div>
-
-      <div className={styles.actions}>
-        <a ref={openerRef} href={`#${PANEL_ID}`} onClick={show} className={buttonClass('primary', 'md', styles.open)}>
-          Sign in
-          <ArrowRight className="size-4" aria-hidden />
-        </a>
+      <header className={styles.top}>
+        {logo}
         {exit}
+      </header>
+
+      <div className={styles.foot}>
+        <h1 className="sr-only">Staff log in</h1>
+        <a ref={openerRef} href={`#${PANEL_ID}`} onClick={show} className={styles.open}>
+          Log in
+          <NudgeArrow />
+        </a>
       </div>
 
       {/* A press anywhere outside the form closes it. Not in the tab order: the cross does the same job. */}
@@ -171,9 +170,9 @@ export function SignInGate({ logo, exit }: { logo: ReactNode; exit: ReactNode })
         <span className={styles.grip} aria-hidden />
         <div className={styles.panelHead}>
           <h2 id="sign-in-title" className={styles.title}>
-            Sign in
+            Log in
           </h2>
-          <a href="#top" onClick={back} className={styles.close} aria-label="Close sign in">
+          <a href="#top" onClick={back} className={styles.close} aria-label="Close log in">
             <X className="size-5" aria-hidden />
           </a>
         </div>

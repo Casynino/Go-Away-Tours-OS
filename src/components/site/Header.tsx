@@ -81,6 +81,9 @@ export async function Header() {
         close: t('close'),
         contact: t('contactLabel'),
         language: t('panel.language'),
+        login: common('staffSignIn'),
+        myTrips: common('myTrips'),
+        back: common('back'),
       }}
       panels={[
         {
@@ -99,7 +102,7 @@ export async function Header() {
         {
           id: 'places',
           label: t('destinations'),
-          match: [ROUTES.destinations, ROUTES.faq, ROUTES.reviews],
+          match: [ROUTES.destinations],
           groups: [
             { title: t('panel.places'), items: placeRows, columns: 2 },
             { title: t('panel.know'), items: rows(KNOW), columns: 1 },

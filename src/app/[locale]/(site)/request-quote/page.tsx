@@ -39,7 +39,7 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
     getTranslations('booking'),
     getTranslations('forms'),
     getTranslations('meta'),
-    listRequestablePackages(),
+    listRequestablePackages(locale),
   ]);
 
   // A plain form post comes back here with the outcome in the address.
@@ -73,17 +73,18 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
   const minDate = new Date(now.getTime() - DAY_MS).toISOString().slice(0, 10);
   const maxDate = new Date(Date.UTC(now.getUTCFullYear() + 3, now.getUTCMonth(), now.getUTCDate())).toISOString().slice(0, 10);
 
-  // The three steps of a request: a fold on phones, an open list from tablets up.
+  // The three steps of a request: a fold above the form on phones and tablets, a small panel beside it on a laptop.
   const steps = (
-    <ol className="md:grid md:grid-cols-3 md:gap-x-6 lg:block">
+    <ol className="space-y-3">
       {HOW.map((key, i) => (
-        <li key={key} className="relative pb-4 pl-10 last:pb-0 md:pb-0 lg:pb-4">
-          {i < HOW.length - 1 && <span aria-hidden className="absolute bottom-0 left-[0.8125rem] top-8 w-px bg-ink/15 md:hidden lg:block" />}
-          <span aria-hidden className="absolute left-0 top-0 grid size-[1.6875rem] place-items-center rounded-full border border-teal/50 bg-paper text-[0.8125rem] font-semibold text-teal">
+        <li key={key} className="flex gap-3">
+          <span aria-hidden className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-sun text-[0.6875rem] font-bold text-night">
             {i + 1}
           </span>
-          <p className="pt-0.5 font-semibold leading-snug text-ink">{t(`how.steps.${key}.title`)}</p>
-          <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink/70">{t(`how.steps.${key}.body`)}</p>
+          <span className="min-w-0">
+            <span className="block text-[0.875rem] font-semibold leading-snug text-paper">{t(`how.steps.${key}.title`)}</span>
+            <span className="mt-0.5 block text-[0.8125rem] leading-snug text-mist">{t(`how.steps.${key}.body`)}</span>
+          </span>
         </li>
       ))}
     </ol>
@@ -98,46 +99,39 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
         ])}
       />
 
-      {/* The picture is the chosen trip's when the visitor came from one. How a request works rides on the sheet. */}
+      {/* The picture is the chosen trip's when the visitor came from one. On phones the header is words only. */}
       <PageHero
         photo="safari-vehicle-grass"
         imageUrl={preselected?.heroImageUrl}
         imageAlt={preselected?.heroImageAlt}
-        panel="sheet"
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         intro={t('hero.intro')}
         note={t('hero.note')}
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: t('hero.crumb') }]} />}
-      >
-        <details className={`${styles.fold} -my-2 border-t border-ink/10 md:hidden`}>
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
-            {t('how.title')}
-            <ChevronDown aria-hidden className={`${styles.foldMark} size-[1.125rem] text-ink/55`} />
-          </summary>
-          <div className="pb-3 pt-2">{steps}</div>
-        </details>
-        <div className="hidden border-t border-ink/10 pt-5 md:block">
-          <h2 className="mb-4 font-sans text-[0.8125rem] font-semibold tracking-normal text-teal">{t('how.title')}</h2>
-          {steps}
-        </div>
-      </PageHero>
+        className="max-md:pb-4 max-md:[&>div>div:nth-child(2)]:hidden"
+      />
 
-      <Section space="md" id="request" className="scroll-mt-20">
+      <Section space="none" id="request" className="scroll-mt-20 pb-12 md:pb-16">
         {sent ? (
           <Confirmation kind="quote" reference={sent} className="mx-auto max-w-3xl" />
         ) : (
           <>
             {linkedTripUnavailable && (
-              <p role="status" className="mb-8 flex max-w-3xl gap-2.5 rounded-[16px] bg-ember/[0.08] px-4 py-3.5 text-[0.9375rem] leading-relaxed text-ink/85">
-                <span>
-                  {t('unavailable.body')}{' '}
-                  <Link href="/contact" className="font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal">
-                    {t('unavailable.link')}
-                  </Link>
-                </span>
+              <p role="status" className="mb-3 rounded-[10px] border border-danger/35 bg-danger/10 px-3.5 py-2.5 text-[0.875rem] leading-relaxed text-sand">
+                {t('unavailable.body')}{' '}
+                <Link href="/contact" className="font-semibold text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-sun">
+                  {t('unavailable.link')}
+                </Link>
               </p>
             )}
+            <details className={`${styles.fold} glass mb-3 px-4 lg:hidden`}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[0.875rem] font-semibold text-paper [&::-webkit-details-marker]:hidden">
+                {t('how.title')}
+                <ChevronDown aria-hidden className={`${styles.foldMark} size-4 text-mist`} />
+              </summary>
+              <div className="pb-4 pt-1">{steps}</div>
+            </details>
             <QuoteForm
               locale={locale}
               token={issueFormToken('quote')}
@@ -148,12 +142,16 @@ export default async function RequestQuotePage({ params, searchParams }: Props) 
               initialSlug={preselected?.slug ?? null}
               minDate={minDate}
               maxDate={maxDate}
+              aside={
+                <div className="glass p-4">
+                  <h2 className="mb-3 font-sans text-[0.8125rem] font-semibold tracking-normal text-mist">{t('how.title')}</h2>
+                  {steps}
+                </div>
+              }
             />
           </>
         )}
       </Section>
-
-      <Section tone="window">{t('window')}</Section>
     </>
   );
 }

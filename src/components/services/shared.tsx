@@ -1,5 +1,7 @@
 // Small pieces shared by the four service landing pages (safaris, Kilimanjaro, Zanzibar, day trips).
-// Usage: <TripCard pkg={pkg} locale={locale} />, <TripRail …>{cards}</TripRail>, <EmptyTrips … />, <HeroActions … />, toursHref('SAFARI', slug)
+// Everything sits on the dark live world: headings straight on it, information in small glass cards.
+// Usage: <Head title="…" more={{ href, label }} />, <TripCard pkg={pkg} locale={locale} />, <TripRail …/>, <PhotoTile …/>,
+//        <EmptyTrips … />, <HeroActions … />, <NotesAccordion … />, toursHref('SAFARI', slug)
 
 import type { ReactNode } from 'react';
 import type { ServiceLine } from '@prisma/client';
@@ -12,10 +14,8 @@ import { cn } from '@/lib/cn';
 import { Link } from '@/i18n/navigation';
 import { PackageCard } from '@/components/catalog/PackageCard';
 import { Photo } from '@/components/media/Photo';
-import { Rail } from '@/components/motion/Rail';
 import { ButtonLink } from '@/components/site/ButtonLink';
-import { buttonClass } from '@/components/ui/Button';
-import { NOTE_CARD } from './ui';
+import { BTN, CardRow, H2, H3, MORE, NOTE_CARD, QUIET, TRIP_ITEM } from './ui';
 
 /** Link into the full tour list with the right filter already chosen. */
 export function toursHref(line: ServiceLine, categorySlug?: string | null): string {
@@ -37,6 +37,56 @@ export function ServiceMotion() {
       {MOTION_CSS}
     </style>
   );
+}
+
+/** A title in two tones, like the home page: the part after the last comma is set in sun. No comma, one tone. */
+export function TwoTone({ text }: { text: string }) {
+  const cut = text.lastIndexOf(',');
+  if (cut < 3 || cut > text.length - 4) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, cut + 1)} <span className="text-sun">{text.slice(cut + 1).trim()}</span>
+    </>
+  );
+}
+
+type HeadProps = {
+  title: string;
+  id?: string;
+  /** One short line under the title. */
+  intro?: string;
+  /** The "see all" link, on the title's row at the right. */
+  more?: { href: string; label: string };
+  as?: 'h2' | 'h3';
+  /** Hide the intro on phones, where the section should stay short. */
+  introFromTablet?: boolean;
+  className?: string;
+};
+
+/** A section header on the world: one row (title left, "see all" right) and at most one line under it. */
+export function Head({ title, id, intro, more, as: Tag = 'h2', introFromTablet = false, className }: HeadProps) {
+  return (
+    <div className={className}>
+      {/* A short link shares the title's row even on a phone; a long one drops under the title there. */}
+      <div className={cn('flex items-end justify-between gap-x-5', more && more.label.length > 10 && 'max-sm:flex-wrap')}>
+        <Tag id={id} className={cn(H2, 'min-w-0')}>
+          <TwoTone text={title} />
+        </Tag>
+        {more && (
+          <Link href={more.href} className={MORE}>
+            {more.label}
+            <ArrowRight aria-hidden className="size-4 transition-transform group-hover/more:translate-x-0.5" />
+          </Link>
+        )}
+      </div>
+      {intro && <p className={cn('mt-2 max-w-[38rem] text-[0.9375rem] leading-relaxed text-paper/85 on-world', introFromTablet && 'max-sm:hidden')}>{intro}</p>}
+    </div>
+  );
+}
+
+/** One quiet line straight on the world, between two sections. Tablets and up; phones stay short. */
+export function WorldLine({ children }: { children: ReactNode }) {
+  return <p className="column text-center font-display text-[1.2rem] leading-snug text-paper/90 on-world max-md:hidden lg:text-[1.35rem]">{children}</p>;
 }
 
 type TripCardProps = {
@@ -74,33 +124,35 @@ type TripRailProps = {
   packages: PackageCardData[];
   locale: string;
   label: string;
+  /** Kept for older calls; every rail is on the dark world now. */
   tone?: 'night' | 'paper';
   heading?: 'h2' | 'h3' | 'h4';
   itemClassName?: string;
 };
 
-/** A swipe rail of package cards that runs to the edges of its sheet. */
-export async function TripRail({ packages, locale, label, tone = 'paper', heading = 'h3', itemClassName = 'w-[78%] sm:w-[44%] lg:w-[31.5%]' }: TripRailProps) {
+/** A row of compact package cards: a grid that fills the width when there are only a few, a swipe rail otherwise. */
+export async function TripRail({ packages, locale, label, heading = 'h3', itemClassName = TRIP_ITEM }: TripRailProps) {
   const c = await getTranslations('common');
   return (
-    <Rail label={label} prevLabel={c('carousel.previous')} nextLabel={c('carousel.next')} tone={tone} progress bleed itemClassName={itemClassName}>
+    <CardRow label={label} prevLabel={c('carousel.previous')} nextLabel={c('carousel.next')} itemClassName={itemClassName}>
       {packages.map((pkg) => (
         <TripCard key={pkg.id} pkg={pkg} locale={locale} heading={heading} />
       ))}
-    </Rail>
+    </CardRow>
   );
 }
 
-/** The two buttons on a service page's hero sheet: jump to the trips on this page, or start planning. */
+/** The two actions under a service page's title: jump to the trips on this page (the one button), or start planning (a quiet link). */
 export function HeroActions({ anchor, anchorLabel, planLabel }: { anchor: string; anchorLabel: string; planLabel: string }) {
   return (
     <>
-      <a href={anchor} className={buttonClass('primary', 'md', '!rounded-full max-sm:grow')}>
+      <a href={anchor} className={BTN}>
         {anchorLabel}
+        <ArrowRight aria-hidden className="size-4" />
       </a>
-      <ButtonLink href="/plan-your-trip" variant="secondary" tone="paper" className="max-sm:grow">
+      <Link href="/plan-your-trip" className={cn(QUIET, 'on-world')}>
         {planLabel}
-      </ButtonLink>
+      </Link>
     </>
   );
 }
@@ -116,30 +168,50 @@ type EmptyTripsProps = {
 /** Shown where a list of trips would be when nothing is published yet. Always offers a real next step. */
 export function EmptyTrips({ title, body, actionLabel, href = '/plan-your-trip', className }: EmptyTripsProps) {
   return (
-    <div className={cn(NOTE_CARD, className)}>
-      <div aria-hidden className="contour-lines absolute inset-0 -z-10" />
-      <p className="font-display text-[1.375rem] leading-tight text-ink sm:text-[1.6rem]">{title}</p>
-      <p className="mt-2 max-w-[56ch] leading-relaxed text-ink/75">{body}</p>
-      <ButtonLink href={href} tone="paper" fullOnPhone className="mt-5">
+    <div className={cn(NOTE_CARD, 'max-w-[40rem]', className)}>
+      <p className={H3}>{title}</p>
+      <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-sand/85">{body}</p>
+      <ButtonLink href={href} fullOnPhone className="mt-4">
         {actionLabel}
       </ButtonLink>
     </div>
   );
 }
 
-/** A quiet arrow link, the same voice as the "See all" link in SectionHeading. */
-export function ArrowLink({ href, children, tone = 'paper', className }: { href: string; children: ReactNode; tone?: 'night' | 'paper'; className?: string }) {
+/** A quiet arrow link, the same voice as the "see all" link beside a heading. */
+export function ArrowLink({ href, children, className }: { href: string; children: ReactNode; /** Kept for older calls. */ tone?: 'night' | 'paper'; className?: string }) {
   return (
-    <Link
-      href={href}
-      className={cn(
-        'group/arrow inline-flex min-h-11 items-center gap-1.5 text-[0.94rem] font-semibold transition-colors',
-        tone === 'night' ? 'text-paper hover:text-sun' : 'text-teal hover:text-forest',
-        className,
-      )}
-    >
+    <Link href={href} className={cn('group/arrow inline-flex min-h-11 items-center gap-1.5 text-[0.9rem] font-semibold text-paper transition-colors hover:text-sun', className)}>
       {children}
-      <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform duration-300 group-hover/arrow:translate-x-1" />
+      <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform duration-300 group-hover/arrow:translate-x-0.5" />
+    </Link>
+  );
+}
+
+type PhotoTileProps = {
+  href: string;
+  /** A <Photo fill /> or <CategoryPhoto />. */
+  photo: ReactNode;
+  /** The small sun line above the title: "3 trips", "Planned to order". */
+  label?: string;
+  title: string;
+  text?: string | null;
+  heading?: 'h3' | 'h4';
+  className?: string;
+};
+
+/** A compact photo card (the home page's kind): the photo fills it, a small sun line, the title and two quiet lines. */
+export function PhotoTile({ href, photo, label, title, text, heading: Tag = 'h3', className }: PhotoTileProps) {
+  return (
+    <Link href={href} className={cn('group relative isolate flex h-56 flex-col justify-end overflow-hidden rounded-[14px] p-4 ring-1 ring-white/10 xl:h-60', className)}>
+      <span className="absolute inset-0 -z-20 transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none">{photo}</span>
+      <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night/95 via-night/45 to-transparent" />
+      {label && <span className="text-[0.75rem] font-medium text-sun">{label}</span>}
+      <span className="mt-0.5 flex items-end justify-between gap-3">
+        <Tag className="font-display text-[1.25rem] leading-[1.12] text-paper">{title}</Tag>
+        <ArrowRight aria-hidden className="mb-0.5 size-4 shrink-0 text-paper transition-transform group-hover:translate-x-0.5" />
+      </span>
+      {text && <span className="mt-1.5 line-clamp-2 text-[0.8125rem] leading-snug text-paper/80">{text}</span>}
     </Link>
   );
 }
@@ -170,32 +242,31 @@ type NotesAccordionProps = {
   items: { title: string; body: string }[];
   /** Shared by the group, so only one note is open at a time. */
   name: string;
+  /** Kept for older calls. */
   tone?: 'night' | 'paper';
   /** Print 01, 02… before each title. */
   numbered?: boolean;
 };
 
-/** Short notes as an accordion, one open at a time. Keeps a reading section short on phones. */
-export function NotesAccordion({ items, name, tone = 'paper', numbered = false }: NotesAccordionProps) {
-  const night = tone === 'night';
-  const line = night ? 'border-paper/15' : 'border-ink/10';
+/** Short notes as an accordion, one open at a time. Keeps a reading section short, on phones above all. */
+export function NotesAccordion({ items, name, numbered = false }: NotesAccordionProps) {
   return (
-    <div className={cn('border-t', line)}>
+    <div className="border-t border-white/10">
       {items.map((item, i) => (
-        <details key={item.title} name={name} open={i === 0} className={cn('group/note border-b', line)}>
-          <summary className="flex min-h-14 cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
+        <details key={item.title} name={name} open={i === 0} className="group/note border-b border-white/10">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 py-2.5 [&::-webkit-details-marker]:hidden">
             {numbered && (
-              <span aria-hidden className={cn('w-7 shrink-0 text-[0.8125rem] font-semibold tabular-nums', night ? 'text-sun' : 'text-teal')}>
+              <span aria-hidden className="w-6 shrink-0 text-[0.75rem] font-semibold tabular-nums text-sun">
                 {String(i + 1).padStart(2, '0')}
               </span>
             )}
-            <span className={cn('grow font-display text-[1.2rem] leading-tight md:text-[1.35rem]', night ? 'text-paper' : 'text-ink')}>{item.title}</span>
-            <span aria-hidden className={cn('relative size-3.5 shrink-0', night ? 'text-sun' : 'text-teal')}>
+            <span className="grow font-display text-[1.0625rem] leading-tight text-paper transition-colors group-open/note:text-sun sm:text-[1.125rem]">{item.title}</span>
+            <span aria-hidden className="relative size-3 shrink-0 text-sun">
               <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
               <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current transition-transform duration-300 group-open/note:scale-y-0" />
             </span>
           </summary>
-          <p className={cn('max-w-[60ch] pb-5 leading-relaxed', numbered && 'pl-11', night ? 'text-paper/80' : 'text-ink/75')}>{item.body}</p>
+          <p className={cn('max-w-[62ch] pb-4 text-[0.9063rem] leading-relaxed text-sand/85', numbered && 'pl-9')}>{item.body}</p>
         </details>
       ))}
     </div>

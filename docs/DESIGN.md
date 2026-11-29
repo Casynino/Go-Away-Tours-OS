@@ -293,3 +293,43 @@ video it read as a cartoon. It has been removed. This note overrides the "Living
   surfaces, excellent type and spacing. No illustration, no ornament, no cartoon elements. If something drawn is still
   on a public page (other than the map of Tanzania and the Kilimanjaro altitude chart, which are information), remove it.
 - Do not report the missing drawn landscape as a problem, and do not rebuild it.
+
+## REVISION 3 (29 Nov 2026). This is the direction now; it overrides the sheets, windows and photo backdrops above.
+
+The owner rejected the ivory sheets ("big shapes", "they destroy the background") and the photo backdrop, and pointed at
+his own two sites as the standard. What those two have in common:
+- **A live world behind the whole site, drawn in real time by one WebGL fragment shader** and tied to scrolling (one is
+  a flight above the cloud; the other a ray-traced stadium where scrolling dribbles the ball). Not pictures, not a drawing.
+- **Content sits straight on that world in small, simple shapes**: a narrow column (about 64rem), modest headings
+  (about 1.75–2.15rem, two-tone), compact photo cards, thin glass panels. The world stays in view between and around them.
+
+Ours: `src/components/site/WorldScene.tsx`: a game drive across the plains at golden hour toward Kilimanjaro. Scrolling
+drives forward along the track; going down the page the evening passes to a starry teal night; a balloon rises; behind
+content the picture dims so words read. Without WebGL the gradient on `.world` shows.
+
+Rules for every public page from now on:
+- Use the `column` utility for the page column, the `glass` utility for panels and info cards, `on-world` on light text
+  that sits straight on the picture. Headings are `text-paper` with the second half in `text-sun`.
+- Photo cards: 14px radius, photo with a bottom gradient, title in the display serif at about 1.25rem, one quiet line.
+- No ivory sheets, no full-width panels, no oversized cards or headings, no marquee, no bottom tab bar, no big icons.
+- The home page (`src/app/[locale]/(site)/page.tsx`) is the reference implementation. Inner pages still use the old
+  `Section` sheets and must be converted to match it.
+
+## Owner decisions after Revision 3 (these override older notes above)
+
+- Public actions are gold underlined words (`.cta`), never boxed buttons. Planning links carry the nudging double
+  arrow (`NudgeArrow`, from the ZELab wallet).
+- Desktop menu panels are small: 8.75rem x 4rem picture tiles with the name only, no description lines.
+- Staff sign-in, laid out like JADEL's: logo top left, "Back to the website" top right, and only "Log in" with the
+  nudging double arrow at the bottom centre (no welcome line, no pill); the form opens at the foot. The middle of the
+  film stays clear.
+
+## Staff app and screens (29 Nov 2026)
+
+- The staff area follows the owner's ZELab panel (`components/admin/shell/AdminShell.tsx`): floating sidebar that
+  folds to icons (folded by default under 1200px), grouped pages with search; on phones a top bar with Back, a bottom
+  tab bar and a menu drawer. Sans headings, `StatCard` / `Box` cards (`components/admin/cards.tsx`).
+- Phone first. Check 360, 412 (Huawei/Android), 768, 1024/1180 and 1440 wide: no sideways scrolling, no cut names,
+  taps at least 32px high.
+- Back must always work: menus and panels close on the phone's Back (`components/nav/history.ts`), sign-in and
+  "just created" pages are replaced in history, and every inner page has a Back button on phones.

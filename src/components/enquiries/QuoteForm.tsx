@@ -1,24 +1,23 @@
 'use client';
 
-// Booking and quotation request. The visitor picks a trip from photo cards (a swipe row on phones, a grid from
-// tablets up) or "not sure yet", says whether they want to book or only want a price, and gives dates,
-// travellers and contact details. A request card beside the form (from tablets up) fills in as they go; on
-// phones the send button stays at the foot of the screen.
+// Booking and quotation request, in one small glass panel. The visitor picks a trip from small photo tiles (a
+// swipe row on phones, a grid above that) or "not sure yet", says whether they want to book or only want a
+// price, and gives dates, travellers and contact details. On a laptop a second glass panel beside the form
+// fills in as they go; on phones a small send bar stays at the foot of the screen.
 // It always creates a request for staff to answer: nothing here reserves a place.
 
-import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowRight, ArrowUpRight, Check, Search } from 'lucide-react';
 import type { AccommodationTier, TravelStyle } from '@prisma/client';
 import { SubmitButton, useFormAction, type FormState } from '@/components/ui/form';
 import { Photo } from '@/components/media/Photo';
-import { Scrim } from '@/components/media/Scrim';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { formatDate, formatDateRange } from '@/lib/format';
 import { Confirmation } from './Confirmation';
 import { GuardFields } from './GuardFields';
-import { CheckField, Counter, Field, FieldNote, Notice, PlainNote, TextArea, controlClass, groupClass, paperSubmitClass } from './fields';
+import { CheckField, Counter, Field, FieldNote, Notice, PlainNote, TextArea, chipClass, controlClass, groupClass, quietLinkClass, submitClass } from './fields';
 import { useEnhanced } from './useEnhanced';
 import styles from './enquiries.module.css';
 
@@ -48,6 +47,8 @@ type Props = {
   initialSlug: string | null;
   minDate: string;
   maxDate: string;
+  /** A small panel shown under the request summary on a laptop (how a request works). */
+  aside?: ReactNode;
 };
 
 const ALL_STYLES = ['PRIVATE', 'GROUP'] as const satisfies readonly TravelStyle[];
@@ -55,8 +56,17 @@ const ALL_TIERS = ['BUDGET', 'STANDARD', 'MID_RANGE', 'LUXURY'] as const satisfi
 const INTENTS = ['price', 'book'] as const;
 type Intent = (typeof INTENTS)[number];
 
-/** Trips shown in the grid before "Show all" (tablets up). Phones swipe through all of them. */
-const FIRST_TRIPS = 5;
+/**
+ * Trips shown in the grid before "Show all": two full rows with the "not sure yet" tile, whatever the number
+ * of columns (4, 5 or 6 across). Phones swipe through all of them.
+ */
+const FIRST_TRIPS = 7;
+function foldClass(index: number) {
+  if (index < FIRST_TRIPS) return '';
+  if (index < 9) return '@xl:@max-3xl:hidden';
+  if (index < 11) return '@xl:@max-5xl:hidden';
+  return '@xl:hidden';
+}
 
 type Snapshot = { travelStart: string; travelEnd: string; flexible: boolean; adults: string; children: string };
 const EMPTY: Snapshot = { travelStart: '', travelEnd: '', flexible: false, adults: '2', children: '0' };
@@ -70,19 +80,17 @@ function readSnapshot(form: HTMLFormElement): Snapshot {
   return { travelStart: one('travelStart'), travelEnd: one('travelEnd'), flexible: data.has('datesFlexible'), adults: one('adults'), children: one('children') };
 }
 
-const legendClass = 'mb-4 block w-full font-display text-[1.375rem] leading-[1.15] text-ink md:mb-5 md:text-[1.5rem]';
-const subLabelClass = 'mb-2.5 block text-[0.9375rem] font-semibold leading-snug text-ink';
-const groupGap = 'border-t border-ink/10 pt-8 md:pt-10';
-const pillClass = cn(
-  styles.pick,
-  'relative flex min-h-10 cursor-pointer items-center rounded-full border border-ink/13 bg-paper px-4 text-[0.9375rem] font-medium leading-none text-ink',
-);
+const legendClass = 'mb-3 block w-full font-display text-[1.1875rem] leading-[1.15] text-paper';
+const subLabelClass = 'mb-2 block text-[0.8125rem] font-medium leading-snug text-sand';
+// A legend sits on its fieldset's top border, so the dividing line is drawn by the legend itself.
+const ruledLegendClass = cn(legendClass, 'border-t border-white/10 pt-4');
+const pillClass = cn(styles.pick, chipClass);
 
 function plain(text: string) {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
 
-export function QuoteForm({ locale, token, send, sendPlain, failure, options, initialSlug, minDate, maxDate }: Props) {
+export function QuoteForm({ locale, token, send, sendPlain, failure, options, initialSlug, minDate, maxDate, aside }: Props) {
   const t = useTranslations('booking');
   const f = useTranslations('forms');
   const m = useTranslations('meta');
@@ -224,27 +232,26 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
   ];
 
   const tick = (
-    <span aria-hidden className={cn(styles.tick, 'absolute right-2.5 top-2.5 grid size-6 place-items-center rounded-full bg-teal text-paper')}>
-      <Check className="size-3.5" strokeWidth={3} />
+    <span aria-hidden className={cn(styles.tick, 'absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-sun text-night')}>
+      <Check className="size-3" strokeWidth={3.5} />
     </span>
   );
   const radioDot = (
-    <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] border-ink/30 bg-paper">
-      <span className={cn(styles.dot, 'size-2.5 rounded-full bg-teal')} />
+    <span aria-hidden className={cn(styles.dotRing, 'mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-white/35')}>
+      <span className={cn(styles.dot, 'size-2 rounded-full bg-sun')} />
     </span>
   );
   const cardClass = cn(
     styles.tile,
-    styles.trip,
-    'relative flex w-[62%] min-w-[13rem] max-w-[16rem] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-[18px] border md:w-auto md:min-w-0 md:max-w-none',
+    'relative isolate flex aspect-[5/4] w-[9.5rem] shrink-0 snap-start cursor-pointer flex-col justify-end overflow-hidden rounded-[14px] p-2.5 ring-1 ring-white/10 @xl:w-auto',
   );
-  const optionCard = cn(styles.option, 'flex cursor-pointer items-start gap-3.5 rounded-[18px] border border-ink/12 bg-sand/35 p-4');
-  const rowClass = cn(styles.option, 'flex min-h-14 cursor-pointer items-center gap-3.5 border-b border-ink/8 px-4 py-3 last:border-b-0');
+  const optionRow = cn(styles.option, 'flex cursor-pointer items-start gap-3 rounded-[10px] border border-white/12 px-3.5 py-2.5');
+  const rowClass = cn(styles.option, 'flex min-h-11 cursor-pointer items-center gap-3 border-b border-white/10 px-3.5 py-2 last:border-b-0');
 
   return (
-    <div className="grid gap-x-10 gap-y-10 md:grid-cols-12 xl:gap-x-14">
-      <div className="@container min-w-0 md:col-span-7 lg:col-span-8">
-        <form ref={formRef} action={sendPlain} onSubmit={form.onSubmit} onChange={onChange} noValidate className="relative space-y-8 md:space-y-10">
+    <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-4 xl:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="glass @container min-w-0 p-4 sm:p-6">
+        <form ref={formRef} action={sendPlain} onSubmit={form.onSubmit} onChange={onChange} noValidate className="relative space-y-5">
           <GuardFields locale={locale} token={token} trapLabel={f('trap')} />
 
           {/* 1. The trip */}
@@ -252,30 +259,24 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
             <legend className={legendClass}>{t('trip.legend')}</legend>
 
             {selected && !listOpen && (
-              <div className={cn(styles.summaryLine, 'flex gap-3.5 rounded-[20px] border border-ink/10 bg-sand/45 p-2.5 @lg:gap-5 @lg:p-3')}>
-                <div className="relative min-h-28 w-[6.5rem] shrink-0 overflow-hidden rounded-[14px] bg-deep @lg:w-44">
-                  {selected.imageUrl ? (
-                    <Photo src={selected.imageUrl} alt={selected.imageAlt ?? ''} fill quality={60} sizes="(min-width: 768px) 176px, 104px" />
-                  ) : (
-                    <span aria-hidden className="contour-lines-light absolute inset-0" />
-                  )}
+              <div className={cn(styles.summaryLine, groupClass, 'flex items-center gap-3 p-2')}>
+                <div className="relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-[8px] bg-deep @md:w-28">
+                  {selected.imageUrl && <Photo src={selected.imageUrl} alt={selected.imageAlt ?? ''} fill quality={60} sizes="7rem" />}
                 </div>
-                <div className="min-w-0 flex-1 py-1 pr-1">
-                  <p className="sr-only">{t('trip.selected')}</p>
-                  <p className="truncate text-[0.8125rem] leading-snug text-ink/60">
-                    {selected.line} · {selected.duration}
-                  </p>
-                  <p className="mt-1 font-display text-[1.1875rem] leading-[1.15] text-ink @lg:text-[1.375rem]">{selected.title}</p>
-                  {selected.places && <p className="mt-1 truncate text-[0.875rem] text-ink/65">{selected.places}</p>}
-                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <button type="button" onClick={reopen} className="chip">
+                <div className="min-w-0 flex-1 @xl:flex @xl:items-center @xl:gap-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="sr-only">{t('trip.selected')}</p>
+                    <p className="truncate text-xs leading-snug text-sun">
+                      {selected.line} · {selected.duration}
+                    </p>
+                    <p className="mt-0.5 font-display text-[1.0625rem] leading-[1.15] text-paper">{selected.title}</p>
+                    {selected.places && <p className="mt-0.5 truncate text-xs text-mist">{selected.places}</p>}
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-x-4 @xl:pr-2">
+                    <button type="button" onClick={reopen} className={quietLinkClass}>
                       {t('trip.change')}
                     </button>
-                    <Link
-                      href={`/tours/${selected.slug}`}
-                      target="_blank"
-                      className="inline-flex min-h-11 items-center gap-1 text-[0.875rem] font-semibold text-teal transition-colors hover:text-forest"
-                    >
+                    <Link href={`/tours/${selected.slug}`} target="_blank" className={cn(quietLinkClass, '@max-md:hidden')}>
                       {t('trip.view')}
                       <ArrowUpRight aria-hidden className="size-3.5" />
                     </Link>
@@ -285,12 +286,12 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
             )}
 
             {!selected && !listOpen && (
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[20px] border border-dashed border-ink/25 px-4 py-3.5">
-                <div className="min-w-0 flex-1 basis-56">
-                  <p className="font-semibold leading-snug text-ink">{t('trip.undecided')}</p>
-                  <p className="mt-0.5 text-[0.9375rem] leading-snug text-ink/65">{t('trip.undecidedHint')}</p>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 rounded-[10px] border border-dashed border-white/25 px-3.5 py-2">
+                <div className="min-w-0 flex-1 basis-56 py-1">
+                  <p className="text-[0.875rem] font-semibold leading-snug text-paper">{t('trip.undecided')}</p>
+                  <p className="mt-0.5 text-[0.8125rem] leading-snug text-mist">{t('trip.undecidedHint')}</p>
                 </div>
-                <button type="button" onClick={reopen} className="chip">
+                <button type="button" onClick={reopen} className={quietLinkClass}>
                   {t('trip.label')}
                 </button>
               </div>
@@ -298,55 +299,60 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
 
             {/* The cards stay in the page when folded, so the chosen trip is still sent with the form. */}
             <div hidden={!listOpen}>
-              {enhanced && options.length > 8 && (
-                <div className="relative mb-3">
-                  <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-[1.125rem] -translate-y-1/2 text-ink/45" />
-                  <input
-                    ref={searchRef}
-                    type="search"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    onKeyDown={onSearchKey}
-                    aria-label={t('trip.placeholder')}
-                    aria-controls="trip-list"
-                    placeholder={t('trip.placeholder')}
-                    autoComplete="off"
-                    className={cn(controlClass, '!rounded-full pl-11')}
-                  />
-                  <p className="sr-only" role="status">
-                    {filtering ? t('trip.results', { count: matchCount }) : ''}
-                  </p>
+              {enhanced && (options.length > 8 || lines.length > 1) && (
+                <div className="mb-3 flex flex-col gap-2.5 @2xl:flex-row @2xl:items-center @2xl:gap-4">
+                  {options.length > 8 && (
+                    <div className="relative @2xl:w-52 @2xl:shrink-0">
+                      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist" />
+                      <input
+                        ref={searchRef}
+                        type="search"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                        onKeyDown={onSearchKey}
+                        aria-label={t('trip.placeholder')}
+                        aria-controls="trip-list"
+                        placeholder={t('trip.placeholder')}
+                        autoComplete="off"
+                        className={cn(controlClass, '!pl-9')}
+                      />
+                      <p className="sr-only" role="status">
+                        {filtering ? t('trip.results', { count: matchCount }) : ''}
+                      </p>
+                    </div>
+                  )}
+                  {lines.length > 1 && (
+                    <div
+                      role="group"
+                      aria-label={t('trip.filter')}
+                      className="-mx-4 flex gap-1.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] @xl:mx-0 @xl:flex-wrap @xl:px-0 [&::-webkit-scrollbar]:hidden"
+                    >
+                      <button type="button" aria-pressed={line === ''} onClick={() => setLine('')} className={cn(pillClass, 'shrink-0')}>
+                        {t('trip.all')}
+                      </button>
+                      {lines.map((name) => (
+                        <button key={name} type="button" aria-pressed={line === name} onClick={() => setLine(name)} className={cn(pillClass, 'shrink-0')}>
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
-              {enhanced && lines.length > 1 && (
-                <div
-                  role="group"
-                  aria-label={t('trip.filter')}
-                  className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
-                >
-                  <button type="button" aria-pressed={line === ''} onClick={() => setLine('')} className={cn('chip shrink-0', line === '' && 'chip-active')}>
-                    {t('trip.all')}
-                  </button>
-                  {lines.map((name) => (
-                    <button key={name} type="button" aria-pressed={line === name} onClick={() => setLine(name)} className={cn('chip shrink-0', line === name && 'chip-active')}>
-                      {name}
-                    </button>
-                  ))}
-                </div>
-              )}
-              {options.length === 0 && <p className="mb-3 text-ink/70">{t('trip.empty')}</p>}
+              {options.length === 0 && <p className="mb-3 text-[0.875rem] text-sand/90">{t('trip.empty')}</p>}
 
               <div
                 id="trip-list"
                 role="radiogroup"
                 aria-label={t('trip.label')}
-                className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 pt-0.5 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:p-0 @2xl:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+                className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 pt-0.5 [scrollbar-width:none] @xl:mx-0 @xl:grid @xl:snap-none @xl:grid-cols-3 @xl:overflow-visible @xl:p-0 @2xl:grid-cols-4 @3xl:grid-cols-5 @5xl:grid-cols-6 [&::-webkit-scrollbar]:hidden"
               >
-                <label data-trip-card hidden={filtering} onClick={onCardClick} className={cn(cardClass, 'justify-end border-dashed border-ink/25 bg-sand/40 p-4 md:min-h-40')}>
+                <label data-trip-card hidden={filtering} onClick={onCardClick} className={cn(cardClass, 'border border-dashed border-white/25 bg-night/35 ring-0')}>
                   <input type="radio" name="tour" value="" checked={slug === ''} onChange={() => pick('')} onKeyDown={onCardKey} onFocus={onCardFocus} className="sr-only" />
+                  <span aria-hidden className={cn(styles.tileRing, 'absolute inset-0 rounded-[13px]')} />
                   {tick}
-                  <span className="block font-display text-[1.1875rem] leading-[1.15] text-ink">{t('trip.undecided')}</span>
-                  <span className="mt-1.5 block text-[0.875rem] leading-snug text-ink/65">{t('trip.undecidedHint')}</span>
+                  <span className="block font-display text-[0.9375rem] leading-[1.12] text-paper">{t('trip.undecided')}</span>
+                  <span className="mt-1 line-clamp-3 block text-[0.6875rem] leading-snug text-mist">{t('trip.undecidedHint')}</span>
                 </label>
                 {options.map((option, index) => (
                   <label
@@ -354,7 +360,7 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
                     data-trip-card
                     hidden={!matches(option)}
                     onClick={onCardClick}
-                    className={cn(cardClass, 'border-ink/10 bg-paper', folded && index >= FIRST_TRIPS && option.slug !== slug && 'md:hidden')}
+                    className={cn(cardClass, 'bg-deep', folded && option.slug !== slug && foldClass(index))}
                   >
                     <input
                       type="radio"
@@ -366,35 +372,26 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
                       onFocus={onCardFocus}
                       className="sr-only"
                     />
-                    <span className="relative block aspect-[4/3] overflow-hidden bg-deep">
-                      {option.imageUrl ? (
-                        <Photo
-                          src={option.imageUrl}
-                          alt=""
-                          fill
-                          quality={60}
-                          sizes="(min-width: 1280px) 260px, (min-width: 768px) 30vw, 62vw"
-                          className={styles.tilePhoto}
-                        />
-                      ) : (
-                        <span aria-hidden className="contour-lines-light absolute inset-0" />
-                      )}
-                      <span className="absolute left-2.5 top-2.5 rounded-full bg-paper/95 px-2.5 py-1 text-[0.75rem] font-semibold leading-none text-ink">{option.line}</span>
-                      {tick}
-                    </span>
-                    <span className="flex grow flex-col px-3.5 pb-3.5 pt-3">
-                      <span className="block font-display text-[1.0625rem] leading-[1.18] text-ink">{option.title}</span>
-                      <span className="mt-1.5 block truncate text-[0.8125rem] leading-snug text-ink/60">
-                        {option.duration}
-                        {option.places && ` · ${option.places}`}
-                      </span>
-                    </span>
+                    {option.imageUrl && (
+                      <Photo src={option.imageUrl} alt="" fill quality={60} sizes="(min-width: 768px) 13rem, 9.5rem" className={cn(styles.tilePhoto, '-z-20')} />
+                    )}
+                    <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night from-5% via-night/70 via-50% to-transparent" />
+                    <span aria-hidden className={cn(styles.tileRing, 'absolute inset-0 rounded-[14px]')} />
+                    {tick}
+                    <span className="block text-[0.6875rem] font-medium leading-snug text-sun">{option.line}</span>
+                    <span className="mt-0.5 line-clamp-3 block font-display text-[0.9375rem] leading-[1.12] text-paper">{option.title}</span>
                   </label>
                 ))}
               </div>
-              {filtering && matchCount === 0 && <p className="rounded-[18px] bg-sand/50 px-4 py-4 text-[0.9375rem] leading-relaxed text-ink/75">{t('trip.noMatch')}</p>}
+              {filtering && matchCount === 0 && <p className="text-[0.875rem] leading-relaxed text-sand/90">{t('trip.noMatch')}</p>}
               {enhanced && canFold && !filtering && (
-                <button type="button" onClick={() => setShowAll((open) => !open)} aria-expanded={showAll} aria-controls="trip-list" className="chip mt-4 max-md:hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((open) => !open)}
+                  aria-expanded={showAll}
+                  aria-controls="trip-list"
+                  className={cn(quietLinkClass, 'mt-1.5 @max-xl:hidden')}
+                >
                   {showAll ? t('trip.showFewer') : t('trip.showAll', { count: options.length })}
                 </button>
               )}
@@ -403,16 +400,16 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
           </fieldset>
 
           {/* 2. Book or price */}
-          <fieldset className={groupGap}>
-            <legend className={legendClass}>{t('intent.legend')}</legend>
-            <div className="grid gap-2.5 @xl:grid-cols-2 @xl:gap-3">
+          <fieldset className="min-w-0">
+            <legend className={ruledLegendClass}>{t('intent.legend')}</legend>
+            <div className="grid gap-2 @md:grid-cols-2">
               {INTENTS.map((value) => (
-                <label key={value} className={optionCard}>
+                <label key={value} className={optionRow}>
                   <input type="radio" name="intent" value={value} checked={intent === value} onChange={() => setIntent(value)} className="sr-only" />
                   {radioDot}
-                  <span>
-                    <span className="block font-semibold leading-snug text-ink">{t(`intent.${value}.title`)}</span>
-                    <span className="mt-1 block text-[0.9375rem] leading-snug text-ink/65">{t(`intent.${value}.body`)}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[0.875rem] font-semibold leading-snug text-paper">{t(`intent.${value}.title`)}</span>
+                    <span className="mt-0.5 block text-[0.8125rem] leading-snug text-mist">{t(`intent.${value}.body`)}</span>
                   </span>
                 </label>
               ))}
@@ -421,126 +418,133 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
           </fieldset>
 
           {/* 3. When and who */}
-          <fieldset className={groupGap}>
-            <legend className={legendClass}>{t('dates.legend')}</legend>
+          <fieldset className="min-w-0">
+            <legend className={ruledLegendClass}>{t('dates.legend')}</legend>
+            <div className="grid gap-5 @3xl:grid-cols-2 @3xl:gap-6">
+              <div className="min-w-0">
+                {departures.length > 0 && (
+                  <div key={slug} className="mb-4" role="radiogroup" aria-labelledby="quote-departure-label">
+                    <p id="quote-departure-label" className={subLabelClass}>
+                      {t('departure.legend')}
+                    </p>
+                    <div className={cn(groupClass, 'overflow-hidden')}>
+                      {departures.map((option) => (
+                        <label key={option.id} className={rowClass}>
+                          <input
+                            type="radio"
+                            name="availabilityId"
+                            value={option.id}
+                            checked={departure === option.id}
+                            onChange={() => setDeparture(option.id)}
+                            className="sr-only"
+                          />
+                          {radioDot}
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[0.875rem] font-medium leading-snug text-paper">{option.label}</span>
+                            {option.note && <span className="mt-0.5 block text-xs leading-snug text-mist">{option.note}</span>}
+                          </span>
+                          {option.spotsLeft !== null && <span className="shrink-0 text-xs text-mist">{t('departure.spots', { count: option.spotsLeft })}</span>}
+                        </label>
+                      ))}
+                      <label className={rowClass}>
+                        <input type="radio" name="availabilityId" value="" checked={!fixed} onChange={() => setDeparture('')} className="sr-only" />
+                        {radioDot}
+                        <span className="text-[0.875rem] font-medium leading-snug text-paper">{t('departure.own')}</span>
+                      </label>
+                    </div>
+                    <FieldNote id="f-availabilityId" error={errors.availabilityId} />
+                  </div>
+                )}
 
-            {departures.length > 0 && (
-              <div key={slug} className="mb-5" role="radiogroup" aria-labelledby="quote-departure-label">
-                <p id="quote-departure-label" className={subLabelClass}>
-                  {t('departure.legend')}
-                </p>
-                <div className={cn(groupClass, 'overflow-hidden')}>
-                  {departures.map((option) => (
-                    <label key={option.id} className={rowClass}>
-                      <input
-                        type="radio"
-                        name="availabilityId"
-                        value={option.id}
-                        checked={departure === option.id}
-                        onChange={() => setDeparture(option.id)}
-                        className="sr-only"
-                      />
-                      {radioDot}
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold leading-snug text-ink">{option.label}</span>
-                        {option.note && <span className="mt-0.5 block text-sm leading-snug text-ink/60">{option.note}</span>}
-                      </span>
-                      {option.spotsLeft !== null && <span className="shrink-0 text-sm text-ink/60">{t('departure.spots', { count: option.spotsLeft })}</span>}
-                    </label>
-                  ))}
-                  <label className={rowClass}>
-                    <input type="radio" name="availabilityId" value="" checked={!fixed} onChange={() => setDeparture('')} className="sr-only" />
-                    {radioDot}
-                    <span className="font-semibold leading-snug text-ink">{t('departure.own')}</span>
-                  </label>
+                <div hidden={Boolean(fixed)}>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field label={f('fields.travelStart')} name="travelStart" type="date" min={minDate} max={maxDate} error={errors.travelStart} />
+                    <Field label={f('fields.travelEnd')} name="travelEnd" type="date" min={minDate} max={maxDate} error={errors.travelEnd} />
+                  </div>
+                  <CheckField label={f('fields.datesFlexible')} name="datesFlexible" hint={f('fields.datesFlexibleHint')} className="mt-2" />
                 </div>
-                <FieldNote id="f-availabilityId" error={errors.availabilityId} />
               </div>
-            )}
 
-            <div hidden={Boolean(fixed)}>
-              <div className="grid grid-cols-2 gap-3 @lg:gap-5">
-                <Field label={f('fields.travelStart')} name="travelStart" type="date" min={minDate} max={maxDate} error={errors.travelStart} />
-                <Field label={f('fields.travelEnd')} name="travelEnd" type="date" min={minDate} max={maxDate} error={errors.travelEnd} />
+              <div className="min-w-0">
+                <p className={subLabelClass}>{t('party.legend')}</p>
+                <div className={cn(groupClass, 'divide-y divide-white/10')}>
+                  <Counter label={f('fields.adults')} name="adults" min={1} max={50} defaultValue={2} fewerLabel={f('fields.fewer')} moreLabel={f('fields.more')} error={errors.adults} />
+                  <Counter
+                    label={f('fields.children')}
+                    name="children"
+                    min={0}
+                    max={30}
+                    defaultValue={0}
+                    fewerLabel={f('fields.fewer')}
+                    moreLabel={f('fields.more')}
+                    hint={f('fields.childrenHint')}
+                    error={errors.children}
+                  />
+                </div>
               </div>
-              <CheckField label={f('fields.datesFlexible')} name="datesFlexible" hint={f('fields.datesFlexibleHint')} className="mt-3" />
-            </div>
-
-            <p className={cn(subLabelClass, 'mt-7')}>{t('party.legend')}</p>
-            <div className={cn(groupClass, 'divide-y divide-ink/8 @lg:max-w-md')}>
-              <Counter label={f('fields.adults')} name="adults" min={1} max={50} defaultValue={2} fewerLabel={f('fields.fewer')} moreLabel={f('fields.more')} error={errors.adults} />
-              <Counter
-                label={f('fields.children')}
-                name="children"
-                min={0}
-                max={30}
-                defaultValue={0}
-                fewerLabel={f('fields.fewer')}
-                moreLabel={f('fields.more')}
-                hint={f('fields.childrenHint')}
-                error={errors.children}
-              />
             </div>
           </fieldset>
 
           {/* 4. Style */}
-          <fieldset className={groupGap}>
-            <legend className={legendClass}>{t('style.legend')}</legend>
+          <fieldset className="min-w-0">
+            <legend className={ruledLegendClass}>{t('style.legend')}</legend>
+            <div className="grid gap-4 @3xl:grid-cols-2 @3xl:gap-6">
+              <div className="min-w-0 space-y-4">
+                <div role="radiogroup" aria-labelledby="quote-style-label">
+                  <p id="quote-style-label" className={subLabelClass}>
+                    {t('style.travelStyle')}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    <label className={pillClass}>
+                      <input type="radio" name="travelStyle" value="" checked={travelStyle === ''} onChange={() => setTravelStyle('')} className="sr-only" />
+                      {t('style.any')}
+                    </label>
+                    {styleChoices.map((value) => (
+                      <label key={value} className={pillClass}>
+                        <input type="radio" name="travelStyle" value={value} checked={travelStyle === value} onChange={() => setTravelStyle(value)} className="sr-only" />
+                        {m(`enums.travelStyle.${value}`)}
+                      </label>
+                    ))}
+                  </div>
+                  <FieldNote id="f-travelStyle" error={errors.travelStyle} />
+                </div>
 
-            <div role="radiogroup" aria-labelledby="quote-style-label">
-              <p id="quote-style-label" className={subLabelClass}>
-                {t('style.travelStyle')}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <label className={pillClass}>
-                  <input type="radio" name="travelStyle" value="" checked={travelStyle === ''} onChange={() => setTravelStyle('')} className="sr-only" />
-                  {t('style.any')}
-                </label>
-                {styleChoices.map((value) => (
-                  <label key={value} className={pillClass}>
-                    <input type="radio" name="travelStyle" value={value} checked={travelStyle === value} onChange={() => setTravelStyle(value)} className="sr-only" />
-                    {m(`enums.travelStyle.${value}`)}
-                  </label>
-                ))}
+                <div role="radiogroup" aria-labelledby="quote-tier-label">
+                  <p id="quote-tier-label" className={subLabelClass}>
+                    {t('style.accommodation')}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    <label className={pillClass}>
+                      <input type="radio" name="accommodationTier" value="" checked={tier === ''} onChange={() => setTier('')} className="sr-only" />
+                      {t('style.any')}
+                    </label>
+                    {tierChoices.map((value) => (
+                      <label key={value} className={pillClass}>
+                        <input type="radio" name="accommodationTier" value={value} checked={tier === value} onChange={() => setTier(value)} className="sr-only" />
+                        {m(`enums.accommodationTier.${value}`)}
+                      </label>
+                    ))}
+                  </div>
+                  <FieldNote id="f-accommodationTier" error={errors.accommodationTier} />
+                </div>
               </div>
-              <FieldNote id="f-travelStyle" error={errors.travelStyle} />
-            </div>
 
-            <div role="radiogroup" aria-labelledby="quote-tier-label" className="mt-6">
-              <p id="quote-tier-label" className={subLabelClass}>
-                {t('style.accommodation')}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <label className={pillClass}>
-                  <input type="radio" name="accommodationTier" value="" checked={tier === ''} onChange={() => setTier('')} className="sr-only" />
-                  {t('style.any')}
-                </label>
-                {tierChoices.map((value) => (
-                  <label key={value} className={pillClass}>
-                    <input type="radio" name="accommodationTier" value={value} checked={tier === value} onChange={() => setTier(value)} className="sr-only" />
-                    {m(`enums.accommodationTier.${value}`)}
-                  </label>
-                ))}
-              </div>
-              <FieldNote id="f-accommodationTier" error={errors.accommodationTier} />
+              <TextArea
+                label={t('requirements.label')}
+                name="requirements"
+                rows={4}
+                maxLength={3000}
+                hint={t('requirements.hint')}
+                optional={f('fields.optional')}
+                error={errors.requirements}
+              />
             </div>
-
-            <TextArea
-              label={t('requirements.label')}
-              name="requirements"
-              rows={3}
-              maxLength={3000}
-              hint={t('requirements.hint')}
-              optional={f('fields.optional')}
-              error={errors.requirements}
-              className="mt-6"
-            />
           </fieldset>
 
           {/* 5. Contact details */}
-          <fieldset className={groupGap}>
-            <legend className={legendClass}>{t('person.legend')}</legend>
-            <div className="grid gap-5 @xl:grid-cols-2">
+          <fieldset className="min-w-0">
+            <legend className={ruledLegendClass}>{t('person.legend')}</legend>
+            <div className="grid gap-4 @md:grid-cols-2 @5xl:grid-cols-4">
               <Field label={f('fields.fullName')} name="fullName" autoComplete="name" required maxLength={120} error={errors.fullName} />
               <Field label={f('fields.email')} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={200} error={errors.email} />
               <Field
@@ -558,76 +562,70 @@ export function QuoteForm({ locale, token, send, sendPlain, failure, options, in
             </div>
           </fieldset>
 
-          <div>
-            <PlainNote>{t('note')}</PlainNote>
-            <p className="mt-3 px-1 text-sm leading-relaxed text-ink/60">{f('privacy')}</p>
-          </div>
+          <PlainNote className="border-t border-white/10 pt-4">{t('note')}</PlainNote>
 
-          {/* The send bar: at the foot of the screen on phones, a plain row from tablets up. */}
+          {/* The send bar: a small bar at the foot of the screen on phones, a plain row from tablets up. */}
           <div
             data-action-bar
-            className="sticky bottom-0 z-20 -mx-4 border-t border-ink/10 bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none"
+            className="sticky bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-20 -mx-2 rounded-[12px] border border-white/12 bg-night/95 p-2 shadow-[0_12px_28px_-14px_rgb(0_0_0/0.9)] md:static md:mx-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
           >
-            <Notice state={shown} className="mb-3 md:mb-4" />
-            <div className="flex items-center gap-4">
-              <div className="min-w-0 flex-1 md:hidden">
-                <p className="truncate text-[0.8125rem] leading-snug text-ink/60">{[t(`summary.intent.${intent}`), whoText].filter(Boolean).join(' · ')}</p>
-                <p className="truncate font-semibold leading-snug text-ink">{tripText}</p>
+            <Notice state={shown} className="mb-2 md:mb-3" />
+            <div className="flex items-center gap-3 md:gap-5">
+              <div className="min-w-0 flex-1 pl-1.5 md:hidden">
+                <p className="truncate text-xs leading-snug text-mist">{[t(`summary.intent.${intent}`), whoText].filter(Boolean).join(' · ')}</p>
+                <p className="truncate text-[0.875rem] font-semibold leading-snug text-paper">{tripText}</p>
               </div>
-              <SubmitButton pending={form.pending} className={cn(paperSubmitClass, 'shrink-0')}>
+              <SubmitButton variant="link" pending={form.pending} className={cn(submitClass, 'shrink-0')}>
                 {form.pending ? f('sending') : t(`send.${intent}`)}
                 {!form.pending && <ArrowRight aria-hidden className="size-4" />}
               </SubmitButton>
+              <p className="text-[0.8125rem] leading-relaxed text-mist/80 max-md:hidden">{f('privacy')}</p>
             </div>
           </div>
         </form>
 
-        <p className="mt-7 text-[0.9375rem] leading-relaxed text-ink/70 md:hidden">
+        <p className="mt-4 text-[0.8125rem] leading-relaxed text-mist lg:hidden">
           {t('help.title')}{' '}
-          <Link href="/plan-your-trip" className="font-semibold text-teal underline decoration-teal/35 underline-offset-4">
+          <Link href="/plan-your-trip" className="font-semibold text-paper underline decoration-paper/35 underline-offset-4">
             {t('help.link')}
           </Link>
         </p>
       </div>
 
-      {/* The request so far, kept like a ticket beside the form. Phones see the gist in the send bar. */}
-      <aside aria-labelledby="quote-summary-heading" className="hidden md:col-span-5 md:block lg:col-span-4">
-        <div className="sticky top-24 overflow-hidden rounded-card border border-ink/8 bg-paper shadow-card">
-          <div className="relative aspect-[16/10] overflow-hidden bg-deep">
+      {/* The request so far, beside the form on a laptop. Phones see the gist in the send bar. */}
+      <aside aria-labelledby="quote-summary-heading" className="hidden space-y-3 lg:sticky lg:top-24 lg:block">
+        <div className="glass overflow-hidden">
+          <div className="relative h-28 overflow-hidden bg-deep">
             {selected?.imageUrl ? (
-              <Photo key={selected.slug} src={selected.imageUrl} alt="" fill quality={60} sizes="(min-width: 1024px) 30vw, 40vw" className={styles.summaryLine} />
+              <Photo key={selected.slug} src={selected.imageUrl} alt="" fill quality={60} sizes="21rem" className={styles.summaryLine} />
             ) : (
-              <Photo name="safari-vehicle-road" alt="" fill quality={60} sizes="(min-width: 1024px) 30vw, 40vw" />
+              <Photo name="safari-vehicle-road" alt="" fill quality={60} sizes="21rem" />
             )}
-            <Scrim kind="foot" className="h-[72%]" />
-            <div className="absolute inset-x-5 bottom-4">
-              <p aria-hidden className="-rotate-2 font-script text-[1.5rem] leading-none text-sun">
-                {t('summary.note')}
-              </p>
-              <h2 id="quote-summary-heading" className="mt-1 text-[1.5rem] leading-tight text-paper">
-                {t('summary.title')}
-              </h2>
-            </div>
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-transparent" />
+            <h2 id="quote-summary-heading" className="absolute inset-x-4 bottom-3 font-display text-[1.25rem] leading-tight text-paper">
+              {t('summary.title')}
+            </h2>
           </div>
-          <div className="px-5 pb-5 pt-3">
-            <dl aria-live="polite">
+          <div className="px-4 pb-4 pt-2">
+            <dl aria-live="polite" className="divide-y divide-white/10">
               {rows
                 .filter((row) => row.value)
                 .map((row) => (
-                  <div key={row.key} className={cn(styles.summaryLine, 'grid grid-cols-[5.5rem_1fr] gap-x-3 border-t border-ink/10 py-2.5 first:border-t-0')}>
-                    <dt className="text-sm text-ink/55">{row.label}</dt>
-                    <dd className="min-w-0 break-words text-[0.9375rem] font-medium leading-snug text-ink">{row.value}</dd>
+                  <div key={row.key} className={cn(styles.summaryLine, 'grid grid-cols-[5.25rem_1fr] gap-x-3 py-2')}>
+                    <dt className="text-xs leading-[1.5] text-mist">{row.label}</dt>
+                    <dd className="min-w-0 break-words text-[0.8125rem] font-medium leading-snug text-paper">{row.value}</dd>
                   </div>
                 ))}
             </dl>
-            <p className="mt-2 border-t border-dashed border-ink/20 pt-4 text-sm leading-relaxed text-ink/65">
+            <p className="border-t border-white/10 pt-3 text-[0.8125rem] leading-relaxed text-mist">
               {t('help.title')}{' '}
-              <Link href="/plan-your-trip" className="font-semibold text-teal underline decoration-teal/35 underline-offset-4 hover:decoration-teal">
+              <Link href="/plan-your-trip" className="font-semibold text-paper underline decoration-paper/35 underline-offset-4 hover:decoration-sun">
                 {t('help.link')}
               </Link>
             </p>
           </div>
         </div>
+        {aside}
       </aside>
     </div>
   );

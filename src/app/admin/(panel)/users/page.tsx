@@ -56,7 +56,7 @@ export default async function StaffPage() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="panel p-5 sm:p-7" aria-labelledby="add-title">
-          <h2 id="add-title" className="text-2xl text-paper">
+          <h2 id="add-title" className="text-paper">
             Add a staff member
           </h2>
           <p className="mb-5 mt-1.5 text-sm text-mist">They sign in at /admin/login with this email and password.</p>
@@ -64,7 +64,7 @@ export default async function StaffPage() {
         </section>
 
         <section className="panel p-5 sm:p-7" aria-labelledby="roles-title">
-          <h2 id="roles-title" className="text-2xl text-paper">
+          <h2 id="roles-title" className="text-paper">
             What each role can do
           </h2>
           <dl className="mt-4 space-y-3.5">

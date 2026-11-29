@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 
 const db = new PrismaClient();
 
-// Contact details given by the business owner (28 Nov 2026). Only written when no company settings
+// Contact details given by the business owner (28 and 29 Nov 2026). Only written when no company settings
 // exist yet, so edits made later in Admin › Settings are never overwritten.
 async function seedCompany() {
   const row = await db.websiteSetting.findUnique({ where: { key: 'company' } });
@@ -17,6 +17,9 @@ async function seedCompany() {
         name: 'Go Away Tours & Travel',
         tagline: 'Go where you feel most alive',
         phone: '+255 752 137 495',
+        whatsapp: '255626530037',
+        email: 'info@goawaytours.com',
+        bookingEmail: 'booking@goawaytours.com',
         address: 'Shanty Town, near TCC Moshi Branch, Moshi, Kilimanjaro, Tanzania',
       },
     },

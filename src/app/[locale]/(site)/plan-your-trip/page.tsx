@@ -31,12 +31,11 @@ export default async function PlanYourTripPage({ params, searchParams }: Props) 
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [query, t, f, m, c, settings, places] = await Promise.all([
+  const [query, t, f, m, settings, places] = await Promise.all([
     searchParams,
     getTranslations('planner'),
     getTranslations('forms'),
     getTranslations('meta'),
-    getTranslations('common'),
     getSettings(),
     // The planner still works from free text if the list of places cannot be read.
     listDestinations().catch((error: unknown) => {
@@ -67,19 +66,18 @@ export default async function PlanYourTripPage({ params, searchParams }: Props) 
         ])}
       />
 
+      {/* On phones the header is words only, so the first step is on the first screen. */}
       <PageHero
-        clips={['savannah-aerial', 'giraffe', 'zanzibar-coast']}
-        portraitClip="elephant-portrait"
-        pauseLabel={c('video.pause')}
-        playLabel={c('video.play')}
+        photo="giraffes-balloon"
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         intro={t('hero.intro')}
         note={t('hero.note')}
         breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: t('hero.crumb') }]} />}
+        className="max-md:pb-3 max-md:[&>div>div:nth-child(2)]:hidden max-md:[&_nav]:hidden max-md:[&_p]:hidden max-md:[&_h1]:!mt-0 max-md:[&_h1]:!text-[1.75rem]"
       />
 
-      <Section space="md" id="planner" className="scroll-mt-20">
+      <Section space="none" id="planner" className="scroll-mt-20 pb-12 md:pb-16">
         {sent ? (
           <Confirmation kind="planner" reference={sent} className="mx-auto max-w-3xl" />
         ) : (
@@ -98,8 +96,6 @@ export default async function PlanYourTripPage({ params, searchParams }: Props) 
           />
         )}
       </Section>
-
-      <Section tone="window">{t('window')}</Section>
     </>
   );
 }

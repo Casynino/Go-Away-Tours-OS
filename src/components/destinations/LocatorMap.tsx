@@ -1,7 +1,6 @@
 // Small locator: the outline of Tanzania with one place marked and the others as faint dots.
 // Usage: <LocatorMap current={destination} others={allDestinations} label={t('locator.label', { name })} />
-// Drawn in the same projection as the big TanzaniaMap and styled by the same `.tz-map` rules.
-// tone="night" (default) sits on a dark surface; tone="paper" is the light map for an ivory card.
+// Drawn in the same projection as the big TanzaniaMap and styled by the same `.tz-map` rules (pale ink on dark).
 
 import {
   ISLAND_PATHS,
@@ -15,7 +14,6 @@ import {
   project,
 } from '@/components/catalog/tanzania-geo';
 import { cn } from '@/lib/cn';
-import styles from './LocatorMap.module.css';
 
 type Place = { slug: string; name: string; latitude: number | null; longitude: number | null };
 
@@ -24,7 +22,6 @@ type Props = {
   others?: Place[];
   /** Accessible description of the drawing, already translated. */
   label: string;
-  tone?: 'night' | 'paper';
   className?: string;
 };
 
@@ -37,8 +34,7 @@ function point(place: Place): { x: number; y: number } | null {
   return project(place.longitude, place.latitude);
 }
 
-export function LocatorMap({ current, others = [], label, tone = 'night', className }: Props) {
-  const paper = tone === 'paper';
+export function LocatorMap({ current, others = [], label, className }: Props) {
   const here = point(current);
   const dots = others
     .filter((place) => place.slug !== current.slug)
@@ -46,7 +42,7 @@ export function LocatorMap({ current, others = [], label, tone = 'night', classN
     .filter((dot): dot is { slug: string; at: { x: number; y: number } } => dot.at !== null);
 
   return (
-    <div className={cn('tz-map relative aspect-square w-full', paper && styles.paper, className)}>
+    <div className={cn('tz-map relative aspect-square w-full', className)}>
       <svg viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`} role="img" aria-label={label} className="absolute inset-0 size-full">
         <defs>
           <linearGradient id="loc-fade-victoria" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={FADE_VICTORIA.from} y2={FADE_VICTORIA.to}>
@@ -73,27 +69,24 @@ export function LocatorMap({ current, others = [], label, tone = 'night', classN
 
         <g aria-hidden="true">
           {dots.map((dot) => (
-            <circle key={dot.slug} cx={dot.at.x} cy={dot.at.y} r="6" className={paper ? 'fill-teal/45' : 'fill-mist/55'} />
+            <circle key={dot.slug} cx={dot.at.x} cy={dot.at.y} r="6" className="fill-mist/55" />
           ))}
         </g>
 
         {here && (
           <g aria-hidden="true">
             {/* Cross-hairs, as when a position is read off a survey sheet */}
-            <line x1="0" x2={MAP_SIZE} y1={here.y} y2={here.y} className={paper ? 'stroke-teal/40' : 'stroke-sun/45'} strokeWidth="1.5" strokeDasharray="4 9" />
-            <line x1={here.x} x2={here.x} y1="0" y2={MAP_SIZE} className={paper ? 'stroke-teal/40' : 'stroke-sun/45'} strokeWidth="1.5" strokeDasharray="4 9" />
+            <line x1="0" x2={MAP_SIZE} y1={here.y} y2={here.y} className="stroke-sun/45" strokeWidth="1.5" strokeDasharray="4 9" />
+            <line x1={here.x} x2={here.x} y1="0" y2={MAP_SIZE} className="stroke-sun/45" strokeWidth="1.5" strokeDasharray="4 9" />
             <circle
               cx={here.x}
               cy={here.y}
               r="10"
-              className={cn(
-                'origin-center fill-none [transform-box:fill-box] motion-safe:animate-[tz-pulse_3.6s_var(--ease-out-soft)_infinite]',
-                paper ? 'stroke-teal' : 'stroke-sun',
-              )}
+              className="origin-center fill-none stroke-sun [transform-box:fill-box] motion-safe:animate-[tz-pulse_3.6s_var(--ease-out-soft)_infinite]"
               strokeWidth="2"
             />
-            <circle cx={here.x} cy={here.y} r="21" className={cn('fill-none', paper ? 'stroke-teal' : 'stroke-sun/60')} strokeWidth={paper ? 2.5 : 1.5} />
-            <circle cx={here.x} cy={here.y} r="12" className={cn('fill-sun', paper ? 'stroke-paper' : 'stroke-night')} strokeWidth="4" />
+            <circle cx={here.x} cy={here.y} r="21" className="fill-none stroke-sun/60" strokeWidth="1.5" />
+            <circle cx={here.x} cy={here.y} r="12" className="fill-sun stroke-night" strokeWidth="4" />
           </g>
         )}
       </svg>

@@ -13,6 +13,8 @@ export const PERMISSIONS = [
   'inquiries.assigned', // only inquiries assigned to me
   'customers.view',
   'staff.assign', // hand work to staff members
+  'payments.record', // write down money received or returned, and cancel a wrong entry
+  'reports.view', // money and booking reports
   'users.manage', // staff accounts and roles
   'settings.manage',
 ] as const;
@@ -33,6 +35,8 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     'inquiries.manage',
     'customers.view',
     'staff.assign',
+    'payments.record',
+    'reports.view',
   ],
   BOOKING_STAFF: ['dashboard.view', 'bookings.assigned', 'inquiries.assigned', 'customers.view'],
   CONTENT_MANAGER: ['dashboard.view', 'tours.manage', 'destinations.manage', 'content.manage'],

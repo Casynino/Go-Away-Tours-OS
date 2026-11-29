@@ -1,13 +1,10 @@
-// The designed empty state shared by the travel guide, the questions and the reviews: a picture (or silent
-// video) with a note card overlapping its corner, and real actions. It never shows stand-in content.
+// The designed empty state shared by the travel guide, the questions and the reviews: one small glass card
+// with a photograph, an honest line and real actions. It never shows stand-in content.
 
 import type { ReactNode } from 'react';
-import type { PhotoName, VideoName } from '@/lib/media';
+import type { PhotoName } from '@/lib/media';
 import { Photo } from '@/components/media/Photo';
-import { VideoReel } from '@/components/media/VideoReel';
-import { Reveal } from '@/components/motion/Reveal';
-import { RevealImage } from '@/components/motion/RevealImage';
-import { Section } from '@/components/site/Section';
+import { cn } from '@/lib/cn';
 
 type Props = {
   headingId: string;
@@ -16,49 +13,35 @@ type Props = {
   /** One short handwritten phrase. */
   note?: string;
   photo: PhotoName;
-  /** Silent loops instead of the photo. */
-  clips?: readonly VideoName[];
-  pauseLabel?: string;
-  playLabel?: string;
-  /** Buttons and links (write them for an ivory surface). */
+  /** One small button and, at most, a quiet text link. */
   children: ReactNode;
-  /** Optional second block under the actions (for example "travelled with us?"). */
+  /** Optional second small card beside the first (for example "travelled with us?"). */
   footer?: ReactNode;
 };
 
-const MEDIA = 'aspect-[4/3] rounded-[20px] sm:aspect-[16/10] md:rounded-card lg:col-span-8 lg:col-start-1 lg:row-start-1';
-
-export function EmptyJournal({ headingId, title, text, note, photo, clips, pauseLabel, playLabel, children, footer }: Props) {
+export function EmptyJournal({ headingId, title, text, note, photo, children, footer }: Props) {
   return (
-    <Section labelledBy={headingId} space="md" innerClassName="max-lg:!px-2.5">
-      <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-end">
-        {clips && clips.length > 0 ? (
-          <div className={`relative isolate overflow-hidden bg-night ${MEDIA}`}>
-            <VideoReel clips={clips} pauseLabel={pauseLabel} playLabel={playLabel} controlClassName="left-3 top-3 md:left-4 md:top-4" />
+    <section aria-labelledby={headingId} className="column pb-10 pt-1 md:pb-14 md:pt-2">
+      <div className={cn('grid gap-3 lg:gap-4', footer ? 'lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]' : 'max-w-[58rem]')}>
+        <div className="glass rise-in grid gap-4 p-3.5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-6 sm:p-4 xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
+          <span className="relative block aspect-[16/8] overflow-hidden rounded-[10px] sm:aspect-auto sm:min-h-48">
+            <Photo name={photo} alt="" fill sizes="(min-width: 640px) 19rem, 100vw" />
+          </span>
+          <div className="flex min-w-0 flex-col justify-center px-1 pb-1.5 sm:py-2 sm:pl-0 sm:pr-3">
+            {note && (
+              <p aria-hidden className="font-script text-[1.35rem] leading-none text-sun">
+                {note}
+              </p>
+            )}
+            <h2 id={headingId} className={cn('font-display text-[1.45rem] leading-[1.12] text-paper sm:text-[1.7rem]', note && 'mt-1.5')}>
+              {title}
+            </h2>
+            <p className="mt-2 max-w-[54ch] text-[0.9375rem] leading-relaxed text-sand/85">{text}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5">{children}</div>
           </div>
-        ) : (
-          <RevealImage from="left" className={MEDIA}>
-            <Photo name={photo} fill sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 94vw" />
-          </RevealImage>
-        )}
-
-        <Reveal
-          delay={140}
-          className="relative z-10 mx-2.5 -mt-12 rounded-[20px] border border-ink/8 bg-paper p-5 shadow-card-lg sm:mx-8 sm:-mt-16 sm:p-8 md:rounded-card lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mb-10 lg:mt-0 lg:p-10"
-        >
-          {note && (
-            <p aria-hidden className="mb-2 inline-block -rotate-2 font-script text-[1.6rem] leading-none text-teal md:mb-3 md:text-[1.8rem]">
-              {note}
-            </p>
-          )}
-          <h2 id={headingId} className="text-[clamp(1.6rem,3.4vw,2.7rem)] leading-[1.06] text-ink">
-            {title}
-          </h2>
-          <p className="mt-3 max-w-[52ch] leading-relaxed text-ink/75 md:mt-4 md:text-[1.0625rem]">{text}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7">{children}</div>
-          {footer && <div className="mt-6 border-t border-ink/10 pt-5 md:mt-8 md:pt-6">{footer}</div>}
-        </Reveal>
+        </div>
+        {footer && <div className="glass rise-in flex flex-col justify-center p-4 [animation-delay:90ms] sm:p-5">{footer}</div>}
       </div>
-    </Section>
+    </section>
   );
 }

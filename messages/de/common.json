@@ -1,18 +1,42 @@
 {
   "language": "Sprache",
   "skipToContent": "Zum Inhalt springen",
-  "staffSignIn": "Mitarbeiter-Login",
+  "staffSignIn": "Anmelden",
   "breadcrumbs": "Brotkrumen-Navigation",
   "whatsapp": {
-    "label": "Per WhatsApp schreiben",
-    "greeting": "Hallo {name}, ich möchte eine Reise nach Tansania planen."
+    "label": "Chat",
+    "greeting": "Hallo {name}, ich möchte eine Reise nach Tansania planen.",
+    "title": "Schreiben Sie uns",
+    "close": "Schließen",
+    "quick": {
+      "safari": {
+        "show": "Ich möchte eine Safari planen",
+        "send": "Hallo, ich möchte eine Safari planen."
+      },
+      "climb": {
+        "show": "Ich möchte den Kilimandscharo besteigen",
+        "send": "Hallo, ich möchte den Kilimandscharo besteigen."
+      },
+      "zanzibar": {
+        "show": "Ich möchte nach Sansibar",
+        "send": "Hallo, ich möchte nach Sansibar reisen."
+      },
+      "price": {
+        "show": "Was kostet eine Reise?",
+        "send": "Hallo, was kostet eine Reise?"
+      },
+      "question": {
+        "show": "Ich habe eine Frage",
+        "send": "Hallo, ich habe eine Frage."
+      }
+    }
   },
   "quoteBand": {
     "eyebrow": "Hier geht es los",
     "title": "Erzählen Sie uns, was Sie vorhaben",
     "intro": "Ihre Reisedaten, wer mitkommt, was Sie unbedingt sehen möchten. Wir melden uns mit einer passenden Route und einem Preis dafür.",
     "note": "eine grobe Idee genügt",
-    "planTitle": "Reise planen",
+    "planTitle": "Mit uns planen",
     "planHint": "Ein paar Fragen, dann entwerfen wir die Route mit Ihnen.",
     "quoteTitle": "Angebot anfragen",
     "quoteHint": "Schon eine Reise ausgesucht? Fragen Sie nach Terminen und Preis."
@@ -36,5 +60,7 @@
     "zanzibar": "Sansibar",
     "pemba": "Pemba",
     "mafia": "Mafia"
-  }
+  },
+  "myTrips": "Meine Reisen",
+  "back": "Zurück"
 }

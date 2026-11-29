@@ -1,11 +1,13 @@
 'use client';
 // "The Great Migration through the year": pick a month, a herd marker moves round a sketch of the Serengeti
 // and the text says where the herds usually are. General guidance only; the rains set the real timing.
+// One glass panel: the year as a strip of slim month chips, then the sketch beside the month's note.
 // Usage: <MigrationYear months={[{ short, name, where, what }] (12)} labels={…} />
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { STEP } from './ui';
 
 type Season = 'warm' | 'longRains' | 'dry' | 'shortRains';
 
@@ -43,7 +45,7 @@ const SPOTS: ReadonlyArray<readonly [number, number]> = [
 const SEASONS: readonly Season[] = ['warm', 'warm', 'longRains', 'longRains', 'longRains', 'dry', 'dry', 'dry', 'dry', 'dry', 'shortRains', 'shortRains'];
 
 const SEASON_TONE: Record<Season, string> = {
-  warm: 'bg-sand/70',
+  warm: 'bg-ember',
   longRains: 'bg-lagoon',
   dry: 'bg-sun',
   shortRains: 'bg-mist',
@@ -101,16 +103,13 @@ export function MigrationYear({ months, labels, initial = 6 }: MigrationYearProp
     { key: 'south', title: labels.south, hint: labels.southHint, x: 338, y: 392, to: [282, 392] },
   ] as const;
 
-  const arrow =
-    'group/btn grid size-10 place-items-center rounded-full border border-paper/25 text-paper transition-colors hover:border-paper/60 hover:bg-paper/10';
-
   return (
-    <div>
+    <div className="glass p-4 sm:p-5">
       {/* The year as one strip: a swipe row on phones, twelve columns from tablets up. The tick is the season. */}
       <ul
         ref={stripRef}
         aria-label={labels.group}
-        className="-mx-4 flex snap-x overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-12 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex snap-x gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-12 md:gap-1.5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {months.slice(0, count).map((item, i) => {
           const on = i === active;
@@ -121,99 +120,100 @@ export function MigrationYear({ months, labels, initial = 6 }: MigrationYearProp
                 aria-pressed={on}
                 aria-label={item.name}
                 onClick={() => setActive(i)}
-                className="group/month flex w-[3.25rem] flex-col items-center gap-2 pb-1 md:w-full"
+                className="group/month flex min-h-11 w-[3.1rem] flex-col items-stretch justify-center gap-1.5 md:w-full"
               >
                 <span
                   className={cn(
-                    'grid min-h-9 w-full place-items-center rounded-full text-sm font-semibold transition-colors duration-300',
-                    on ? 'bg-sun text-night' : 'text-paper/75 group-hover/month:bg-paper/10 group-hover/month:text-paper',
+                    'grid h-8 place-items-center rounded-[8px] border text-[0.8125rem] font-semibold transition-colors duration-300',
+                    on ? 'border-sun bg-sun text-night' : 'border-white/15 text-sand group-hover/month:border-white/35 group-hover/month:text-paper',
                   )}
                 >
                   {item.short}
                 </span>
-                <span aria-hidden className={cn('h-1 w-full rounded-full', SEASON_TONE[SEASONS[i]], !on && 'opacity-55')} />
+                <span aria-hidden className={cn('h-[3px] rounded-full', SEASON_TONE[SEASONS[i]], !on && 'opacity-50')} />
               </button>
             </li>
           );
         })}
       </ul>
 
-      <div className="mt-6 grid items-center gap-x-12 gap-y-6 md:grid-cols-12 lg:mt-10">
-        <figure className="mx-auto w-full max-w-[22rem] md:col-span-5 md:max-w-none">
+      <div className="mt-4 grid items-center gap-x-8 gap-y-4 md:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)_minmax(0,15rem)]">
+        <figure className="mx-auto w-full max-w-[19rem] md:max-w-none">
           <svg viewBox="-70 0 520 470" role="img" aria-label={`${labels.map}: ${month.name}, ${month.where}`} className="h-auto w-full">
             {/* The ecosystem, as a loose outline. */}
             <path
               d="M150 40C210 20 290 40 300 110 310 170 330 250 320 330 312 400 270 440 215 430 170 422 180 360 150 320 120 285 50 290 40 240 32 200 90 190 120 150 140 120 110 60 150 40Z"
-              className="fill-forest/80 stroke-mist/40"
+              className="fill-lagoon/15 stroke-mist/45"
               strokeWidth="1.2"
             />
             {/* Border and the two rivers. */}
-            <path d="M96 62C150 40 240 30 322 66" className="stroke-mist/45" strokeWidth="1" strokeDasharray="3 5" fill="none" />
-            <text x="330" y="60" className="fill-mist/75 text-[19px] md:text-[13px]">{labels.border}</text>
+            <path d="M96 62C150 40 240 30 322 66" className="stroke-mist/50" strokeWidth="1" strokeDasharray="3 5" fill="none" />
+            <text x="330" y="60" className="fill-mist text-[19px]">{labels.border}</text>
             <path d="M128 104c22-12 40 8 62-2s40-16 62-6 30 4 40 0" className="stroke-lagoon" strokeWidth="2.2" strokeLinecap="round" fill="none" />
             <path d="M44 246c20-10 34 6 54-2s30-14 52-8" className="stroke-lagoon" strokeWidth="2.2" strokeLinecap="round" fill="none" />
 
             {/* The usual loop, and a tick for each month. */}
-            <path d={LOOP} className="stroke-sun/50" strokeWidth="1.4" strokeDasharray="2 7" strokeLinecap="round" fill="none" />
+            <path d={LOOP} className="stroke-sun/55" strokeWidth="1.4" strokeDasharray="2 7" strokeLinecap="round" fill="none" />
             {SPOTS.slice(0, count).map(([sx, sy], i) => (
-              <circle key={months[i].short} cx={sx} cy={sy} r={i === active ? 0 : 2.4} className="fill-paper/60" />
+              <circle key={months[i].short} cx={sx} cy={sy} r={i === active ? 0 : 2.4} className="fill-paper/65" />
             ))}
 
             {zones.map((zone) => (
               <g key={zone.key}>
-                <line x1={zone.x < 0 ? zone.x + 62 : zone.x - 6} y1={zone.y - 4} x2={zone.to[0]} y2={zone.to[1]} className="stroke-mist/30" strokeWidth="1" />
-                <text x={zone.x} y={zone.y} className="fill-paper font-display text-[25px] md:text-[19px]">{zone.title}</text>
+                <line x1={zone.x < 0 ? zone.x + 62 : zone.x - 6} y1={zone.y - 4} x2={zone.to[0]} y2={zone.to[1]} className="stroke-white/20" strokeWidth="1" />
+                <text x={zone.x} y={zone.y} className="fill-paper font-display text-[24px] md:text-[22px]">{zone.title}</text>
                 {/* Too small to read once the sketch is scaled to a phone; the text beside it names the place anyway. */}
-                <text x={zone.x} y={zone.y + 18} className="hidden fill-mist text-[12.5px] md:block">{zone.hint}</text>
+                <text x={zone.x} y={zone.y + 19} className="hidden fill-mist text-[15.5px] md:block">{zone.hint}</text>
               </g>
             ))}
 
             {/* The herd. Moves with a CSS transform so the change of month is a journey, not a jump. */}
-            <g className="transition-transform duration-[1100ms] ease-out-soft" style={{ transform: `translate(${x}px, ${y}px)` }}>
-              <circle r="27" className="fill-night/45 stroke-sun/70" strokeWidth="1" />
+            <g className="transition-transform duration-[1100ms] ease-out-soft motion-reduce:transition-none" style={{ transform: `translate(${x}px, ${y}px)` }}>
+              <circle r="27" className="fill-night/55 stroke-sun/80" strokeWidth="1" />
               {HERD.map(([dx, dy, r]) => (
                 <circle key={`${dx}-${dy}`} cx={dx} cy={dy} r={r} className="fill-sun" />
               ))}
             </g>
           </svg>
-          <figcaption className="-mt-1 text-center font-script text-[1.25rem] leading-none text-sun md:text-left">{labels.sketch}</figcaption>
+          <figcaption className="text-center text-[0.75rem] text-mist/80">{labels.sketch}</figcaption>
         </figure>
 
-        <div className="md:col-span-7" aria-live="polite">
+        <div aria-live="polite">
           <div className="flex items-center justify-between gap-4">
-            <p className="flex items-center gap-2.5 text-[0.8125rem] font-semibold text-paper/85">
-              <span aria-hidden className={cn('size-2.5 rounded-full', SEASON_TONE[season])} />
+            <p className="flex items-center gap-2 text-[0.8125rem] font-medium text-mist">
+              <span aria-hidden className={cn('size-2 rounded-full', SEASON_TONE[season])} />
               {labels.seasons[season]}
             </p>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className={arrow}>
-                <ChevronLeft aria-hidden strokeWidth={1.5} className="size-[1.125rem] transition-transform duration-300 group-hover/btn:-translate-x-0.5" />
+            <div className="flex gap-1.5">
+              <button type="button" onClick={() => step(-1)} aria-label={labels.previous} className={STEP}>
+                <ChevronLeft aria-hidden strokeWidth={1.75} className="size-4" />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label={labels.next} className={arrow}>
-                <ChevronRight aria-hidden strokeWidth={1.5} className="size-[1.125rem] transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+              <button type="button" onClick={() => step(1)} aria-label={labels.next} className={STEP}>
+                <ChevronRight aria-hidden strokeWidth={1.75} className="size-4" />
               </button>
             </div>
           </div>
-          <p key={active} className="rise-in mt-1 font-display text-[clamp(2.75rem,7.5vw,5.5rem)] leading-[0.98] text-paper">
+          <p key={active} className="rise-in mt-1 font-display text-[1.9rem] leading-none text-paper sm:text-[2.15rem]">
             {month.name}
           </p>
-          <h3 key={`where-${active}`} className="rise-in mt-3 min-h-[2.4em] text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.2] text-sun md:min-h-0">
+          <h3 key={`where-${active}`} className="rise-in mt-2 min-h-[2.5em] font-display text-[1.125rem] leading-[1.25] text-sun md:min-h-0 md:text-[1.25rem]">
             {month.where}
           </h3>
-          <p key={`what-${active}`} className="rise-in mt-2.5 min-h-[8.2em] max-w-[56ch] leading-relaxed text-paper/85 md:min-h-0 md:text-[1.0625rem]" style={{ animationDelay: '80ms' }}>
+          <p key={`what-${active}`} className="rise-in mt-2 min-h-[8em] max-w-[58ch] text-[0.9375rem] leading-relaxed text-sand/90 md:min-h-[5em]" style={{ animationDelay: '80ms' }}>
             {month.what}
           </p>
         </div>
-      </div>
 
-      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-paper/15 pt-4 text-[0.8125rem] text-paper/75 lg:mt-9">
-        {(['warm', 'longRains', 'dry', 'shortRains'] as const).map((key) => (
-          <li key={key} className="flex items-center gap-2">
-            <span aria-hidden className={cn('h-1 w-5 rounded-full', SEASON_TONE[key])} />
-            {labels.seasons[key]}
-          </li>
-        ))}
-      </ul>
+        {/* What the ticks under the months mean. */}
+        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-white/10 pt-3 text-[0.8125rem] text-mist md:col-span-2 xl:col-span-1 xl:flex-col xl:gap-y-2.5 xl:self-stretch xl:border-l xl:border-t-0 xl:pl-6 xl:pt-0 xl:justify-center">
+          {(['warm', 'longRains', 'dry', 'shortRains'] as const).map((key) => (
+            <li key={key} className={cn('flex items-center gap-2', key === season && 'text-paper')}>
+              <span aria-hidden className={cn('h-[3px] w-5 rounded-full', SEASON_TONE[key])} />
+              {labels.seasons[key]}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

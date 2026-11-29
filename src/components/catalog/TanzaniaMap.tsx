@@ -5,7 +5,7 @@
 // Destinations without coordinates still appear in the list, just without a pin.
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { Photo } from '@/components/media/Photo';
@@ -133,10 +133,10 @@ export function TanzaniaMap({
     <div
       ref={rootRef}
       data-tone={tone}
-      className={cn('tz-map grid gap-4 lg:grid-cols-12 lg:items-center lg:gap-12', styles.root, paper && styles.paper, className)}
+      className={cn('tz-map grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 lg:gap-12', styles.root, paper && styles.paper, className)}
     >
-      <div className={cn('lg:col-span-7', paper && styles.board)}>
-        <div className="relative mx-auto aspect-square w-full max-w-[46rem]">
+      <div className={cn(paper && styles.board)}>
+        <div className="relative mx-auto aspect-square w-full max-w-[25rem]">
           <svg viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`} role="img" aria-label={mapLabel} className="absolute inset-0 size-full overflow-visible">
             <defs>
               <clipPath id="tz-land-clip">
@@ -271,104 +271,62 @@ export function TanzaniaMap({
       </div>
 
       {active && (
-        <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:gap-0">
-          {/* Phones: the place in focus as one compact card. Desktop: a photo with the story beside the map. */}
+        <div className="min-w-0">
+          {/* The place in focus: one photograph with its name on it. No paragraph: the page it links to tells the story. */}
           <div aria-live="polite">
-            <div
+            <Link
               key={active.slug}
-              className={cn(
-                'rise-in flex gap-3.5 rounded-[20px] border p-3 lg:block lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none',
-                paper ? 'border-ink/8 bg-paper shadow-card' : 'bg-deep/95 hairline',
-              )}
+              href={`/destinations/${active.slug}`}
+              className="rise-in group relative isolate flex aspect-[16/9] w-full flex-col justify-end overflow-hidden rounded-[14px] p-4 text-paper ring-1 ring-white/10 sm:p-5"
             >
-              <div
-                className={cn(
-                  'relative aspect-square w-[6.25rem] shrink-0 overflow-hidden rounded-[14px] sm:w-32 lg:aspect-[3/2] lg:w-full lg:rounded-card',
-                  paper ? 'bg-sand lg:shadow-card' : 'bg-forest',
-                )}
-              >
-                {active.heroImageUrl ? (
-                  <Photo src={active.heroImageUrl} alt={active.heroImageAlt ?? ''} fill quality={60} sizes="(min-width: 1024px) 36vw, 128px" />
-                ) : (
-                  <div className={cn('absolute inset-0', paper ? 'contour-lines' : 'contour-lines-light')} aria-hidden="true" />
-                )}
-              </div>
-              <div className="flex min-w-0 flex-col lg:mt-6">
-                {active.region && (
-                  <p className={cn('flex items-center gap-1.5 text-[0.8125rem]', paper ? 'text-ink/65' : 'text-mist')}>
-                    <MapPin className={cn('size-3.5 shrink-0', paper ? 'text-teal' : 'text-sun')} strokeWidth={1.75} aria-hidden="true" />
-                    <span className="truncate">{active.region}</span>
-                  </p>
-                )}
-                <Heading className={cn('mt-0.5 text-[1.3rem] leading-[1.1] lg:mt-1.5 lg:text-[2.4rem] lg:leading-[1.05]', paper ? 'text-ink' : 'text-paper')}>
-                  {active.name}
-                </Heading>
-                {active.summary && (
-                  <p
-                    className={cn(
-                      'mt-1 line-clamp-2 text-[0.875rem] leading-snug lg:mt-3 lg:line-clamp-none lg:max-w-[46ch] lg:text-base lg:leading-relaxed',
-                      paper ? 'text-ink/70' : 'text-sand/90',
-                    )}
-                  >
-                    {active.summary}
-                  </p>
-                )}
-                <Link
-                  href={`/destinations/${active.slug}`}
-                  className={cn(
-                    'group mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-1 text-[0.95rem] font-semibold lg:mt-5 lg:rounded-full lg:px-5 lg:pt-0 lg:transition-colors',
-                    paper ? 'text-teal lg:bg-teal lg:text-paper lg:hover:bg-forest' : 'text-sun lg:bg-sun lg:text-night lg:hover:bg-sun-hover',
-                  )}
-                >
+              {active.heroImageUrl ? (
+                <Photo
+                  src={active.heroImageUrl}
+                  alt={active.heroImageAlt ?? ''}
+                  fill
+                  quality={60}
+                  sizes="(min-width: 768px) 40rem, 100vw"
+                  className="-z-20 object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              ) : (
+                <span aria-hidden className="absolute inset-0 -z-20 bg-forest" />
+              )}
+              <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-night/90 via-night/20 to-transparent" />
+              {active.region && <span className="truncate text-[0.75rem] font-medium text-sun">{active.region}</span>}
+              <span className="mt-0.5 flex items-end justify-between gap-4">
+                <Heading className="min-w-0 font-display text-[1.35rem] leading-[1.1] text-paper sm:text-[1.6rem]">{active.name}</Heading>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.875rem] font-semibold">
                   {exploreLabel}
-                  <span className="sr-only">: {active.name}</span>
                   <ArrowRight className="size-4 transition-transform duration-500 ease-out-soft group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+                </span>
+              </span>
+            </Link>
           </div>
 
-          {/* Phones: a swipe row of chips, shown above the card. Desktop: a numbered list under the story. */}
+          {/* The other places as plain names: one swipe row on phones, a few short lines from tablets up. */}
           {destinations.length > 1 && (
             <ul
               ref={listRef}
               aria-label={listLabel}
-              className={cn(
-                styles.chips,
-                'order-first -mx-4 px-4 lg:order-none lg:mx-0 lg:mt-8 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-0 lg:overflow-visible lg:border-t lg:px-0 lg:py-0',
-                paper ? 'lg:border-ink/12' : 'lg:hairline',
-              )}
+              className="mt-2 flex gap-x-5 overflow-x-auto [scrollbar-width:none] md:mt-4 md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden"
             >
-              {destinations.map((place, index) => {
+              {destinations.map((place) => {
                 const isActive = place.slug === active.slug;
                 return (
-                  <li key={place.slug} className="shrink-0 lg:min-w-0">
+                  <li key={place.slug} className="shrink-0">
                     <button
                       type="button"
                       data-slug={place.slug}
                       aria-pressed={isActive}
                       onClick={() => select(place.slug)}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === 'mouse') select(place.slug);
+                      }}
                       className={cn(
-                        styles.chip,
-                        'lg:min-h-12 lg:w-full lg:gap-3 lg:whitespace-normal lg:!rounded-none lg:!border-x-0 lg:!border-t-0 lg:!bg-transparent lg:!px-0 lg:text-left lg:text-[0.95rem] lg:leading-snug',
-                        paper
-                          ? isActive
-                            ? 'border-transparent bg-teal text-paper lg:border-ink/12 lg:text-ink'
-                            : 'border-ink/12 bg-paper text-ink/80 hover:border-ink/30 lg:text-ink/65 lg:hover:text-ink'
-                          : isActive
-                            ? 'border-transparent bg-sun text-night lg:text-paper lg:hairline'
-                            : 'bg-paper/5 text-mist hairline hover:text-paper',
+                        'inline-flex min-h-11 items-center whitespace-nowrap text-[0.875rem] font-medium underline decoration-transparent decoration-[1.5px] underline-offset-[7px] transition-colors md:min-h-9',
+                        isActive ? 'text-sun !decoration-sun/70' : 'text-mist hover:text-paper',
                       )}
                     >
-                      <span
-                        className={cn(
-                          'hidden w-6 font-display text-[0.95rem] lg:inline',
-                          isActive ? (paper ? 'text-teal' : 'text-sun') : paper ? 'text-ink/40' : 'text-mist/60',
-                        )}
-                        aria-hidden="true"
-                      >
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
                       {place.name}
                     </button>
                   </li>

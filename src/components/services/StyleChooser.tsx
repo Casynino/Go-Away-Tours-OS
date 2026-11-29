@@ -1,16 +1,13 @@
 'use client';
 // Safari styles chooser: pick a style, see what it means and the trips we publish for it.
-// Phones: a swipe row of chips, a short description, then the trips as a rail.
-// Wide screens: a numbered list on the left, a photograph with the description and the rail on the right.
+// A row of slim chips (it swipes sideways on phones), then one row: a small glass card with the style's
+// photograph and description, and beside it the trips as a rail of compact cards.
 // Usage: <StyleChooser all={…} styles={[{ slug, name, description, countLabel, href, photo }]} cards={[{ category, node }]} labels={…} />
 
 import { useState, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { cn } from '@/lib/cn';
-import { Scrim } from '@/components/media/Scrim';
-import { Rail } from '@/components/motion/Rail';
-import { CHIP_ROW, NOTE_CARD, chipClass } from './ui';
+import { CHIP_ROW, CardRow, H3, QUIET, TRIP_ITEM_NARROW, chipClass } from './ui';
 
 export type StyleOption = {
   slug: string;
@@ -49,103 +46,60 @@ export function StyleChooser({ all, styles, cards, labels }: StyleChooserProps) 
   const options = [{ slug: ALL, ...all }, ...styles];
 
   return (
-    <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:gap-y-7">
-      <div className="min-w-0 lg:col-span-4">
-        <ul aria-label={labels.group} className={cn(CHIP_ROW, 'lg:sticky lg:top-24 lg:mx-0 lg:block lg:border-t lg:border-ink/10 lg:p-0')}>
-          {options.map((option, i) => {
-            const on = option.slug === active;
-            return (
-              <li key={option.slug || 'all'} className="shrink-0 snap-start lg:border-b lg:border-ink/10">
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setActive(option.slug)}
-                  className={cn(
-                    // A chip below lg; a row of the numbered list from lg.
-                    'group/style max-lg:chip',
-                    on && 'max-lg:chip-active',
-                    'lg:flex lg:min-h-12 lg:w-full lg:items-center lg:gap-4 lg:py-2.5 lg:text-left lg:transition-colors lg:duration-300',
-                    on ? 'lg:text-teal' : 'lg:text-ink/75 lg:hover:text-ink',
-                  )}
-                >
-                  <span aria-hidden className={cn('hidden w-7 text-[0.8125rem] tabular-nums lg:block', on ? 'text-teal' : 'text-ink/40')}>
-                    {String(i).padStart(2, '0')}
-                  </span>
-                  <span className="lg:font-display lg:text-[1.35rem] lg:leading-tight">{option.name}</span>
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'ml-auto hidden h-px w-10 origin-right bg-sun transition-transform duration-500 ease-out-soft lg:block',
-                      on ? 'scale-x-100' : 'scale-x-0 group-hover/style:scale-x-50',
-                    )}
-                  />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+    <div>
+      <ul aria-label={labels.group} className={CHIP_ROW}>
+        {options.map((option) => {
+          const on = option.slug === active;
+          return (
+            <li key={option.slug || 'all'} className="shrink-0 snap-start">
+              <button type="button" aria-pressed={on} onClick={() => setActive(option.slug)} className={chipClass(on)}>
+                {option.name}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
-      <div className="min-w-0 lg:col-span-8" aria-live="polite">
-        {/* Plain text on a phone; from tablets up the same words sit on the style's photograph. */}
-        <div className="relative isolate sm:flex sm:aspect-[16/9] sm:flex-col sm:justify-end sm:overflow-hidden sm:rounded-card sm:bg-deep sm:shadow-card lg:aspect-[2/1]">
-          <div key={active || 'all'} className="absolute inset-0 -z-20 hidden animate-[svc-settle_0.9s_var(--ease-out-soft)_both] sm:block">
-            {current.photo}
-          </div>
-          <Scrim kind="foot" className="-z-10 hidden h-[78%] sm:block" />
-          <div key={`text-${active || 'all'}`} className="rise-in sm:p-7 lg:max-w-[82%] lg:p-8">
-            <div className="flex items-baseline justify-between gap-4 sm:block">
-              <h3 className="text-[1.375rem] leading-[1.1] text-ink sm:text-[clamp(1.75rem,3.2vw,2.5rem)] sm:leading-[1.05] sm:text-paper">{current.name}</h3>
-              {current.countLabel && (
-                <p className="shrink-0 text-[0.8125rem] font-semibold text-teal sm:order-first sm:mb-2 sm:flex sm:items-center sm:gap-2.5 sm:text-paper">
-                  <span aria-hidden className="hidden h-px w-5 bg-sun sm:block" />
-                  {current.countLabel}
-                </p>
-              )}
+      <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]" aria-live="polite">
+        {/* What the chosen style means. */}
+        <div className="glass flex overflow-hidden lg:flex-col">
+          <div className="relative w-[34%] shrink-0 overflow-hidden max-sm:hidden lg:h-32 lg:w-full xl:h-36">
+            <div key={active || 'all'} className="absolute inset-0 animate-[svc-settle_0.9s_var(--ease-out-soft)_both] motion-reduce:animate-none">
+              {current.photo}
             </div>
-            {current.description && (
-              <p className="mt-1.5 line-clamp-3 max-w-[54ch] leading-relaxed text-ink/75 sm:mt-3 sm:line-clamp-none sm:text-paper/90">{current.description}</p>
-            )}
+          </div>
+          <div key={`text-${active || 'all'}`} className="rise-in flex min-w-0 grow flex-col p-4 sm:p-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className={H3}>{current.name}</h3>
+              {current.countLabel && <p className="shrink-0 text-[0.75rem] font-medium text-sun">{current.countLabel}</p>}
+            </div>
+            {current.description && <p className="mt-1.5 line-clamp-3 text-[0.9063rem] leading-relaxed text-sand/85 sm:line-clamp-none lg:line-clamp-4">{current.description}</p>}
             {shown.length > 0 && (
-              <Link
-                href={current.href}
-                className="group/see mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.94rem] font-semibold text-teal transition-colors hover:text-forest sm:mt-2 sm:text-paper sm:hover:text-sun"
-              >
+              <Link href={current.href} className={`${QUIET} mt-auto self-start pt-1`}>
                 {labels.seeAll}
-                <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/see:translate-x-1" />
+                <ArrowRight aria-hidden className="size-4" />
               </Link>
             )}
           </div>
         </div>
 
-        <div className="mt-3 sm:mt-6">
+        {/* Its trips. */}
+        <div className="min-w-0">
           {shown.length > 0 ? (
-            <Rail
-              key={active || 'all'}
-              label={labels.rail}
-              prevLabel={labels.previous}
-              nextLabel={labels.next}
-              tone="paper"
-              progress
-              itemClassName="w-[78%] sm:w-[44%]"
-            >
+            <CardRow key={active || 'all'} label={labels.rail} prevLabel={labels.previous} nextLabel={labels.next} gridUpTo={3} itemClassName={TRIP_ITEM_NARROW}>
               {shown.map((card) => (
                 <div key={card.id} className="h-full">
                   {card.node}
                 </div>
               ))}
-            </Rail>
+            </CardRow>
           ) : (
-            <div className={NOTE_CARD}>
-              <div aria-hidden className="contour-lines absolute inset-0 -z-10" />
-              <p className="font-display text-[1.375rem] leading-tight text-ink">{labels.toOrderTitle}</p>
-              <p className="mt-2 max-w-[58ch] leading-relaxed text-ink/75">{labels.toOrderBody}</p>
-              <Link
-                href="/plan-your-trip"
-                className="group/plan mt-2 inline-flex min-h-11 items-center gap-1.5 text-[0.94rem] font-semibold text-teal transition-colors hover:text-forest"
-              >
+            <div className="glass flex h-full flex-col justify-center p-4 sm:p-5">
+              <p className={H3}>{labels.toOrderTitle}</p>
+              <p className="mt-1.5 max-w-[58ch] text-[0.9063rem] leading-relaxed text-sand/85">{labels.toOrderBody}</p>
+              <Link href="/plan-your-trip" className={`${QUIET} self-start`}>
                 {labels.toOrderAction}
-                <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/plan:translate-x-1" />
+                <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
           )}

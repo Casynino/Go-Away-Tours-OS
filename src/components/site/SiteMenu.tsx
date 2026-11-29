@@ -12,14 +12,18 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react';
-import { ArrowRight, ChevronDown, ChevronRight, Mail, Menu, MessageCircle, Phone, X, type LucideIcon } from 'lucide-react';
-import { Link, usePathname } from '@/i18n/navigation';
+import { ArrowRight, ChevronDown, ChevronLeft, Mail, Menu, MessageCircle, Phone, X, type LucideIcon } from 'lucide-react';
+import NextLink from 'next/link';
+import { useRouter } from 'next/navigation';
+import { goBack, internalLink, useBackToClose, useTrail } from '@/components/nav/history';
+import { Link, usePathname, useRouter as useSiteRouter } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { Logo } from '@/components/brand/Logo';
 import { Photo } from '@/components/media/Photo';
 import { cn } from '@/lib/cn';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { isActivePath } from './nav';
+import { NudgeArrow } from '@/components/site/NudgeArrow';
 
 export type MenuRow = { href: string; label: string; hint: string; image: string };
 export type MenuGroup = { title: string; items: MenuRow[]; columns?: 1 | 2 | 3 };
@@ -34,7 +38,7 @@ export type MenuPanel = {
 type ContactAction = { kind: 'phone' | 'whatsapp' | 'email'; href: string; label: string };
 
 type Props = {
-  labels: { home: string; primary: string; menu: string; open: string; close: string; contact: string; language: string };
+  labels: { home: string; primary: string; menu: string; open: string; close: string; contact: string; language: string; login: string; myTrips: string; back: string };
   panels: MenuPanel[];
   links: { href: string; label: string }[];
   /** The groups of the full-screen menu. */
@@ -48,8 +52,6 @@ type Props = {
 
 const CONTACT_ICON: Record<ContactAction['kind'], LucideIcon> = { phone: Phone, whatsapp: MessageCircle, email: Mail };
 
-const COLS = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' } as const;
-const SPAN = { 1: 'col-span-1', 2: 'col-span-2', 3: 'col-span-3' } as const;
 
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener('scroll', onChange, { passive: true });
@@ -64,29 +66,22 @@ const BAR_LINK =
   'after:absolute after:inset-x-3 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-sun after:transition-transform after:duration-300 2xl:after:inset-x-3.5';
 const BAR_LINK_ON = 'text-paper after:scale-x-100';
 
-/** One menu row: a big target with a small photograph, the page name, one line about it and a chevron. */
+/** One menu entry: a small photograph with the page name on it. `compact` is the phone menu's two-column size. */
 function Row({ item, current, compact, onClick }: { item: MenuRow; current: boolean; compact?: boolean; onClick?: () => void }) {
   return (
-    <Link
-      href={item.href}
-      aria-current={current ? 'page' : undefined}
-      onClick={onClick}
-      className={cn(
-        'group/row flex items-center gap-3.5 rounded-[14px] transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07]',
-        compact ? 'min-h-[3.75rem] px-2 py-2' : 'min-h-16 px-2.5 py-2.5',
-      )}
-    >
-      <span className="relative size-12 shrink-0 overflow-hidden rounded-[11px] ring-1 ring-paper/10">
-        <Photo src={item.image} alt="" fill sizes="56px" quality={60} />
+    <Link href={item.href} aria-current={current ? 'page' : undefined} title={compact ? undefined : item.hint || undefined} onClick={onClick} className="group/row block rounded-[10px]">
+      <span className={cn('relative isolate block overflow-hidden rounded-[10px] ring-1', current ? 'ring-sun/70' : 'ring-white/10', compact ? 'h-[4.5rem]' : 'h-16')}>
+        <Photo
+          src={item.image}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 9rem, 46vw"
+          quality={60}
+          className="-z-20 object-cover transition-transform duration-500 group-hover/row:scale-[1.07]"
+        />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-night/90 via-night/30 to-transparent" />
+        <span className={cn('absolute inset-x-2 bottom-1.5 font-semibold leading-tight', compact ? 'text-[0.9rem]' : 'text-[0.78rem]', current ? 'text-sun' : 'text-paper')}>{item.label}</span>
       </span>
-      <span className="min-w-0 flex-1">
-        <span className={cn('block text-[0.97rem] font-semibold leading-snug', current ? 'text-sun' : 'text-paper')}>{item.label}</span>
-        {item.hint && <span className="mt-0.5 block text-[0.86rem] leading-snug text-mist/75">{item.hint}</span>}
-      </span>
-      <ChevronRight
-        aria-hidden
-        className="size-4 shrink-0 text-paper/35 transition-[transform,color] duration-200 group-hover/row:translate-x-0.5 group-hover/row:text-sun"
-      />
     </Link>
   );
 }
@@ -108,6 +103,11 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
+  useTrail();
+  const router = useRouter();
+  const siteRouter = useSiteRouter();
+  const layer = useBackToClose(sheetOpen, () => setSheetAt(null));
+  const parent = pathname.split('/').slice(0, -1).join('/') || '/';
   const closeButton = useRef<HTMLButtonElement>(null);
   const panelBox = useRef<HTMLDivElement>(null);
 
@@ -188,6 +188,16 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
     }
   };
   // Any link in the menu closes it (a link to the page you are already on would otherwise leave it open).
+  // A page picked in the menu takes the menu's place in history, so Back returns to where it was opened.
+  const onDialogLink = (e: MouseEvent<HTMLDivElement>) => {
+    const href = internalLink(e);
+    if (!href) return;
+    e.preventDefault();
+    layer.leave();
+    setSheetAt(null);
+    router.replace(href);
+  };
+
   const onDialogClick = (e: MouseEvent<HTMLDivElement>) => {
     if (e.target instanceof Element && e.target.closest('a')) setSheetAt(null);
   };
@@ -214,7 +224,13 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
         />
 
         <div className="gutter-x">
-          <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 md:h-16 md:gap-3 md:px-6 lg:h-[4.25rem] lg:px-10">
+          <div className="column flex h-14 items-center gap-2 md:h-16 md:gap-3">
+            {/* Phones and tablets: a Back that always works, even on a page opened from a shared link. */}
+            {pathname !== '/' && (
+              <button type="button" aria-label={labels.back} onClick={() => goBack(siteRouter, parent)} className="-ml-2.5 -mr-1 grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-paper/10 xl:hidden">
+                <ChevronLeft aria-hidden className="size-6" strokeWidth={1.9} />
+              </button>
+            )}
             <Link href="/" aria-label={labels.home} onMouseEnter={leaveWithMouse} className="-ml-1 shrink-0 rounded-[8px] p-1">
               <Logo className="h-10 w-auto md:h-11 lg:h-12" priority />
             </Link>
@@ -262,11 +278,20 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
 
             <div className="ml-auto flex shrink-0 items-center gap-1 md:gap-2" onMouseEnter={leaveWithMouse}>
               <LocaleSwitcher enabled={enabledLocales} />
+              {/* The office sign-in. It lives outside the language routes, so it is a plain Next link. */}
+              <NextLink
+                href="/admin/login"
+                prefetch={false}
+                className="hidden h-11 items-center whitespace-nowrap px-3 text-[0.94rem] font-medium text-paper/85 transition-colors hover:text-paper sm:inline-flex"
+              >
+                {labels.login}
+              </NextLink>
               <Link
                 href={plan.href}
-                className="hidden h-10 items-center rounded-full bg-sun px-5 text-[0.92rem] font-semibold text-night transition-colors hover:bg-sun-hover active:bg-sun-active sm:inline-flex"
+                className="cta max-sm:!hidden"
               >
                 {plan.label}
+                <NudgeArrow />
               </Link>
               <button
                 ref={burger}
@@ -277,7 +302,7 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
                 onClick={() => setSheetAt(pathname)}
                 className="-mr-2 grid size-11 place-items-center rounded-full transition-colors hover:bg-paper/10 xl:hidden"
               >
-                <Menu aria-hidden className="size-6" strokeWidth={1.75} />
+                <Menu aria-hidden className="size-5" strokeWidth={1.75} />
               </button>
             </div>
           </div>
@@ -290,17 +315,18 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
             <div
               ref={panelBox}
               id={panelId}
-              className="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-paper/10 bg-night shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7)] xl:block"
+              className="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-paper/10 bg-night/95 shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7)] backdrop-blur-xl xl:block"
             >
               <div key={openPanel.id} className="gutter-x rise-in">
-                <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_22rem] gap-10 px-10 py-7">
-                  <div className="grid grid-cols-3 content-start gap-x-6">
+                <div className="column py-3.5">
+                  {/* Groups sit side by side when the screen is wide enough, otherwise one under the other. */}
+                  <div className="flex flex-wrap gap-x-10 gap-y-3">
                     {openPanel.groups.map((group) => (
-                      <div key={group.title} className={SPAN[group.columns ?? 3]}>
-                        <p className="px-2.5 pb-2 text-[0.8rem] font-medium text-mist/70">{group.title}</p>
-                        <ul className={cn('-mx-0.5 grid gap-x-3 gap-y-0.5', COLS[group.columns ?? 3])}>
+                      <div key={group.title}>
+                        <p className="pb-1.5 text-[0.72rem] font-medium text-mist/60">{group.title}</p>
+                        <ul className="flex flex-wrap gap-2">
                           {group.items.map((item) => (
-                            <li key={item.href}>
+                            <li key={item.href} className="w-[8.75rem]">
                               <Row item={item} current={isActivePath(pathname, item.href)} onClick={closePanel} />
                             </li>
                           ))}
@@ -308,24 +334,11 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
                       </div>
                     ))}
                   </div>
-
-                  <Link
-                    href={openPanel.feature.href}
-                    onClick={closePanel}
-                    className="group/feature relative isolate flex min-h-60 flex-col justify-end overflow-hidden rounded-[20px] bg-deep p-5"
-                  >
-                    <Photo
-                      src={openPanel.feature.image}
-                      alt=""
-                      fill
-                      sizes="352px"
-                      quality={60}
-                      className="-z-20 transition-transform duration-700 ease-out-soft group-hover/feature:scale-[1.04]"
-                    />
-                    <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-night/90 via-night/35 to-transparent" />
-                    <span className="text-sm font-medium text-sun">{openPanel.feature.kicker}</span>
-                    <span className="mt-1 font-display text-[1.6rem] leading-[1.1] text-paper">{openPanel.feature.title}</span>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-paper">
+                  <Link href={openPanel.feature.href} onClick={closePanel} className="group/feature mt-3 flex items-center justify-between gap-4 border-t border-paper/10 pt-2.5 text-[0.82rem] text-mist hover:text-paper">
+                    <span>
+                      <span className="text-sun">{openPanel.feature.kicker}</span> · {openPanel.feature.title}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-paper">
                       {openPanel.feature.action}
                       <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/feature:translate-x-1" />
                     </span>
@@ -338,20 +351,25 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
       </header>
 
       {sheetOpen && (
+        // The page dims behind a small panel that drops from the top; pressing the dimmed page closes it.
         <div
           ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label={labels.menu}
           onKeyDown={onDialogKey}
-          onClick={onDialogClick}
-          className="site-menu fixed inset-0 z-[80] flex flex-col overflow-y-auto overscroll-contain bg-night text-paper xl:hidden"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeSheet();
+            else onDialogClick(e);
+          }}
+          onClickCapture={onDialogLink}
+          className="site-menu fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-night/60 backdrop-blur-sm xl:hidden"
         >
-          <div className="sticky top-0 z-10 border-b border-paper/10 bg-night pt-safe">
-            <div className="gutter-x">
-              <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:h-16 md:px-6 lg:h-[4.25rem] lg:px-10">
+          <div className="rise-in rounded-b-[16px] border-b border-paper/10 bg-night text-paper shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)]">
+            <div className="pt-safe">
+              <div className="column flex h-14 items-center justify-between md:h-16">
                 <Link href="/" aria-label={labels.home} className="-ml-1 rounded-[8px] p-1">
-                  <Logo className="h-10 w-auto md:h-11 lg:h-12" />
+                  <Logo className="h-10 w-auto md:h-11" />
                 </Link>
                 <button
                   ref={closeButton}
@@ -360,18 +378,16 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
                   onClick={closeSheet}
                   className="-mr-2 grid size-11 place-items-center rounded-full transition-colors hover:bg-paper/10"
                 >
-                  <X aria-hidden className="size-6" strokeWidth={1.75} />
+                  <X aria-hidden className="size-5" strokeWidth={1.75} />
                 </button>
               </div>
             </div>
-          </div>
 
-          <div className="gutter-x grow">
-            <div className="mx-auto grid max-w-3xl gap-7 px-4 pb-8 pt-5 md:px-6 md:pt-7">
-              {sheet.map((group, i) => (
-                <section key={group.title} className="rise-in" style={{ animationDelay: `${60 + i * 60}ms` }}>
-                  <h2 className="px-0.5 font-sans text-[0.8rem] font-semibold tracking-[0.02em] text-mist/70">{group.title}</h2>
-                  <ul className="-mx-2 mt-1.5 grid sm:grid-cols-2 sm:gap-x-4">
+            <div className="column grid gap-x-5 gap-y-4 pb-5 pt-1 md:grid-cols-3">
+              {sheet.map((group) => (
+                <section key={group.title}>
+                  <h2 className="font-sans text-[0.75rem] font-medium text-mist/60">{group.title}</h2>
+                  <ul className="mt-1.5 grid grid-cols-2 gap-2">
                     {group.items.map((item) => (
                       <li key={item.href}>
                         <Row item={item} current={isActivePath(pathname, item.href)} compact />
@@ -380,54 +396,37 @@ export function SiteMenu({ labels, panels, links, sheet, plan, quote, contact, e
                   </ul>
                 </section>
               ))}
-
-              {contact.length > 0 && (
-                <section className="rise-in border-t border-paper/10 pt-6" style={{ animationDelay: '260ms' }}>
-                  <h2 className="px-0.5 font-sans text-[0.8rem] font-semibold tracking-[0.02em] text-mist/70">{labels.contact}</h2>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {contact.map(({ kind, href, label }) => {
-                      const Icon = CONTACT_ICON[kind];
-                      return (
-                        <li key={kind}>
-                          <a
-                            href={href}
-                            {...(kind === 'whatsapp' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/15 px-4 text-[0.94rem] font-medium text-paper transition-colors hover:border-paper/40 hover:bg-paper/5"
-                          >
-                            <Icon aria-hidden className="size-4 text-sun" strokeWidth={1.75} />
-                            {label}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-              )}
-
-              <section className="rise-in border-t border-paper/10 pt-5" style={{ animationDelay: '300ms' }}>
-                <h2 className="px-0.5 font-sans text-[0.8rem] font-semibold tracking-[0.02em] text-mist/70">{labels.language}</h2>
-                <LocaleSwitcher enabled={enabledLocales} variant="list" className="mt-1" />
-              </section>
             </div>
-          </div>
 
-          {/* The one primary action stays in reach while the list scrolls. */}
-          <div className="sticky bottom-0 z-10 border-t border-paper/10 bg-night">
-            <div className="gutter-x">
-              <div className="mx-auto grid max-w-3xl gap-2.5 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 sm:grid-cols-2 md:px-6">
-                <Link
-                  href={plan.href}
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-sun px-5 text-[0.97rem] font-semibold text-night transition-colors hover:bg-sun-hover active:bg-sun-active"
-                >
-                  {plan.label}
-                </Link>
-                <Link
-                  href={quote.href}
-                  className="hidden h-12 items-center justify-center rounded-full border border-paper/25 px-5 text-[0.97rem] font-semibold text-paper transition-colors hover:border-paper/50 hover:bg-paper/5 sm:inline-flex"
-                >
-                  {quote.label}
-                </Link>
-              </div>
+            <div className="column flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-paper/10 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-3.5">
+              <Link href={plan.href} className="cta">
+                {plan.label}
+                <NudgeArrow />
+              </Link>
+              <Link href={quote.href} className="inline-flex min-h-10 items-center text-[0.9rem] font-medium text-paper underline decoration-paper/30 underline-offset-4 hover:decoration-sun">
+                {quote.label}
+              </Link>
+              {contact.map(({ kind, href, label }) => {
+                const Icon = CONTACT_ICON[kind];
+                return (
+                  <a
+                    key={kind}
+                    href={href}
+                    {...(kind === 'whatsapp' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="inline-flex min-h-10 items-center gap-1.5 text-[0.875rem] text-mist hover:text-paper"
+                  >
+                    <Icon aria-hidden className="size-4 text-sun" strokeWidth={1.75} />
+                    {label}
+                  </a>
+                );
+              })}
+              <Link href="/account" prefetch={false} className="inline-flex min-h-10 items-center text-[0.9rem] font-medium text-paper underline decoration-paper/30 underline-offset-4 hover:decoration-sun">
+                {labels.myTrips}
+              </Link>
+              <NextLink href="/admin/login" prefetch={false} className="inline-flex min-h-10 items-center text-[0.9rem] font-medium text-paper underline decoration-paper/30 underline-offset-4 hover:decoration-sun">
+                {labels.login}
+              </NextLink>
+              <LocaleSwitcher enabled={enabledLocales} variant="list" className="w-full" />
             </div>
           </div>
         </div>

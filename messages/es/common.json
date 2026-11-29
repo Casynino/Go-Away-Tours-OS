@@ -1,18 +1,42 @@
 {
   "language": "Idioma",
   "skipToContent": "Ir al contenido",
-  "staffSignIn": "Acceso del personal",
+  "staffSignIn": "Acceder",
   "breadcrumbs": "Ruta de navegación",
   "whatsapp": {
-    "label": "Escribir por WhatsApp",
-    "greeting": "Hola {name}, me gustaría planificar un viaje a Tanzania."
+    "label": "Chat",
+    "greeting": "Hola {name}, me gustaría planificar un viaje a Tanzania.",
+    "title": "Envíenos un mensaje",
+    "close": "Cerrar",
+    "quick": {
+      "safari": {
+        "show": "Quiero organizar un safari",
+        "send": "Hola, quiero organizar un safari."
+      },
+      "climb": {
+        "show": "Quiero subir el Kilimanjaro",
+        "send": "Hola, quiero subir el Kilimanjaro."
+      },
+      "zanzibar": {
+        "show": "Quiero visitar Zanzíbar",
+        "send": "Hola, quiero visitar Zanzíbar."
+      },
+      "price": {
+        "show": "¿Cuánto cuesta un viaje?",
+        "send": "Hola, ¿cuánto cuesta un viaje?"
+      },
+      "question": {
+        "show": "Tengo una pregunta",
+        "send": "Hola, tengo una pregunta."
+      }
+    }
   },
   "quoteBand": {
     "eyebrow": "Empieza aquí",
     "title": "Cuéntanos qué tienes en mente",
     "intro": "Tus fechas, quién viaja, lo que más quieres ver. Te respondemos con una ruta a tu medida y su precio.",
     "note": "basta con una idea aproximada",
-    "planTitle": "Planifica tu viaje",
+    "planTitle": "Planea con nosotros",
     "planHint": "Unas pocas preguntas y trazamos la ruta contigo.",
     "quoteTitle": "Pedir presupuesto",
     "quoteHint": "¿Ya elegiste un viaje? Pide fechas y precio."
@@ -36,5 +60,7 @@
     "zanzibar": "Zanzíbar",
     "pemba": "Pemba",
     "mafia": "Mafia"
-  }
+  },
+  "myTrips": "Mis viajes",
+  "back": "Atrás"
 }

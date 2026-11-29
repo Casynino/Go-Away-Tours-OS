@@ -1,6 +1,6 @@
 'use client';
-// Day-by-day itinerary as a dot-and-line timeline of native <details>, so every day opens with a tap, Enter
-// or Space and still works with no JavaScript. The script adds "open all / close all".
+// Day-by-day itinerary as a dot-and-line timeline. Each day is a small glass card built on a native <details>,
+// so it opens with a tap, Enter or Space and still works with no JavaScript. The script adds "open all / close all".
 
 import { useState, type ReactNode } from 'react';
 import { BedDouble, ChevronDown, Clock, MapPin, Utensils } from 'lucide-react';
@@ -8,6 +8,7 @@ import type { ItineraryDayData } from '@/lib/catalog';
 import { Photo } from '@/components/media/Photo';
 import { cn } from '@/lib/cn';
 import styles from './tours.module.css';
+import { QUIET } from './ui';
 
 export type ItineraryLabels = {
   /** "Day {day}" with the number already filled in, one per day in order. */
@@ -37,18 +38,13 @@ export function ItineraryTimeline({ days, labels, heading }: Props) {
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">{heading}</div>
         {days.length > 1 && (
-          <button
-            type="button"
-            onClick={() => setOpen(days.map(() => !allOpen))}
-            aria-expanded={allOpen}
-            className="-mb-2 inline-flex min-h-11 shrink-0 items-center text-[0.9rem] font-semibold text-teal underline decoration-teal/30 underline-offset-4 transition-colors hover:decoration-teal focus-visible:outline-teal"
-          >
+          <button type="button" onClick={() => setOpen(days.map(() => !allOpen))} aria-expanded={allOpen} className={cn(QUIET, '-mb-2 shrink-0 on-world')}>
             {allOpen ? labels.collapseAll : labels.expandAll}
           </button>
         )}
       </div>
 
-      <ol className="mt-3 md:mt-5">
+      <ol className="mt-4 space-y-2">
         {days.map((day, i) => {
           const isOpen = open[i] ?? false;
           const last = i === days.length - 1;
@@ -59,14 +55,14 @@ export function ItineraryTimeline({ days, labels, heading }: Props) {
           ].filter((fact): fact is typeof fact & { value: string } => Boolean(fact.value));
 
           return (
-            <li key={day.dayNumber} className="relative pl-7 md:pl-10">
+            <li key={day.dayNumber} className="relative pl-6 sm:pl-8">
               {/* The trail: a dot for the day and a line down to the next one. */}
-              {!last && <span aria-hidden className="absolute -bottom-[1.05rem] left-[5px] top-[2.3rem] w-px bg-teal/25 md:left-[6px]" />}
+              {!last && <span aria-hidden className="absolute -bottom-[1.6rem] left-[4.5px] top-[1.9rem] w-px bg-mist/25" />}
               <span
                 aria-hidden
                 className={cn(
-                  'absolute left-0 top-[1.3rem] size-[11px] rounded-full border-2 transition-colors duration-300 md:size-[13px]',
-                  isOpen ? 'border-teal bg-teal' : 'border-teal/50 bg-paper',
+                  'absolute left-0 top-[1.3rem] size-[10px] rounded-full border-2 transition-colors duration-300',
+                  isOpen ? 'border-sun bg-sun' : 'border-sun/70 bg-night',
                 )}
               />
 
@@ -76,36 +72,32 @@ export function ItineraryTimeline({ days, labels, heading }: Props) {
                   const next = event.currentTarget.open;
                   setOpen((current) => (current[i] === next ? current : current.map((value, n) => (n === i ? next : value))));
                 }}
-                className={cn('group', !last && 'border-b border-ink/8')}
+                className="glass group"
               >
-                <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 rounded-[8px] py-4 focus-visible:outline-teal [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[1.2rem] leading-[1.18] text-ink md:text-[1.4rem]">
-                    <span className="mb-1 block font-sans text-[0.8125rem] font-semibold leading-5 tracking-normal text-teal">{labels.days[i]}</span>
+                <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-[14px] px-4 py-3 [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-display text-[1.0625rem] leading-[1.2] text-paper sm:text-[1.125rem]">
+                    <span className="mb-0.5 block font-sans text-[0.75rem] font-semibold leading-5 tracking-normal text-sun">{labels.days[i]}</span>
                     {day.title}
                   </h3>
-                  <ChevronDown
-                    aria-hidden
-                    className="mt-[1.65rem] size-[1.125rem] shrink-0 text-ink/45 transition-transform duration-300 group-open:rotate-180 group-open:text-teal"
-                    strokeWidth={1.75}
-                  />
+                  <ChevronDown aria-hidden className="size-4 shrink-0 text-mist transition-transform duration-300 group-open:rotate-180 group-open:text-sun" strokeWidth={1.75} />
                   {day.locations.length > 0 && (
-                    <span className="col-span-2 mt-1 truncate pr-8 text-[0.875rem] text-ink/60 group-open:hidden">{day.locations.join(' · ')}</span>
+                    <span className="col-span-2 mt-1 truncate text-[0.8125rem] text-mist group-open:hidden">{day.locations.join(' · ')}</span>
                   )}
                 </summary>
 
-                <div className={cn(styles.dayBody, 'grid gap-x-8 gap-y-5 pb-6 md:grid-cols-12')}>
-                  <div className={cn(day.imageUrl ? 'md:col-span-7' : 'md:col-span-12')}>
-                    {day.description && <p className="max-w-[66ch] leading-relaxed text-ink/80">{day.description}</p>}
+                <div className={cn(styles.dayBody, 'grid gap-x-5 gap-y-4 border-t border-white/10 px-4 pb-4 pt-3.5', day.imageUrl && 'sm:grid-cols-[minmax(0,1fr)_11rem] xl:grid-cols-[minmax(0,1fr)_14rem]')}>
+                  <div className="min-w-0">
+                    {day.description && <p className="max-w-[70ch] text-[0.9063rem] leading-relaxed text-sand/90">{day.description}</p>}
 
                     {day.locations.length > 0 && (
-                      <div className="mt-4 flex gap-2.5 text-[0.9rem] text-ink/75">
-                        <MapPin aria-hidden className="mt-[0.2rem] size-4 shrink-0 text-teal" strokeWidth={1.75} />
+                      <div className="mt-3 flex gap-2 text-[0.8438rem] text-sand/85">
+                        <MapPin aria-hidden className="mt-[0.2rem] size-4 shrink-0 text-sun" strokeWidth={1.75} />
                         <div className="min-w-0">
                           <p className="sr-only">{labels.locations}</p>
                           <ol className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-relaxed">
                             {day.locations.map((place, n) => (
                               <li key={`${place}-${n}`} className="flex items-center gap-2">
-                                {n > 0 && <span aria-hidden className="h-px w-3.5 bg-teal/45" />}
+                                {n > 0 && <span aria-hidden className="h-px w-3 bg-sun/60" />}
                                 {place}
                               </li>
                             ))}
@@ -115,9 +107,9 @@ export function ItineraryTimeline({ days, labels, heading }: Props) {
                     )}
 
                     {day.activities.length > 0 && (
-                      <div className="mt-4">
-                        <p className="text-[0.8125rem] font-semibold text-ink/60">{labels.activities}</p>
-                        <ul className="mt-1.5 grid gap-x-8 gap-y-1.5 text-[0.95rem] leading-snug text-ink/85 sm:grid-cols-2">
+                      <div className="mt-3.5">
+                        <p className="text-[0.75rem] font-semibold text-mist">{labels.activities}</p>
+                        <ul className="mt-1.5 grid gap-x-6 gap-y-1.5 text-[0.875rem] leading-snug text-sand/90 sm:grid-cols-2">
                           {day.activities.map((activity, n) => (
                             <li key={`${activity}-${n}`} className="flex gap-2.5">
                               <span aria-hidden className="mt-[0.62em] h-px w-3 shrink-0 bg-sun" />
@@ -129,13 +121,13 @@ export function ItineraryTimeline({ days, labels, heading }: Props) {
                     )}
 
                     {facts.length > 0 && (
-                      <dl className="mt-5 grid gap-x-6 gap-y-3 rounded-[16px] bg-sand/75 px-4 py-3.5 sm:grid-cols-3">
+                      <dl className="mt-4 grid gap-x-5 gap-y-2.5 border-t border-white/10 pt-3 sm:grid-cols-3">
                         {facts.map(({ icon: Icon, label, value }) => (
-                          <div key={label} className="flex gap-2.5">
-                            <Icon aria-hidden className="mt-[0.15rem] size-4 shrink-0 text-teal" strokeWidth={1.75} />
+                          <div key={label} className="flex gap-2">
+                            <Icon aria-hidden className="mt-[0.15rem] size-4 shrink-0 text-sun" strokeWidth={1.75} />
                             <div className="min-w-0">
-                              <dt className="text-[0.78rem] leading-5 text-ink/60">{label}</dt>
-                              <dd className="text-[0.925rem] leading-snug text-ink">{value}</dd>
+                              <dt className="text-[0.75rem] leading-5 text-mist">{label}</dt>
+                              <dd className="text-[0.8438rem] leading-snug text-paper">{value}</dd>
                             </div>
                           </div>
                         ))}
@@ -144,8 +136,8 @@ export function ItineraryTimeline({ days, labels, heading }: Props) {
                   </div>
 
                   {day.imageUrl && (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] md:col-span-5 md:aspect-[4/5]">
-                      <Photo src={day.imageUrl} alt={day.imageAlt ?? ''} fill quality={60} sizes="(min-width: 768px) 26vw, 82vw" />
+                    <div className="relative aspect-[16/9] overflow-hidden rounded-[10px] sm:aspect-[4/3] sm:self-start">
+                      <Photo src={day.imageUrl} alt={day.imageAlt ?? ''} fill quality={60} sizes="(min-width: 640px) 14rem, 82vw" className="object-cover" />
                     </div>
                   )}
                 </div>

@@ -8,18 +8,17 @@ import { formatDate, isoDate } from '@/lib/format';
 import { absoluteUrl, breadcrumbLd, buildMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/media/PageHero';
-import { Reveal } from '@/components/motion/Reveal';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { ButtonLink } from '@/components/site/ButtonLink';
+import { Link } from '@/i18n/navigation';
 import { QuoteBand } from '@/components/site/QuoteBand';
-import { Section } from '@/components/site/Section';
-import { SectionHeading } from '@/components/site/SectionHeading';
 import { ROUTES } from '@/components/site/nav';
 import { EmptyJournal } from '@/components/editorial/EmptyJournal';
 import { GuideLead } from '@/components/editorial/GuideLead';
 import { GuideRow } from '@/components/editorial/GuideRow';
 import { JournalNav } from '@/components/editorial/JournalNav';
 import { Pagination, parsePage } from '@/components/editorial/Pagination';
+import { H3, QUIET } from '@/components/editorial/ui';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -67,10 +66,9 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, m, c, nav, guides] = await Promise.all([
+  const [t, m, nav, guides] = await Promise.all([
     getTranslations('guides'),
     getTranslations('meta'),
-    getTranslations('common'),
     getTranslations('nav'),
     listGuides({ page: parsePage(sp.page), perPage: PER_PAGE }),
   ]);
@@ -81,9 +79,47 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
   const lead = page === 1 ? items[0] : undefined;
   const rest = lead ? items.slice(1) : items;
   const when = (value: string | null) => ({
-    date: value ? formatDate(value, locale, 'long') : '',
+    date: value ? formatDate(value, locale, 'medium') : '',
     dateTime: value ? isoDate(value) : '',
   });
+
+  // A small Swahili phrasebook in one glass card. It sits in whichever column is shorter.
+  const words = (
+    <section aria-labelledby="guides-words" className="glass @container order-3 p-4 sm:p-5">
+      <h2 id="guides-words" className="font-display text-[1.3rem] leading-tight text-paper sm:text-[1.45rem]">
+        {t('words.title')}
+      </h2>
+      <p className="mt-1 max-w-[52ch] text-[0.875rem] leading-snug text-mist">{t('words.intro')}</p>
+      <dl aria-label={t('words.label')} className="mt-3.5 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-white/10 pt-3.5 @lg:grid-cols-4 @5xl:grid-cols-8">
+        {WORDS.map(([key, word]) => (
+          <div key={key} className="min-w-0">
+            <dt lang="sw" className="font-display text-[1.0625rem] leading-tight text-sun">
+              {word}
+            </dt>
+            <dd className="mt-0.5 text-[0.8125rem] leading-snug text-sand/85">{t(`words.items.${key}`)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+
+  const list = rest.length > 0 && (
+    <section aria-labelledby="guides-list" className="order-2 min-w-0">
+      <h2 id="guides-list" className={H3}>
+        {lead ? t('list.title') : t('list.earlier')}
+      </h2>
+      <ol className={lead ? 'mt-2.5 grid gap-2.5' : 'mt-2.5 grid gap-2.5 sm:grid-cols-2 sm:gap-3 2xl:grid-cols-3'}>
+        {rest.map((guide) => (
+          <li key={guide.slug}>
+            <GuideRow guide={guide} {...when(guide.publishedAt)} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+
+  // With few guides the phrasebook fills the space under the list; with many it goes under the lead article.
+  const wordsBesideLead = rest.length <= 3;
 
   return (
     <>
@@ -95,57 +131,42 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
       />
 
       <PageHero
-        panel="sheet"
-        clips={['savannah-aerial', 'giraffe', 'zebras']}
-        portraitClip="elephant-portrait"
-        pauseLabel={c('video.pause')}
-        playLabel={c('video.play')}
+        photo="serengeti-balloons"
         eyebrow={t('eyebrow')}
         title={t('title')}
         intro={t('intro')}
-        note={t('note')}
-        breadcrumb={<Breadcrumbs tone="night" items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('travelGuide') }]} />}
+        breadcrumb={<Breadcrumbs items={[{ label: m('breadcrumbHome'), href: '/' }, { label: nav('travelGuide') }]} />}
       >
         <JournalNav current="travelGuide" />
       </PageHero>
 
       {items.length === 0 ? (
-        <EmptyJournal
-          headingId="guides-empty"
-          photo="safari-vehicle-road"
-          note={t('empty.note')}
-          title={t('empty.title')}
-          text={t('empty.text')}
-        >
-          <ButtonLink href={ROUTES.faq} tone="paper">
-            {t('empty.faq')}
-          </ButtonLink>
-          <ButtonLink href={ROUTES.contact} tone="paper" variant="secondary">
+        <EmptyJournal headingId="guides-empty" photo="safari-vehicle-road" note={t('empty.note')} title={t('empty.title')} text={t('empty.text')}>
+          <ButtonLink href={ROUTES.faq}>{t('empty.faq')}</ButtonLink>
+          <Link href={ROUTES.contact} className={QUIET}>
             {t('empty.contact')}
-          </ButtonLink>
+          </Link>
         </EmptyJournal>
       ) : (
-        <Section space="md" labelledBy={rest.length > 0 ? 'guides-list' : undefined} innerClassName={lead ? 'max-lg:!px-2.5' : undefined}>
-          {lead && (
-            <GuideLead
-              guide={lead}
-              label={t('lead.label')}
-              note={t('lead.note')}
-              readLabel={t('lead.read')}
-              {...when(lead.publishedAt)}
-            />
-          )}
-
-          {rest.length > 0 && (
-            <div className={lead ? 'mt-9 max-lg:px-1.5 md:mt-14 lg:mt-20' : undefined}>
-              <SectionHeading id="guides-list" eyebrow={lead ? t('list.eyebrow') : t('eyebrow')} title={lead ? t('list.title') : t('list.earlier')} />
-              <ol className="mt-4 border-b border-ink/10 md:mt-8">
-                {rest.map((guide, i) => (
-                  <Reveal as="li" key={guide.slug} delay={Math.min(i, 4) * 70}>
-                    <GuideRow guide={guide} index={(page - 1) * PER_PAGE + i + (lead ? 2 : 1)} {...when(guide.publishedAt)} />
-                  </Reveal>
-                ))}
-              </ol>
+        <div className="column pb-2 pt-1 md:pt-2">
+          {lead ? (
+            // Two columns on wide screens: the lead article, and the rest as a compact list beside it.
+            <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:items-start lg:gap-x-6 xl:gap-x-8">
+              <div className="max-lg:contents lg:flex lg:flex-col lg:gap-4">
+                <div className="order-1">
+                  <GuideLead guide={lead} label={t('lead.label')} readLabel={t('lead.read')} {...when(lead.publishedAt)} />
+                </div>
+                {!wordsBesideLead && words}
+              </div>
+              <div className="max-lg:contents lg:flex lg:flex-col lg:gap-4">
+                {list}
+                {wordsBesideLead && words}
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {list}
+              {words}
             </div>
           )}
 
@@ -158,32 +179,8 @@ export default async function TravelGuidePage({ params, searchParams }: Props) {
             nextLabel={t('pagination.next')}
             status={m('pageOf', { page, pageCount })}
           />
-        </Section>
+        </div>
       )}
-
-      <Section tone="window">{t('window')}</Section>
-
-      {/* A small Swahili phrasebook: a swipe row of cards on phones, a page of vocabulary from tablets up. */}
-      <Section tone="sheet-sand" space="md" labelledBy="guides-words">
-        <SectionHeading id="guides-words" align="split" eyebrow={t('words.eyebrow')} title={t('words.title')} intro={t('words.intro')} />
-        <dl
-          aria-label={t('words.label')}
-          className="rail-track -mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-10 md:grid md:grid-cols-4 md:gap-x-10 md:gap-y-0 md:overflow-visible md:border-t md:border-ink/10 md:px-0 md:pb-0 lg:mt-12"
-        >
-          {WORDS.map(([key, word], i) => (
-            <Reveal
-              key={key}
-              delay={(i % 4) * 70}
-              className="w-[46%] shrink-0 snap-start rounded-[18px] border border-ink/8 bg-paper px-4 py-3.5 shadow-card sm:w-[30%] md:w-auto md:rounded-none md:border-0 md:border-b md:border-ink/10 md:bg-transparent md:px-0 md:py-6 md:shadow-none lg:py-7"
-            >
-              <dt lang="sw" className="font-display text-[1.3rem] leading-tight text-ink md:text-[1.6rem] lg:text-[2rem]">
-                {word}
-              </dt>
-              <dd className="mt-1 text-[0.9rem] leading-snug text-ink/65 md:mt-2 md:text-[0.95rem]">{t(`words.items.${key}`)}</dd>
-            </Reveal>
-          ))}
-        </dl>
-      </Section>
 
       <QuoteBand />
     </>

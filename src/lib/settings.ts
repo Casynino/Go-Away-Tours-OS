@@ -29,6 +29,8 @@ export const companySchema = z.object({
     .refine((v) => v === '' || (v.length >= 9 && v.length <= 15), 'Enter the number with country code, digits only')
     .default(''),
   email: z.union([z.literal(''), z.email('Enter a valid email address')]).default(''),
+  // Where booking and price requests go, and where customers answer about them.
+  bookingEmail: z.union([z.literal(''), z.email('Enter a valid email address')]).default(''),
   address: text(300),
   openingHours: text(160),
 });

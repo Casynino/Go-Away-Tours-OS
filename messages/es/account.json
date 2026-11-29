@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "account": "Mis viajes",
+    "login": "Entrar en mis viajes",
+    "register": "Crear una cuenta",
+    "forgot": "Contraseña olvidada",
+    "reset": "Elegir una contraseña nueva"
+  },
+  "intro": {
+    "login": "Consulte sus solicitudes, presupuestos y pagos.",
+    "register": "Las solicitudes que envíe con la sesión iniciada se guardan aquí.",
+    "forgot": "Le enviaremos un enlace para elegir otra.",
+    "reset": "Al menos 10 caracteres."
+  },
+  "field": {
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "country": "País",
+    "password": "Contraseña",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Contraseña nueva"
+  },
+  "action": {
+    "login": "Entrar",
+    "register": "Crear cuenta",
+    "forgot": "Enviar el enlace",
+    "reset": "Guardar contraseña",
+    "save": "Guardar",
+    "logout": "Salir"
+  },
+  "link": {
+    "register": "Crear una cuenta",
+    "login": "Ya tengo una cuenta",
+    "forgot": "¿Olvidó su contraseña?"
+  },
+  "error": {
+    "invalid": "Revise los campos marcados.",
+    "name": "Escriba su nombre completo",
+    "email": "Escriba un correo válido",
+    "password": "Al menos 10 caracteres",
+    "phone": "Escriba un número válido",
+    "required": "Campo obligatorio",
+    "credentials": "Ese correo y esa contraseña no corresponden a ninguna cuenta.",
+    "exists": "No hemos podido crear la cuenta. Si ya tiene una, entre o restablezca la contraseña.",
+    "current": "La contraseña actual no es correcta.",
+    "link": "Este enlace ha caducado o ya se usó. Pida uno nuevo.",
+    "rateLimited": "Demasiados intentos. Espere un poco.",
+    "noEmail": "Todavía no podemos enviar correos de restablecimiento. Contáctenos."
+  },
+  "done": {
+    "forgot": "Si ese correo tiene una cuenta, el enlace está en camino.",
+    "saved": "Guardado.",
+    "password": "Contraseña cambiada. Vuelva a entrar."
+  },
+  "reset": {
+    "mailSubject": "Elija una contraseña nueva",
+    "mailBody": "Use este enlace en una hora para elegir una contraseña nueva. Si no lo pidió, ignore este correo."
+  },
+  "page": {
+    "hello": "Hola, {name}",
+    "bookings": "Reservas y presupuestos",
+    "inquiries": "Mensajes y planes de viaje",
+    "noBookings": "Todavía no hay solicitudes de reserva.",
+    "noInquiries": "Todavía nada.",
+    "explore": "Ver viajes",
+    "profile": "Mis datos",
+    "password": "Cambiar contraseña",
+    "travellers": "{adults} adultos, {children} niños",
+    "noDates": "Fechas por definir",
+    "agreed": "Precio acordado",
+    "paid": "Pagado",
+    "owed": "Pendiente",
+    "quotation": "Presupuesto {ref}",
+    "validUntil": "Válido hasta {date}",
+    "refund": "Reembolso",
+    "payment": "Pago"
+  },
+  "booking": {
+    "NEW_INQUIRY": "Recibida",
+    "QUOTATION_REQUESTED": "Preparando su precio",
+    "QUOTATION_SENT": "Presupuesto enviado",
+    "AWAITING_CONFIRMATION": "Pendiente de confirmación",
+    "CONFIRMED": "Confirmada",
+    "DEPOSIT_PAID": "Depósito pagado",
+    "FULLY_PAID": "Pagada por completo",
+    "COMPLETED": "Completada",
+    "CANCELLED": "Cancelada"
+  },
+  "inquiry": {
+    "NEW": "Recibida",
+    "IN_PROGRESS": "En curso",
+    "QUOTED": "Precio enviado",
+    "AWAITING_CUSTOMER": "Esperando su respuesta",
+    "CONVERTED": "Ya es una reserva",
+    "CLOSED": "Cerrada"
+  }
+}

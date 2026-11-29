@@ -57,16 +57,18 @@
   height: 2.5rem;
   margin-top: -1.25rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-  background: var(--color-paper);
-  color: var(--color-ink);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(3 26 26 / 0.78);
+  color: var(--color-paper);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   box-shadow: 0 1px 2px rgb(13 31 31 / 0.08), 0 10px 24px -10px rgb(13 31 31 / 0.35);
   transition: opacity 0.25s, transform 0.35s var(--ease-out-soft), background-color 0.2s;
 }
 @media (pointer: fine) {
   .arrow { display: grid; }
 }
-.arrow:hover { background: var(--color-sand); }
+.arrow:hover { background: var(--color-sun); color: var(--color-night); border-color: var(--color-sun); }
 .arrow:active { transform: scale(0.94); }
 .arrow:focus-visible { border-radius: 999px; }
 .arrow:disabled {

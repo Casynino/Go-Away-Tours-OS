@@ -6,7 +6,7 @@
     "line2": "you feel",
     "line3": "most alive",
     "note": "karibu Tanzania",
-    "intro": "Wildlife safaris, Kilimanjaro climbs and slow days on Zanzibar, each one planned with you from our office in Moshi.",
+    "intro": "Wildlife safaris, Kilimanjaro climbs and slow days on Zanzibar, each one planned around you.",
     "explore": "Explore safaris",
     "cue": "Start looking around",
     "place": "Written from Moshi, Tanzania",
@@ -17,7 +17,8 @@
       "giraffe": "A giraffe at an acacia",
       "coast": "A palm coast from the air",
       "elephant": "An elephant under big clouds"
-    }
+    },
+    "scroll": "Scroll to explore"
   },
   "ways": {
     "title": "Three ways in, and a couple of side doors",
@@ -118,5 +119,30 @@
     "invalid": "That does not look like an email address. Please check it.",
     "rateLimited": "Too many tries from this connection. Please wait a while and try again.",
     "error": "We could not save that just now. Please try again in a moment."
+  },
+  "facts": {
+    "trips": "trips to start from",
+    "places": "parks, peaks and islands",
+    "peakValue": "5,895 m",
+    "peak": "Uhuru Peak, the top of Kilimanjaro",
+    "officeValue": "Moshi",
+    "office": "where every trip is planned"
+  },
+  "route": {
+    "a": "From the mountain",
+    "b": "to the sea."
+  },
+  "trips": {
+    "a": "A few trips",
+    "b": "to start from."
+  },
+  "mapTitle": {
+    "a": "Find your way",
+    "b": "around Tanzania."
+  },
+  "how": {
+    "a": "Tell us what you want to see.",
+    "b": "We plan it with you.",
+    "whatsapp": "WhatsApp"
   }
 }

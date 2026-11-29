@@ -6,7 +6,7 @@
     "line2": "te sientes",
     "line3": "más vivo",
     "note": "karibu Tanzania",
-    "intro": "Safaris, ascensos al Kilimanjaro y días tranquilos en Zanzíbar. Cada viaje lo planificamos contigo desde nuestra oficina en Moshi.",
+    "intro": "Safaris, ascensos al Kilimanjaro y días tranquilos en Zanzíbar, cada viaje planificado a tu medida.",
     "explore": "Explorar safaris",
     "cue": "Empieza a mirar",
     "place": "Escrito desde Moshi, Tanzania",
@@ -17,7 +17,8 @@
       "giraffe": "Una jirafa junto a una acacia",
       "coast": "Una costa de palmeras desde el aire",
       "elephant": "Un elefante bajo grandes nubes"
-    }
+    },
+    "scroll": "Desliza para explorar"
   },
   "ways": {
     "title": "Tres puertas de entrada y un par de atajos",
@@ -118,5 +119,30 @@
     "invalid": "Eso no parece una dirección de correo. Revísala, por favor.",
     "rateLimited": "Demasiados intentos desde esta conexión. Espera un poco y vuelve a intentarlo.",
     "error": "No hemos podido guardarlo ahora mismo. Inténtalo de nuevo en un momento."
+  },
+  "facts": {
+    "trips": "viajes para empezar",
+    "places": "parques, cumbres e islas",
+    "peakValue": "5.895 m",
+    "peak": "Uhuru Peak, la cima del Kilimanjaro",
+    "officeValue": "Moshi",
+    "office": "donde se planifica cada viaje"
+  },
+  "route": {
+    "a": "De la montaña",
+    "b": "al mar."
+  },
+  "trips": {
+    "a": "Algunos viajes",
+    "b": "para empezar."
+  },
+  "mapTitle": {
+    "a": "Oriéntate",
+    "b": "en Tanzania."
+  },
+  "how": {
+    "a": "Cuéntanos qué quieres ver.",
+    "b": "Lo planificamos contigo.",
+    "whatsapp": "WhatsApp"
   }
 }

@@ -24,7 +24,7 @@ export default async function SettingsPage() {
         <SiteForm values={settings.site} locales={SITE_LOCALES.map((code) => ({ code, label: LOCALE_LABELS[code] }))} />
 
         <section className="panel p-5 sm:p-7" aria-labelledby="email-title">
-          <h2 id="email-title" className="text-2xl text-paper">
+          <h2 id="email-title" className="text-paper">
             Email service
           </h2>
           <p className={`mt-3 flex items-start gap-2 text-[0.95rem] ${emailReady ? 'text-[#9fe0c0]' : 'text-sun'}`}>

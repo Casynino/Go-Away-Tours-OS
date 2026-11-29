@@ -1,11 +1,14 @@
 import { getTranslations } from 'next-intl/server';
-import { MessageCircle } from 'lucide-react';
-import { buttonClass } from '@/components/ui/Button';
 import { getSettings, whatsappLink } from '@/lib/settings';
 import { cn } from '@/lib/cn';
+import { ChatButton } from './ChatButton';
+import { WhatsAppIcon } from './WhatsAppIcon';
+
+/** The ready messages offered by the floating button, in this order (messages/<language>/common.json). */
+const QUICK = ['safari', 'climb', 'zanzibar', 'price', 'question'] as const;
 
 type Props = {
-  /** "floating" sits bottom right on every screen (the layout mounts it once). "inline" is a normal button. */
+  /** "floating" is the "Chat" button bottom right, with ready messages (the layout mounts it once). "inline" is a text link. */
   variant?: 'floating' | 'inline';
   /** For "inline": "auto" follows the Section it sits in, "night" and "paper" force light or ink colours. */
   tone?: 'auto' | 'night' | 'paper';
@@ -15,14 +18,9 @@ type Props = {
   className?: string;
 };
 
-const INK = {
-  auto: 'group-data-[surface=light]/section:!border-ink/20 group-data-[surface=light]/section:!text-ink group-data-[surface=light]/section:hover:!border-ink/50 group-data-[surface=light]/section:hover:!bg-ink/5',
-  night: '',
-  paper: '!border-ink/20 !text-ink hover:!border-ink/50 hover:!bg-ink/5',
-} as const;
 
 /** Opens a WhatsApp chat with the business number. Renders nothing until a number is saved in Settings. */
-export async function WhatsAppButton({ variant = 'floating', tone = 'auto', message, label, className }: Props) {
+export async function WhatsAppButton({ variant = 'floating', message, label, className }: Props) {
   const [settings, t] = await Promise.all([getSettings(), getTranslations('common')]);
   const href = whatsappLink(settings, message ?? t('whatsapp.greeting', { name: settings.company.name }));
   if (!href) return null;
@@ -30,27 +28,16 @@ export async function WhatsAppButton({ variant = 'floating', tone = 'auto', mess
 
   if (variant === 'inline') {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'md', cn('!rounded-full', INK[tone], className))}>
-        <MessageCircle aria-hidden className="size-[1.1rem]" strokeWidth={1.75} />
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cn('inline-flex min-h-10 items-center gap-1.5 text-[0.9rem] font-semibold text-paper underline decoration-paper/35 underline-offset-[5px] transition-colors hover:decoration-sun', className)}>
+        <WhatsAppIcon className="size-4 text-[#25d366]" />
         {text}
       </a>
     );
   }
 
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        // A round button on phones, a labelled pill from tablets up. z-20 keeps it under the header, the menu and
-        // any bottom action bar; `.wa-float` (globals.css) also lifts it clear of such a bar on phones.
-        'wa-float group/wa fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-[max(1rem,env(safe-area-inset-right))] z-20 inline-flex size-12 items-center justify-center rounded-full bg-teal text-paper shadow-card-lg transition-[transform,background-color] duration-300 hover:bg-forest md:bottom-6 md:right-6 md:size-auto md:min-h-12 md:gap-2.5 md:pl-4 md:pr-5 md:text-[0.95rem] md:font-semibold',
-        className,
-      )}
-    >
-      <MessageCircle aria-hidden className="size-[1.35rem] transition-transform duration-300 group-hover/wa:-rotate-6 md:size-5" strokeWidth={1.75} />
-      <span className="max-md:sr-only">{text}</span>
-    </a>
-  );
+  const quick = QUICK.map((key) => ({
+    text: t(`whatsapp.quick.${key}.show`),
+    href: whatsappLink(settings, t(`whatsapp.quick.${key}.send`))!,
+  }));
+  return <ChatButton label={text} title={t('whatsapp.title')} closeLabel={t('whatsapp.close')} quick={quick} className={className} />;
 }

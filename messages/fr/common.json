@@ -1,18 +1,42 @@
 {
   "language": "Langue",
   "skipToContent": "Aller au contenu",
-  "staffSignIn": "Connexion du personnel",
+  "staffSignIn": "Connexion",
   "breadcrumbs": "Fil d'Ariane",
   "whatsapp": {
-    "label": "Discuter sur WhatsApp",
-    "greeting": "Bonjour {name}, j'aimerais préparer un voyage en Tanzanie."
+    "label": "Discuter",
+    "greeting": "Bonjour {name}, j'aimerais préparer un voyage en Tanzanie.",
+    "title": "Envoyez-nous un message",
+    "close": "Fermer",
+    "quick": {
+      "safari": {
+        "show": "Je veux organiser un safari",
+        "send": "Bonjour, je veux organiser un safari."
+      },
+      "climb": {
+        "show": "Je veux gravir le Kilimandjaro",
+        "send": "Bonjour, je veux gravir le Kilimandjaro."
+      },
+      "zanzibar": {
+        "show": "Je veux visiter Zanzibar",
+        "send": "Bonjour, je veux visiter Zanzibar."
+      },
+      "price": {
+        "show": "Combien coûte un voyage ?",
+        "send": "Bonjour, combien coûte un voyage ?"
+      },
+      "question": {
+        "show": "J’ai une question",
+        "send": "Bonjour, j’ai une question."
+      }
+    }
   },
   "quoteBand": {
     "eyebrow": "Par ici",
     "title": "Racontez-nous votre idée",
     "intro": "Vos dates, qui voyage, ce que vous tenez le plus à voir. Nous revenons vers vous avec un itinéraire adapté et son prix.",
     "note": "une idée vague suffit",
-    "planTitle": "Préparer mon voyage",
+    "planTitle": "Préparer avec nous",
     "planHint": "Quelques questions, puis nous dessinons l'itinéraire avec vous.",
     "quoteTitle": "Demander un devis",
     "quoteHint": "Vous avez déjà choisi un voyage ? Demandez des dates et un prix."
@@ -36,5 +60,7 @@
     "zanzibar": "Zanzibar",
     "pemba": "Pemba",
     "mafia": "Mafia"
-  }
+  },
+  "myTrips": "Mes voyages",
+  "back": "Retour"
 }

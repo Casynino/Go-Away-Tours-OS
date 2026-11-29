@@ -1,54 +1,50 @@
-// One line of the travel guide's editorial list: a number, the title and standfirst, and a small cover.
+// A guide as one compact glass row: a small cover, the topic and date, the title and a line of standfirst.
+// Used in the travel guide list, beside an article and in "before you go".
 
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { GuideCardData } from '@/lib/catalog';
 import { ROUTES } from '@/components/site/nav';
+import { cn } from '@/lib/cn';
 import { GuideCover } from './GuideCover';
 
 type Props = {
   guide: GuideCardData;
-  /** Position in the list, printed as "02". */
-  index: number;
   date: string;
   dateTime: string;
+  heading?: 'h2' | 'h3' | 'h4';
+  /** Hide the standfirst, for a narrow column. */
+  compact?: boolean;
+  className?: string;
 };
 
-export function GuideRow({ guide, index, date, dateTime }: Props) {
+export function GuideRow({ guide, date, dateTime, heading: Heading = 'h3', compact = false, className }: Props) {
   return (
     <Link
       href={`${ROUTES.travelGuide}/${guide.slug}`}
-      className="group/row grid grid-cols-[1fr_auto] items-center gap-x-4 border-t border-ink/10 py-4 md:grid-cols-[3.5rem_1fr_auto] md:gap-x-8 md:py-7"
+      className={cn('glass group/row flex h-full items-center gap-3.5 p-2.5 pr-3.5 transition-colors hover:border-white/25 sm:pr-4', className)}
     >
-      <span aria-hidden className="hidden self-start pt-1.5 font-display text-xl tabular-nums text-teal/55 md:block">
-        {String(index).padStart(2, '0')}
-      </span>
-
-      <div className="min-w-0">
-        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.8125rem] text-ink/60 md:text-sm">
-          {guide.category && <span className="font-semibold text-teal">{guide.category}</span>}
-          {date && <time dateTime={dateTime}>{date}</time>}
-        </span>
-        <div className="mt-1 flex items-start gap-2 md:mt-1.5">
-          <h3 className="text-[1.25rem] leading-[1.15] text-ink transition-transform duration-500 ease-out-soft group-hover/row:translate-x-1 md:text-[1.8rem]">
-            {guide.title}
-          </h3>
-          <ArrowUpRight
-            aria-hidden
-            className="mt-2 hidden size-5 shrink-0 text-teal opacity-0 transition-opacity duration-300 group-hover/row:opacity-100 md:block"
-          />
-        </div>
-        {guide.excerpt && <p className="mt-2 hidden max-w-[62ch] leading-relaxed text-ink/70 sm:line-clamp-2 md:line-clamp-none">{guide.excerpt}</p>}
-      </div>
-
-      <span className="relative block size-[5.25rem] shrink-0 overflow-hidden rounded-[14px] md:h-32 md:w-52 md:rounded-[18px]">
+      <span className={cn('relative block shrink-0 overflow-hidden rounded-[10px]', compact ? 'size-[4.5rem]' : 'size-[4.75rem] sm:h-[5.5rem] sm:w-[7.5rem]')}>
         <GuideCover
           url={guide.coverImageUrl}
           alt={guide.coverImageAlt}
-          sizes="(min-width: 768px) 208px, 84px"
-          className="transition-transform duration-700 ease-out-soft group-hover/row:scale-[1.04]"
+          sizes="120px"
+          className="transition-transform duration-700 ease-out-soft group-hover/row:scale-[1.05]"
         />
       </span>
+      <span className="min-w-0 grow">
+        {(guide.category || date) && (
+          <span className="flex flex-wrap items-center gap-x-2 text-xs text-mist">
+            {guide.category && <span className="font-semibold text-sun">{guide.category}</span>}
+            {date && <time dateTime={dateTime}>{date}</time>}
+          </span>
+        )}
+        <Heading className={cn('mt-0.5 line-clamp-2 font-display leading-[1.18] text-paper', compact ? 'text-[1.0313rem]' : 'text-[1.0625rem] sm:text-[1.1875rem]')}>
+          {guide.title}
+        </Heading>
+        {!compact && guide.excerpt && <span className="mt-1 hidden text-[0.8125rem] leading-snug text-mist sm:line-clamp-1">{guide.excerpt}</span>}
+      </span>
+      <ArrowRight aria-hidden className="size-4 shrink-0 text-mist transition-[transform,color] duration-300 group-hover/row:translate-x-0.5 group-hover/row:text-sun max-sm:hidden" />
     </Link>
   );
 }

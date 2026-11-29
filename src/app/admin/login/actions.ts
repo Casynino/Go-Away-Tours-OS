@@ -1,6 +1,6 @@
 'use server';
 
-import { redirect } from 'next/navigation';
+import { redirect, RedirectType } from 'next/navigation';
 import { z } from 'zod';
 import type { FormState } from '@/components/ui/form';
 import { audit } from '@/lib/audit';
@@ -37,12 +37,13 @@ export async function staffLogin(_prev: FormState, formData: FormData): Promise<
   await clearRateLimit(accountKey);
   await startSession(user.id);
   await audit(user.id, 'staff.login', 'User', user.id);
-  redirect('/admin');
+  // Replaces the sign-in page in history, so Back never bounces off it.
+  redirect('/admin', RedirectType.replace);
 }
 
 export async function staffLogout() {
   const user = await getCurrentUser();
   await endSession();
   if (user) await audit(user.id, 'staff.logout', 'User', user.id);
-  redirect('/admin/login');
+  redirect('/admin/login', RedirectType.replace);
 }

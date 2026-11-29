@@ -33,6 +33,7 @@ export async function saveCompany(_prev: FormState, fd: FormData): Promise<FormS
     phone: str(fd, 'phone'),
     whatsapp: str(fd, 'whatsapp'),
     email: str(fd, 'email').trim().toLowerCase(),
+    bookingEmail: str(fd, 'bookingEmail').trim().toLowerCase(),
     address: str(fd, 'address'),
     openingHours: str(fd, 'openingHours'),
   });

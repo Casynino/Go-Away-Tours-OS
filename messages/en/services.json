@@ -235,7 +235,7 @@
     "filter": {
       "eyebrow": "Choose a day out",
       "title": "Short trips, sorted by how long they take",
-      "intro": "Filter by the kind of day you want. The big figure tells you how many days it takes.",
+      "intro": "Filter by the kind of day you want. Trips are grouped by how long they take.",
       "group": "Filter trips",
       "all": "Everything",
       "oneTitle": "One day",

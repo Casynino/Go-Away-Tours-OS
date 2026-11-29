@@ -29,10 +29,10 @@ export function ReadMore({ children, moreLabel, lessLabel, className }: Props) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((value) => !value)}
-        className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.95rem] font-semibold text-teal md:hidden"
+        className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-sun on-world md:hidden"
       >
         {open ? lessLabel : moreLabel}
-        <ChevronDown className={cn('size-4 transition-transform duration-300', open && 'rotate-180')} strokeWidth={1.75} aria-hidden="true" />
+        <ChevronDown className={cn('size-4 transition-transform duration-300', open && 'rotate-180')} aria-hidden="true" />
       </button>
     </div>
   );

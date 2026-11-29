@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "account": "My trips",
+    "login": "Sign in to my trips",
+    "register": "Create an account",
+    "forgot": "Forgotten password",
+    "reset": "Choose a new password"
+  },
+  "intro": {
+    "login": "See your requests, quotations and payments.",
+    "register": "Requests you send while signed in are kept here.",
+    "forgot": "We will email you a link to choose a new one.",
+    "reset": "Use at least 10 characters."
+  },
+  "field": {
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "password": "Password",
+    "currentPassword": "Current password",
+    "newPassword": "New password"
+  },
+  "action": {
+    "login": "Sign in",
+    "register": "Create account",
+    "forgot": "Send the link",
+    "reset": "Save new password",
+    "save": "Save",
+    "logout": "Sign out"
+  },
+  "link": {
+    "register": "Create an account",
+    "login": "I already have an account",
+    "forgot": "Forgotten your password?"
+  },
+  "error": {
+    "invalid": "Please check the highlighted fields.",
+    "name": "Enter your full name",
+    "email": "Enter a valid email address",
+    "password": "Use at least 10 characters",
+    "phone": "Enter a valid phone number",
+    "required": "This is needed",
+    "credentials": "That email and password do not match an account.",
+    "exists": "We could not create this account. If you already have one, sign in or reset your password.",
+    "current": "The current password is not right.",
+    "link": "This link has expired or was already used. Ask for a new one.",
+    "rateLimited": "Too many attempts. Please wait a little and try again.",
+    "noEmail": "We cannot send reset emails yet. Please contact us and we will help."
+  },
+  "done": {
+    "forgot": "If that email has an account, a link is on its way.",
+    "saved": "Saved.",
+    "password": "Password changed. Please sign in again."
+  },
+  "reset": {
+    "mailSubject": "Choose a new password",
+    "mailBody": "Use this link within one hour to choose a new password. If you did not ask for it, ignore this email."
+  },
+  "page": {
+    "hello": "Hello {name}",
+    "bookings": "Bookings and price requests",
+    "inquiries": "Messages and trip plans",
+    "noBookings": "No booking requests yet.",
+    "noInquiries": "Nothing here yet.",
+    "explore": "Explore trips",
+    "profile": "My details",
+    "password": "Change password",
+    "travellers": "{adults} adults, {children} children",
+    "noDates": "Dates not set",
+    "agreed": "Agreed price",
+    "paid": "Paid",
+    "owed": "Still to pay",
+    "quotation": "Quotation {ref}",
+    "validUntil": "Valid until {date}",
+    "refund": "Refund",
+    "payment": "Payment"
+  },
+  "booking": {
+    "NEW_INQUIRY": "Received",
+    "QUOTATION_REQUESTED": "Preparing your price",
+    "QUOTATION_SENT": "Quotation sent",
+    "AWAITING_CONFIRMATION": "Awaiting confirmation",
+    "CONFIRMED": "Confirmed",
+    "DEPOSIT_PAID": "Deposit paid",
+    "FULLY_PAID": "Fully paid",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
+  "inquiry": {
+    "NEW": "Received",
+    "IN_PROGRESS": "Being worked on",
+    "QUOTED": "Price sent",
+    "AWAITING_CUSTOMER": "Waiting for your answer",
+    "CONVERTED": "Now a booking",
+    "CLOSED": "Closed"
+  }
+}

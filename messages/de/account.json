@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "account": "Meine Reisen",
+    "login": "Zu meinen Reisen anmelden",
+    "register": "Konto erstellen",
+    "forgot": "Passwort vergessen",
+    "reset": "Neues Passwort wählen"
+  },
+  "intro": {
+    "login": "Sehen Sie Ihre Anfragen, Angebote und Zahlungen.",
+    "register": "Anfragen, die Sie angemeldet senden, bleiben hier gespeichert.",
+    "forgot": "Wir schicken Ihnen einen Link, um ein neues zu wählen.",
+    "reset": "Mindestens 10 Zeichen."
+  },
+  "field": {
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "country": "Land",
+    "password": "Passwort",
+    "currentPassword": "Aktuelles Passwort",
+    "newPassword": "Neues Passwort"
+  },
+  "action": {
+    "login": "Anmelden",
+    "register": "Konto erstellen",
+    "forgot": "Link senden",
+    "reset": "Passwort speichern",
+    "save": "Speichern",
+    "logout": "Abmelden"
+  },
+  "link": {
+    "register": "Konto erstellen",
+    "login": "Ich habe schon ein Konto",
+    "forgot": "Passwort vergessen?"
+  },
+  "error": {
+    "invalid": "Bitte prüfen Sie die markierten Felder.",
+    "name": "Geben Sie Ihren vollständigen Namen ein",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein",
+    "password": "Mindestens 10 Zeichen",
+    "phone": "Geben Sie eine gültige Nummer ein",
+    "required": "Pflichtfeld",
+    "credentials": "E-Mail und Passwort passen zu keinem Konto.",
+    "exists": "Das Konto konnte nicht erstellt werden. Falls Sie schon eines haben, melden Sie sich an oder setzen Sie das Passwort zurück.",
+    "current": "Das aktuelle Passwort stimmt nicht.",
+    "link": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordern Sie einen neuen an.",
+    "rateLimited": "Zu viele Versuche. Bitte warten Sie etwas.",
+    "noEmail": "Wir können noch keine E-Mails zum Zurücksetzen senden. Bitte kontaktieren Sie uns."
+  },
+  "done": {
+    "forgot": "Falls es zu dieser E-Mail ein Konto gibt, ist ein Link unterwegs.",
+    "saved": "Gespeichert.",
+    "password": "Passwort geändert. Bitte melden Sie sich neu an."
+  },
+  "reset": {
+    "mailSubject": "Wählen Sie ein neues Passwort",
+    "mailBody": "Nutzen Sie diesen Link innerhalb einer Stunde, um ein neues Passwort zu wählen. Falls Sie nichts angefordert haben, ignorieren Sie diese E-Mail."
+  },
+  "page": {
+    "hello": "Hallo {name}",
+    "bookings": "Buchungen und Preisanfragen",
+    "inquiries": "Nachrichten und Reisepläne",
+    "noBookings": "Noch keine Buchungsanfragen.",
+    "noInquiries": "Noch nichts vorhanden.",
+    "explore": "Reisen entdecken",
+    "profile": "Meine Angaben",
+    "password": "Passwort ändern",
+    "travellers": "{adults} Erwachsene, {children} Kinder",
+    "noDates": "Termin offen",
+    "agreed": "Vereinbarter Preis",
+    "paid": "Bezahlt",
+    "owed": "Noch offen",
+    "quotation": "Angebot {ref}",
+    "validUntil": "Gültig bis {date}",
+    "refund": "Erstattung",
+    "payment": "Zahlung"
+  },
+  "booking": {
+    "NEW_INQUIRY": "Eingegangen",
+    "QUOTATION_REQUESTED": "Preis wird erstellt",
+    "QUOTATION_SENT": "Angebot gesendet",
+    "AWAITING_CONFIRMATION": "Wartet auf Bestätigung",
+    "CONFIRMED": "Bestätigt",
+    "DEPOSIT_PAID": "Anzahlung bezahlt",
+    "FULLY_PAID": "Vollständig bezahlt",
+    "COMPLETED": "Abgeschlossen",
+    "CANCELLED": "Storniert"
+  },
+  "inquiry": {
+    "NEW": "Eingegangen",
+    "IN_PROGRESS": "In Bearbeitung",
+    "QUOTED": "Preis gesendet",
+    "AWAITING_CUSTOMER": "Wartet auf Ihre Antwort",
+    "CONVERTED": "Jetzt eine Buchung",
+    "CLOSED": "Geschlossen"
+  }
+}

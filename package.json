@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "Go Away Tours & Travel: tourism website and business management platform.",
-  "engines": { "node": ">=20.9" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
@@ -15,9 +17,12 @@
     "db:seed": "prisma db seed",
     "db:seed:catalog": "tsx --env-file=.env prisma/seed-catalog.ts",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "node --conditions=react-server --import tsx --env-file=.env --test --test-concurrency=1 \"tests/**/*.test.ts\""
   },
-  "prisma": { "seed": "tsx prisma/seed.ts" },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "@vercel/blob": "^2.9.0",

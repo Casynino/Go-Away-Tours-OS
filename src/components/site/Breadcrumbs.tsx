@@ -8,14 +8,14 @@ export type Crumb = { label: string; href?: string };
 type Tone = 'auto' | 'night' | 'paper';
 
 const INK: Record<'trail' | 'slash' | 'link' | 'here', Record<Tone, string>> = {
-  trail: { auto: 'text-mist group-data-[surface=light]/section:text-ink/65', night: 'text-mist', paper: 'text-ink/65' },
-  slash: { auto: 'text-mist/45 group-data-[surface=light]/section:text-ink/30', night: 'text-mist/45', paper: 'text-ink/30' },
+  trail: { auto: 'text-mist', night: 'text-mist', paper: 'text-mist' },
+  slash: { auto: 'text-mist/45', night: 'text-mist/45', paper: 'text-mist/45' },
   link: {
-    auto: 'hover:text-paper hover:decoration-sun group-data-[surface=light]/section:hover:text-ink group-data-[surface=light]/section:hover:decoration-teal',
+    auto: 'hover:text-paper hover:decoration-sun',
     night: 'hover:text-paper hover:decoration-sun',
-    paper: 'hover:text-ink hover:decoration-teal',
+    paper: 'hover:text-paper hover:decoration-sun',
   },
-  here: { auto: 'text-paper group-data-[surface=light]/section:text-ink', night: 'text-paper', paper: 'text-ink' },
+  here: { auto: 'text-paper', night: 'text-paper', paper: 'text-paper' },
 };
 
 type Props = { items: Crumb[]; tone?: Tone; className?: string };
