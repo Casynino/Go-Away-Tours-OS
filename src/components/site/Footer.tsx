@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { ArrowUpRight, ChevronDown, ChevronRight, Clock, LogIn, Luggage, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Clock, LogIn, Luggage, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/cn';
 import { getSettings, whatsappLink } from '@/lib/settings';
 import { Credit } from './Credit';
+import { NudgeArrow } from './NudgeArrow';
 import { FOOTER_GROUPS, ROUTES } from './nav';
 
 const SOCIAL_LABELS = {
@@ -97,24 +98,17 @@ export async function Footer({ children }: { children?: ReactNode }) {
             )}
           </div>
 
-          {/* Phones: each group is one line that opens when tapped. */}
+          {/* Phones: three ways in, each a line of words with the moving double arrow. The menu at the top has the rest. */}
           <nav aria-label={t('linksLabel')} className="divide-y divide-paper/10 border-y border-paper/10 md:hidden">
-            {FOOTER_GROUPS.map((group) => (
-              <details key={group.id} className="group/links">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-[0.875rem] font-medium text-paper [&::-webkit-details-marker]:hidden">
-                  {t(`groups.${group.id}`)}
-                  <ChevronDown aria-hidden className="size-4 text-mist transition-transform group-open/links:rotate-180" />
-                </summary>
-                <ul className="grid grid-cols-2 gap-x-4 pb-2">
-                  {group.items.map((key) => (
-                    <li key={key} className="min-w-0">
-                      <Link href={ROUTES[key]} className={FOOTER_LINK}>
-                        {nav(key)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
+            {[
+              { href: ROUTES.tours, label: t('groups.trips') },
+              { href: ROUTES.plan, label: nav('plan') },
+              { href: ROUTES.about, label: nav('about') },
+            ].map(({ href, label }) => (
+              <Link key={href} href={href} className="group flex min-h-13 items-center justify-between gap-3 text-[0.95rem] font-semibold text-paper transition-colors hover:text-sun">
+                {label}
+                <NudgeArrow className="text-sun" />
+              </Link>
             ))}
           </nav>
 
