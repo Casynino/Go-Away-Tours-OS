@@ -12,7 +12,7 @@ const AUTO = 4200;
 const REST = 12000; // how long it waits after someone has taken hold of it
 
 const domainOf = (p: Project) => (p.status === 'live' ? new URL(p.url!).hostname.replace(/^www\./, '') : p.status === 'code' ? 'github.com' : p.status === 'offline' ? 'vegashoteltz.com' : 'not public');
-const openLabel = { live: 'Visit the site', code: 'See the code', private: 'Private project', offline: 'Offline for now' } as const;
+const openLabel = { live: 'Open the product', code: 'See the code', private: 'Private project', offline: 'Offline for now' } as const;
 /** The moment until which the stage waits after being touched. */
 const restUntil = () => Date.now() + REST;
 const pictureOf = (p: Project) => (p.views ? `/media/work/${p.key}-view1.webp` : `/media/work/${p.key}.webp`);

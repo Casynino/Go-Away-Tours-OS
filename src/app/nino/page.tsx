@@ -5,10 +5,10 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, MessageCircle, PenTool, Server, TrendingUp } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
-import { Progress, Typed } from './Motion';
+import { Progress } from './Motion';
 import { TechWorld } from './TechWorld';
 import { Stage } from './Stage';
-import { CONTACT, LIVE_COUNT, PROJECTS, ROLES, STACK, STEPS, TITLE, TYPED } from './work';
+import { CONTACT, LIVE_COUNT, MOTTO, PROJECTS, ROLES, STACK, STEPS, TITLE } from './work';
 import styles from './nino.module.css';
 
 const WRAP = 'mx-auto w-full max-w-6xl px-5 sm:px-6';
@@ -59,8 +59,8 @@ export default function NinoPage() {
           </h1>
           <p className={`${styles.role} ${styles.fade}`} style={{ animationDelay: '0.3s' }}>{TITLE}</p>
           <p className={`${styles.build} ${styles.fade}`} style={{ animationDelay: '0.4s' }}>
-            I design and build <br className="sm:hidden" />
-            <Typed words={TYPED} />
+            {MOTTO.lead} <br className="sm:hidden" />
+            that <em>{MOTTO.key}</em>
           </p>
           <div className={`mt-4 flex flex-wrap items-center justify-center gap-x-7 ${styles.fade}`} style={{ animationDelay: '0.5s' }}>
             <a href="#work" className={styles.link}>
@@ -71,7 +71,7 @@ export default function NinoPage() {
             </a>
           </div>
           <p className={`${styles.count} ${styles.fade}`} style={{ animationDelay: '0.6s' }}>
-            <b>{LIVE_COUNT}</b> sites live <span aria-hidden>·</span> <b>{PROJECTS.length}</b> projects
+            <b>{LIVE_COUNT}</b> products live <span aria-hidden>·</span> <b>{PROJECTS.length}</b> projects
           </p>
         </section>
 

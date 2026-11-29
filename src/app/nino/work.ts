@@ -53,7 +53,8 @@ export const PROJECTS: Project[] = [
 
 export const LIVE_COUNT = PROJECTS.filter((p) => p.status === 'live').length;
 
-export const TYPED = ['stock systems', 'cargo tracking', 'booking platforms', 'online stores', 'school systems', 'company websites'];
+/** The one line under the title; the words in `key` are lit. */
+export const MOTTO = { lead: 'I build systems', key: 'businesses run on.' };
 
 /** The one title shown under the name. */
 export const TITLE = 'Systems Engineer';

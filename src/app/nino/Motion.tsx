@@ -22,38 +22,6 @@ export function Progress() {
   return <span ref={ref} aria-hidden className={styles.progress} />;
 }
 
-/** Types one phrase after another. The full list is there for screen readers and without script. */
-export function Typed({ words }: { words: string[] }) {
-  const [text, setText] = useState(words[0]);
-  useEffect(() => {
-    if (calm()) return;
-    let word = 0, at = words[0].length, back = true;
-    let timer = window.setTimeout(step, 1800);
-    function step() {
-      if (back) {
-        at -= 1;
-        if (at === 0) {
-          back = false;
-          word = (word + 1) % words.length;
-        }
-      } else {
-        at += 1;
-      }
-      setText(words[word].slice(0, at));
-      const full = !back && at === words[word].length;
-      if (full) back = true;
-      timer = window.setTimeout(step, full ? 1900 : back ? 34 : 62);
-    }
-    return () => window.clearTimeout(timer);
-  }, [words]);
-  return (
-    <>
-      <span aria-hidden className={styles.typed}>{text}</span>
-      <span className="sr-only">{words.join(', ')}</span>
-    </>
-  );
-}
-
 /** Pictures of one site taking turns, each drifting closer, so the site can be seen without leaving. */
 export function Screens({ name, shots }: { name: string; shots: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
