@@ -17,8 +17,9 @@ own auth (jose JWT cookie + bcryptjs), zod validation, lucide icons. Local dev u
 - Staff overview: rows from `src/lib/dashboard.ts` (role scoped), counting in `src/lib/dashboard-figures.ts` (tested).
   Lists use `components/admin/DataTable.tsx`. The sidebar starts folded (owner's choice).
 - "How we work" pages (`/how-we-work/<topic>`): topics in `components/how/topics.ts`, text in `messages/*/how.json`.
-- The "by Nino" credit (`components/site/Credit.tsx`) opens https://www.casynino.com/ (the owner's own site, a
-  separate project; the old `/nino` page was removed 29 Nov 2026 and redirects there).
+- The "by Nino" credit (`components/site/Credit.tsx`) links to https://www.casynino.com (new tab), the owner's own
+  portfolio, a separate project. The address is kept once, in `src/lib/maker.ts`. The old `/nino` portfolio page is
+  gone: `next.config.ts` redirects it there permanently.
 - `/how-to-use` (in the menu and footer): the 46-second film `public/media/video/how-to-use.*` and the steps in words
   (`messages/*/how.json` under `use`).
 - Both log-in pages offer a 30-second film (`components/site/HowToVideo.tsx`, `public/media/video/how-to-log-in*`).

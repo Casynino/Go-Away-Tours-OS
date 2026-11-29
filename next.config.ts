@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { MAKER_URL } from './src/lib/maker';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -12,9 +13,9 @@ const nextConfig: NextConfig = {
     qualities: [45, 60, 75],
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
-  // The maker's page moved to their own site; old links still arrive there.
+  // The maker's page moved to their own site for good; old links still arrive there.
   async redirects() {
-    return [{ source: '/nino', destination: 'https://www.casynino.com/', permanent: false }];
+    return [{ source: '/nino/:path*', destination: MAKER_URL, permanent: true }];
   },
   async headers() {
     return [
