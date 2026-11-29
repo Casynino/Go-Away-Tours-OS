@@ -98,12 +98,12 @@ export async function Footer({ children }: { children?: ReactNode }) {
             )}
           </div>
 
-          {/* Phones: three ways in, each a line of words with the moving double arrow. The menu at the top has the rest. */}
+          {/* Phones: three ways in, shortest words first, each a line of words with the moving double arrow. The menu at the top has the rest. */}
           <nav aria-label={t('linksLabel')} className="divide-y divide-paper/10 border-y border-paper/10 md:hidden">
             {[
               { href: ROUTES.tours, label: t('groups.trips') },
-              { href: ROUTES.plan, label: nav('plan') },
               { href: ROUTES.about, label: nav('about') },
+              { href: ROUTES.plan, label: nav('plan') },
             ].map(({ href, label }) => (
               <Link key={href} href={href} className="group flex min-h-13 items-center justify-between gap-3 text-[0.95rem] font-semibold text-paper transition-colors hover:text-sun">
                 {label}
